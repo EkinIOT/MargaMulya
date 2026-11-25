@@ -1,6 +1,12 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ChevronDown, Leaf, Menu, X } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import {
+    motion,
+    useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
+} from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { navItems, site } from '@/data/homepage';
@@ -65,6 +71,8 @@ function ScrollProgress() {
         damping: 24,
         restDelta: 0.001,
     });
+    // Sembunyikan sisa garis saat halaman berada di paling atas.
+    const opacity = useTransform(scaleX, (value) => (value < 0.01 ? 0 : 1));
 
     if (reduce) {
         return null;
@@ -73,7 +81,7 @@ function ScrollProgress() {
     return (
         <motion.span
             aria-hidden="true"
-            style={{ scaleX }}
+            style={{ scaleX, opacity }}
             className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-forest"
         />
     );

@@ -20,6 +20,8 @@
     --color-forest-deep: #0c2e20;
     --color-cream: #ffffff;
     --color-pale: #ecefe7;
+    /* Latar bagian yang lebih muda dari pale, untuk ritme antarbagian. */
+    --color-wash: #f3f6f1;
     --color-moss: #2f5e49;
     --color-leaf: #75957c;
     --color-sprout: #a9c4ae;
@@ -184,6 +186,12 @@ html.mm-public.mm-easy {
 }
 
 @layer components {
+    /* Motif garis ombak tipis untuk pita kepala halaman. */
+    .mm-waves {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28' viewBox='0 0 96 28'%3E%3Cpath d='M0 14 Q 24 4 48 14 T 96 14' fill='none' stroke='%23123e2c' stroke-opacity='.07' stroke-width='1.25'/%3E%3C/svg%3E");
+        background-size: 96px 28px;
+    }
+
     .mm-root {
         font-family: var(--font-sans);
         color: var(--color-ink);

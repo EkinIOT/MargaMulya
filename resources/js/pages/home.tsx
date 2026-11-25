@@ -25,10 +25,16 @@ export default function Home() {
             </Head>
 
             <AnnouncementBar />
-            <Hero />
-            <VillageStatistics />
-            <HomeUpdates />
-            <VillagePotential />
+            <div className="mm-waves border-b border-stone bg-wash">
+                <Hero />
+                <VillageStatistics />
+            </div>
+            <div className="pt-16 sm:pt-20">
+                <HomeUpdates />
+            </div>
+            <div className="border-y border-stone bg-wash pt-16 sm:pt-20">
+                <VillagePotential />
+            </div>
             <JejakHijau />
             <MSMEShowcase />
             <ClosingCta />
