@@ -1,0 +1,219 @@
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { galleryCategories, gallery, images } from '@/data/homepage';
+import type { GalleryCategory } from '@/data/homepage';
+import { cn } from '@/lib/utils';
+import { Photo, src, srcSet } from './photo';
+import { Container, Reveal } from './primitives';
+
+type Filter = 'Semua' | GalleryCategory;
+
+const filters: Filter[] = ['Semua', ...galleryCategories];
+
+/** Galeri foto dengan penyaring kategori dan pembesar foto (lightbox). */
+export function GalleryGrid() {
+    const [filter, setFilter] = useState<Filter>('Semua');
+    const [index, setIndex] = useState<number | null>(null);
+    const triggerRef = useRef<HTMLElement | null>(null);
+
+    const items = gallery.filter(
+        (item) => filter === 'Semua' || item.category === filter,
+    );
+    const current = index === null ? null : items[index];
+    const asset = current ? images[current.image] : null;
+
+    const step = (direction: 1 | -1) =>
+        setIndex((value) =>
+            value === null
+                ? null
+                : (value + direction + items.length) % items.length,
+        );
+
+    return (
+        <section aria-label="Foto galeri" className="pb-24 sm:pb-32">
+            <Container>
+                <div
+                    role="group"
+                    aria-label="Saring menurut kategori"
+                    className="flex flex-wrap gap-2 border-b border-stone pb-6"
+                >
+                    {filters.map((name) => {
+                        const selected = name === filter;
+
+                        return (
+                            <button
+                                key={name}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => {
+                                    setFilter(name);
+                                    setIndex(null);
+                                }}
+                                className={cn(
+                                    'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
+                                    selected
+                                        ? 'border-forest bg-forest font-semibold text-white'
+                                        : 'border-stone font-medium text-ink hover:border-forest',
+                                )}
+                            >
+                                {name}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <p
+                    role="status"
+                    className="mm-muted mt-4 text-[0.875rem] text-ink-muted"
+                >
+                    Menampilkan {items.length} dari {gallery.length} foto
+                </p>
+
+                <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+                    {items.map((item, i) => {
+                        const meta = images[item.image];
+
+                        return (
+                            <Reveal as="li" key={item.id} className="group">
+                                <button
+                                    type="button"
+                                    onClick={(event) => {
+                                        triggerRef.current =
+                                            event.currentTarget;
+                                        setIndex(i);
+                                    }}
+                                    aria-haspopup="dialog"
+                                    className="block w-full text-left"
+                                >
+                                    <Photo
+                                        image={item.image}
+                                        sizes="(min-width: 1024px) 30vw, 50vw"
+                                        zoom
+                                        showTag
+                                        className="aspect-[4/3] rounded-lg"
+                                    />
+                                    <span className="mt-2.5 block text-[0.9375rem] font-medium text-ink">
+                                        {item.caption}
+                                    </span>
+                                    <span className="mm-muted block text-[0.75rem] text-ink-muted">
+                                        {meta.illustrative
+                                            ? 'Foto ilustrasi'
+                                            : 'Foto Desa Marga Mulya'}
+                                        {' · '}
+                                        {item.category}
+                                    </span>
+                                </button>
+                            </Reveal>
+                        );
+                    })}
+                </ul>
+            </Container>
+
+            <DialogPrimitive.Root
+                open={current !== null}
+                onOpenChange={(open) => !open && setIndex(null)}
+            >
+                <DialogPrimitive.Portal>
+                    <DialogPrimitive.Overlay
+                        data-lenis-prevent
+                        className="fixed inset-0 z-50 bg-ink/80 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+                    />
+                    <DialogPrimitive.Content
+                        data-lenis-prevent
+                        onCloseAutoFocus={(event) => {
+                            event.preventDefault();
+                            triggerRef.current?.focus();
+                        }}
+                        onKeyDown={(event) => {
+                            if (event.key === 'ArrowRight') step(1);
+                            if (event.key === 'ArrowLeft') step(-1);
+                        }}
+                        className="mm-root mm-dialog fixed inset-x-0 bottom-0 z-50 max-h-[94dvh] overflow-y-auto rounded-t-2xl bg-cream data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[min(62rem,calc(100%-3rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl"
+                    >
+                        {current && asset && (
+                            <figure>
+                                <img
+                                    src={src(
+                                        current.image,
+                                        asset.widths.length - 1,
+                                    )}
+                                    srcSet={srcSet(current.image)}
+                                    sizes="(min-width: 640px) 62rem, 100vw"
+                                    alt={asset.alt}
+                                    className="max-h-[68dvh] w-full bg-stone object-contain"
+                                />
+                                <figcaption className="px-6 pt-5 pb-7 sm:px-8">
+                                    <DialogPrimitive.Title className="font-display text-[1.375rem] font-bold text-forest">
+                                        {current.caption}
+                                    </DialogPrimitive.Title>
+                                    <DialogPrimitive.Description className="sr-only">
+                                        Foto {index! + 1} dari {items.length}
+                                    </DialogPrimitive.Description>
+                                    <p className="mm-muted mt-2 text-[0.875rem] text-ink-muted">
+                                        {asset.illustrative
+                                            ? 'Foto ilustrasi, bukan dokumentasi Desa Marga Mulya. '
+                                            : 'Foto Desa Marga Mulya. '}
+                                        <a
+                                            href={asset.credit.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="underline underline-offset-2 hover:text-forest"
+                                        >
+                                            {asset.credit.title}
+                                            <span className="sr-only">
+                                                (membuka tab baru)
+                                            </span>
+                                        </a>
+                                        {', '}
+                                        {asset.credit.author.startsWith(
+                                            'Penulis',
+                                        )
+                                            ? null
+                                            : `${asset.credit.author}, `}
+                                        {asset.credit.license},{' '}
+                                        {asset.credit.source}
+                                    </p>
+                                </figcaption>
+                            </figure>
+                        )}
+
+                        {items.length > 1 && (
+                            <div className="pointer-events-none absolute inset-x-3 top-[30dvh] flex justify-between">
+                                <button
+                                    type="button"
+                                    onClick={() => step(-1)}
+                                    aria-label="Foto sebelumnya"
+                                    className="pointer-events-auto inline-flex size-12 items-center justify-center rounded-full bg-cream/95 text-ink shadow-sm transition-colors hover:bg-white"
+                                >
+                                    <ChevronLeft
+                                        className="size-6"
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => step(1)}
+                                    aria-label="Foto berikutnya"
+                                    className="pointer-events-auto inline-flex size-12 items-center justify-center rounded-full bg-cream/95 text-ink shadow-sm transition-colors hover:bg-white"
+                                >
+                                    <ChevronRight
+                                        className="size-6"
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            </div>
+                        )}
+
+                        <DialogPrimitive.Close
+                            className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-full bg-cream text-ink transition-colors hover:bg-stone"
+                            aria-label="Tutup"
+                        >
+                            <X className="size-5" aria-hidden="true" />
+                        </DialogPrimitive.Close>
+                    </DialogPrimitive.Content>
+                </DialogPrimitive.Portal>
+            </DialogPrimitive.Root>
+        </section>
+    );
+}

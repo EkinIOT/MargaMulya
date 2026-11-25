@@ -1,6 +1,7 @@
+import { router } from '@inertiajs/react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
@@ -14,6 +15,18 @@ import { prefersReducedMotion } from '@/hooks/use-in-view';
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const { enabled, toggle } = useEasyRead();
+    const mainRef = useRef<HTMLElement>(null);
+
+    // Setelah pindah halaman, fokus ke konten supaya pembaca layar ikut berpindah.
+    useEffect(
+        () =>
+            router.on('navigate', (event) => {
+                if (event.detail.page.component) {
+                    mainRef.current?.focus({ preventScroll: true });
+                }
+            }),
+        [],
+    );
 
     useEffect(() => {
         const root = document.documentElement;
@@ -63,7 +76,12 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 </p>
             )}
             <SiteNavbar easyRead={enabled} onToggleEasyRead={toggle} />
-            <main id="konten" tabIndex={-1} className="outline-none">
+            <main
+                id="konten"
+                ref={mainRef}
+                tabIndex={-1}
+                className="outline-none"
+            >
                 {children}
             </main>
             <SiteFooter />

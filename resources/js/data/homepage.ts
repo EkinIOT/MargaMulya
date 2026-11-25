@@ -41,8 +41,6 @@ export type ImageAsset = {
 export type NavItem = {
     label: string;
     href: string;
-    /** id section di Beranda yang membuat tautan ini aktif. */
-    section: string;
 };
 
 export type Statistic = {
@@ -58,6 +56,9 @@ export type Potential = {
     id: string;
     title: string;
     description: string;
+    /** Penjelasan umum untuk halaman Potensi, tanpa klaim angka yang belum terverifikasi. */
+    detail: string;
+    link: { label: string; href: string } | null;
     image: ImageKey;
 };
 
@@ -316,19 +317,27 @@ export const site = {
     ],
 };
 
-/**
- * Selama halaman lain belum dibuat, setiap menu diarahkan ke section
- * terkait di Beranda. Ganti `href` ke rute halaman setelah tersedia.
- */
+/** Rute halaman publik. Batas lomba: maksimal 10 halaman publik. */
+export const pages = {
+    beranda: '/',
+    profil: '/profil-desa',
+    informasi: '/informasi-desa',
+    potensi: '/potensi',
+    jejak: '/jejak-hijau',
+    kegiatan: '/kegiatan',
+    galeri: '/galeri',
+    kontak: '/kontak',
+} as const;
+
 export const navItems: NavItem[] = [
-    { label: 'Beranda', href: '#beranda', section: 'beranda' },
-    { label: 'Profil Desa', href: '#profil', section: 'profil' },
-    { label: 'Informasi Desa', href: '#data', section: 'data' },
-    { label: 'Potensi', href: '#potensi', section: 'potensi' },
-    { label: 'Jejak Hijau', href: '#jejak-hijau', section: 'jejak-hijau' },
-    { label: 'Kegiatan', href: '#kegiatan', section: 'kegiatan' },
-    { label: 'Galeri', href: '#galeri', section: 'galeri' },
-    { label: 'Kontak', href: '#kontak', section: 'kontak' },
+    { label: 'Beranda', href: pages.beranda },
+    { label: 'Profil Desa', href: pages.profil },
+    { label: 'Informasi Desa', href: pages.informasi },
+    { label: 'Potensi', href: pages.potensi },
+    { label: 'Jejak Hijau', href: pages.jejak },
+    { label: 'Kegiatan', href: pages.kegiatan },
+    { label: 'Galeri', href: pages.galeri },
+    { label: 'Kontak', href: pages.kontak },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -340,7 +349,7 @@ export const hero = {
     titleLines: ['Potensi Lokal.', 'Lingkungan Lestari.'],
     description:
         'Kenali desa, dukung potensi warga, dan ikuti perjalanan menjaga lingkungan pesisir.',
-    primaryCta: { label: 'Jelajahi Desa', href: '#potensi' },
+    primaryCta: { label: 'Jelajahi Desa', href: pages.potensi },
     image: 'heroMangrove' as ImageKey,
 };
 
@@ -379,7 +388,7 @@ export const potentialIntro = {
     eyebrow: 'Potensi desa',
     title: 'Pesisir yang dijaga, kehidupan yang menghidupi.',
     description: 'Laut, mangrove, dan kebun kelapa membentuk keseharian warga.',
-    link: { label: 'Kenali potensi desa', href: '#potensi' },
+    link: { label: 'Kenali potensi desa', href: pages.potensi },
 };
 
 export const potentials: Potential[] = [
@@ -387,18 +396,24 @@ export const potentials: Potential[] = [
         id: 'mangrove',
         title: 'Hutan mangrove',
         description: 'Penahan abrasi dan rumah bagi biota pesisir.',
+        detail: 'Akar mangrove menahan lumpur dan meredam ombak, sehingga membantu mengurangi abrasi. Hutan mangrove juga menjadi tempat berlindung dan berkembang biak bagi ikan, kepiting, dan burung pantai. Warga dan relawan sudah menanam 2.000 bibit dalam dua aksi, pada 2025 dan 2026.',
+        link: { label: 'Lihat Jejak Hijau', href: pages.jejak },
         image: 'potensiMangrove',
     },
     {
         id: 'kelapa',
         title: 'Olahan kelapa',
         description: 'Batok dan hasil kelapa diolah menjadi kerajinan.',
+        detail: 'Batok kelapa yang sering terbuang dapat diolah menjadi tas, mangkuk, dan wadah. Olahan seperti ini memberi nilai tambah dari bahan yang mudah ditemukan di pesisir. Contoh tampilan produk ada di Etalase UMKM di bawah.',
+        link: { label: 'Lihat Etalase UMKM', href: '#umkm' },
         image: 'potensiTempurung',
     },
     {
         id: 'perikanan',
         title: 'Perikanan',
         description: 'Perahu nelayan kecil menopang kehidupan pesisir.',
+        detail: 'Perahu nelayan kecil menjadi sumber penghidupan banyak keluarga pesisir. Hasil tangkapan juga menjadi bahan dasar olahan pangan seperti kerupuk ikan. Data jumlah nelayan akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
+        link: { label: 'Lihat Informasi Desa', href: pages.informasi },
         image: 'potensiPerahu',
     },
 ];
@@ -544,7 +559,7 @@ export const villageDataIntro = {
     description:
         'Pilih topik, lalu arahkan kursor atau ketuk batang untuk melihat angkanya.',
     source: 'Sumber: Pemerintah Desa Marga Mulya. Menunggu data resmi.',
-    link: { label: 'Lihat semua data', href: '#data' },
+    link: { label: 'Lihat semua data', href: pages.informasi },
 };
 
 export const villageDatasets: VillageDataset[] = [
@@ -608,7 +623,7 @@ export const villageDatasets: VillageDataset[] = [
 export const newsIntro = {
     eyebrow: 'Kegiatan',
     title: 'Kabar terbaru dari desa.',
-    link: { label: 'Lihat semua kabar', href: '#kegiatan' },
+    link: { label: 'Lihat semua kabar', href: pages.kegiatan },
 };
 
 export const news: NewsItem[] = [
@@ -666,11 +681,172 @@ export const news: NewsItem[] = [
 export const closing = {
     title: 'Lihat desa lebih dekat.',
     description:
-        'Punya foto kegiatan atau usulan untuk desa? Kirimkan ke Pemerintah Desa.',
-    primaryCta: { label: 'Kirim aspirasi', href: '#kontak' },
+        'Punya usulan atau pertanyaan untuk desa? Sampaikan lewat halaman Kontak.',
+    primaryCta: { label: 'Kirim aspirasi', href: pages.kontak },
     secondaryCta: {
         label: 'Situs resmi desa',
         href: 'https://margamulya-mauk.desa.id',
     },
     image: 'kantorDesa' as ImageKey,
 };
+
+/* ------------------------------------------------------------------ */
+/* Profil desa                                                         */
+/* ------------------------------------------------------------------ */
+
+export const profile = {
+    eyebrow: 'Profil Desa',
+    title: 'Mengenal Desa Marga Mulya',
+    description:
+        'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang, Banten. Halaman ini memuat angka resmi yang sudah terverifikasi dan susunan pemerintahan desa.',
+    image: 'kantorDesa' as ImageKey,
+    /** Kepadatan dihitung dari dua angka BPS di atas: 8.449 jiwa / 6,14 km². */
+    density: Math.round(8449 / 6.14),
+    structure: {
+        title: 'Susunan pemerintahan desa',
+        note: 'Susunan jabatan umum pemerintah desa. Nama pejabat dan susunan resmi menunggu data dari Pemerintah Desa.',
+        groups: [
+            {
+                id: 'pimpinan',
+                title: 'Pimpinan',
+                roles: ['Kepala Desa', 'Sekretaris Desa'],
+            },
+            {
+                id: 'kaur',
+                title: 'Kepala Urusan',
+                roles: ['Tata Usaha dan Umum', 'Keuangan', 'Perencanaan'],
+            },
+            {
+                id: 'kasi',
+                title: 'Kepala Seksi',
+                roles: ['Pemerintahan', 'Kesejahteraan', 'Pelayanan'],
+            },
+            {
+                id: 'dusun',
+                title: 'Wilayah',
+                roles: ['Kepala Dusun'],
+            },
+        ],
+    },
+};
+
+/* ------------------------------------------------------------------ */
+/* Galeri                                                              */
+/* ------------------------------------------------------------------ */
+
+export type GalleryCategory = 'Lingkungan' | 'Pesisir' | 'UMKM' | 'Kantor Desa';
+
+export type GalleryItem = {
+    id: string;
+    image: ImageKey;
+    category: GalleryCategory;
+    caption: string;
+};
+
+export const galleryIntro = {
+    eyebrow: 'Galeri',
+    title: 'Foto dari dan tentang pesisir.',
+    description:
+        'Pilih kategori, lalu ketuk foto untuk memperbesar. Pemerintah Desa dapat menambah dokumentasi asli lewat CMS.',
+    note: 'Hanya foto Kantor Desa yang merupakan foto Desa Marga Mulya. Foto lain adalah foto ilustrasi dari Wikimedia Commons dan bukan dokumentasi kegiatan desa.',
+};
+
+export const galleryCategories: GalleryCategory[] = [
+    'Lingkungan',
+    'Pesisir',
+    'UMKM',
+    'Kantor Desa',
+];
+
+export const gallery: GalleryItem[] = [
+    {
+        id: 'kantor-desa',
+        image: 'kantorDesa',
+        category: 'Kantor Desa',
+        caption: 'Kantor Desa Marga Mulya',
+    },
+    {
+        id: 'sungai-mangrove',
+        image: 'heroMangrove',
+        category: 'Lingkungan',
+        caption: 'Sungai berkelok di antara hutan mangrove',
+    },
+    {
+        id: 'akar-mangrove',
+        image: 'potensiMangrove',
+        category: 'Lingkungan',
+        caption: 'Rumpun mangrove muda di tepi pantai',
+    },
+    {
+        id: 'penanaman',
+        image: 'jejakPenanaman',
+        category: 'Lingkungan',
+        caption: 'Penanaman bibit mangrove saat air surut',
+    },
+    {
+        id: 'lorong-mangrove',
+        image: 'kabarMangrove',
+        category: 'Lingkungan',
+        caption: 'Lorong sungai di bawah kanopi mangrove',
+    },
+    {
+        id: 'perahu-warna',
+        image: 'potensiPerahu',
+        category: 'Pesisir',
+        caption: 'Perahu nelayan tertambat di laut dangkal',
+    },
+    {
+        id: 'perahu-senja',
+        image: 'kabarPantai',
+        category: 'Pesisir',
+        caption: 'Perahu nelayan beristirahat di pantai saat senja',
+    },
+    {
+        id: 'tempurung',
+        image: 'potensiTempurung',
+        category: 'UMKM',
+        caption: 'Kerajinan dari tempurung kelapa',
+    },
+    {
+        id: 'tas-batok',
+        image: 'produkBatok',
+        category: 'UMKM',
+        caption: 'Tas tangan dari batok kelapa',
+    },
+    {
+        id: 'kerupuk',
+        image: 'produkKerupuk',
+        category: 'UMKM',
+        caption: 'Kerupuk ikan dijemur di tampah',
+    },
+    {
+        id: 'anyaman-tas',
+        image: 'produkAnyaman',
+        category: 'UMKM',
+        caption: 'Tas dan topi anyaman',
+    },
+    {
+        id: 'anyaman-bambu',
+        image: 'kabarUmkm',
+        category: 'UMKM',
+        caption: 'Detail anyaman bambu',
+    },
+];
+
+/* ------------------------------------------------------------------ */
+/* Kontak dan aspirasi                                                 */
+/* ------------------------------------------------------------------ */
+
+export const contactIntro = {
+    eyebrow: 'Kontak',
+    title: 'Hubungi desa, sampaikan usulan.',
+    description:
+        'Gunakan formulir aspirasi untuk usulan, laporan lingkungan, atau pertanyaan. Kontak resmi akan tampil setelah dikonfirmasi Pemerintah Desa.',
+};
+
+export const aspirationCategories = [
+    'Usulan untuk desa',
+    'Laporan lingkungan',
+    'Pertanyaan',
+    'Lainnya',
+] as const;

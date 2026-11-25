@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { images, navItems, site } from '@/data/homepage';
 import { buttonClass, Container } from './primitives';
@@ -12,14 +13,13 @@ export function SiteFooter() {
 
     return (
         <footer
-            id="kontak"
-            aria-labelledby="kontak-title"
+            aria-labelledby="footer-title"
             className="mm-dark bg-forest text-white"
         >
             <Container className="pt-20 pb-10 sm:pt-24">
                 <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-6">
                     <div className="flex flex-col gap-5 lg:col-span-5">
-                        <h2 id="kontak-title" className="sr-only">
+                        <h2 id="footer-title" className="sr-only">
                             Kontak dan tautan
                         </h2>
                         <Wordmark tone="light" className="text-[1.625rem]" />
@@ -81,13 +81,13 @@ export function SiteFooter() {
                         </p>
                         <ul className="mt-5 grid grid-cols-2 gap-x-8">
                             {navItems.map((item) => (
-                                <li key={item.section}>
-                                    <a
+                                <li key={item.href}>
+                                    <Link
                                         href={item.href}
                                         className="inline-flex min-h-11 items-center text-[1rem] text-white no-underline transition-colors hover:underline hover:underline-offset-4"
                                     >
                                         {item.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>

@@ -1,0 +1,160 @@
+import { Head } from '@inertiajs/react';
+import { ExternalLink, MapPin } from 'lucide-react';
+import { AspirationForm } from '@/components/home/aspiration-form';
+import {
+    Container,
+    PageHeader,
+    Reveal,
+    textLinkClass,
+} from '@/components/home/primitives';
+import { contactIntro, site } from '@/data/homepage';
+
+function Pending() {
+    return (
+        <span className="mm-muted text-ink-muted">
+            Menunggu konfirmasi Pemerintah Desa
+        </span>
+    );
+}
+
+export default function Kontak() {
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+
+    const rows: { label: string; value: React.ReactNode }[] = [
+        {
+            label: 'Alamat kantor desa',
+            value: (
+                <>
+                    <address className="not-italic">{site.address}</address>
+                    <a
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={textLinkClass('mt-2 text-[1rem]')}
+                    >
+                        <MapPin className="size-4" aria-hidden="true" />
+                        Buka di Google Maps
+                        <span className="sr-only">(membuka tab baru)</span>
+                    </a>
+                </>
+            ),
+        },
+        {
+            label: 'Situs resmi',
+            value: (
+                <a
+                    href={site.officialWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={textLinkClass('text-[1.0625rem]')}
+                >
+                    {site.officialWebsiteLabel}
+                    <ExternalLink className="size-4" aria-hidden="true" />
+                    <span className="sr-only">(membuka tab baru)</span>
+                </a>
+            ),
+        },
+        {
+            label: 'WhatsApp',
+            value: site.whatsapp ? (
+                <a
+                    href={`https://wa.me/${site.whatsapp}`}
+                    className={textLinkClass('text-[1.0625rem]')}
+                >
+                    +{site.whatsapp}
+                </a>
+            ) : (
+                <Pending />
+            ),
+        },
+        {
+            label: 'Email',
+            value: site.email ? (
+                <a
+                    href={`mailto:${site.email}`}
+                    className={textLinkClass('text-[1.0625rem]')}
+                >
+                    {site.email}
+                </a>
+            ) : (
+                <Pending />
+            ),
+        },
+        // Media sosial: satu baris saja selama belum ada akun yang dikonfirmasi.
+        ...(site.socials.some((social) => social.href)
+            ? site.socials
+                  .filter((social) => social.href)
+                  .map((social) => ({
+                      label: social.label,
+                      value: (
+                          <a
+                              href={social.href as string}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={textLinkClass('text-[1.0625rem]')}
+                          >
+                              Kunjungi {social.label}
+                              <span className="sr-only">
+                                  (membuka tab baru)
+                              </span>
+                          </a>
+                      ),
+                  }))
+            : [{ label: 'Media sosial', value: <Pending /> }]),
+    ];
+
+    return (
+        <>
+            <Head title="Kontak">
+                <meta name="description" content={contactIntro.description} />
+            </Head>
+
+            <PageHeader
+                eyebrow={contactIntro.eyebrow}
+                title={contactIntro.title}
+                description={contactIntro.description}
+            />
+
+            <section
+                aria-label="Kontak dan formulir aspirasi"
+                className="pb-24 sm:pb-32"
+            >
+                <Container>
+                    <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-12">
+                        <Reveal className="lg:col-span-5">
+                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-extrabold tracking-[-0.02em] text-forest">
+                                Kontak desa
+                            </h2>
+                            <dl className="mt-6 divide-y divide-stone border-y border-stone">
+                                {rows.map((row) => (
+                                    <div
+                                        key={row.label}
+                                        className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                                    >
+                                        <dt className="mm-muted text-[0.9375rem] text-ink-muted">
+                                            {row.label}
+                                        </dt>
+                                        <dd className="flex flex-col items-start text-[1.0625rem] text-ink">
+                                            {row.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </Reveal>
+
+                        <Reveal delay={100} className="lg:col-span-7">
+                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-extrabold tracking-[-0.02em] text-forest">
+                                Kirim aspirasi
+                            </h2>
+                            <p className="mm-muted mt-3 mb-8 max-w-[34rem] text-[1.0625rem] leading-[1.65] text-ink-muted">
+                                Sampaikan usulan, laporan lingkungan, atau
+                                pertanyaan untuk desa.
+                            </p>
+                            <AspirationForm />
+                        </Reveal>
+                    </div>
+                </Container>
+            </section>
+        </>
+    );
+}

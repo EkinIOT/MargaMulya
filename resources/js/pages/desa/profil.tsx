@@ -1,0 +1,262 @@
+import { Head } from '@inertiajs/react';
+import { ExternalLink } from 'lucide-react';
+import { Photo, PhotoCredit } from '@/components/home/photo';
+import {
+    AppLink,
+    buttonClass,
+    Container,
+    PageHeader,
+    Reveal,
+    SampleBadge,
+    textLinkClass,
+    formatNumber,
+} from '@/components/home/primitives';
+import { pages, profile, site, statistics } from '@/data/homepage';
+
+export default function Profil() {
+    const penduduk = statistics.find((item) => item.id === 'penduduk');
+    const luas = statistics.find((item) => item.id === 'luas');
+
+    const facts = [
+        { label: 'Desa', value: site.village },
+        { label: 'Kecamatan', value: site.district },
+        { label: 'Kabupaten', value: site.regency },
+        { label: 'Provinsi', value: site.province },
+        { label: 'Alamat kantor', value: site.address },
+    ];
+
+    return (
+        <>
+            <Head title="Profil Desa">
+                <meta name="description" content={profile.description} />
+            </Head>
+
+            <PageHeader
+                eyebrow={profile.eyebrow}
+                title={profile.title}
+                description={profile.description}
+            />
+
+            {/* Sekilas desa */}
+            <section
+                aria-labelledby="sekilas-title"
+                className="pb-24 sm:pb-28 lg:pb-32"
+            >
+                <Container>
+                    <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
+                        <Reveal as="figure" className="group lg:col-span-6">
+                            <Photo
+                                image={profile.image}
+                                sizes="(min-width: 1024px) 50vw, 100vw"
+                                zoom
+                                className="aspect-[4/3] rounded-lg"
+                            />
+                            <figcaption className="mt-3">
+                                <PhotoCredit image={profile.image} />
+                            </figcaption>
+                        </Reveal>
+
+                        <Reveal className="lg:col-span-6">
+                            <h2
+                                id="sekilas-title"
+                                className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-forest"
+                            >
+                                Sekilas desa
+                            </h2>
+                            <dl className="mt-8 divide-y divide-stone border-y border-stone">
+                                {facts.map((fact) => (
+                                    <div
+                                        key={fact.label}
+                                        className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                                    >
+                                        <dt className="mm-muted text-[0.9375rem] text-ink-muted">
+                                            {fact.label}
+                                        </dt>
+                                        <dd className="text-[1.0625rem] font-medium text-ink">
+                                            {fact.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </Reveal>
+                    </div>
+                </Container>
+            </section>
+
+            {/* Wilayah dan kependudukan */}
+            <section
+                aria-labelledby="angka-title"
+                className="bg-pale py-24 sm:py-28 lg:py-32"
+            >
+                <Container>
+                    <Reveal className="max-w-[40rem]">
+                        <h2
+                            id="angka-title"
+                            className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-forest"
+                        >
+                            Wilayah dan kependudukan
+                        </h2>
+                        <p className="mm-muted mt-4 text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            Angka berikut bersumber dari BPS Kabupaten
+                            Tangerang. Rincian per kelompok umur, pekerjaan, dan
+                            pendidikan ada di halaman Informasi Desa.
+                        </p>
+                    </Reveal>
+
+                    <dl className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
+                        {penduduk && (
+                            <Reveal className="flex flex-col gap-2">
+                                <dd className="order-1 font-display text-[clamp(2.75rem,5vw,3.5rem)] leading-none font-extrabold tracking-[-0.02em] text-forest tabular-nums">
+                                    {formatNumber(penduduk.value)}{' '}
+                                    <span className="text-[1.25rem] font-bold">
+                                        {penduduk.unit}
+                                    </span>
+                                </dd>
+                                <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
+                                    {penduduk.label}
+                                </dt>
+                                <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
+                                    {penduduk.source}
+                                </dd>
+                            </Reveal>
+                        )}
+                        {luas && (
+                            <Reveal delay={90} className="flex flex-col gap-2">
+                                <dd className="order-1 font-display text-[clamp(2.75rem,5vw,3.5rem)] leading-none font-extrabold tracking-[-0.02em] text-forest tabular-nums">
+                                    {formatNumber(luas.value, luas.decimals)}{' '}
+                                    <span className="text-[1.25rem] font-bold">
+                                        {luas.unit}
+                                    </span>
+                                </dd>
+                                <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
+                                    {luas.label}
+                                </dt>
+                                <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
+                                    {luas.source}
+                                </dd>
+                            </Reveal>
+                        )}
+                        <Reveal delay={180} className="flex flex-col gap-2">
+                            <dd className="order-1 font-display text-[clamp(2.75rem,5vw,3.5rem)] leading-none font-extrabold tracking-[-0.02em] text-forest tabular-nums">
+                                {formatNumber(profile.density)}{' '}
+                                <span className="text-[1.25rem] font-bold">
+                                    jiwa/km²
+                                </span>
+                            </dd>
+                            <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
+                                Kepadatan penduduk
+                            </dt>
+                            <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
+                                Dihitung dari dua angka BPS di samping
+                            </dd>
+                        </Reveal>
+                    </dl>
+                </Container>
+            </section>
+
+            {/* Susunan pemerintahan */}
+            <section
+                aria-labelledby="struktur-title"
+                className="py-24 sm:py-28 lg:py-32"
+            >
+                <Container>
+                    <Reveal className="flex max-w-[40rem] flex-col gap-4">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <h2
+                                id="struktur-title"
+                                className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-forest"
+                            >
+                                {profile.structure.title}
+                            </h2>
+                            <SampleBadge />
+                        </div>
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            {profile.structure.note}
+                        </p>
+                    </Reveal>
+
+                    <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                        {profile.structure.groups.map((group, index) => (
+                            <Reveal
+                                as="li"
+                                key={group.id}
+                                delay={index * 80}
+                                className="border-t-2 border-forest pt-5"
+                            >
+                                <h3 className="font-display text-[1.125rem] font-bold text-forest">
+                                    {group.title}
+                                </h3>
+                                <ul className="mt-4 flex flex-col">
+                                    {group.roles.map((role) => (
+                                        <li
+                                            key={role}
+                                            className="border-b border-stone py-3"
+                                        >
+                                            <p className="text-[1rem] font-semibold text-ink">
+                                                {role}
+                                            </p>
+                                            <p className="mm-muted text-[0.875rem] text-ink-muted">
+                                                Nama menyusul
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </Reveal>
+                        ))}
+                    </ul>
+                </Container>
+            </section>
+
+            {/* Sumber resmi */}
+            <section
+                aria-labelledby="sumber-title"
+                className="bg-pale py-20 sm:py-24"
+            >
+                <Container>
+                    <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+                        <Reveal className="lg:col-span-7">
+                            <h2
+                                id="sumber-title"
+                                className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-forest"
+                            >
+                                Informasi resmi lainnya
+                            </h2>
+                            <p className="mm-muted mt-4 max-w-[34rem] text-[1.0625rem] leading-[1.65] text-ink-muted">
+                                Visi, misi, dan sejarah desa akan ditampilkan di
+                                sini setelah Pemerintah Desa mengisinya lewat
+                                CMS. Sementara itu, rujukan resminya ada di
+                                situs desa.
+                            </p>
+                        </Reveal>
+                        <Reveal
+                            delay={100}
+                            className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-5 lg:justify-end"
+                        >
+                            <a
+                                href={site.officialWebsite}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={buttonClass('outline')}
+                            >
+                                {site.officialWebsiteLabel}
+                                <ExternalLink
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
+                                <span className="sr-only">
+                                    (membuka tab baru)
+                                </span>
+                            </a>
+                            <AppLink
+                                href={pages.informasi}
+                                className={textLinkClass()}
+                            >
+                                Lihat Informasi Desa →
+                            </AppLink>
+                        </Reveal>
+                    </div>
+                </Container>
+            </section>
+        </>
+    );
+}

@@ -1,6 +1,12 @@
 import { potentialIntro, potentials } from '@/data/homepage';
 import { Photo, PhotoCredit } from './photo';
-import { Container, Reveal, SectionHeading, textLinkClass } from './primitives';
+import {
+    AppLink,
+    Container,
+    Reveal,
+    SectionHeading,
+    textLinkClass,
+} from './primitives';
 
 export function VillagePotential() {
     return (
@@ -50,12 +56,12 @@ export function VillagePotential() {
                 </ul>
 
                 <Reveal className="mt-14">
-                    <a
+                    <AppLink
                         href={potentialIntro.link.href}
                         className={textLinkClass()}
                     >
                         {potentialIntro.link.label} →
-                    </a>
+                    </AppLink>
                 </Reveal>
             </Container>
         </section>

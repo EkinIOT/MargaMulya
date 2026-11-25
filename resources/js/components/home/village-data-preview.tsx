@@ -14,6 +14,7 @@ import { villageDataIntro, villageDatasets } from '@/data/homepage';
 import type { VillageDataset } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import {
+    AppLink,
     Container,
     Eyebrow,
     formatNumber,
@@ -85,7 +86,7 @@ function ChartTooltip({ active, payload, unit, total }: ChartTooltipProps) {
     );
 }
 
-export function VillageDataPreview() {
+export function VillageDataPreview({ page = false }: { page?: boolean }) {
     const [activeId, setActiveId] = useState(villageDatasets[0].id);
     const [showTable, setShowTable] = useState(false);
     const baseId = useId();
@@ -137,19 +138,24 @@ export function VillageDataPreview() {
     return (
         <section
             id="data"
-            aria-labelledby="data-title"
+            aria-labelledby={page ? undefined : 'data-title'}
+            aria-label={page ? 'Grafik data desa' : undefined}
             className="bg-pale py-24 sm:py-28 lg:py-32"
         >
             <Container>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
                     <Reveal className="flex flex-col gap-5 lg:col-span-4">
-                        <Eyebrow>{villageDataIntro.eyebrow}</Eyebrow>
-                        <h2
-                            id="data-title"
-                            className="font-display text-[clamp(2rem,3.6vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-forest"
-                        >
-                            {villageDataIntro.title}
-                        </h2>
+                        {!page && (
+                            <>
+                                <Eyebrow>{villageDataIntro.eyebrow}</Eyebrow>
+                                <h2
+                                    id="data-title"
+                                    className="font-display text-[clamp(2rem,3.6vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-forest"
+                                >
+                                    {villageDataIntro.title}
+                                </h2>
+                            </>
+                        )}
                         <p
                             className="text-[1.0625rem] leading-[1.65] text-ink sm:text-[1.125rem]"
                             aria-live="polite"
@@ -159,13 +165,13 @@ export function VillageDataPreview() {
                         <p className="mm-muted text-[0.8125rem] leading-snug text-ink-muted">
                             {villageDataIntro.source}
                         </p>
-                        <div className="pt-2">
-                            <a
+                        <div className={page ? 'hidden' : 'pt-2'}>
+                            <AppLink
                                 href={villageDataIntro.link.href}
                                 className={textLinkClass()}
                             >
                                 {villageDataIntro.link.label} →
-                            </a>
+                            </AppLink>
                         </div>
                     </Reveal>
 

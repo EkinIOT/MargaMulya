@@ -1,6 +1,12 @@
 import { closing } from '@/data/homepage';
 import { Photo, PhotoCredit } from './photo';
-import { buttonClass, Container, Reveal, textLinkClass } from './primitives';
+import {
+    AppLink,
+    buttonClass,
+    Container,
+    Reveal,
+    textLinkClass,
+} from './primitives';
 
 export function ClosingCta() {
     return (
@@ -33,7 +39,7 @@ export function ClosingCta() {
                         {closing.description}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-2">
-                        <a
+                        <AppLink
                             href={closing.primaryCta.href}
                             className={buttonClass(
                                 'forest',
@@ -41,7 +47,7 @@ export function ClosingCta() {
                             )}
                         >
                             {closing.primaryCta.label}
-                        </a>
+                        </AppLink>
                         <a
                             href={closing.secondaryCta.href}
                             target="_blank"

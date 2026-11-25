@@ -5,9 +5,21 @@ import { images, news, newsIntro } from '@/data/homepage';
 import type { NewsItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, PhotoCredit } from './photo';
-import { Container, Reveal, SectionHeading, textLinkClass } from './primitives';
+import {
+    AppLink,
+    Container,
+    Reveal,
+    SectionHeading,
+    textLinkClass,
+} from './primitives';
 
-function Meta({ item, className }: { item: NewsItem; className?: string }) {
+export function Meta({
+    item,
+    className,
+}: {
+    item: NewsItem;
+    className?: string;
+}) {
     return (
         <p className={cn('text-[0.875rem] font-semibold text-moss', className)}>
             <time>{item.date}</time>
@@ -39,7 +51,7 @@ function TitleButton({
     );
 }
 
-function NewsDialog({
+export function NewsDialog({
     item,
     onClose,
     returnFocus,
@@ -198,9 +210,12 @@ export function LatestNews() {
                 </div>
 
                 <Reveal className="mt-14">
-                    <a href={newsIntro.link.href} className={textLinkClass()}>
+                    <AppLink
+                        href={newsIntro.link.href}
+                        className={textLinkClass()}
+                    >
                         {newsIntro.link.label} →
-                    </a>
+                    </AppLink>
                 </Reveal>
             </Container>
 

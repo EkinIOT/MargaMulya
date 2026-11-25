@@ -1,8 +1,8 @@
+import { Link, usePage } from '@inertiajs/react';
 import { Leaf, Menu, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { navItems, site } from '@/data/homepage';
-import { useActiveSection } from '@/hooks/use-active-section';
 import { cn } from '@/lib/utils';
 
 type NavbarProps = {
@@ -10,7 +10,12 @@ type NavbarProps = {
     onToggleEasyRead: () => void;
 };
 
-const sectionIds = navItems.map((item) => item.section);
+/** Rute aktif tanpa query string, supaya `/kegiatan?x=1` tetap menandai Kegiatan. */
+function useActivePath() {
+    const { url } = usePage();
+
+    return url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+}
 
 export function Wordmark({
     tone = 'dark',
@@ -61,7 +66,7 @@ function ScrollProgress() {
 }
 
 export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
-    const active = useActiveSection(sectionIds);
+    const active = useActivePath();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -122,25 +127,25 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
             </a>
 
             <div className="mx-auto flex h-[4.5rem] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
-                <a
-                    href="#beranda"
+                <Link
+                    href="/"
                     className="shrink-0 text-[1.125rem] no-underline"
-                    aria-label={`${site.name}, ke awal halaman`}
+                    aria-label={`${site.name}, ke Beranda`}
                 >
                     <Wordmark />
-                </a>
+                </Link>
 
                 <nav aria-label="Menu utama" className="hidden xl:block">
                     <ul className="flex items-center gap-0.5">
                         {navItems.map((item) => {
-                            const isActive = active === item.section;
+                            const isActive = active === item.href;
 
                             return (
-                                <li key={item.section}>
-                                    <a
+                                <li key={item.href}>
+                                    <Link
                                         href={item.href}
                                         aria-current={
-                                            isActive ? 'location' : undefined
+                                            isActive ? 'page' : undefined
                                         }
                                         className={cn(
                                             'relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] no-underline transition-colors duration-200',
@@ -151,7 +156,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                         )}
                                     >
                                         {item.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             );
                         })}
@@ -218,18 +223,18 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                 >
                     <ul className="grid sm:grid-cols-2 sm:gap-x-8">
                         {navItems.map((item, index) => {
-                            const isActive = active === item.section;
+                            const isActive = active === item.href;
 
                             return (
                                 <li
-                                    key={item.section}
+                                    key={item.href}
                                     className="border-b border-stone"
                                 >
-                                    <a
+                                    <Link
                                         href={item.href}
                                         onClick={() => setOpen(false)}
                                         aria-current={
-                                            isActive ? 'location' : undefined
+                                            isActive ? 'page' : undefined
                                         }
                                         className={cn(
                                             'flex min-h-13 items-center gap-4 py-3 text-[1.0625rem] no-underline',
@@ -242,7 +247,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                             {String(index + 1).padStart(2, '0')}
                                         </span>
                                         {item.label}
-                                    </a>
+                                    </Link>
                                 </li>
                             );
                         })}

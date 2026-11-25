@@ -9,11 +9,10 @@ import { VillageDataPreview } from '@/components/home/village-data-preview';
 import { VillagePotential } from '@/components/home/village-potential';
 import { VillageStatistics } from '@/components/home/village-statistics';
 import { hero } from '@/data/homepage';
-import PublicLayout from '@/layouts/public-layout';
 
 export default function Home() {
     return (
-        <PublicLayout>
+        <>
             <Head title="Beranda">
                 <meta name="description" content={hero.description} />
                 <meta name="theme-color" content="#F9F8F5" />
@@ -33,6 +32,6 @@ export default function Home() {
             <VillageDataPreview />
             <LatestNews />
             <ClosingCta />
-        </PublicLayout>
+        </>
     );
 }

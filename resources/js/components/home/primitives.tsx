@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -313,5 +314,96 @@ export function textLinkClass(className?: string) {
     return cn(
         'inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold text-forest underline decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-moss',
         className,
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Tautan: halaman internal lewat Inertia, sisanya tautan biasa        */
+/* ------------------------------------------------------------------ */
+
+type AppLinkProps = {
+    href: string;
+    children: ReactNode;
+    className?: string;
+    target?: string;
+    rel?: string;
+};
+
+export function AppLink({ href, children, ...props }: AppLinkProps) {
+    if (href.startsWith('/')) {
+        return (
+            <Link href={href} className={props.className}>
+                {children}
+            </Link>
+        );
+    }
+
+    return (
+        <a href={href} {...props}>
+            {children}
+        </a>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Kepala halaman untuk halaman selain Beranda                         */
+/* ------------------------------------------------------------------ */
+
+export function PageHeader({
+    eyebrow,
+    title,
+    description,
+    badge,
+    children,
+}: {
+    eyebrow: string;
+    title: ReactNode;
+    description?: string;
+    badge?: ReactNode;
+    children?: ReactNode;
+}) {
+    return (
+        <header className="pt-14 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+            <Container>
+                <nav aria-label="Jejak halaman" className="mb-8">
+                    <ol className="flex items-center gap-2 text-[0.875rem] text-ink-muted">
+                        <li>
+                            <Link
+                                href="/"
+                                className="mm-muted inline-flex min-h-11 items-center underline-offset-4 hover:text-forest hover:underline"
+                            >
+                                Beranda
+                            </Link>
+                        </li>
+                        <li aria-hidden="true">/</li>
+                        <li
+                            aria-current="page"
+                            className="font-semibold text-forest"
+                        >
+                            {eyebrow}
+                        </li>
+                    </ol>
+                </nav>
+                <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-x-6">
+                    <div className="flex max-w-[42rem] flex-col gap-5 lg:col-span-8">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <Eyebrow>{eyebrow}</Eyebrow>
+                            {badge}
+                        </div>
+                        <h1 className="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-forest">
+                            {title}
+                        </h1>
+                        {description && (
+                            <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted sm:text-[1.1875rem]">
+                                {description}
+                            </p>
+                        )}
+                    </div>
+                    {children && (
+                        <div className="lg:col-span-4">{children}</div>
+                    )}
+                </div>
+            </Container>
+        </header>
     );
 }

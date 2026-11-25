@@ -153,33 +153,41 @@ function WasteCalculator() {
     );
 }
 
-export function JejakHijau() {
+export function JejakHijau({ page = false }: { page?: boolean }) {
     const { mangrove, documentation, timeline, bankSampah } = jejakHijau;
 
     return (
         <section
             id="jejak-hijau"
-            aria-labelledby="jejak-title"
+            aria-labelledby={page ? undefined : 'jejak-title'}
+            aria-label={page ? 'Catatan Jejak Hijau' : undefined}
             className="mm-dark bg-forest py-24 text-white sm:py-32 lg:py-36"
         >
             <Container>
-                <Reveal>
-                    <SectionHeading
-                        id="jejak-title"
-                        tone="dark"
-                        eyebrow={jejakHijau.eyebrow}
-                        title={
-                            <>
-                                {jejakHijau.titleLines[0]}{' '}
-                                {jejakHijau.titleLines[1]}
-                            </>
-                        }
-                        description={jejakHijau.description}
-                    />
-                </Reveal>
+                {!page && (
+                    <Reveal>
+                        <SectionHeading
+                            id="jejak-title"
+                            tone="dark"
+                            eyebrow={jejakHijau.eyebrow}
+                            title={
+                                <>
+                                    {jejakHijau.titleLines[0]}{' '}
+                                    {jejakHijau.titleLines[1]}
+                                </>
+                            }
+                            description={jejakHijau.description}
+                        />
+                    </Reveal>
+                )}
 
                 {/* Angka mangrove dan foto */}
-                <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+                <div
+                    className={cn(
+                        'grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-x-6',
+                        !page && 'mt-16 lg:mt-20',
+                    )}
+                >
                     <Reveal className="lg:col-span-6">
                         <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                             <CountUp

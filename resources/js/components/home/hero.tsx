@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
 import { hero, images } from '@/data/homepage';
 import { PhotoCredit, src, srcSet } from './photo';
-import { buttonClass, Container, Eyebrow } from './primitives';
+import { AppLink, buttonClass, Container, Eyebrow } from './primitives';
 
 export function Hero() {
     const sectionRef = useRef<HTMLElement>(null);
@@ -64,7 +64,7 @@ export function Hero() {
                     </motion.p>
 
                     <motion.div {...line(4)} className="pt-1">
-                        <a
+                        <AppLink
                             href={hero.primaryCta.href}
                             className={buttonClass(
                                 'forest',
@@ -76,7 +76,7 @@ export function Hero() {
                                 className="size-5 transition-transform duration-300 group-hover/btn:translate-x-0.5"
                                 aria-hidden="true"
                             />
-                        </a>
+                        </AppLink>
                     </motion.div>
                 </div>
 
