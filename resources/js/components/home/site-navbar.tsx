@@ -1,4 +1,5 @@
-import { Menu, X } from 'lucide-react';
+import { Leaf, Menu, X } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { navItems, site } from '@/data/homepage';
 import { useActiveSection } from '@/hooks/use-active-section';
@@ -21,21 +22,41 @@ export function Wordmark({
     return (
         <span
             className={cn(
-                'inline-flex items-baseline gap-[0.3em] font-display font-bold tracking-[-0.02em]',
+                'inline-flex items-center gap-2 font-display font-extrabold tracking-[-0.02em]',
                 tone === 'dark' ? 'text-forest' : 'text-white',
                 className,
             )}
         >
-            Ruang
-            <span
-                className={cn(
-                    'font-medium',
-                    tone === 'dark' ? 'text-sage' : 'text-dot',
-                )}
-            >
-                Mulya
-            </span>
+            <Leaf
+                className="size-[1.1em]"
+                strokeWidth={1.8}
+                aria-hidden="true"
+            />
+            Ruang Mulya
         </span>
+    );
+}
+
+/** Garis tipis di dasar navbar yang memanjang mengikuti posisi gulir. */
+function ScrollProgress() {
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll();
+    const scaleX = useSpring(scrollYProgress, {
+        stiffness: 120,
+        damping: 24,
+        restDelta: 0.001,
+    });
+
+    if (reduce) {
+        return null;
+    }
+
+    return (
+        <motion.span
+            aria-hidden="true"
+            style={{ scaleX }}
+            className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-forest"
+        />
     );
 }
 
@@ -123,7 +144,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                         }
                                         className={cn(
                                             'relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] no-underline transition-colors duration-200',
-                                            'after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-terra after:transition-transform after:duration-300',
+                                            'after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
                                             isActive
                                                 ? 'font-semibold text-forest after:scale-x-100'
                                                 : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100',
@@ -156,7 +177,9 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                         >
                             Aa
                         </span>
-                        <span className="hidden sm:inline">Mudah Baca</span>
+                        <span className="hidden sm:inline">
+                            Mode Mudah Baca
+                        </span>
                         <span className="sr-only sm:hidden">
                             Mode Mudah Baca
                         </span>
@@ -180,9 +203,12 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                 </div>
             </div>
 
+            <ScrollProgress />
+
             <div
                 id="menu-seluler"
                 ref={menuRef}
+                data-lenis-prevent
                 hidden={!open}
                 className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-stone bg-cream xl:hidden"
             >
@@ -212,7 +238,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                                 : 'text-ink hover:text-forest',
                                         )}
                                     >
-                                        <span className="w-6 font-display text-[0.8125rem] font-semibold text-terra-deep tabular-nums">
+                                        <span className="w-6 font-display text-[0.8125rem] font-semibold text-moss tabular-nums">
                                             {String(index + 1).padStart(2, '0')}
                                         </span>
                                         {item.label}

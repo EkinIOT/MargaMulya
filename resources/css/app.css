@@ -13,24 +13,23 @@
         'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, sans-serif;
 
-    /* Ruang Mulya: palet Coastal Earth */
-    --color-forest: #244638;
-    --color-forest-deep: #1d3a2e;
-    --color-cream: #f4f1e8;
-    --color-sage: #50766d;
-    --color-teal: #356875;
-    --color-terra: #c47a56;
-    --color-terra-strong: #a15c3d;
-    --color-terra-deep: #8a4d32;
-    --color-terra-soft: #e0a88a;
-    --color-stone: #e5e0d4;
-    --color-ink: #27352e;
-    --color-ink-muted: #657168;
-    --color-ink-soft: #56615a;
-    --color-mist: #c9d6cf;
-    --color-mist-soft: #dce5e0;
-    --color-dot: #a9c2b8;
-    --color-bar: #7fa0a8;
+    /* Ruang Mulya: palet hijau. Hijau tengah (leaf) hanya untuk batang,
+       titik, dan garis, kontrasnya sekitar 3:1 dan tidak dipakai untuk teks. */
+    --color-forest: #123e2c;
+    --color-forest-deep: #0c2e20;
+    --color-cream: #f9f8f5;
+    --color-pale: #ecefe7;
+    --color-moss: #2f5e49;
+    --color-leaf: #75957c;
+    --color-sprout: #a9c4ae;
+    --color-mint: #e4eee5;
+    --color-stone: #d8ddd2;
+    --color-line-dark: #3a6a55;
+    --color-ink: #1f2d26;
+    --color-ink-muted: #55625a;
+    --color-ink-soft: #55625a;
+    --color-mist: #cfe0d2;
+    --color-mist-soft: #d5e3d8;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -190,9 +189,15 @@ html.mm-public.mm-easy {
         background: var(--color-cream);
     }
 
-    .mm-root :where(a, button, input, select, [tabindex]):focus-visible {
-        outline: 3px solid var(--color-terra);
+    .mm-root
+        :where(a, button, input, select, summary, [tabindex]):focus-visible {
+        outline: 3px solid var(--color-forest);
         outline-offset: 3px;
+    }
+
+    .mm-dark
+        :where(a, button, input, select, summary, [tabindex]):focus-visible {
+        outline-color: #ffffff;
     }
 
     .mm-root section[id],

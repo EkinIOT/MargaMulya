@@ -1,14 +1,23 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import type { ElementType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { prefersReducedMotion, useInView } from '@/hooks/use-in-view';
 import { cn } from '@/lib/utils';
 
 /* ------------------------------------------------------------------ */
-/* Reveal: muncul perlahan saat masuk layar                            */
+/* Reveal: muncul perlahan saat masuk layar (motion)                   */
 /* ------------------------------------------------------------------ */
 
+const revealTags = {
+    div: motion.div,
+    section: motion.section,
+    figure: motion.figure,
+    article: motion.article,
+    li: motion.li,
+} as const;
+
 type RevealProps = {
-    as?: ElementType;
+    as?: keyof typeof revealTags;
     children: ReactNode;
     className?: string;
     /** Jeda dalam milidetik untuk efek berurutan. */
@@ -17,21 +26,27 @@ type RevealProps = {
 };
 
 export function Reveal({
-    as: Tag = 'div',
+    as = 'div',
     children,
     className,
     delay = 0,
     id,
 }: RevealProps) {
-    const { ref, inView } = useInView<HTMLElement>();
+    const reduce = useReducedMotion();
+    const Tag = revealTags[as];
 
     return (
         <Tag
-            ref={ref}
             id={id}
-            data-visible={inView}
-            className={cn('mm-reveal', className)}
-            style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+            className={className}
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+            transition={{
+                duration: 0.7,
+                delay: delay / 1000,
+                ease: [0.2, 0.7, 0.2, 1],
+            }}
         >
             {children}
         </Tag>
@@ -146,20 +161,67 @@ export function Eyebrow({
     return (
         <p
             className={cn(
-                'flex items-center gap-3 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase',
-                tone === 'light' ? 'text-terra-deep' : 'text-terra-soft',
+                'text-[0.8125rem] font-semibold tracking-[0.12em] uppercase',
+                tone === 'light' ? 'text-moss' : 'text-sprout',
                 className,
             )}
         >
-            <span
-                aria-hidden="true"
-                className={cn(
-                    'h-px w-8',
-                    tone === 'light' ? 'bg-terra' : 'bg-terra-soft',
-                )}
-            />
             {children}
         </p>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Judul section: satu gagasan, satu paragraf                          */
+/* ------------------------------------------------------------------ */
+
+export function SectionHeading({
+    eyebrow,
+    title,
+    description,
+    id,
+    tone = 'light',
+    badge,
+    className,
+}: {
+    eyebrow: string;
+    title: ReactNode;
+    description?: string;
+    id?: string;
+    tone?: 'light' | 'dark';
+    badge?: ReactNode;
+    className?: string;
+}) {
+    const dark = tone === 'dark';
+
+    return (
+        <div className={cn('flex max-w-[40rem] flex-col gap-5', className)}>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+                {badge}
+            </div>
+            <h2
+                id={id}
+                className={cn(
+                    'font-display text-[clamp(2rem,4.2vw,2.75rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance',
+                    dark ? 'text-white' : 'text-forest',
+                )}
+            >
+                {title}
+            </h2>
+            {description && (
+                <p
+                    className={cn(
+                        'text-[1.0625rem] leading-[1.65] sm:text-[1.125rem]',
+                        dark
+                            ? 'mm-muted-dark text-mist-soft'
+                            : 'mm-muted text-ink-muted',
+                    )}
+                >
+                    {description}
+                </p>
+            )}
+        </div>
     );
 }
 
@@ -179,18 +241,18 @@ export function SampleBadge({
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[0.75rem] leading-none font-semibold',
+                'inline-flex items-center gap-2 rounded-[6px] border-[1.5px] border-dashed px-3 py-1.5 text-[0.75rem] leading-none font-semibold',
                 tone === 'light'
-                    ? 'border-terra-deep/40 bg-white text-terra-deep'
-                    : 'border-terra-soft/50 text-terra-soft',
+                    ? 'border-forest bg-pale text-forest'
+                    : 'border-sprout text-sprout',
                 className,
             )}
         >
             <span
                 aria-hidden="true"
                 className={cn(
-                    'size-1.5 rounded-full',
-                    tone === 'light' ? 'bg-terra-deep' : 'bg-terra-soft',
+                    'size-[7px] rounded-full',
+                    tone === 'light' ? 'bg-forest' : 'bg-sprout',
                 )}
             />
             {children}
@@ -212,7 +274,7 @@ export function Container({
     return (
         <div
             className={cn(
-                'mx-auto w-full max-w-[1280px] px-5 sm:px-8',
+                'mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12',
                 className,
             )}
         >
@@ -222,19 +284,17 @@ export function Container({
 }
 
 /* ------------------------------------------------------------------ */
-/* Gaya tombol                                                         */
+/* Gaya tombol dan tautan                                              */
 /* ------------------------------------------------------------------ */
 
-type ButtonVariant = 'forest' | 'outline' | 'terra' | 'outline-light' | 'cream';
+type ButtonVariant = 'forest' | 'outline' | 'outline-light';
 
 const buttonVariants: Record<ButtonVariant, string> = {
     forest: 'bg-forest text-white hover:bg-forest-deep',
     outline:
-        'border border-forest text-forest hover:bg-forest hover:text-white',
-    terra: 'bg-terra-strong text-white hover:bg-terra-deep',
+        'border-[1.5px] border-forest text-forest hover:bg-forest hover:text-white',
     'outline-light':
-        'border border-white/55 text-white hover:border-white hover:bg-white/10',
-    cream: 'bg-cream text-forest hover:bg-stone',
+        'border-[1.5px] border-white text-white hover:bg-white hover:text-forest',
 };
 
 export function buttonClass(
@@ -242,8 +302,16 @@ export function buttonClass(
     className?: string,
 ) {
     return cn(
-        'group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-[0.9375rem] font-semibold no-underline transition-colors duration-200',
+        'group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 text-[0.9375rem] font-semibold no-underline transition-colors duration-200',
         buttonVariants[variant],
+        className,
+    );
+}
+
+/** Tautan teks bergaris bawah dengan panah, untuk aksi kedua. */
+export function textLinkClass(className?: string) {
+    return cn(
+        'inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold text-forest underline decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-moss',
         className,
     );
 }

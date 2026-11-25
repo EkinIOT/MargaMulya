@@ -44,7 +44,7 @@ export function Photo({
     className,
     imgClassName,
     priority = false,
-    showTag = true,
+    showTag = false,
     tagPosition = 'top-left',
     zoom = false,
     alt,
@@ -84,5 +84,39 @@ export function Photo({
                 </span>
             )}
         </div>
+    );
+}
+
+/**
+ * Keterangan foto: untuk foto stok tertulis "Foto ilustrasi", untuk foto
+ * asli desa tertulis "Foto". Pembuat dan lisensi selalu ditampilkan.
+ */
+export function PhotoCredit({
+    image,
+    className,
+    tone = 'light',
+}: {
+    image: ImageKey;
+    className?: string;
+    tone?: 'light' | 'dark';
+}) {
+    const asset = images[image];
+    const author = asset.credit.author.startsWith('Penulis')
+        ? null
+        : asset.credit.author;
+    const parts = [author, asset.credit.license].filter(Boolean).join(', ');
+
+    return (
+        <p
+            className={cn(
+                'text-[0.75rem]',
+                tone === 'light'
+                    ? 'mm-muted text-ink-muted'
+                    : 'mm-muted-dark text-mist',
+                className,
+            )}
+        >
+            {asset.illustrative ? 'Foto ilustrasi' : 'Foto'} · {parts}
+        </p>
     );
 }

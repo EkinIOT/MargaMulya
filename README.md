@@ -22,7 +22,9 @@ Buka http://localhost:8000. Beranda ada di `resources/js/pages/home.tsx`.
 - `resources/js/layouts/public-layout.tsx`: navbar + footer halaman publik
 - `public/images/beranda/`: foto WebP, kreditnya di `KREDIT.md`
 
-Data bertanda `isSample: true` tampil dengan label "Data Contoh". Kontak yang belum dikonfirmasi bernilai `null`.
+Data bertanda `isSample: true` tampil dengan label "Data Contoh". Kontak yang belum dikonfirmasi bernilai `null`, dan tombol WhatsApp UMKM tidak aktif sampai nomor asli diisi.
+
+Library tambahan untuk tampilan publik: `motion` (animasi muncul, paralaks foto, titik bibit, garis progres gulir) dan `lenis` (gulir halus, otomatis mati bila pengunjung memilih gerakan dikurangi). Recharts untuk grafik data desa.
 
 ---
 

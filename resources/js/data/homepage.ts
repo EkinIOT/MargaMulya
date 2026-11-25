@@ -56,10 +56,8 @@ export type Statistic = {
 
 export type Potential = {
     id: string;
-    number: string;
     title: string;
     description: string;
-    tags: string[];
     image: ImageKey;
 };
 
@@ -76,7 +74,6 @@ export type ProductCategory = 'pangan' | 'kerajinan';
 
 export type Product = {
     id: string;
-    number: string;
     name: string;
     category: ProductCategory;
     description: string;
@@ -98,6 +95,8 @@ export type VillageDataset = {
     title: string;
     unit: string;
     insight: string;
+    /** Label batang yang dibahas pada kalimat `insight`. */
+    highlight: string[];
     points: DataPoint[];
     isSample: boolean;
 };
@@ -337,21 +336,12 @@ export const navItems: NavItem[] = [
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-    eyebrow: 'Platform Desa Marga Mulya · Kec. Mauk, Kabupaten Tangerang',
+    eyebrow: 'Desa Marga Mulya · Kec. Mauk, Kab. Tangerang',
     titleLines: ['Potensi Lokal.', 'Lingkungan Lestari.'],
     description:
-        'Mengenal kehidupan, potensi, dan perjalanan masyarakat Desa Marga Mulya dalam menjaga lingkungan dan mengembangkan desa.',
-    primaryCta: { label: 'Jelajahi Desa', href: '#profil' },
-    secondaryCta: { label: 'Jejak Hijau', href: '#jejak-hijau' },
+        'Kenali desa, dukung potensi warga, dan ikuti perjalanan menjaga lingkungan pesisir.',
+    primaryCta: { label: 'Jelajahi Desa', href: '#potensi' },
     image: 'heroMangrove' as ImageKey,
-    location: 'Pesisir utara Kabupaten Tangerang, menghadap Laut Jawa.',
-};
-
-export const statisticsIntro = {
-    eyebrow: 'Profil singkat',
-    title: 'Desa pesisir yang tumbuh bersama lautnya.',
-    description:
-        'Tiga angka untuk mengenal Marga Mulya. Setiap angka menyebutkan sumbernya, dan akan diperbarui saat Pemerintah Desa merilis data terbaru.',
 };
 
 export const statistics: Statistic[] = [
@@ -373,11 +363,11 @@ export const statistics: Statistic[] = [
     },
     {
         id: 'bibit',
-        value: 1000,
+        value: 2000,
         decimals: 0,
         unit: 'bibit',
-        label: 'Mangrove ditanam pada program April 2025',
-        source: 'Publikasi kegiatan TFI, 24 April 2025',
+        label: 'Mangrove ditanam',
+        source: 'Publikasi kegiatan TFI dan TFISC, 2025 dan 2026',
     },
 ];
 
@@ -388,36 +378,27 @@ export const statistics: Statistic[] = [
 export const potentialIntro = {
     eyebrow: 'Potensi desa',
     title: 'Pesisir yang dijaga, kehidupan yang menghidupi.',
-    description:
-        'Laut, mangrove, dan kebun kelapa membentuk keseharian warga. Ketiganya menjadi sumber penghidupan sekaligus hal yang dijaga bersama.',
+    description: 'Laut, mangrove, dan kebun kelapa membentuk keseharian warga.',
+    link: { label: 'Kenali potensi desa', href: '#potensi' },
 };
 
 export const potentials: Potential[] = [
     {
         id: 'mangrove',
-        number: '01',
-        title: 'Pesisir dan mangrove',
-        description:
-            'Sabuk mangrove menjadi benteng alami terhadap abrasi dan tempat ikan serta kepiting berkembang biak. Warga bersama komunitas terus menambah bibit di sepanjang pantai.',
-        tags: ['Penahan abrasi', 'Ekowisata'],
+        title: 'Hutan mangrove',
+        description: 'Penahan abrasi dan rumah bagi biota pesisir.',
         image: 'potensiMangrove',
     },
     {
         id: 'kelapa',
-        number: '02',
         title: 'Olahan kelapa',
-        description:
-            'Dari buah sampai tempurung, kelapa bisa diolah menjadi pangan dan kerajinan bernilai jual. Potensi ini membuka peluang usaha bagi pelaku UMKM desa.',
-        tags: ['Kerajinan', 'Olahan pangan'],
+        description: 'Batok dan hasil kelapa diolah menjadi kerajinan.',
         image: 'potensiTempurung',
     },
     {
         id: 'perikanan',
-        number: '03',
         title: 'Perikanan',
-        description:
-            'Laut Jawa menjadi sumber penghidupan nelayan desa. Hasil laut juga membuka peluang olahan pangan, seperti kerupuk ikan yang dibuat dan dijual langsung oleh warga.',
-        tags: ['Nelayan', 'Hasil laut'],
+        description: 'Perahu nelayan kecil menopang kehidupan pesisir.',
         image: 'potensiPerahu',
     },
 ];
@@ -433,73 +414,62 @@ export const jejakHijau = {
         'Catatan perjalanan masyarakat dalam menjaga pesisir, mengelola lingkungan, dan membangun masa depan desa yang lebih lestari.',
     mangrove: {
         total: 2000,
-        caption: 'bibit mangrove ditanam dalam dua aksi yang terdokumentasi',
+        caption: 'bibit mangrove ditanam',
         dotValue: 100,
         batches: [
-            { id: 'apr-2025', label: 'April 2025', value: 1000 },
-            { id: 'agu-2026', label: 'Agustus 2026', value: 1000 },
+            { id: 'apr-2025', label: '2025', value: 1000 },
+            { id: 'agu-2026', label: '2026', value: 1000 },
         ],
-        facts: [
-            {
-                id: 'relawan',
-                value: '100',
-                label: 'relawan ikut menanam, April 2025',
-            },
-            { id: 'aksi', value: '2', label: 'aksi tanam bersama komunitas' },
-        ],
-        source: 'Sumber: publikasi kegiatan TFI dan TFISC, 2025 dan 2026.',
+        source: 'Sumber: TFI, TFISC, Telkomsigma',
     },
     documentation: {
         image: 'jejakPenanaman' as ImageKey,
-        caption:
-            'Foto ilustrasi penanaman mangrove, bukan dokumentasi Desa Marga Mulya. Foto kegiatan desa akan ditambahkan.',
     },
     timeline: [
         {
             id: 'tanam-2025',
             date: '24 April 2025',
-            title: 'Penanaman 1.000 bibit',
-            description: 'Seratus relawan menanam mangrove di pesisir desa.',
+            title: 'Penanaman 1.000 bibit mangrove',
+            description: 'Dilakukan bersama 100 relawan.',
             source: 'TFI',
-        },
-        {
-            id: 'bank-sampah',
-            date: '2025',
-            title: 'Bank Sampah berjalan',
-            description: 'Warga memilah sampah dan menyetorkannya di titik RT.',
-            source: 'Universitas Mercu Buana',
         },
         {
             id: 'greener-day',
             date: '15 Agustus 2026',
-            title: 'Greener Day',
-            description:
-                '1.000 bibit ditanam dan Pantai Madhato dibersihkan bersama.',
+            title: 'Greener Day di Pantai Madhato',
+            description: '1.000 bibit mangrove dan bersih-bersih pantai.',
             source: 'TFI, TFISC, Telkomsigma',
         },
         {
             id: 'berikutnya',
             date: 'Jadwal menyusul',
             title: 'Aksi berikutnya',
-            description: 'Diumumkan melalui kanal resmi Pemerintah Desa.',
+            description: 'Belum ada jadwal yang diumumkan.',
             source: null,
             upcoming: true,
         },
     ] satisfies TimelineEntry[],
     bankSampah: {
-        title: 'Bank Sampah: dipilah di rumah, bernilai di titik setor.',
-        description:
-            'Program Bank Sampah mengajak warga memilah sampah sejak dari rumah. Sampah yang masih bernilai disetor dan ditimbang, sisanya tidak lagi menumpuk ke TPA.',
+        title: 'Bank Sampah',
         facts: [
             {
                 id: 'memilah',
                 value: '70%',
                 label: 'warga peserta memilah sampah',
             },
-            { id: 'tpa', value: '−20%', label: 'sampah yang dibuang ke TPA' },
-            { id: 'titik', value: '3', label: 'titik setor tingkat RT' },
+            {
+                id: 'tpa',
+                value: '20%',
+                label: 'penurunan sampah yang dibuang ke TPA',
+            },
+            {
+                id: 'titik',
+                value: '3',
+                label: 'titik pengumpulan sampah di tingkat RT',
+            },
         ],
-        source: 'Sumber: laporan program pengabdian Universitas Mercu Buana.',
+        source: 'Sumber: program Bank Sampah, Universitas Mercu Buana',
+        calculatorLabel: 'Hitung nilai setoran sampah',
         /** Harga contoh per kg, belum harga resmi Bank Sampah desa. */
         samplePrices: [
             { id: 'plastik', label: 'Plastik', pricePerKg: 2000 },
@@ -507,8 +477,6 @@ export const jejakHijau = {
             { id: 'logam', label: 'Logam', pricePerKg: 4000 },
         ],
     },
-    primaryCta: { label: 'Ikut aksi berikutnya', href: '#kontak' },
-    secondaryCta: { label: 'Baca kabar kegiatan', href: '#kegiatan' },
 };
 
 /* ------------------------------------------------------------------ */
@@ -519,29 +487,17 @@ export const msmeIntro = {
     eyebrow: 'Etalase UMKM',
     title: 'Dibuat warga, dipasarkan langsung.',
     description:
-        'Produk dari pelaku usaha Desa Marga Mulya. Hubungi pembuatnya langsung lewat WhatsApp, tanpa perantara dan tanpa potongan.',
-    note: 'Situs ini tidak memproses pesanan atau pembayaran. Transaksi dilakukan langsung antara pembeli dan pembuat.',
+        'Hubungi pembuatnya langsung lewat WhatsApp, tanpa perantara dan tanpa potongan.',
     sampleNote:
-        'Nama pembuat, harga, dan nomor WhatsApp masih contoh. Data asli akan diisi oleh pelaku UMKM.',
+        'Contoh tampilan etalase. Produk, harga, dan kontak asli akan diisi pelaku UMKM desa lewat CMS.',
 };
-
-export const productCategories: {
-    id: 'semua' | ProductCategory;
-    label: string;
-}[] = [
-    { id: 'semua', label: 'Semua' },
-    { id: 'pangan', label: 'Olahan pangan' },
-    { id: 'kerajinan', label: 'Kerajinan' },
-];
 
 export const products: Product[] = [
     {
         id: 'kerupuk-ikan',
-        number: '01',
         name: 'Kerupuk Ikan Pesisir',
         category: 'pangan',
-        description:
-            'Kerupuk dari ikan hasil tangkapan nelayan, dijemur di bawah matahari pesisir.',
+        description: 'Kerupuk ikan gurih, siap goreng.',
         maker: null,
         price: 15000,
         priceUnit: 'per bungkus',
@@ -552,11 +508,9 @@ export const products: Product[] = [
     },
     {
         id: 'batok-kelapa',
-        number: '02',
         name: 'Kerajinan Batok Kelapa',
         category: 'kerajinan',
-        description:
-            'Tas dan wadah dari tempurung kelapa yang dihaluskan dan dipernis tangan.',
+        description: 'Tas dan wadah dari batok kelapa.',
         maker: null,
         price: 85000,
         priceUnit: 'per buah',
@@ -567,11 +521,9 @@ export const products: Product[] = [
     },
     {
         id: 'tas-anyaman',
-        number: '03',
         name: 'Tas Anyaman',
         category: 'kerajinan',
-        description:
-            'Tas anyaman bundar untuk sehari-hari, dianyam satu per satu oleh perajin.',
+        description: 'Tas anyaman tangan, ringan dan kuat.',
         maker: null,
         price: 65000,
         priceUnit: 'per buah',
@@ -582,9 +534,6 @@ export const products: Product[] = [
     },
 ];
 
-/** Nomor contoh untuk tautan WhatsApp selama nomor asli belum tersedia. */
-export const PLACEHOLDER_WHATSAPP = '62XXXXXXXXXX';
-
 /* ------------------------------------------------------------------ */
 /* Data desa (pratinjau grafik)                                        */
 /* ------------------------------------------------------------------ */
@@ -593,8 +542,9 @@ export const villageDataIntro = {
     eyebrow: 'Informasi desa',
     title: 'Data desa yang mudah dibaca.',
     description:
-        'Pilih topik, lalu arahkan kursor atau ketuk batang grafik untuk melihat angkanya. Kalimat di bawah grafik merangkum hal terpenting.',
+        'Pilih topik, lalu arahkan kursor atau ketuk batang untuk melihat angkanya.',
     source: 'Sumber: Pemerintah Desa Marga Mulya. Menunggu data resmi.',
+    link: { label: 'Lihat semua data', href: '#data' },
 };
 
 export const villageDatasets: VillageDataset[] = [
@@ -605,6 +555,7 @@ export const villageDatasets: VillageDataset[] = [
         unit: 'jiwa',
         insight:
             'Pada data contoh ini, lebih dari separuh warga berusia di bawah 30 tahun.',
+        highlight: ['0–14', '15–29'],
         points: [
             { label: '0–14', value: 2230 },
             { label: '15–29', value: 2150 },
@@ -621,6 +572,7 @@ export const villageDatasets: VillageDataset[] = [
         unit: 'orang',
         insight:
             'Pada data contoh ini, nelayan adalah kelompok terbesar, sekitar sepertiga dari warga yang bekerja.',
+        highlight: ['Nelayan'],
         points: [
             { label: 'Nelayan', value: 1180 },
             { label: 'Petani dan petambak', value: 940 },
@@ -637,6 +589,7 @@ export const villageDatasets: VillageDataset[] = [
         unit: 'orang',
         insight:
             'Pada data contoh ini, lulusan SD adalah kelompok terbesar, sekitar 36% dari warga dewasa.',
+        highlight: ['SD'],
         points: [
             { label: 'Tidak/belum sekolah', value: 690 },
             { label: 'SD', value: 2310 },
@@ -654,9 +607,8 @@ export const villageDatasets: VillageDataset[] = [
 
 export const newsIntro = {
     eyebrow: 'Kegiatan',
-    title: 'Kabar dari desa.',
-    description:
-        'Kegiatan warga yang tercatat dalam publikasi resmi penyelenggara. Foto pada bagian ini adalah ilustrasi.',
+    title: 'Kabar terbaru dari desa.',
+    link: { label: 'Lihat semua kabar', href: '#kegiatan' },
 };
 
 export const news: NewsItem[] = [
@@ -665,7 +617,7 @@ export const news: NewsItem[] = [
         slug: 'greener-day-pantai-madhato',
         category: 'Lingkungan',
         date: '15 Agustus 2026',
-        title: 'Seribu bibit mangrove kembali ditanam di Pantai Madhato',
+        title: 'Greener Day di Pantai Madhato',
         excerpt:
             'Aksi Greener Day menggabungkan penanaman 1.000 bibit mangrove dengan bersih-bersih pantai bersama relawan.',
         body: [
@@ -705,21 +657,6 @@ export const news: NewsItem[] = [
         source: 'Program SENANDUNG, Universitas Pembangunan Jaya',
         image: 'kabarPantai',
     },
-    {
-        id: 'tanam-april-2025',
-        slug: 'penanaman-mangrove-april-2025',
-        category: 'Lingkungan',
-        date: '24 April 2025',
-        title: '1.000 bibit mangrove ditanam bersama 100 relawan',
-        excerpt:
-            'Penanaman di pesisir desa menjadi salah satu langkah warga menghadapi abrasi.',
-        body: [
-            'Seratus relawan menanam 1.000 bibit mangrove di pesisir Desa Marga Mulya.',
-            'Mangrove ditanam untuk membantu menahan abrasi yang selama ini menggerus daratan di pesisir utara Kabupaten Tangerang.',
-        ],
-        source: 'TFI',
-        image: 'potensiMangrove',
-    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -727,14 +664,13 @@ export const news: NewsItem[] = [
 /* ------------------------------------------------------------------ */
 
 export const closing = {
-    eyebrow: 'Galeri',
     title: 'Lihat desa lebih dekat.',
     description:
-        'Galeri dokumentasi desa sedang disusun bersama warga. Punya foto kegiatan, cerita, atau usulan? Kirimkan ke Pemerintah Desa agar ikut tercatat di sini.',
-    primaryCta: { label: 'Kirim foto atau aspirasi', href: '#kontak' },
+        'Punya foto kegiatan atau usulan untuk desa? Kirimkan ke Pemerintah Desa.',
+    primaryCta: { label: 'Kirim aspirasi', href: '#kontak' },
     secondaryCta: {
-        label: 'Kunjungi situs resmi desa',
+        label: 'Situs resmi desa',
         href: 'https://margamulya-mauk.desa.id',
     },
-    images: ['kantorDesa', 'kabarPantai', 'kabarUmkm'] as ImageKey[],
+    image: 'kantorDesa' as ImageKey,
 };

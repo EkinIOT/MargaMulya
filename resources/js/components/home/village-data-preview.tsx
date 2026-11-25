@@ -3,7 +3,6 @@ import { useId, useMemo, useState } from 'react';
 import {
     Bar,
     BarChart,
-    CartesianGrid,
     Cell,
     LabelList,
     ResponsiveContainer,
@@ -20,13 +19,13 @@ import {
     formatNumber,
     Reveal,
     SampleBadge,
+    textLinkClass,
 } from './primitives';
 
-const COLOR_MAX = '#244638';
-const COLOR_REST = '#7FA0A8';
-const COLOR_INK = '#27352E';
-const COLOR_MUTED = '#56615A';
-const COLOR_GRID = '#E5E0D4';
+const COLOR_MAX = '#123E2C';
+const COLOR_REST = '#75957C';
+const COLOR_INK = '#1F2D26';
+const COLOR_MUTED = '#55625A';
 
 function toCsv(dataset: VillageDataset) {
     const rows = [['Kategori', `Jumlah (${dataset.unit})`, 'Keterangan']];
@@ -71,7 +70,7 @@ function ChartTooltip({ active, payload, unit, total }: ChartTooltipProps) {
     const share = total > 0 ? (point.value / total) * 100 : 0;
 
     return (
-        <div className="rounded-md border border-stone bg-white px-3.5 py-2.5 text-[0.8125rem] shadow-[0_4px_16px_rgba(39,53,46,0.12)]">
+        <div className="rounded-md border border-stone bg-white px-3.5 py-2.5 text-[0.8125rem] shadow-[0_4px_16px_rgba(31,45,38,0.12)]">
             <p className="font-semibold text-ink">{point.label}</p>
             <p className="mt-0.5 text-ink">
                 <span className="font-display text-[1rem] font-bold text-forest">
@@ -96,10 +95,6 @@ export function VillageDataPreview() {
         villageDatasets[0];
     const total = useMemo(
         () => dataset.points.reduce((sum, point) => sum + point.value, 0),
-        [dataset],
-    );
-    const max = useMemo(
-        () => Math.max(...dataset.points.map((point) => point.value)),
         [dataset],
     );
     // Lebar sumbu label menyesuaikan label terpanjang, supaya grafik tidak sempit di layar kecil.
@@ -143,45 +138,47 @@ export function VillageDataPreview() {
         <section
             id="data"
             aria-labelledby="data-title"
-            className="pt-24 sm:pt-36"
+            className="bg-pale py-24 sm:py-28 lg:py-32"
         >
             <Container>
-                <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-                    <Reveal className="flex flex-col lg:col-span-4">
+                <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
+                    <Reveal className="flex flex-col gap-5 lg:col-span-4">
                         <Eyebrow>{villageDataIntro.eyebrow}</Eyebrow>
                         <h2
                             id="data-title"
-                            className="mt-5 font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.03em] text-forest"
+                            className="font-display text-[clamp(2rem,3.6vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-forest"
                         >
                             {villageDataIntro.title}
                         </h2>
-                        <p className="mm-muted mt-5 text-[1rem] leading-relaxed text-ink-muted">
-                            {villageDataIntro.description}
+                        <p
+                            className="text-[1.0625rem] leading-[1.65] text-ink sm:text-[1.125rem]"
+                            aria-live="polite"
+                        >
+                            {dataset.insight}
                         </p>
-
-                        <div className="mt-8 border-l-2 border-terra pl-5">
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.06em] text-terra-deep uppercase">
-                                Yang perlu diketahui
-                            </p>
-                            <p
-                                className="mt-2 font-display text-[1.25rem] leading-snug font-semibold text-forest"
-                                aria-live="polite"
+                        <p className="mm-muted text-[0.8125rem] leading-snug text-ink-muted">
+                            {villageDataIntro.source}
+                        </p>
+                        <div className="pt-2">
+                            <a
+                                href={villageDataIntro.link.href}
+                                className={textLinkClass()}
                             >
-                                {dataset.insight}
-                            </p>
+                                {villageDataIntro.link.label} →
+                            </a>
                         </div>
                     </Reveal>
 
                     <Reveal
                         as="figure"
                         delay={120}
-                        className="lg:col-span-8 lg:border-l lg:border-stone lg:pl-10"
+                        className="rounded-lg bg-cream p-6 sm:p-10 lg:col-span-7 lg:col-start-6"
                     >
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div
                                 role="tablist"
                                 aria-label="Topik data"
-                                className="flex flex-wrap gap-x-6 border-b border-stone"
+                                className="flex flex-wrap gap-2"
                             >
                                 {villageDatasets.map((item, index) => {
                                     const selected = item.id === dataset.id;
@@ -200,10 +197,10 @@ export function VillageDataPreview() {
                                                 onTabKeyDown(event, index)
                                             }
                                             className={cn(
-                                                '-mb-px min-h-12 border-b-2 text-[0.9375rem] transition-colors duration-200',
+                                                'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200 sm:px-5',
                                                 selected
-                                                    ? 'border-forest font-semibold text-forest'
-                                                    : 'mm-muted border-transparent text-ink-muted hover:text-forest',
+                                                    ? 'border-forest bg-forest font-semibold text-white'
+                                                    : 'border-stone font-medium text-ink hover:border-forest',
                                             )}
                                         >
                                             {item.tab}
@@ -246,13 +243,14 @@ export function VillageDataPreview() {
                                         barCategoryGap={10}
                                         accessibilityLayer={false}
                                     >
-                                        <CartesianGrid
-                                            horizontal={false}
-                                            stroke={COLOR_GRID}
-                                            strokeDasharray="2 4"
-                                        />
                                         <XAxis
                                             type="number"
+                                            domain={[
+                                                0,
+                                                (dataMax: number) =>
+                                                    Math.ceil(dataMax / 500) *
+                                                    500,
+                                            ]}
                                             tickFormatter={(value: number) =>
                                                 formatNumber(value)
                                             }
@@ -279,7 +277,7 @@ export function VillageDataPreview() {
                                         />
                                         <Tooltip
                                             cursor={{
-                                                fill: 'rgba(80,118,109,0.08)',
+                                                fill: 'rgba(18,62,44,0.06)',
                                             }}
                                             content={(props) => (
                                                 <ChartTooltip
@@ -301,7 +299,9 @@ export function VillageDataPreview() {
                                                 <Cell
                                                     key={point.label}
                                                     fill={
-                                                        point.value === max
+                                                        dataset.highlight.includes(
+                                                            point.label,
+                                                        )
                                                             ? COLOR_MAX
                                                             : COLOR_REST
                                                     }
@@ -386,14 +386,16 @@ export function VillageDataPreview() {
                         </div>
 
                         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-stone pt-4">
-                            <p className="mm-muted text-[0.8125rem] text-ink-muted">
-                                {villageDataIntro.source}
-                                <span className="ml-3 inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <p className="mm-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-ink-muted">
+                                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                     <span
                                         aria-hidden="true"
                                         className="inline-block size-2.5 rounded-[2px] bg-forest"
                                     />
-                                    kelompok terbesar
+                                    dibahas di kalimat samping
+                                </span>
+                                <span>
+                                    Data ilustrasi, bukan data resmi desa.
                                 </span>
                             </p>
                             <div className="flex flex-wrap gap-x-5">

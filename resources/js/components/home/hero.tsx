@@ -1,77 +1,114 @@
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import {
+    motion,
+    useReducedMotion,
+    useScroll,
+    useTransform,
+} from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import { useRef } from 'react';
 import { hero, images } from '@/data/homepage';
-import { Photo } from './photo';
-import { buttonClass, Container } from './primitives';
+import { PhotoCredit, src, srcSet } from './photo';
+import { buttonClass, Container, Eyebrow } from './primitives';
 
 export function Hero() {
-    const credit = images[hero.image].credit;
+    const sectionRef = useRef<HTMLElement>(null);
+    const reduce = useReducedMotion();
+    const asset = images[hero.image];
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ['start start', 'end start'],
+    });
+    // Foto bergeser sedikit lebih lambat dari halaman. Dimatikan saat reduced motion.
+    const shift = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+
+    const line = (index: number) => ({
+        initial: reduce ? false : { opacity: 0, y: 28 },
+        animate: { opacity: 1, y: 0 },
+        transition: {
+            duration: 0.8,
+            delay: 0.1 + index * 0.12,
+            ease: [0.2, 0.7, 0.2, 1] as [number, number, number, number],
+        },
+    });
 
     return (
-        <section id="beranda" aria-labelledby="hero-title" className="relative">
-            <div className="relative h-[24rem] sm:h-[32rem] lg:h-[clamp(34rem,78vh,46rem)]">
-                <Photo
-                    image={hero.image}
-                    sizes="100vw"
-                    priority
-                    showTag
-                    tagPosition="top-right"
-                    className="absolute inset-0"
-                    imgClassName="object-[center_55%]"
-                />
-            </div>
+        <section
+            id="beranda"
+            ref={sectionRef}
+            aria-labelledby="hero-title"
+            className="pt-8 pb-20 sm:pt-12 sm:pb-28 lg:pt-16 lg:pb-32"
+        >
+            <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-6">
+                <div className="flex flex-col gap-7 lg:col-span-6 lg:pr-6">
+                    <motion.div {...line(0)}>
+                        <Eyebrow>{hero.eyebrow}</Eyebrow>
+                    </motion.div>
 
-            <Container className="relative">
-                <div className="relative -mt-28 max-w-[62rem] rounded-tr-2xl bg-cream pt-8 pr-6 sm:-mt-44 sm:pt-11 sm:pr-14 lg:-mt-64 lg:max-w-[min(62rem,calc(100%-17rem))]">
-                    <p className="mm-muted mb-5 text-[0.8125rem] font-medium tracking-[0.08em] text-ink-muted uppercase">
-                        {hero.eyebrow}
-                    </p>
                     <h1
                         id="hero-title"
-                        className="font-display text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.98] font-bold tracking-[-0.035em] text-forest"
+                        className="font-display text-[clamp(2.5rem,5.4vw,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.02em] text-forest"
                     >
-                        {hero.titleLines[0]}
-                        <br />
-                        <span className="text-sage">{hero.titleLines[1]}</span>
+                        <motion.span className="block" {...line(1)}>
+                            {hero.titleLines[0]}
+                        </motion.span>
+                        <motion.span className="block" {...line(2)}>
+                            {hero.titleLines[1]}
+                        </motion.span>
                     </h1>
 
-                    <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-6">
-                        <p className="mm-muted max-w-[28rem] flex-[1_1_20rem] text-[1.0625rem] leading-relaxed text-ink-muted">
-                            {hero.description}
-                        </p>
-                        <div className="flex flex-wrap gap-3">
-                            <a
-                                href={hero.primaryCta.href}
-                                className={buttonClass('forest')}
-                            >
-                                {hero.primaryCta.label}
-                                <ArrowDown
-                                    className="size-4 transition-transform duration-300 group-hover/btn:translate-y-0.5"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                            <a
-                                href={hero.secondaryCta.href}
-                                className={buttonClass('outline')}
-                            >
-                                {hero.secondaryCta.label}
-                                <ArrowRight
-                                    className="size-4 transition-transform duration-300 group-hover/btn:translate-x-0.5"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </div>
-                    </div>
+                    <motion.p
+                        {...line(3)}
+                        className="mm-muted max-w-[29rem] text-[1.125rem] leading-[1.65] text-ink-muted sm:text-[1.25rem]"
+                    >
+                        {hero.description}
+                    </motion.p>
+
+                    <motion.div {...line(4)} className="pt-1">
+                        <a
+                            href={hero.primaryCta.href}
+                            className={buttonClass(
+                                'forest',
+                                'min-h-14 px-8 text-[1.0625rem]',
+                            )}
+                        >
+                            {hero.primaryCta.label}
+                            <ArrowRight
+                                className="size-5 transition-transform duration-300 group-hover/btn:translate-x-0.5"
+                                aria-hidden="true"
+                            />
+                        </a>
+                    </motion.div>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-3 lg:absolute lg:right-8 lg:bottom-1 lg:mt-0 lg:max-w-[15rem]">
-                    <p className="border-l-2 border-terra pl-4 text-[0.9375rem] leading-snug font-medium text-forest">
-                        {hero.location}
-                    </p>
-                    <p className="mm-muted pl-[1.125rem] text-[0.75rem] leading-snug text-ink-muted">
-                        Foto ilustrasi: {credit.title}, {credit.author},{' '}
-                        {credit.license}
-                    </p>
-                </div>
+                <motion.figure
+                    initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                        duration: 0.9,
+                        delay: 0.2,
+                        ease: [0.2, 0.7, 0.2, 1],
+                    }}
+                    className="lg:col-span-6"
+                >
+                    <div className="relative aspect-[4/4.4] overflow-hidden rounded-[8rem_0.75rem_0.75rem_3.5rem] bg-pale sm:aspect-[5/4] lg:aspect-auto lg:h-[35rem] lg:rounded-[17.5rem_1rem_1rem_7.5rem]">
+                        <motion.img
+                            src={src(hero.image, asset.widths.length - 1)}
+                            srcSet={srcSet(hero.image)}
+                            sizes="(min-width: 1024px) 50vw, 100vw"
+                            alt={asset.alt}
+                            width={asset.widths[asset.widths.length - 1]}
+                            height={Math.round(
+                                asset.widths[asset.widths.length - 1] /
+                                    asset.ratio,
+                            )}
+                            fetchPriority="high"
+                            decoding="sync"
+                            style={{ y: reduce ? 0 : shift, scale: 1.14 }}
+                            className="absolute inset-0 h-full w-full object-cover"
+                        />
+                    </div>
+                    <PhotoCredit image={hero.image} className="mt-3" />
+                </motion.figure>
             </Container>
         </section>
     );

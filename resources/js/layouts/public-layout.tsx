@@ -1,12 +1,15 @@
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
 import { useEasyRead } from '@/hooks/use-easy-read';
+import { prefersReducedMotion } from '@/hooks/use-in-view';
 
 /**
  * Tata letak halaman publik: navbar, konten, footer.
- * Halaman publik selalu memakai tema terang Coastal Earth,
+ * Halaman publik selalu memakai tema terang hijau,
  * terlepas dari pengaturan tampilan dashboard.
  */
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -24,6 +27,27 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             if (hadDark) {
                 root.classList.add('dark');
             }
+        };
+    }, []);
+
+    // Gulir halus. Dimatikan bila pengunjung meminta gerakan dikurangi.
+    useEffect(() => {
+        if (prefersReducedMotion()) {
+            return;
+        }
+
+        const lenis = new Lenis({
+            lerp: 0.12,
+            anchors: true,
+        });
+        let frame = requestAnimationFrame(function loop(time) {
+            lenis.raf(time);
+            frame = requestAnimationFrame(loop);
+        });
+
+        return () => {
+            cancelAnimationFrame(frame);
+            lenis.destroy();
         };
     }, []);
 

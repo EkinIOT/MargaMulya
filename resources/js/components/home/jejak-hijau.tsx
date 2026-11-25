@@ -1,83 +1,78 @@
-import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Plus } from 'lucide-react';
 import { useId, useState } from 'react';
-import { images, jejakHijau } from '@/data/homepage';
-import { useInView } from '@/hooks/use-in-view';
+import { jejakHijau } from '@/data/homepage';
 import { cn } from '@/lib/utils';
-import { Photo } from './photo';
+import { Photo, PhotoCredit } from './photo';
 import {
-    buttonClass,
     Container,
     CountUp,
-    Eyebrow,
     formatNumber,
     formatRupiah,
     Reveal,
     SampleBadge,
+    SectionHeading,
 } from './primitives';
 
-/* Matriks titik: 1 titik = 100 bibit, diwarnai per aksi tanam */
+/* Matriks titik: 1 titik = 100 bibit, satu baris per aksi tanam */
 function SeedlingMatrix() {
-    const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.4 });
+    const reduce = useReducedMotion();
     const { batches, dotValue } = jejakHijau.mangrove;
-    const tones = ['bg-terra-soft', 'bg-dot'];
+    const tones = ['bg-leaf', 'bg-mint'];
 
-    let index = 0;
+    const container = {
+        hidden: {},
+        show: { transition: { staggerChildren: 0.05 } },
+    };
+    const dot = {
+        hidden: { opacity: 0, scale: 0.4 },
+        show: { opacity: 1, scale: 1, transition: { duration: 0.4 } },
+    };
 
     return (
-        <div ref={ref}>
+        <div>
             <div
-                className="flex flex-wrap gap-6"
+                className="flex flex-col gap-5"
                 role="img"
-                aria-label={batches
+                aria-label={`${batches
                     .map(
                         (b) => `${formatNumber(b.value)} bibit pada ${b.label}`,
                     )
-                    .join(', ')}
+                    .join(', ')}. Satu titik mewakili ${dotValue} bibit.`}
             >
                 {batches.map((batch, batchIndex) => (
-                    <div key={batch.id}>
-                        <div
-                            className="grid grid-cols-5 gap-1.5"
-                            aria-hidden="true"
+                    <div
+                        key={batch.id}
+                        aria-hidden="true"
+                        className="flex flex-wrap items-center gap-x-5 gap-y-2"
+                    >
+                        <motion.div
+                            className="grid grid-cols-10 gap-3 sm:gap-3.5"
+                            variants={container}
+                            initial={reduce ? 'show' : 'hidden'}
+                            whileInView="show"
+                            viewport={{ once: true, amount: 0.8 }}
                         >
-                            {Array.from({ length: batch.value / dotValue }).map(
-                                () => {
-                                    const delay = index++ * 45;
-
-                                    return (
-                                        <span
-                                            key={delay}
-                                            className={cn(
-                                                'size-3.5 rounded-full transition-[opacity,transform] duration-500 motion-reduce:transition-none sm:size-4',
-                                                tones[
-                                                    batchIndex % tones.length
-                                                ],
-                                                inView
-                                                    ? 'scale-100 opacity-100'
-                                                    : 'scale-50 opacity-0',
-                                            )}
-                                            style={{
-                                                transitionDelay: `${delay}ms`,
-                                            }}
-                                        />
-                                    );
-                                },
-                            )}
-                        </div>
-                        <p className="mm-muted-dark mt-2.5 flex items-center gap-2 text-[0.8125rem] text-mist">
-                            <span
-                                aria-hidden="true"
-                                className={cn(
-                                    'size-2 rounded-full',
-                                    tones[batchIndex % tones.length],
-                                )}
-                            />
-                            {batch.label} · {formatNumber(batch.value)}
+                            {Array.from({
+                                length: batch.value / dotValue,
+                            }).map((_, i) => (
+                                <motion.span
+                                    key={i}
+                                    variants={dot}
+                                    className={cn(
+                                        'block size-[1.125rem] rounded-full sm:size-5',
+                                        tones[batchIndex % tones.length],
+                                    )}
+                                />
+                            ))}
+                        </motion.div>
+                        <p className="mm-muted-dark text-[0.875rem] text-mist-soft">
+                            {batch.label} · {formatNumber(batch.value)} bibit
                         </p>
                     </div>
                 ))}
             </div>
-            <p className="mm-muted-dark mt-3 text-[0.75rem] text-mist/80">
+            <p className="mm-muted-dark mt-4 text-[0.8125rem] text-mist">
                 1 titik = {dotValue} bibit
             </p>
         </div>
@@ -160,66 +155,45 @@ function WasteCalculator() {
 
 export function JejakHijau() {
     const { mangrove, documentation, timeline, bankSampah } = jejakHijau;
-    const docCredit = images[documentation.image].credit;
 
     return (
         <section
             id="jejak-hijau"
             aria-labelledby="jejak-title"
-            className="mt-28 bg-forest pt-20 pb-20 text-white sm:mt-40 sm:pt-28 sm:pb-28"
+            className="mm-dark bg-forest py-24 text-white sm:py-32 lg:py-36"
         >
             <Container>
-                {/* Judul */}
-                <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-                    <div className="lg:col-span-8">
-                        <Eyebrow tone="dark">{jejakHijau.eyebrow}</Eyebrow>
-                        <h2
-                            id="jejak-title"
-                            className="mt-5 font-display text-[clamp(2.25rem,5.4vw,4.375rem)] leading-[1.02] font-bold tracking-[-0.035em] text-white"
-                        >
-                            {jejakHijau.titleLines[0]}
-                            <br />
-                            <span className="text-dot">
+                <Reveal>
+                    <SectionHeading
+                        id="jejak-title"
+                        tone="dark"
+                        eyebrow={jejakHijau.eyebrow}
+                        title={
+                            <>
+                                {jejakHijau.titleLines[0]}{' '}
                                 {jejakHijau.titleLines[1]}
-                            </span>
-                        </h2>
-                    </div>
-                    <p className="mm-muted-dark self-end text-[1.0625rem] leading-relaxed text-mist-soft lg:col-span-4">
-                        {jejakHijau.description}
-                    </p>
+                            </>
+                        }
+                        description={jejakHijau.description}
+                    />
                 </Reveal>
 
                 {/* Angka mangrove dan foto */}
-                <div className="mt-16 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-10">
-                    <Reveal className="lg:col-span-5">
-                        <p className="flex flex-col">
+                <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+                    <Reveal className="lg:col-span-6">
+                        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                             <CountUp
                                 value={mangrove.total}
-                                className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.9] font-bold tracking-[-0.05em] text-white"
+                                className="font-display text-[clamp(4.5rem,9.5vw,8rem)] leading-none font-extrabold tracking-[-0.03em] text-white"
                             />
-                            <span className="mm-muted-dark mt-3 max-w-[20rem] text-[1.0625rem] text-mist-soft">
+                            <span className="text-[1.125rem] font-semibold text-white sm:text-[1.25rem]">
                                 {mangrove.caption}
                             </span>
                         </p>
-
-                        <div className="mt-9">
+                        <div className="mt-8">
                             <SeedlingMatrix />
                         </div>
-
-                        <dl className="mt-9 grid grid-cols-2 gap-6 border-t border-white/20 pt-6">
-                            {mangrove.facts.map((fact) => (
-                                <div key={fact.id}>
-                                    <dt className="sr-only">{fact.label}</dt>
-                                    <dd className="font-display text-[2.25rem] leading-none font-bold text-white">
-                                        {fact.value}
-                                    </dd>
-                                    <dd className="mm-muted-dark mt-2 text-[0.875rem] leading-snug text-mist">
-                                        {fact.label}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <p className="mm-muted-dark mt-5 text-[0.75rem] text-mist/80">
+                        <p className="mm-muted-dark mt-4 text-[0.75rem] text-sprout">
                             {mangrove.source}
                         </p>
                     </Reveal>
@@ -227,62 +201,61 @@ export function JejakHijau() {
                     <Reveal
                         as="figure"
                         delay={120}
-                        className="group lg:col-span-7 lg:pt-6"
+                        className="group lg:col-span-5 lg:col-start-8"
                     >
                         <Photo
                             image={documentation.image}
-                            sizes="(min-width: 1024px) 56vw, 100vw"
+                            sizes="(min-width: 1024px) 42vw, 100vw"
                             zoom
-                            className="aspect-[4/3] rounded-sm bg-forest-deep lg:aspect-[7/6]"
+                            className="aspect-[4/3] rounded-lg bg-forest-deep lg:aspect-[5/4]"
                         />
-                        <figcaption className="mm-muted-dark mt-3 text-[0.8125rem] leading-snug text-mist">
-                            {documentation.caption}{' '}
-                            <span className="text-mist/80">
-                                Foto: {docCredit.author}, {docCredit.license}.
-                            </span>
-                        </figcaption>
+                        <PhotoCredit
+                            image={documentation.image}
+                            tone="dark"
+                            className="mt-3"
+                        />
                     </Reveal>
                 </div>
 
-                {/* Linimasa */}
-                <Reveal className="mt-20 sm:mt-28">
-                    <h3 className="font-display text-[1.25rem] font-semibold text-white">
-                        Linimasa aksi
-                    </h3>
-                    <ol className="relative mt-8 grid gap-8 md:grid-cols-4 md:gap-6">
+                {/* Perjalanan penanaman */}
+                <Reveal className="mt-20 border-t border-line-dark pt-10 sm:mt-24">
+                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sprout uppercase">
+                        Perjalanan penanaman
+                    </p>
+                    <ol className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
                         <span
                             aria-hidden="true"
-                            className="absolute top-[0.4375rem] right-0 left-0 hidden h-px bg-white/25 md:block"
+                            className="absolute top-[0.4375rem] right-0 left-0 hidden h-px bg-line-dark md:block"
                         />
                         <span
                             aria-hidden="true"
-                            className="absolute top-0 bottom-0 left-[0.4375rem] w-px bg-white/25 md:hidden"
+                            className="absolute top-0 bottom-0 left-[0.4375rem] w-px bg-line-dark md:hidden"
                         />
                         {timeline.map((entry) => (
                             <li
                                 key={entry.id}
-                                className="relative pl-8 md:pt-8 md:pl-0"
+                                className="relative pl-9 md:pt-9 md:pl-0"
                             >
                                 <span
                                     aria-hidden="true"
                                     className={cn(
-                                        'absolute top-0.5 left-0 size-3.5 rounded-full md:top-0',
+                                        'absolute top-1 left-0 size-3.5 rounded-full md:top-0',
                                         entry.upcoming
-                                            ? 'border-2 border-dashed border-terra-soft bg-forest'
-                                            : 'bg-terra-soft',
+                                            ? 'border-2 border-dashed border-sprout bg-forest'
+                                            : 'bg-sprout',
                                     )}
                                 />
-                                <p className="font-display text-[0.875rem] font-semibold text-terra-soft">
+                                <p className="text-[0.875rem] font-semibold text-sprout">
                                     {entry.date}
                                 </p>
-                                <p className="mt-1.5 font-display text-[1.125rem] leading-snug font-semibold text-white">
+                                <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
                                     {entry.title}
-                                </p>
-                                <p className="mm-muted-dark mt-1.5 text-[0.9375rem] leading-relaxed text-mist">
+                                </h3>
+                                <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist-soft">
                                     {entry.description}
                                 </p>
                                 {entry.source && (
-                                    <p className="mm-muted-dark mt-2 text-[0.75rem] text-mist/80">
+                                    <p className="mm-muted-dark mt-2 text-[0.75rem] text-sprout">
                                         Sumber: {entry.source}
                                     </p>
                                 )}
@@ -292,61 +265,42 @@ export function JejakHijau() {
                 </Reveal>
 
                 {/* Bank Sampah */}
-                <Reveal className="mt-20 grid gap-12 border-t border-white/20 pt-12 sm:mt-28 sm:pt-16 lg:grid-cols-12 lg:gap-10">
-                    <div className="lg:col-span-4">
-                        <h3 className="font-display text-[1.5rem] leading-tight font-bold tracking-[-0.02em] text-white sm:text-[1.75rem]">
-                            {bankSampah.title}
-                        </h3>
-                        <p className="mm-muted-dark mt-4 text-[1rem] leading-relaxed text-mist-soft">
-                            {bankSampah.description}
-                        </p>
-                    </div>
+                <Reveal className="mt-20 border-t border-line-dark pt-10 sm:mt-24">
+                    <h3 className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sprout uppercase">
+                        {bankSampah.title}
+                    </h3>
+                    <dl className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-12">
+                        {bankSampah.facts.map((fact) => (
+                            <div
+                                key={fact.id}
+                                className="grid grid-cols-[6.5rem_1fr] items-center gap-4 sm:flex sm:flex-col sm:items-start sm:gap-2"
+                            >
+                                <dd className="font-display text-[clamp(2.75rem,5vw,3.5rem)] leading-none font-extrabold tracking-[-0.02em] text-white tabular-nums">
+                                    {fact.value}
+                                </dd>
+                                <dt className="mm-muted-dark text-[1.0625rem] leading-snug text-mist-soft">
+                                    {fact.label}
+                                </dt>
+                            </div>
+                        ))}
+                    </dl>
+                    <p className="mm-muted-dark mt-8 text-[0.75rem] text-sprout">
+                        {bankSampah.source}
+                    </p>
 
-                    <div className="lg:col-span-4">
-                        <dl className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0">
-                            {bankSampah.facts.map((fact) => (
-                                <div
-                                    key={fact.id}
-                                    className="lg:flex lg:items-baseline lg:gap-5 lg:border-b lg:border-white/15 lg:py-4 lg:first:pt-0"
-                                >
-                                    <dt className="sr-only">{fact.label}</dt>
-                                    <dd className="font-display text-[clamp(1.75rem,4vw,2.5rem)] leading-none font-bold text-white tabular-nums lg:w-28 lg:shrink-0">
-                                        {fact.value}
-                                    </dd>
-                                    <dd className="mm-muted-dark mt-2 text-[0.875rem] leading-snug text-mist lg:mt-0">
-                                        {fact.label}
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
-                        <p className="mm-muted-dark mt-5 text-[0.75rem] text-mist/80">
-                            {bankSampah.source}
-                        </p>
-                    </div>
-
-                    <div className="lg:col-span-4">
-                        <WasteCalculator />
-                    </div>
+                    <details className="group mt-10 max-w-[28rem] border-t border-line-dark">
+                        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[1.0625rem] font-semibold text-white [&::-webkit-details-marker]:hidden">
+                            {bankSampah.calculatorLabel}
+                            <Plus
+                                className="size-5 text-sprout transition-transform duration-200 group-open:rotate-45"
+                                aria-hidden="true"
+                            />
+                        </summary>
+                        <div className="pt-2 pb-2">
+                            <WasteCalculator />
+                        </div>
+                    </details>
                 </Reveal>
-
-                <div className="mt-14 flex flex-wrap gap-3 sm:mt-16">
-                    <a
-                        href={jejakHijau.primaryCta.href}
-                        className={buttonClass('terra')}
-                    >
-                        {jejakHijau.primaryCta.label}
-                        <ArrowRight
-                            className="size-4 transition-transform duration-300 group-hover/btn:translate-x-0.5"
-                            aria-hidden="true"
-                        />
-                    </a>
-                    <a
-                        href={jejakHijau.secondaryCta.href}
-                        className={buttonClass('outline-light')}
-                    >
-                        {jejakHijau.secondaryCta.label}
-                    </a>
-                </div>
             </Container>
         </section>
     );
