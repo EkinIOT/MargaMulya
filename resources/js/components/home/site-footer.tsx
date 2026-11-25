@@ -80,16 +80,18 @@ export function SiteFooter() {
                             Menu
                         </p>
                         <ul className="mt-5 grid grid-cols-2 gap-x-8">
-                            {navItems.map((item) => (
-                                <li key={item.href}>
-                                    <Link
-                                        href={item.href}
-                                        className="inline-flex min-h-11 items-center text-[1rem] text-white no-underline transition-colors hover:underline hover:underline-offset-4"
-                                    >
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
+                            {navItems
+                                .flatMap((item) => item.children ?? [item])
+                                .map((item) => (
+                                    <li key={item.href}>
+                                        <Link
+                                            href={item.href}
+                                            className="inline-flex min-h-11 items-center text-[1rem] text-white no-underline transition-colors hover:underline hover:underline-offset-4"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                ))}
                         </ul>
                     </nav>
                 </div>

@@ -12,9 +12,21 @@ class PublicPagesTest extends TestCase
 
     public function test_semua_halaman_publik_dapat_dibuka(): void
     {
-        foreach (['home', 'desa.profil', 'desa.informasi', 'desa.potensi', 'desa.jejak', 'desa.kegiatan', 'desa.galeri', 'desa.kontak'] as $name) {
+        foreach (['home', 'desa.profil', 'desa.informasi', 'desa.potensi', 'desa.jejak', 'desa.galeri', 'desa.kontak'] as $name) {
             $this->get(route($name))->assertOk();
         }
+    }
+
+    public function test_tab_informasi_dapat_dibuka(): void
+    {
+        foreach (['berita', 'pengumuman', 'agenda', 'data'] as $tab) {
+            $this->get('/informasi-desa?tab='.$tab)->assertOk();
+        }
+    }
+
+    public function test_alamat_kegiatan_lama_dialihkan(): void
+    {
+        $this->get('/kegiatan')->assertRedirect('/informasi-desa');
     }
 
     public function test_aspirasi_valid_tersimpan(): void

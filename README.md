@@ -15,18 +15,19 @@ composer run dev        # atau: php artisan serve + npm run dev
 
 Buka http://localhost:8000.
 
-## Halaman publik (8 dari batas 10)
+## Halaman publik (7 dari batas 10)
 
-| URL               | Halaman                      | Berkas                       |
-| ----------------- | ---------------------------- | ---------------------------- |
-| `/`               | Beranda                      | `pages/home.tsx`             |
-| `/profil-desa`    | Profil Desa                  | `pages/desa/profil.tsx`      |
-| `/informasi-desa` | Informasi Desa               | `pages/desa/informasi.tsx`   |
-| `/potensi`        | Potensi dan Etalase UMKM     | `pages/desa/potensi.tsx`     |
-| `/jejak-hijau`    | Jejak Hijau                  | `pages/desa/jejak-hijau.tsx` |
-| `/kegiatan`       | Kegiatan                     | `pages/desa/kegiatan.tsx`    |
-| `/galeri`         | Galeri                       | `pages/desa/galeri.tsx`      |
-| `/kontak`         | Kontak dan formulir aspirasi | `pages/desa/kontak.tsx`      |
+| URL               | Halaman                                                             | Berkas                       |
+| ----------------- | ------------------------------------------------------------------- | ---------------------------- |
+| `/`               | Beranda                                                             | `pages/home.tsx`             |
+| `/profil-desa`    | Profil Desa                                                         | `pages/desa/profil.tsx`      |
+| `/informasi-desa` | Informasi Desa: tab Berita, Pengumuman, Agenda, Data Desa (`?tab=`) | `pages/desa/informasi.tsx`   |
+| `/potensi`        | Potensi dan Etalase UMKM                                            | `pages/desa/potensi.tsx`     |
+| `/jejak-hijau`    | Jejak Hijau                                                         | `pages/desa/jejak-hijau.tsx` |
+| `/galeri`         | Galeri                                                              | `pages/desa/galeri.tsx`      |
+| `/kontak`         | Kontak dan formulir aspirasi                                        | `pages/desa/kontak.tsx`      |
+
+Navbar dibuat ringkas dengan menu tarik-turun (Informasi Desa dan Potensi). Alamat lama `/kegiatan` dialihkan ke `/informasi-desa`.
 
 Semua halaman memakai `PublicLayout` sebagai layout tetap (diatur di `resources/js/app.tsx`), jadi navbar tidak dimuat ulang saat berpindah halaman. Formulir aspirasi memakai `POST /kontak` dan menyimpan ke tabel `aspirasi` (jalankan `php artisan migrate`). Halaman admin untuk membaca aspirasi belum dibuat.
 

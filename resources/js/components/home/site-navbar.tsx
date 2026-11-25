@@ -1,8 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Leaf, Menu, X } from 'lucide-react';
+import { ChevronDown, Leaf, Menu, X } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { navItems, site } from '@/data/homepage';
+import type { NavItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 
 type NavbarProps = {
@@ -10,11 +12,23 @@ type NavbarProps = {
     onToggleEasyRead: () => void;
 };
 
-/** Rute aktif tanpa query string, supaya `/kegiatan?x=1` tetap menandai Kegiatan. */
-function useActivePath() {
+/**
+ * `path`: rute tanpa query, untuk menandai menu induk.
+ * `full`: rute dengan query, untuk menandai submenu seperti `?tab=agenda`.
+ */
+function useActiveUrl() {
     const { url } = usePage();
+    const [pathPart, query = ''] = url.split('#')[0].split('?');
+    const path = pathPart.replace(/\/+$/, '') || '/';
 
-    return url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+    return { path, full: query ? `${path}?${query}` : path };
+}
+
+function isItemActive(item: NavItem, path: string) {
+    return (
+        path === item.href ||
+        (item.children ?? []).some((child) => child.href === path)
+    );
 }
 
 export function Wordmark({
@@ -65,8 +79,142 @@ function ScrollProgress() {
     );
 }
 
+/** Menu tarik-turun di desktop: buka dengan klik atau arahkan kursor. */
+function NavDropdown({
+    item,
+    active,
+    activeFull,
+}: {
+    item: NavItem;
+    active: boolean;
+    activeFull: string;
+}) {
+    const [open, setOpen] = useState(false);
+    const wrapRef = useRef<HTMLLIElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const closeTimer = useRef<number | undefined>(undefined);
+    const panelId = `submenu-${item.href.replace(/\W+/g, '') || 'beranda'}`;
+
+    useEffect(() => {
+        if (!open) {
+            return;
+        }
+
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+        const onPointer = (event: PointerEvent) => {
+            if (!wrapRef.current?.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
+
+        document.addEventListener('keydown', onKey);
+        document.addEventListener('pointerdown', onPointer);
+
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.removeEventListener('pointerdown', onPointer);
+        };
+    }, [open]);
+
+    const hoverOpen = (event: ReactPointerEvent) => {
+        if (event.pointerType !== 'mouse') {
+            return;
+        }
+
+        window.clearTimeout(closeTimer.current);
+        setOpen(true);
+    };
+    const hoverClose = (event: ReactPointerEvent) => {
+        if (event.pointerType !== 'mouse') {
+            return;
+        }
+
+        closeTimer.current = window.setTimeout(() => setOpen(false), 140);
+    };
+
+    return (
+        <li
+            ref={wrapRef}
+            className="relative"
+            onPointerEnter={hoverOpen}
+            onPointerLeave={hoverClose}
+            onBlur={(event) => {
+                if (!wrapRef.current?.contains(event.relatedTarget as Node)) {
+                    setOpen(false);
+                }
+            }}
+        >
+            <button
+                ref={buttonRef}
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpen((value) => !value)}
+                className={cn(
+                    'relative inline-flex min-h-11 items-center gap-1 px-3 text-[0.9375rem] transition-colors duration-200',
+                    'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
+                    active
+                        ? 'font-semibold text-forest after:scale-x-100'
+                        : 'text-ink after:scale-x-0 hover:text-forest',
+                )}
+            >
+                {item.label}
+                <ChevronDown
+                    aria-hidden="true"
+                    className={cn(
+                        'size-4 transition-transform duration-200',
+                        open && 'rotate-180',
+                    )}
+                />
+            </button>
+
+            <div
+                id={panelId}
+                hidden={!open}
+                className="absolute top-full left-0 z-50 pt-2"
+            >
+                <ul className="w-[18rem] rounded-lg border border-stone bg-white p-2 shadow-[0_8px_24px_-12px_rgba(18,62,44,0.25)]">
+                    {item.children?.map((child) => {
+                        const current = activeFull === child.href;
+
+                        return (
+                            <li key={child.href}>
+                                <Link
+                                    href={child.href}
+                                    onClick={() => setOpen(false)}
+                                    aria-current={current ? 'page' : undefined}
+                                    className={cn(
+                                        'flex flex-col gap-0.5 rounded-md px-3 py-2.5 no-underline transition-colors duration-150',
+                                        current
+                                            ? 'bg-mint'
+                                            : 'hover:bg-pale focus-visible:bg-pale',
+                                    )}
+                                >
+                                    <span className="text-[0.9375rem] font-semibold text-forest">
+                                        {child.label}
+                                    </span>
+                                    {child.description && (
+                                        <span className="mm-muted text-[0.8125rem] text-ink-muted">
+                                            {child.description}
+                                        </span>
+                                    )}
+                                </Link>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </li>
+    );
+}
+
 export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
-    const active = useActivePath();
+    const { path: active, full: activeFull } = useActiveUrl();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -96,7 +244,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
         };
 
         const onResize = () => {
-            if (window.innerWidth >= 1280) {
+            if (window.innerWidth >= 1024) {
                 setOpen(false);
             }
         };
@@ -109,6 +257,24 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
             window.removeEventListener('resize', onResize);
         };
     }, [open]);
+
+    const topLinkClass = (isActive: boolean) =>
+        cn(
+            'relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] no-underline transition-colors duration-200',
+            'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
+            isActive
+                ? 'font-semibold text-forest after:scale-x-100'
+                : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100',
+        );
+
+    const mobileLinkClass = (isActive: boolean, nested = false) =>
+        cn(
+            'flex min-h-12 items-center no-underline',
+            nested ? 'pl-10 text-[1rem]' : 'gap-4 text-[1.0625rem]',
+            isActive
+                ? 'font-semibold text-forest'
+                : 'text-ink hover:text-forest',
+        );
 
     return (
         <header
@@ -135,10 +301,21 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                     <Wordmark />
                 </Link>
 
-                <nav aria-label="Menu utama" className="hidden xl:block">
-                    <ul className="flex items-center gap-0.5">
+                <nav aria-label="Menu utama" className="hidden lg:block">
+                    <ul className="flex items-center gap-1">
                         {navItems.map((item) => {
-                            const isActive = active === item.href;
+                            const isActive = isItemActive(item, active);
+
+                            if (item.children) {
+                                return (
+                                    <NavDropdown
+                                        key={item.href}
+                                        item={item}
+                                        active={isActive}
+                                        activeFull={activeFull}
+                                    />
+                                );
+                            }
 
                             return (
                                 <li key={item.href}>
@@ -147,13 +324,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                         aria-current={
                                             isActive ? 'page' : undefined
                                         }
-                                        className={cn(
-                                            'relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] no-underline transition-colors duration-200',
-                                            'after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
-                                            isActive
-                                                ? 'font-semibold text-forest after:scale-x-100'
-                                                : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100',
-                                        )}
+                                        className={topLinkClass(isActive)}
                                     >
                                         {item.label}
                                     </Link>
@@ -196,7 +367,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                         onClick={() => setOpen((value) => !value)}
                         aria-expanded={open}
                         aria-controls="menu-seluler"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone bg-white px-3 text-[0.8125rem] font-semibold text-ink transition-colors hover:border-forest xl:hidden"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone bg-white px-3 text-[0.8125rem] font-semibold text-ink transition-colors hover:border-forest lg:hidden"
                     >
                         {open ? (
                             <X className="size-4" aria-hidden="true" />
@@ -215,15 +386,69 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                 ref={menuRef}
                 data-lenis-prevent
                 hidden={!open}
-                className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-stone bg-cream xl:hidden"
+                className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-stone bg-cream lg:hidden"
             >
                 <nav
                     aria-label="Menu seluler"
                     className="mx-auto max-w-[1280px] px-5 pt-2 pb-6 sm:px-8"
                 >
-                    <ul className="grid sm:grid-cols-2 sm:gap-x-8">
+                    <ul>
                         {navItems.map((item, index) => {
-                            const isActive = active === item.href;
+                            const isActive = isItemActive(item, active);
+                            const number = (
+                                <span className="w-6 font-display text-[0.8125rem] font-semibold text-moss tabular-nums">
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+                            );
+
+                            if (item.children) {
+                                return (
+                                    <li
+                                        key={item.href}
+                                        className="border-b border-stone py-2"
+                                    >
+                                        <p
+                                            className={cn(
+                                                'flex min-h-11 items-center gap-4 text-[1.0625rem]',
+                                                isActive
+                                                    ? 'font-semibold text-forest'
+                                                    : 'text-ink',
+                                            )}
+                                        >
+                                            {number}
+                                            {item.label}
+                                        </p>
+                                        <ul>
+                                            {item.children.map((child) => {
+                                                const current =
+                                                    activeFull === child.href;
+
+                                                return (
+                                                    <li key={child.href}>
+                                                        <Link
+                                                            href={child.href}
+                                                            onClick={() =>
+                                                                setOpen(false)
+                                                            }
+                                                            aria-current={
+                                                                current
+                                                                    ? 'page'
+                                                                    : undefined
+                                                            }
+                                                            className={mobileLinkClass(
+                                                                current,
+                                                                true,
+                                                            )}
+                                                        >
+                                                            {child.label}
+                                                        </Link>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    </li>
+                                );
+                            }
 
                             return (
                                 <li
@@ -237,15 +462,11 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                             isActive ? 'page' : undefined
                                         }
                                         className={cn(
-                                            'flex min-h-13 items-center gap-4 py-3 text-[1.0625rem] no-underline',
-                                            isActive
-                                                ? 'font-semibold text-forest'
-                                                : 'text-ink hover:text-forest',
+                                            mobileLinkClass(isActive),
+                                            'py-1',
                                         )}
                                     >
-                                        <span className="w-6 font-display text-[0.8125rem] font-semibold text-moss tabular-nums">
-                                            {String(index + 1).padStart(2, '0')}
-                                        </span>
+                                        {number}
                                         {item.label}
                                     </Link>
                                 </li>

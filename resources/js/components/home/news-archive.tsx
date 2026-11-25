@@ -11,7 +11,7 @@ const categories = [
     ...Array.from(new Set(news.map((n) => n.category))),
 ];
 
-/** Arsip kabar kegiatan: saring per kategori, ketuk judul untuk membaca. */
+/** Arsip berita: saring per kategori, ketuk judul untuk membaca. */
 export function NewsArchive() {
     const [category, setCategory] = useState('Semua');
     const [openItem, setOpenItem] = useState<NewsItem | null>(null);
@@ -27,7 +27,7 @@ export function NewsArchive() {
     };
 
     return (
-        <section aria-label="Daftar kegiatan" className="pb-24 sm:pb-32">
+        <section aria-label="Daftar berita" className="pb-24 sm:pb-32">
             <Container>
                 <div
                     role="group"

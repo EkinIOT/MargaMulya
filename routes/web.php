@@ -10,7 +10,8 @@ Route::inertia('profil-desa', 'desa/profil')->name('desa.profil');
 Route::inertia('informasi-desa', 'desa/informasi')->name('desa.informasi');
 Route::inertia('potensi', 'desa/potensi')->name('desa.potensi');
 Route::inertia('jejak-hijau', 'desa/jejak-hijau')->name('desa.jejak');
-Route::inertia('kegiatan', 'desa/kegiatan')->name('desa.kegiatan');
+// Berita, pengumuman, dan agenda sekarang menjadi bagian Informasi Desa.
+Route::redirect('kegiatan', '/informasi-desa', 301);
 Route::inertia('galeri', 'desa/galeri')->name('desa.galeri');
 Route::inertia('kontak', 'desa/kontak')->name('desa.kontak');
 Route::post('kontak', [AspirasiController::class, 'store'])

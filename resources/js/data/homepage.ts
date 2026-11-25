@@ -38,9 +38,37 @@ export type ImageAsset = {
     };
 };
 
-export type NavItem = {
+export type NavLink = {
     label: string;
     href: string;
+    /** Keterangan singkat di menu tarik-turun. */
+    description?: string;
+};
+
+export type NavItem = NavLink & {
+    /** Submenu. `href` induk tetap dipakai di footer dan breadcrumb. */
+    children?: NavLink[];
+};
+
+export type Announcement = {
+    id: string;
+    date: string;
+    title: string;
+    body: string;
+    /** Disematkan di atas daftar. */
+    important: boolean;
+    isSample: boolean;
+};
+
+export type AgendaItem = {
+    id: string;
+    /** Format ISO, contoh 2026-12-06. */
+    date: string;
+    time: string;
+    title: string;
+    place: string;
+    category: string;
+    isSample: boolean;
 };
 
 export type Statistic = {
@@ -324,18 +352,67 @@ export const pages = {
     informasi: '/informasi-desa',
     potensi: '/potensi',
     jejak: '/jejak-hijau',
-    kegiatan: '/kegiatan',
     galeri: '/galeri',
     kontak: '/kontak',
 } as const;
 
+/** Tab di halaman Informasi Desa. Nilainya dipakai di query `?tab=`. */
+export const informasiTabs = [
+    {
+        id: 'berita',
+        label: 'Berita',
+        description: 'Kabar kegiatan di desa',
+    },
+    {
+        id: 'pengumuman',
+        label: 'Pengumuman',
+        description: 'Informasi resmi untuk warga',
+    },
+    {
+        id: 'agenda',
+        label: 'Agenda',
+        description: 'Jadwal kegiatan mendatang',
+    },
+    {
+        id: 'data',
+        label: 'Data Desa',
+        description: 'Penduduk, pekerjaan, pendidikan',
+    },
+] as const;
+
+export type InformasiTab = (typeof informasiTabs)[number]['id'];
+
+export const informasiHref = (tab: InformasiTab) =>
+    tab === 'berita' ? pages.informasi : `${pages.informasi}?tab=${tab}`;
+
 export const navItems: NavItem[] = [
     { label: 'Beranda', href: pages.beranda },
     { label: 'Profil Desa', href: pages.profil },
-    { label: 'Informasi Desa', href: pages.informasi },
-    { label: 'Potensi', href: pages.potensi },
-    { label: 'Jejak Hijau', href: pages.jejak },
-    { label: 'Kegiatan', href: pages.kegiatan },
+    {
+        label: 'Informasi Desa',
+        href: pages.informasi,
+        children: informasiTabs.map((tab) => ({
+            label: tab.label,
+            href: informasiHref(tab.id),
+            description: tab.description,
+        })),
+    },
+    {
+        label: 'Potensi',
+        href: pages.potensi,
+        children: [
+            {
+                label: 'Potensi & UMKM',
+                href: pages.potensi,
+                description: 'Laut, mangrove, kelapa, produk warga',
+            },
+            {
+                label: 'Jejak Hijau',
+                href: pages.jejak,
+                description: 'Mangrove dan Bank Sampah',
+            },
+        ],
+    },
     { label: 'Galeri', href: pages.galeri },
     { label: 'Kontak', href: pages.kontak },
 ];
@@ -621,9 +698,9 @@ export const villageDatasets: VillageDataset[] = [
 /* ------------------------------------------------------------------ */
 
 export const newsIntro = {
-    eyebrow: 'Kegiatan',
+    eyebrow: 'Berita',
     title: 'Kabar terbaru dari desa.',
-    link: { label: 'Lihat semua kabar', href: pages.kegiatan },
+    link: { label: 'Lihat semua berita', href: pages.informasi },
 };
 
 export const news: NewsItem[] = [
@@ -671,6 +748,76 @@ export const news: NewsItem[] = [
         ],
         source: 'Program SENANDUNG, Universitas Pembangunan Jaya',
         image: 'kabarPantai',
+    },
+];
+
+/* ------------------------------------------------------------------ */
+/* Pengumuman dan agenda (Data Contoh sampai diisi lewat CMS)          */
+/* ------------------------------------------------------------------ */
+
+export const informasiIntro = {
+    eyebrow: 'Informasi Desa',
+    title: 'Berita, pengumuman, dan data desa.',
+    description:
+        'Semua informasi untuk warga dalam satu halaman. Pilih bagian yang ingin dibaca.',
+    sampleNote:
+        'Pengumuman dan agenda di bawah ini adalah Data Contoh untuk memperlihatkan cara kerja CMS. Isi resmi diterbitkan Pemerintah Desa.',
+};
+
+export const announcements: Announcement[] = [
+    {
+        id: 'waspada-rob',
+        date: '24 November 2026',
+        title: 'Imbauan waspada rob saat pasang tinggi',
+        body: 'Warga di sekitar pesisir diimbau memantau peringatan dari BMKG, mengamankan barang berharga di tempat yang lebih tinggi, dan melapor ke perangkat desa bila air mulai masuk ke permukiman.',
+        important: true,
+        isSample: true,
+    },
+    {
+        id: 'nasabah-bank-sampah',
+        date: '20 November 2026',
+        title: 'Pendaftaran nasabah Bank Sampah dibuka per RT',
+        body: 'Warga yang ingin menabung sampah dapat mendaftar ke petugas Bank Sampah di titik kumpul RT masing-masing. Setiap nasabah mendapat kode untuk mengecek saldo.',
+        important: false,
+        isSample: true,
+    },
+    {
+        id: 'pelayanan-kantor',
+        date: '17 November 2026',
+        title: 'Jam pelayanan administrasi kantor desa',
+        body: 'Pelayanan administrasi kependudukan dilayani di kantor desa pada hari kerja. Bawa dokumen asli dan fotokopi sesuai keperluan.',
+        important: false,
+        isSample: true,
+    },
+];
+
+export const agenda: AgendaItem[] = [
+    {
+        id: 'setor-sampah-des',
+        date: '2026-12-05',
+        time: '08.00 – 11.00 WIB',
+        title: 'Setor sampah Bank Sampah',
+        place: 'Titik kumpul RT',
+        category: 'Lingkungan',
+        isSample: true,
+    },
+    {
+        id: 'bersih-pantai',
+        date: '2026-12-13',
+        time: '07.00 – 10.00 WIB',
+        title: 'Kerja bakti bersih pantai',
+        place: 'Pesisir Desa Marga Mulya',
+        category: 'Lingkungan',
+        isSample: true,
+    },
+    {
+        id: 'pelatihan-umkm',
+        date: '2026-12-19',
+        time: '13.00 – 15.00 WIB',
+        title: 'Pelatihan foto produk untuk pelaku UMKM',
+        place: 'Kantor Desa Marga Mulya',
+        category: 'UMKM',
+        isSample: true,
     },
 ];
 
