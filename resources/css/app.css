@@ -14,7 +14,7 @@
         'Noto Color Emoji';
     --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Ruang Mulya: palet hijau. Hijau tengah (leaf) hanya untuk batang,
+    /* Marga Mulya: palet hijau. Hijau tengah (leaf) hanya untuk batang,
        titik, dan garis, kontrasnya sekitar 3:1 dan tidak dipakai untuk teks. */
     --color-forest: #123e2c;
     --color-forest-deep: #0c2e20;
@@ -164,7 +164,7 @@
 }
 
 /* ---------------------------------------------------------------
-   Halaman publik Ruang Mulya
+   Halaman publik Marga Mulya
    --------------------------------------------------------------- */
 
 /* Di luar @layer agar mengalahkan gaya bawaan di app.blade.php */
@@ -186,12 +186,6 @@ html.mm-public.mm-easy {
 }
 
 @layer components {
-    /* Motif garis ombak tipis untuk pita kepala halaman. */
-    .mm-waves {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28' viewBox='0 0 96 28'%3E%3Cpath d='M0 14 Q 24 4 48 14 T 96 14' fill='none' stroke='%23123e2c' stroke-opacity='.07' stroke-width='1.25'/%3E%3C/svg%3E");
-        background-size: 96px 28px;
-    }
-
     .mm-root {
         font-family: var(--font-sans);
         color: var(--color-ink);

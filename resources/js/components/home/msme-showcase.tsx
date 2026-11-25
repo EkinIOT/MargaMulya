@@ -48,7 +48,7 @@ function WhatsappButton({ product }: { product: Product }) {
         );
     }
 
-    const text = `Halo, saya tertarik dengan ${product.name} dari etalase Ruang Mulya.`;
+    const text = `Halo, saya tertarik dengan ${product.name} dari etalase UMKM Desa Marga Mulya.`;
 
     return (
         <a

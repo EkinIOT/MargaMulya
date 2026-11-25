@@ -20,18 +20,16 @@ export default function Home() {
                     rel="preload"
                     as="image"
                     imageSrcSet={srcSet(hero.image)}
-                    imageSizes="(min-width: 1024px) 45vw, 100vw"
+                    imageSizes="100vw"
                 />
             </Head>
 
             <AnnouncementBar />
-            <div className="mm-waves border-b border-stone bg-wash">
-                <Hero />
+            <Hero />
+            <div className="pt-12 sm:pt-14">
                 <VillageStatistics />
             </div>
-            <div className="pt-16 sm:pt-20">
-                <HomeUpdates />
-            </div>
+            <HomeUpdates />
             <div className="border-y border-stone bg-wash pt-16 sm:pt-20">
                 <VillagePotential />
             </div>

@@ -57,7 +57,7 @@ export function Wordmark({
                 strokeWidth={1.8}
                 aria-hidden="true"
             />
-            Ruang Mulya
+            Marga Mulya
         </span>
     );
 }
@@ -304,11 +304,11 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                 <Link
                     href="/"
                     className="flex shrink-0 flex-col gap-0.5 no-underline"
-                    aria-label={`${site.name}, ${site.village}, ke Beranda`}
+                    aria-label={`${site.village}, ke Beranda`}
                 >
                     <Wordmark className="text-[1.125rem] leading-none" />
                     <span className="hidden text-[0.75rem] leading-none text-ink-muted sm:block">
-                        Layanan informasi {site.village}
+                        Kec. Mauk, Kab. Tangerang
                     </span>
                 </Link>
 

@@ -1,5 +1,5 @@
 /**
- * Data Beranda Ruang Mulya.
+ * Data Beranda Marga Mulya.
  *
  * Semua konten homepage dikumpulkan di sini supaya nanti mudah diganti
  * dengan data dari CMS (props Inertia dari controller Laravel). Bentuk
@@ -326,7 +326,7 @@ export type ImageKey = keyof typeof images;
 /* ------------------------------------------------------------------ */
 
 export const site = {
-    name: 'Ruang Mulya',
+    name: 'Marga Mulya',
     village: 'Desa Marga Mulya',
     district: 'Kecamatan Mauk',
     regency: 'Kabupaten Tangerang',

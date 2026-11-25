@@ -1,4 +1,4 @@
-# Ruang Mulya
+# Marga Mulya
 
 Platform Desa Marga Mulya (Kec. Mauk, Kab. Tangerang) untuk IIT Challenge 2026, dibangun di atas Laravel React Starter Kit (Laravel + Inertia + React + Tailwind).
 
