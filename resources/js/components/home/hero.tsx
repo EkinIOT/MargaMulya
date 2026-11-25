@@ -4,9 +4,9 @@ import {
     Megaphone,
     MessageSquare,
 } from 'lucide-react';
-import { hero } from '@/data/homepage';
-import { Photo, PhotoCredit } from './photo';
-import { AppLink, Container, Eyebrow } from './primitives';
+import { hero, images } from '@/data/homepage';
+import { Photo } from './photo';
+import { AppLink, Container } from './primitives';
 
 const icons = {
     pengumuman: Megaphone,
@@ -14,83 +14,84 @@ const icons = {
     aspirasi: MessageSquare,
 } as const;
 
-/** Pembuka Beranda: sapaan dan tautan layanan di kiri, foto kantor desa di kanan. */
+/**
+ * Banner foto Kantor Desa selebar layar, lalu tiga tombol layanan
+ * yang menumpang di tepi bawah banner.
+ */
 export function Hero() {
+    const credit = images[hero.image].credit;
+
     return (
-        <section
-            id="beranda"
-            aria-labelledby="hero-title"
-            className="pt-12 pb-14 sm:pt-16 sm:pb-16"
-        >
-            <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-12">
-                <div className="flex flex-col gap-6 lg:col-span-6">
-                    <Eyebrow>{hero.eyebrow}</Eyebrow>
+        <section id="beranda" aria-labelledby="hero-title">
+            <div className="relative isolate">
+                <Photo
+                    image={hero.image}
+                    sizes="100vw"
+                    priority
+                    className="absolute inset-0 -z-10 rounded-none"
+                    imgClassName="object-[50%_35%]"
+                />
+                {/* Lapisan hijau tua rata supaya teks putih selalu terbaca. */}
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-forest/75"
+                />
+
+                <Container className="flex min-h-[26rem] flex-col justify-center gap-5 pt-14 pb-28 sm:min-h-[30rem] sm:pb-32 lg:min-h-[32rem]">
+                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sprout uppercase">
+                        {hero.eyebrow}
+                    </p>
                     <h1
                         id="hero-title"
-                        className="font-display text-[clamp(2rem,3.8vw,2.75rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-forest"
+                        className="max-w-[40rem] font-display text-[clamp(2rem,4.4vw,3rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-white"
                     >
                         {hero.title}
                     </h1>
-                    <p className="mm-muted max-w-[34rem] text-[1.0625rem] leading-[1.65] text-ink-muted sm:text-[1.125rem]">
+                    <p className="max-w-[36rem] text-[1.0625rem] leading-[1.65] text-white/90 sm:text-[1.125rem]">
                         {hero.description}
                     </p>
+                </Container>
 
-                    <nav aria-label="Layanan cepat" className="mt-2">
-                        <ul className="flex flex-col divide-y divide-stone border-y border-stone">
-                            {hero.quickLinks.map((link) => {
-                                const Icon =
-                                    icons[link.id as keyof typeof icons];
+                <p className="absolute top-3 right-4 text-[0.75rem] text-white/75 sm:right-6">
+                    Foto: Kantor Desa Marga Mulya · {credit.author},{' '}
+                    {credit.license}
+                </p>
+            </div>
 
-                                return (
-                                    <li key={link.id}>
-                                        <AppLink
-                                            href={link.href}
-                                            className="group flex min-h-16 items-center gap-4 py-3 no-underline"
-                                        >
-                                            <Icon
-                                                className="size-5 shrink-0 text-moss"
-                                                aria-hidden="true"
-                                            />
-                                            <span className="flex flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-                                                <span className="text-[1.0625rem] font-semibold text-forest group-hover:underline group-hover:underline-offset-4">
-                                                    {link.label}
-                                                </span>
-                                                <span className="mm-muted text-[0.875rem] text-ink-muted">
-                                                    {link.description}
-                                                </span>
-                                            </span>
+            <Container className="relative z-10 -mt-16 sm:-mt-20">
+                <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+                    {hero.quickLinks.map((link) => {
+                        const Icon = icons[link.id as keyof typeof icons];
+
+                        return (
+                            <li key={link.id}>
+                                <AppLink
+                                    href={link.href}
+                                    className="group flex h-full items-center gap-4 rounded-lg border border-stone bg-white p-5 no-underline shadow-[0_6px_20px_-12px_rgba(18,62,44,0.35)] transition-colors duration-200 hover:border-forest"
+                                >
+                                    <span className="grid size-11 shrink-0 place-items-center rounded-md bg-mint text-forest">
+                                        <Icon
+                                            className="size-5"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                    <span className="flex min-w-0 flex-col gap-0.5">
+                                        <span className="inline-flex items-center gap-1 text-[1.0625rem] font-semibold text-forest">
+                                            {link.label}
                                             <ArrowRight
-                                                className="size-5 shrink-0 text-forest transition-transform duration-200 group-hover:translate-x-1"
+                                                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                                                 aria-hidden="true"
                                             />
-                                        </AppLink>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </nav>
-                </div>
-
-                <figure className="lg:col-span-6">
-                    <div className="relative pr-4 pb-4 sm:pr-5 sm:pb-5">
-                        <span
-                            aria-hidden="true"
-                            className="absolute top-4 left-4 -z-0 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-lg bg-mint sm:top-5 sm:left-5 sm:h-[calc(100%-1.25rem)] sm:w-[calc(100%-1.25rem)]"
-                        />
-                        <Photo
-                            image={hero.image}
-                            sizes="(min-width: 1024px) 45vw, 100vw"
-                            priority
-                            className="aspect-[4/3] rounded-lg border border-stone"
-                        />
-                    </div>
-                    <figcaption className="mt-3 flex flex-col gap-0.5">
-                        <span className="text-[0.875rem] font-medium text-ink">
-                            Kantor Desa Marga Mulya, Jl. Raya Tanjung Kait
-                        </span>
-                        <PhotoCredit image={hero.image} />
-                    </figcaption>
-                </figure>
+                                        </span>
+                                        <span className="mm-muted text-[0.875rem] leading-snug text-ink-muted">
+                                            {link.description}
+                                        </span>
+                                    </span>
+                                </AppLink>
+                            </li>
+                        );
+                    })}
+                </ul>
             </Container>
         </section>
     );

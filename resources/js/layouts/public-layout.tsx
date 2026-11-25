@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
+import { UtilityBar } from '@/components/home/utility-bar';
 import { useEasyRead } from '@/hooks/use-easy-read';
 import { prefersReducedMotion } from '@/hooks/use-in-view';
 
@@ -75,6 +76,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     kontras.
                 </p>
             )}
+            <UtilityBar />
             <SiteNavbar easyRead={enabled} onToggleEasyRead={toggle} />
             <main
                 id="konten"
