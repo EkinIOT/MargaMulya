@@ -89,7 +89,7 @@ export function NewsDialog({
                             />
                             <div className="px-6 pt-6 pb-8 sm:px-10 sm:pt-8 sm:pb-10">
                                 <Meta item={item} />
-                                <DialogPrimitive.Title className="mt-3 font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-[1.15] font-bold tracking-[-0.025em] text-forest">
+                                <DialogPrimitive.Title className="mt-3 font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest">
                                     {item.title}
                                 </DialogPrimitive.Title>
                                 <DialogPrimitive.Description className="sr-only">

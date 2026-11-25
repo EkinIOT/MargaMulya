@@ -204,7 +204,7 @@ export function SectionHeading({
             <h2
                 id={id}
                 className={cn(
-                    'font-display text-[clamp(2rem,4.2vw,2.75rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-balance',
+                    'font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance',
                     dark ? 'text-white' : 'text-forest',
                 )}
             >
@@ -390,7 +390,7 @@ export function PageHeader({
                             <Eyebrow>{eyebrow}</Eyebrow>
                             {badge}
                         </div>
-                        <h1 className="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-forest">
+                        <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.01em] text-balance text-forest">
                             {title}
                         </h1>
                         {description && (

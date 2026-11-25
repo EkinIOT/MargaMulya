@@ -15,7 +15,7 @@ export default function Home() {
         <>
             <Head title="Beranda">
                 <meta name="description" content={hero.description} />
-                <meta name="theme-color" content="#F9F8F5" />
+                <meta name="theme-color" content="#FFFFFF" />
                 <link
                     rel="preload"
                     as="image"

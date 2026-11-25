@@ -5,14 +5,17 @@ export function VillageStatistics() {
     return (
         <section aria-label="Angka desa" className="pb-16 sm:pb-20">
             <Container>
-                <Reveal className="grid gap-10 border-t border-stone pt-12 sm:grid-cols-3 sm:gap-8 lg:gap-12">
+                <Reveal className="grid gap-4 sm:grid-cols-3 sm:gap-5">
                     {statistics.map((item) => (
-                        <div key={item.id} className="flex flex-col gap-2">
+                        <div
+                            key={item.id}
+                            className="flex flex-col gap-2 rounded-lg border border-stone bg-white p-6"
+                        >
                             <p className="flex items-baseline gap-2.5">
                                 <CountUp
                                     value={item.value}
                                     decimals={item.decimals}
-                                    className="font-display text-[clamp(3rem,5.2vw,4rem)] leading-none font-extrabold tracking-[-0.02em] text-forest"
+                                    className="font-display text-[clamp(2.25rem,3.6vw,2.75rem)] leading-none font-bold tracking-[-0.01em] text-forest"
                                 />
                                 <span className="font-display text-[1.25rem] font-semibold text-forest">
                                     {item.unit}

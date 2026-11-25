@@ -423,7 +423,7 @@ export const navItems: NavItem[] = [
 
 export const hero = {
     eyebrow: 'Kecamatan Mauk · Kabupaten Tangerang',
-    title: 'Selamat datang di Desa Marga Mulya',
+    title: 'Selamat Datang di Desa Marga Mulya',
     description:
         'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang. Cari pengumuman, jadwal kegiatan, dan sampaikan aspirasi Anda di sini.',
     image: 'kantorDesa' as ImageKey,
@@ -482,7 +482,7 @@ export const statistics: Statistic[] = [
 
 export const potentialIntro = {
     eyebrow: 'Potensi desa',
-    title: 'Pesisir yang dijaga, kehidupan yang menghidupi.',
+    title: 'Potensi alam dan ekonomi desa',
     description: 'Laut, mangrove, dan kebun kelapa membentuk keseharian warga.',
     link: { label: 'Kenali potensi desa', href: pages.potensi },
 };
@@ -520,9 +520,9 @@ export const potentials: Potential[] = [
 
 export const jejakHijau = {
     eyebrow: 'Jejak Hijau',
-    titleLines: ['Setiap bibit bertumbuh.', 'Setiap aksi berarti.'],
+    titleLines: ['Mangrove dan', 'Bank Sampah desa'],
     description:
-        'Catatan perjalanan masyarakat dalam menjaga pesisir, mengelola lingkungan, dan membangun masa depan desa yang lebih lestari.',
+        'Catatan penanaman mangrove dan hasil program Bank Sampah di Desa Marga Mulya. Setiap angka mencantumkan sumbernya.',
     mangrove: {
         total: 2000,
         caption: 'bibit mangrove ditanam',
@@ -596,7 +596,7 @@ export const jejakHijau = {
 
 export const msmeIntro = {
     eyebrow: 'Etalase UMKM',
-    title: 'Dibuat warga, dipasarkan langsung.',
+    title: 'Produk UMKM warga desa',
     description:
         'Hubungi pembuatnya langsung lewat WhatsApp, tanpa perantara dan tanpa potongan.',
     sampleNote:
@@ -651,7 +651,7 @@ export const products: Product[] = [
 
 export const villageDataIntro = {
     eyebrow: 'Informasi desa',
-    title: 'Data desa yang mudah dibaca.',
+    title: 'Data kependudukan desa',
     description:
         'Pilih topik, lalu arahkan kursor atau ketuk batang untuk melihat angkanya.',
     source: 'Sumber: Pemerintah Desa Marga Mulya. Menunggu data resmi.',
@@ -718,7 +718,7 @@ export const villageDatasets: VillageDataset[] = [
 
 export const newsIntro = {
     eyebrow: 'Berita',
-    title: 'Kabar terbaru dari desa.',
+    title: 'Berita terbaru',
     link: { label: 'Lihat semua berita', href: pages.informasi },
 };
 
@@ -776,7 +776,7 @@ export const news: NewsItem[] = [
 
 export const informasiIntro = {
     eyebrow: 'Informasi Desa',
-    title: 'Berita, pengumuman, dan data desa.',
+    title: 'Berita, pengumuman, agenda, dan data desa',
     description:
         'Semua informasi untuk warga dalam satu halaman. Pilih bagian yang ingin dibaca.',
     sampleNote:

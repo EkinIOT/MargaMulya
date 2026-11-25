@@ -16,7 +16,7 @@ export function ClosingCta() {
                     <div className="flex flex-col gap-3 lg:col-span-7">
                         <h2
                             id="penutup-title"
-                            className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.015em] text-balance text-forest"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-balance text-forest"
                         >
                             {closing.title}
                         </h2>

@@ -145,7 +145,7 @@ function WasteCalculator() {
                 aria-live="polite"
             >
                 Perkiraan nilai
-                <output className="mt-1 block font-display text-[2rem] leading-none font-bold tracking-[-0.02em] text-white tabular-nums">
+                <output className="mt-1 block font-display text-[2rem] leading-none font-bold tracking-[-0.01em] text-white tabular-nums">
                     {formatRupiah(total)}
                 </output>
             </p>
@@ -192,7 +192,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                         <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                             <CountUp
                                 value={mangrove.total}
-                                className="font-display text-[clamp(4.5rem,9.5vw,8rem)] leading-none font-extrabold tracking-[-0.03em] text-white"
+                                className="font-display text-[clamp(3rem,6vw,4.5rem)] leading-none font-bold tracking-[-0.01em] text-white"
                             />
                             <span className="text-[1.125rem] font-semibold text-white sm:text-[1.25rem]">
                                 {mangrove.caption}
@@ -283,7 +283,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                                 key={fact.id}
                                 className="grid grid-cols-[6.5rem_1fr] items-center gap-4 sm:flex sm:flex-col sm:items-start sm:gap-2"
                             >
-                                <dd className="font-display text-[clamp(2.75rem,5vw,3.5rem)] leading-none font-extrabold tracking-[-0.02em] text-white tabular-nums">
+                                <dd className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-white tabular-nums">
                                     {fact.value}
                                 </dd>
                                 <dt className="mm-muted-dark text-[1.0625rem] leading-snug text-mist-soft">

@@ -59,7 +59,7 @@ export default function Potensi() {
                                     <p className="font-display text-[0.9375rem] font-semibold text-moss tabular-nums">
                                         {String(index + 1).padStart(2, '0')}
                                     </p>
-                                    <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.02em] text-forest">
+                                    <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest">
                                         {item.title}
                                     </h2>
                                     <p className="text-[1.0625rem] leading-[1.7] text-ink">

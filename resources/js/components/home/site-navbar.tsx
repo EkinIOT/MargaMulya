@@ -41,7 +41,7 @@ export function Wordmark({
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-2 font-display font-extrabold tracking-[-0.02em]',
+                'inline-flex items-center gap-2 font-display font-bold tracking-[-0.01em]',
                 tone === 'dark' ? 'text-forest' : 'text-white',
                 className,
             )}

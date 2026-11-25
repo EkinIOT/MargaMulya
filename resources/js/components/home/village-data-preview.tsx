@@ -150,7 +150,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                 <Eyebrow>{villageDataIntro.eyebrow}</Eyebrow>
                                 <h2
                                     id="data-title"
-                                    className="font-display text-[clamp(2rem,3.6vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.02em] text-forest"
+                                    className="font-display text-[clamp(1.625rem,2.8vw,2rem)] leading-[1.12] font-bold tracking-[-0.01em] text-forest"
                                 >
                                     {villageDataIntro.title}
                                 </h2>

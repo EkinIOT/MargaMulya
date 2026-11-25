@@ -26,7 +26,7 @@ export function Hero() {
                     <Eyebrow>{hero.eyebrow}</Eyebrow>
                     <h1
                         id="hero-title"
-                        className="font-display text-[clamp(2.25rem,4.6vw,3.25rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-forest"
+                        className="font-display text-[clamp(2rem,3.8vw,2.75rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-forest"
                     >
                         {hero.title}
                     </h1>

@@ -33,7 +33,7 @@ export function AgendaList() {
                                     <span className="text-[0.75rem] font-semibold tracking-[0.08em] uppercase">
                                         {month.format(date).replace('.', '')}
                                     </span>
-                                    <span className="font-display text-[2rem] leading-none font-extrabold">
+                                    <span className="font-display text-[2rem] leading-none font-bold">
                                         {day.format(date)}
                                     </span>
                                 </time>

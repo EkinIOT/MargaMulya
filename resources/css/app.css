@@ -9,15 +9,16 @@
 
 @theme {
     --font-sans:
-        'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, sans-serif;
+        'Public Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
     /* Ruang Mulya: palet hijau. Hijau tengah (leaf) hanya untuk batang,
        titik, dan garis, kontrasnya sekitar 3:1 dan tidak dipakai untuk teks. */
     --color-forest: #123e2c;
     --color-forest-deep: #0c2e20;
-    --color-cream: #f9f8f5;
+    --color-cream: #ffffff;
     --color-pale: #ecefe7;
     --color-moss: #2f5e49;
     --color-leaf: #75957c;
