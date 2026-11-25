@@ -19,13 +19,13 @@ export default function Home() {
                 <link
                     rel="preload"
                     as="image"
-                    imageSrcSet={srcSet(hero.image)}
-                    imageSizes="(min-width: 1024px) 45vw, 100vw"
+                    imageSrcSet={srcSet('heroMangrove')}
+                    imageSizes="(min-width: 1024px) 30vw, 60vw"
                 />
             </Head>
 
             <AnnouncementBar />
-            <div className="mm-waves border-b border-stone bg-wash">
+            <div className="border-b border-stone bg-wash">
                 <Hero />
                 <VillageStatistics />
             </div>

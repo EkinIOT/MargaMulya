@@ -1,0 +1,144 @@
+import { router } from '@inertiajs/react';
+import { Search } from 'lucide-react';
+import { useId, useState } from 'react';
+import type { FormEvent } from 'react';
+import { searchSite } from '@/data/search-index';
+import { cn } from '@/lib/utils';
+import { AppLink } from './primitives';
+
+const popular = [
+    { label: 'Pengumuman', href: '/informasi-desa?tab=pengumuman' },
+    { label: 'Agenda desa', href: '/informasi-desa?tab=agenda' },
+    { label: 'Bank Sampah', href: '/jejak-hijau' },
+    { label: 'Produk UMKM', href: '/potensi' },
+    { label: 'Kirim aspirasi', href: '/kontak' },
+];
+
+/** Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari. */
+export function SiteSearch() {
+    const [query, setQuery] = useState('');
+    const [active, setActive] = useState(-1);
+    const listId = useId();
+    const results = searchSite(query);
+    const open = query.trim().length > 1;
+
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        const target = results[active] ?? results[0];
+
+        if (target) {
+            router.visit(target.href);
+        }
+    };
+
+    return (
+        <div className="flex flex-col gap-4">
+            <form
+                role="search"
+                onSubmit={submit}
+                className="relative max-w-[38rem]"
+            >
+                <label htmlFor="cari-desa" className="sr-only">
+                    Cari informasi desa
+                </label>
+                <div className="flex overflow-hidden rounded-lg border-[1.5px] border-forest bg-white focus-within:ring-2 focus-within:ring-sprout">
+                    <input
+                        id="cari-desa"
+                        type="search"
+                        value={query}
+                        onChange={(event) => {
+                            setQuery(event.target.value);
+                            setActive(-1);
+                        }}
+                        onKeyDown={(event) => {
+                            if (!open || results.length === 0) {
+                                return;
+                            }
+
+                            if (event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setActive(
+                                    (value) => (value + 1) % results.length,
+                                );
+                            }
+
+                            if (event.key === 'ArrowUp') {
+                                event.preventDefault();
+                                setActive((value) =>
+                                    value <= 0 ? results.length - 1 : value - 1,
+                                );
+                            }
+                        }}
+                        placeholder="Contoh: bank sampah, agenda, aspirasi"
+                        autoComplete="off"
+                        role="combobox"
+                        aria-expanded={open}
+                        aria-controls={listId}
+                        aria-autocomplete="list"
+                        className="min-h-14 flex-1 px-5 text-[1.0625rem] text-ink outline-none placeholder:text-ink-muted"
+                    />
+                    <button
+                        type="submit"
+                        className="inline-flex min-h-14 items-center gap-2 bg-forest px-5 font-semibold text-white transition-colors hover:bg-forest-deep sm:px-6"
+                    >
+                        <Search className="size-5" aria-hidden="true" />
+                        <span className="hidden sm:inline">Cari</span>
+                        <span className="sr-only sm:hidden">Cari</span>
+                    </button>
+                </div>
+
+                {open && (
+                    <ul
+                        id={listId}
+                        role="listbox"
+                        className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-lg border border-stone bg-white text-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]"
+                    >
+                        {results.length === 0 && (
+                            <li className="px-5 py-4 text-[0.9375rem] text-ink-muted">
+                                Tidak ada hasil. Coba kata lain atau kirim
+                                pertanyaan lewat Kontak.
+                            </li>
+                        )}
+                        {results.map((entry, index) => (
+                            <li
+                                key={`${entry.type}-${entry.title}`}
+                                role="option"
+                                aria-selected={index === active}
+                            >
+                                <AppLink
+                                    href={entry.href}
+                                    className={cn(
+                                        'flex items-center justify-between gap-4 px-5 py-3 no-underline',
+                                        index === active
+                                            ? 'bg-mint'
+                                            : 'hover:bg-pale',
+                                    )}
+                                >
+                                    <span className="font-medium text-forest">
+                                        {entry.title}
+                                    </span>
+                                    <span className="shrink-0 text-[0.8125rem] text-ink-muted">
+                                        {entry.type}
+                                    </span>
+                                </AppLink>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </form>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
+                <span className="mm-muted text-ink-muted">Sering dicari:</span>
+                {popular.map((link) => (
+                    <AppLink
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex min-h-9 items-center rounded-md border border-stone bg-white px-3 text-forest no-underline transition-colors hover:border-forest"
+                    >
+                        {link.label}
+                    </AppLink>
+                ))}
+            </div>
+        </div>
+    );
+}
