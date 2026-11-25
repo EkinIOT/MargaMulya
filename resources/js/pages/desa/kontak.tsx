@@ -117,7 +117,7 @@ export default function Kontak() {
 
             <section
                 aria-label="Kontak dan formulir aspirasi"
-                className="pb-24 sm:pb-32"
+                className="pb-16 sm:pb-20"
             >
                 <Container>
                     <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-12">

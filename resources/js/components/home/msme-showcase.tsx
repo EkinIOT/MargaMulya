@@ -68,7 +68,7 @@ export function MSMEShowcase() {
         <section
             id="umkm"
             aria-labelledby="umkm-title"
-            className="py-24 sm:py-32 lg:py-36"
+            className="py-16 sm:py-20 lg:py-24"
         >
             <Container>
                 <Reveal>
@@ -81,7 +81,7 @@ export function MSMEShowcase() {
                     />
                 </Reveal>
 
-                <ul className="mt-14 border-b border-stone lg:mt-16">
+                <ul className="mt-10 border-b border-stone lg:mt-12">
                     {products.map((product, index) => (
                         <Reveal
                             as="li"

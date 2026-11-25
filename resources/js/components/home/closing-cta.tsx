@@ -1,5 +1,4 @@
-import { closing } from '@/data/homepage';
-import { Photo, PhotoCredit } from './photo';
+import { closing, site } from '@/data/homepage';
 import {
     AppLink,
     buttonClass,
@@ -8,43 +7,31 @@ import {
     textLinkClass,
 } from './primitives';
 
+/** Penutup Beranda: ajakan menyampaikan aspirasi dan alamat kantor desa. */
 export function ClosingCta() {
     return (
-        <section
-            aria-labelledby="penutup-title"
-            className="pb-24 sm:pb-32 lg:pb-36"
-        >
-            <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-6">
-                <Reveal as="figure" className="group lg:col-span-6">
-                    <Photo
-                        image={closing.image}
-                        sizes="(min-width: 1024px) 50vw, 100vw"
-                        zoom
-                        className="aspect-[4/3] rounded-lg lg:aspect-auto lg:h-[27.5rem]"
-                    />
-                    <PhotoCredit image={closing.image} className="mt-3" />
-                </Reveal>
-
-                <Reveal
-                    delay={120}
-                    className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8"
-                >
-                    <h2
-                        id="penutup-title"
-                        className="font-display text-[clamp(2.25rem,4.6vw,3rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-forest"
-                    >
-                        {closing.title}
-                    </h2>
-                    <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted sm:text-[1.125rem]">
-                        {closing.description}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pt-2">
+        <section aria-labelledby="penutup-title" className="pb-16 sm:pb-20">
+            <Container>
+                <Reveal className="grid gap-8 rounded-lg border border-stone bg-pale p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+                    <div className="flex flex-col gap-3 lg:col-span-7">
+                        <h2
+                            id="penutup-title"
+                            className="font-display text-[clamp(1.75rem,3.4vw,2.25rem)] leading-[1.15] font-extrabold tracking-[-0.015em] text-balance text-forest"
+                        >
+                            {closing.title}
+                        </h2>
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            {closing.description}
+                        </p>
+                        <p className="text-[0.9375rem] text-ink">
+                            <span className="font-semibold">Kantor desa:</span>{' '}
+                            {site.address}
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:col-span-5 lg:justify-end">
                         <AppLink
                             href={closing.primaryCta.href}
-                            className={buttonClass(
-                                'forest',
-                                'min-h-14 px-8 text-[1.0625rem]',
-                            )}
+                            className={buttonClass('forest')}
                         >
                             {closing.primaryCta.label}
                         </AppLink>

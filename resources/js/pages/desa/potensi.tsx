@@ -24,7 +24,7 @@ export default function Potensi() {
                 description="Tiga potensi yang membentuk keseharian warga pesisir: mangrove, olahan kelapa, dan perikanan. Di bawahnya ada etalase produk UMKM."
             />
 
-            <section aria-label="Potensi desa" className="pb-24 sm:pb-32">
+            <section aria-label="Potensi desa" className="pb-16 sm:pb-20">
                 <Container>
                     <ul className="flex flex-col gap-20 lg:gap-28">
                         {potentials.map((item, index) => (

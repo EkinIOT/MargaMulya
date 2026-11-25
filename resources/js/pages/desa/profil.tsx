@@ -40,7 +40,7 @@ export default function Profil() {
             {/* Sekilas desa */}
             <section
                 aria-labelledby="sekilas-title"
-                className="pb-24 sm:pb-28 lg:pb-32"
+                className="pb-16 sm:pb-20 lg:pb-24"
             >
                 <Container>
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
@@ -86,7 +86,7 @@ export default function Profil() {
             {/* Wilayah dan kependudukan */}
             <section
                 aria-labelledby="angka-title"
-                className="bg-pale py-24 sm:py-28 lg:py-32"
+                className="bg-pale py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="max-w-[40rem]">
@@ -157,7 +157,7 @@ export default function Profil() {
             {/* Susunan pemerintahan */}
             <section
                 aria-labelledby="struktur-title"
-                className="py-24 sm:py-28 lg:py-32"
+                className="py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">
@@ -210,7 +210,7 @@ export default function Profil() {
             {/* Sumber resmi */}
             <section
                 aria-labelledby="sumber-title"
-                className="bg-pale py-20 sm:py-24"
+                className="bg-pale py-14 sm:py-16"
             >
                 <Container>
                     <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">

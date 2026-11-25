@@ -13,7 +13,7 @@ export function VillagePotential() {
         <section
             id="potensi"
             aria-labelledby="potensi-title"
-            className="pb-24 sm:pb-32 lg:pb-36"
+            className="pb-16 sm:pb-20 lg:pb-24"
         >
             <Container>
                 <Reveal>
@@ -25,7 +25,7 @@ export function VillagePotential() {
                     />
                 </Reveal>
 
-                <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8 lg:mt-16">
+                <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-12">
                     {potentials.map((item, index) => (
                         <Reveal
                             as="li"
@@ -37,7 +37,7 @@ export function VillagePotential() {
                                 image={item.image}
                                 sizes="(min-width: 768px) 33vw, 100vw"
                                 zoom
-                                className="aspect-[4/3] rounded-lg md:aspect-[4/4.6]"
+                                className="aspect-[4/3] rounded-lg"
                             />
                             <div className="flex flex-col gap-1.5">
                                 <h3 className="font-display text-[1.375rem] font-bold text-forest">

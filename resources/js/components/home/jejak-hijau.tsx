@@ -185,7 +185,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                 <div
                     className={cn(
                         'grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-x-6',
-                        !page && 'mt-16 lg:mt-20',
+                        !page && 'mt-12 lg:mt-14',
                     )}
                 >
                     <Reveal className="lg:col-span-6">
@@ -226,7 +226,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                 </div>
 
                 {/* Perjalanan penanaman */}
-                <Reveal className="mt-20 border-t border-line-dark pt-10 sm:mt-24">
+                <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
                     <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sprout uppercase">
                         Perjalanan penanaman
                     </p>
@@ -273,7 +273,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                 </Reveal>
 
                 {/* Bank Sampah */}
-                <Reveal className="mt-20 border-t border-line-dark pt-10 sm:mt-24">
+                <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
                     <h3 className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sprout uppercase">
                         {bankSampah.title}
                     </h3>

@@ -363,7 +363,7 @@ export function PageHeader({
     children?: ReactNode;
 }) {
     return (
-        <header className="pt-14 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+        <header className="pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
             <Container>
                 <nav aria-label="Jejak halaman" className="mb-8">
                     <ol className="flex items-center gap-2 text-[0.875rem] text-ink-muted">

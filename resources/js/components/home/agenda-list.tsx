@@ -12,7 +12,7 @@ export function AgendaList() {
     const sorted = [...agenda].sort((a, b) => a.date.localeCompare(b.date));
 
     return (
-        <section aria-label="Daftar agenda" className="pb-24 sm:pb-32">
+        <section aria-label="Daftar agenda" className="pb-16 sm:pb-20">
             <Container>
                 <ol className="flex max-w-[52rem] flex-col">
                     {sorted.map((item) => {

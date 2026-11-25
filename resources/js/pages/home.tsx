@@ -1,11 +1,11 @@
 import { Head } from '@inertiajs/react';
+import { AnnouncementBar } from '@/components/home/announcement-bar';
 import { ClosingCta } from '@/components/home/closing-cta';
 import { Hero } from '@/components/home/hero';
-import { srcSet } from '@/components/home/photo';
+import { HomeUpdates } from '@/components/home/home-updates';
 import { JejakHijau } from '@/components/home/jejak-hijau';
-import { LatestNews } from '@/components/home/latest-news';
 import { MSMEShowcase } from '@/components/home/msme-showcase';
-import { VillageDataPreview } from '@/components/home/village-data-preview';
+import { srcSet } from '@/components/home/photo';
 import { VillagePotential } from '@/components/home/village-potential';
 import { VillageStatistics } from '@/components/home/village-statistics';
 import { hero } from '@/data/homepage';
@@ -20,17 +20,17 @@ export default function Home() {
                     rel="preload"
                     as="image"
                     imageSrcSet={srcSet(hero.image)}
-                    imageSizes="100vw"
+                    imageSizes="(min-width: 1024px) 45vw, 100vw"
                 />
             </Head>
 
+            <AnnouncementBar />
             <Hero />
             <VillageStatistics />
+            <HomeUpdates />
             <VillagePotential />
             <JejakHijau />
             <MSMEShowcase />
-            <VillageDataPreview />
-            <LatestNews />
             <ClosingCta />
         </>
     );

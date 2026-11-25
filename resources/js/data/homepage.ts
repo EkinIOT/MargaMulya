@@ -422,12 +422,31 @@ export const navItems: NavItem[] = [
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-    eyebrow: 'Desa Marga Mulya · Kec. Mauk, Kab. Tangerang',
-    titleLines: ['Potensi Lokal.', 'Lingkungan Lestari.'],
+    eyebrow: 'Kecamatan Mauk · Kabupaten Tangerang',
+    title: 'Selamat datang di Desa Marga Mulya',
     description:
-        'Kenali desa, dukung potensi warga, dan ikuti perjalanan menjaga lingkungan pesisir.',
-    primaryCta: { label: 'Jelajahi Desa', href: pages.potensi },
-    image: 'heroMangrove' as ImageKey,
+        'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang. Cari pengumuman, jadwal kegiatan, dan sampaikan aspirasi Anda di sini.',
+    image: 'kantorDesa' as ImageKey,
+    quickLinks: [
+        {
+            id: 'pengumuman',
+            label: 'Pengumuman',
+            description: 'Informasi resmi untuk warga',
+            href: '/informasi-desa?tab=pengumuman',
+        },
+        {
+            id: 'agenda',
+            label: 'Agenda desa',
+            description: 'Jadwal kegiatan terdekat',
+            href: '/informasi-desa?tab=agenda',
+        },
+        {
+            id: 'aspirasi',
+            label: 'Kirim aspirasi',
+            description: 'Usulan, pertanyaan, laporan',
+            href: '/kontak',
+        },
+    ],
 };
 
 export const statistics: Statistic[] = [
@@ -826,15 +845,14 @@ export const agenda: AgendaItem[] = [
 /* ------------------------------------------------------------------ */
 
 export const closing = {
-    title: 'Lihat desa lebih dekat.',
+    title: 'Ada yang ingin disampaikan ke desa?',
     description:
-        'Punya usulan atau pertanyaan untuk desa? Sampaikan lewat halaman Kontak.',
+        'Kirim usulan, pertanyaan, atau laporan lewat formulir aspirasi. Untuk urusan administrasi, datang langsung ke kantor desa.',
     primaryCta: { label: 'Kirim aspirasi', href: pages.kontak },
     secondaryCta: {
         label: 'Situs resmi desa',
         href: 'https://margamulya-mauk.desa.id',
     },
-    image: 'kantorDesa' as ImageKey,
 };
 
 /* ------------------------------------------------------------------ */

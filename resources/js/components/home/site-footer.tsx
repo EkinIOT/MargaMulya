@@ -103,6 +103,10 @@ export function SiteFooter() {
                             Data Contoh adalah data ilustrasi, bukan data resmi
                             desa.
                         </p>
+                        <p className="mm-muted-dark">
+                            Prototipe untuk IIT Challenge 2026, bukan situs
+                            resmi Pemerintah Desa.
+                        </p>
                     </div>
                     <details className="group md:max-w-[34rem]">
                         <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-white underline underline-offset-[6px] [&::-webkit-details-marker]:hidden">

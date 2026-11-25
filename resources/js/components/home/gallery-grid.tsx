@@ -31,7 +31,7 @@ export function GalleryGrid() {
         );
 
     return (
-        <section aria-label="Foto galeri" className="pb-24 sm:pb-32">
+        <section aria-label="Foto galeri" className="pb-16 sm:pb-20">
             <Container>
                 <div
                     role="group"

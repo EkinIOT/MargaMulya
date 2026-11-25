@@ -295,10 +295,13 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
             <div className="mx-auto flex h-[4.5rem] max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8">
                 <Link
                     href="/"
-                    className="shrink-0 text-[1.125rem] no-underline"
-                    aria-label={`${site.name}, ke Beranda`}
+                    className="flex shrink-0 flex-col gap-0.5 no-underline"
+                    aria-label={`${site.name}, ${site.village}, ke Beranda`}
                 >
-                    <Wordmark />
+                    <Wordmark className="text-[1.125rem] leading-none" />
+                    <span className="hidden text-[0.75rem] leading-none text-ink-muted sm:block">
+                        Layanan informasi {site.village}
+                    </span>
                 </Link>
 
                 <nav aria-label="Menu utama" className="hidden lg:block">

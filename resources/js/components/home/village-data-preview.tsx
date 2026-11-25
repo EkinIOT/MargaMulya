@@ -140,7 +140,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
             id="data"
             aria-labelledby={page ? undefined : 'data-title'}
             aria-label={page ? 'Grafik data desa' : undefined}
-            className="bg-pale py-24 sm:py-28 lg:py-32"
+            className="bg-pale py-16 sm:py-20 lg:py-24"
         >
             <Container>
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">

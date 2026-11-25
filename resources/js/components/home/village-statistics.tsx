@@ -3,7 +3,7 @@ import { Container, CountUp, Reveal } from './primitives';
 
 export function VillageStatistics() {
     return (
-        <section aria-label="Angka desa" className="pb-24 sm:pb-32">
+        <section aria-label="Angka desa" className="pb-16 sm:pb-20">
             <Container>
                 <Reveal className="grid gap-10 border-t border-stone pt-12 sm:grid-cols-3 sm:gap-8 lg:gap-12">
                     {statistics.map((item) => (

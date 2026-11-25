@@ -8,7 +8,7 @@ export function AnnouncementList() {
     );
 
     return (
-        <section aria-label="Daftar pengumuman" className="pb-24 sm:pb-32">
+        <section aria-label="Daftar pengumuman" className="pb-16 sm:pb-20">
             <Container>
                 <ol className="flex max-w-[52rem] flex-col">
                     {sorted.map((item) => (
