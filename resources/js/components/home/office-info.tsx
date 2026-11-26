@@ -2,14 +2,19 @@ import { Clock, MapPin } from 'lucide-react';
 import { office, site } from '@/data/homepage';
 import { Container, SectionHeading } from './primitives';
 import { VillageMap } from './village-map';
+import { Compass } from './ornaments';
 
 const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 /** Lokasi kantor desa dan jam pelayanan. */
 export function OfficeInfo() {
     return (
-        <section aria-labelledby="kantor-title" className="py-16 sm:py-20">
-            <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+        <section
+            aria-labelledby="kantor-title"
+            className="relative overflow-hidden py-16 sm:py-20"
+        >
+            <Compass className="top-auto -right-14 -bottom-14 sm:-right-12" />
+            <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <SectionHeading
                         id="kantor-title"

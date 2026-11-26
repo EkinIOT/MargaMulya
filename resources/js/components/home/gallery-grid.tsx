@@ -6,6 +6,7 @@ import type { GalleryCategory } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
+import { Ticks } from './ornaments';
 
 type Filter = 'Semua' | GalleryCategory;
 
@@ -31,7 +32,11 @@ export function GalleryGrid() {
         );
 
     return (
-        <section aria-label="Foto galeri" className="pb-16 sm:pb-20">
+        <section
+            aria-label="Foto galeri"
+            className="relative overflow-hidden pb-16 sm:pb-20"
+        >
+            <Ticks />
             <Container>
                 <div
                     role="group"

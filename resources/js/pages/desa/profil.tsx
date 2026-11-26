@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { useEffect } from 'react';
 import { Photo, PhotoCredit } from '@/components/home/photo';
+import { Compass, Ticks } from '@/components/home/ornaments';
 import { VillageMap } from '@/components/home/village-map';
 import {
     AppLink,
@@ -83,8 +84,9 @@ export default function Profil() {
             <section
                 id="sekilas"
                 aria-labelledby="sekilas-title"
-                className="scroll-mt-24 pb-16 sm:pb-20"
+                className="relative scroll-mt-24 overflow-hidden pb-16 sm:pb-20"
             >
+                <Ticks />
                 <Container>
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
                         <Reveal as="figure" className="group lg:col-span-6">
@@ -224,9 +226,10 @@ export default function Profil() {
             <section
                 id="wilayah"
                 aria-labelledby="angka-title"
-                className="scroll-mt-24 bg-pale py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-24 overflow-hidden bg-pale py-16 sm:py-20 lg:py-24"
             >
-                <Container>
+                <Compass />
+                <Container className="relative">
                     <Reveal className="max-w-[40rem]">
                         <h2
                             id="angka-title"

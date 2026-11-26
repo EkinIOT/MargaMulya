@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { AspirationForm } from '@/components/home/aspiration-form';
+import { Ticks } from '@/components/home/ornaments';
 import {
     Container,
     PageHeader,
@@ -117,8 +118,9 @@ export default function Kontak() {
 
             <section
                 aria-label="Kontak dan formulir aspirasi"
-                className="pb-16 sm:pb-20"
+                className="relative overflow-hidden pb-16 sm:pb-20"
             >
+                <Ticks />
                 <Container>
                     <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-12">
                         <Reveal className="lg:col-span-5">

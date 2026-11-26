@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { MSMEShowcase } from '@/components/home/msme-showcase';
+import { Mangrove } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import {
     AppLink,
@@ -82,7 +83,8 @@ export default function Potensi() {
                 </Container>
             </section>
 
-            <div className="bg-pale">
+            <div className="relative overflow-hidden bg-pale">
+                <Mangrove className="-right-24 z-0 sm:-right-32" />
                 <MSMEShowcase />
             </div>
         </>
