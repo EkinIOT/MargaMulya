@@ -2,7 +2,12 @@ import { Head } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { useEffect } from 'react';
 import { Photo, PhotoCredit } from '@/components/home/photo';
-import { Compass, Ticks } from '@/components/home/ornaments';
+import {
+    Contour,
+    DotGrid,
+    Mangrove,
+    PlusMarks,
+} from '@/components/home/ornaments';
 import { VillageMap } from '@/components/home/village-map';
 import {
     AppLink,
@@ -86,8 +91,8 @@ export default function Profil() {
                 aria-labelledby="sekilas-title"
                 className="relative scroll-mt-24 overflow-hidden pb-16 sm:pb-20"
             >
-                <Ticks />
-                <Container>
+                <PlusMarks />
+                <Container className="relative">
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
                         <Reveal as="figure" className="group lg:col-span-6">
                             <Photo
@@ -132,9 +137,11 @@ export default function Profil() {
             <section
                 id="visi-misi"
                 aria-labelledby="visi-title"
-                className="scroll-mt-24 py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
             >
-                <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+                <DotGrid />
+                <PlusMarks />
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                     <Reveal className="flex flex-col gap-4 lg:col-span-5">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <h2 id="visi-title" className={heading}>
@@ -187,9 +194,13 @@ export default function Profil() {
             <section
                 id="sejarah"
                 aria-labelledby="sejarah-title"
-                className="scroll-mt-24 border-t border-stone py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden border-t border-stone py-16 sm:py-20"
             >
-                <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+                <Contour
+                    anchor="bottom"
+                    className="right-auto left-0 h-44 w-[min(20rem,45%)] -scale-x-100"
+                />
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                     <Reveal className="flex flex-col gap-4 lg:col-span-5">
                         <h2 id="sejarah-title" className={heading}>
                             Sejarah desa
@@ -228,7 +239,7 @@ export default function Profil() {
                 aria-labelledby="angka-title"
                 className="relative scroll-mt-24 overflow-hidden bg-pale py-16 sm:py-20 lg:py-24"
             >
-                <Compass />
+                <Mangrove className="top-0 bottom-auto h-[18rem] w-[18rem] -scale-y-100 sm:h-[22rem] sm:w-[22rem]" />
                 <Container className="relative">
                     <Reveal className="max-w-[40rem]">
                         <h2
@@ -299,9 +310,10 @@ export default function Profil() {
             <section
                 id="peta"
                 aria-labelledby="peta-title"
-                className="scroll-mt-24 py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
             >
-                <Container className="flex flex-col gap-6">
+                <PlusMarks />
+                <Container className="relative flex flex-col gap-6">
                     <Reveal className="max-w-[40rem]">
                         <h2 id="peta-title" className={heading}>
                             Peta desa

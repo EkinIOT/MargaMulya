@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { agenda, news } from '@/data/homepage';
 import { Photo } from './photo';
 import { AppLink, Container, Reveal, SampleBadge } from './primitives';
-import { Ticks } from './ornaments';
+import { DotGrid, PlusMarks } from './ornaments';
 
 const short = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
@@ -54,8 +54,9 @@ export function HomeUpdates() {
             aria-label="Informasi terkini"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <Ticks />
-            <Container className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
+            <DotGrid className="top-auto bottom-0" />
+            <PlusMarks />
+            <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-10">
                 <Reveal as="div" className="lg:col-span-7">
                     <ColumnHeader
                         id="berita-terbaru"

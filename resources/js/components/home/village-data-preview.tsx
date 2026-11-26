@@ -22,7 +22,7 @@ import {
     SampleBadge,
     textLinkClass,
 } from './primitives';
-import { Compass } from './ornaments';
+import { DotGrid, PlusMarks } from './ornaments';
 
 const COLOR_MAX = '#193B50';
 const COLOR_REST = '#8FA9B9';
@@ -143,7 +143,8 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
             aria-label={page ? 'Grafik data desa' : undefined}
             className="relative overflow-hidden bg-pale py-16 sm:py-20 lg:py-24"
         >
-            <Compass className="-top-24 -right-24 sm:-top-20 sm:-right-20" />
+            <DotGrid />
+            <PlusMarks />
             <Container className="relative">
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6">
                     <Reveal className="flex flex-col gap-5 lg:col-span-4">
