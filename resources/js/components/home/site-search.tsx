@@ -9,7 +9,7 @@ import { AppLink } from './primitives';
 const popular = [
     { label: 'Pengumuman', href: '/informasi-desa?tab=pengumuman' },
     { label: 'Agenda desa', href: '/informasi-desa?tab=agenda' },
-    { label: 'Bank Sampah', href: '/jejak-hijau' },
+    { label: 'Jejak Hijau', href: '/jejak-hijau' },
     { label: 'Produk UMKM', href: '/potensi' },
     { label: 'Kirim aspirasi', href: '/kontak' },
 ];
@@ -76,7 +76,7 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                                 );
                             }
                         }}
-                        placeholder="Contoh: bank sampah, agenda, aspirasi"
+                        placeholder="Contoh: mangrove, agenda, aspirasi"
                         autoComplete="off"
                         role="combobox"
                         aria-expanded={open}

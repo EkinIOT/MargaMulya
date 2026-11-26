@@ -442,7 +442,7 @@ export const navItems: NavItem[] = [
             {
                 label: 'Jejak Hijau',
                 href: pages.jejak,
-                description: 'Mangrove dan Bank Sampah',
+                description: 'Penanaman mangrove di desa',
             },
         ],
     },
@@ -494,12 +494,6 @@ export const serviceGrid = [
         label: 'Potensi & UMKM',
         description: 'Produk dan usaha warga',
         href: pages.potensi,
-    },
-    {
-        id: 'banksampah',
-        label: 'Bank Sampah',
-        description: 'Mangrove dan pengelolaan sampah',
-        href: pages.jejak,
     },
     {
         id: 'galeri',
@@ -618,9 +612,9 @@ export const potentials: Potential[] = [
 
 export const jejakHijau = {
     eyebrow: 'Jejak Hijau',
-    titleLines: ['Mangrove dan', 'Bank Sampah desa'],
+    titleLines: ['Mangrove', 'di Desa Marga Mulya'],
     description:
-        'Catatan penanaman mangrove dan hasil program Bank Sampah di Desa Marga Mulya. Setiap angka mencantumkan sumbernya.',
+        'Catatan penanaman mangrove di Desa Marga Mulya. Setiap angka mencantumkan sumbernya.',
     mangrove: {
         total: 2000,
         caption: 'bibit mangrove ditanam',
@@ -658,34 +652,6 @@ export const jejakHijau = {
             upcoming: true,
         },
     ] satisfies TimelineEntry[],
-    bankSampah: {
-        title: 'Bank Sampah',
-        facts: [
-            {
-                id: 'memilah',
-                value: '70%',
-                label: 'warga peserta memilah sampah',
-            },
-            {
-                id: 'tpa',
-                value: '20%',
-                label: 'penurunan sampah yang dibuang ke TPA',
-            },
-            {
-                id: 'titik',
-                value: '3',
-                label: 'titik pengumpulan sampah di tingkat RT',
-            },
-        ],
-        source: 'Sumber: program Bank Sampah, Universitas Mercu Buana',
-        calculatorLabel: 'Hitung nilai setoran sampah',
-        /** Harga contoh per kg, belum harga resmi Bank Sampah desa. */
-        samplePrices: [
-            { id: 'plastik', label: 'Plastik', pricePerKg: 2000 },
-            { id: 'kertas', label: 'Kertas dan kardus', pricePerKg: 1500 },
-            { id: 'logam', label: 'Logam', pricePerKg: 4000 },
-        ],
-    },
 };
 
 /* ------------------------------------------------------------------ */

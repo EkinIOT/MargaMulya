@@ -17,19 +17,19 @@ Dari halaman Connect di penyedia database, catat host, port, nama database, peng
 2. Framework Preset: Other. Kosongkan Build Command dan Output Directory.
 3. Environment Variables (isi sendiri, jangan dikirim lewat chat):
 
-| Nama | Isi |
-| --- | --- |
-| APP_NAME | Marga Mulya |
-| APP_KEY | hasil `php artisan key:generate --show` di laptop |
-| APP_URL | alamat https proyek di Vercel |
-| DB_HOST | host dari penyedia database |
-| DB_PORT | 4000 untuk TiDB, 3306 untuk MySQL biasa |
-| DB_DATABASE | nama database |
-| DB_USERNAME | pengguna database |
-| DB_PASSWORD | kata sandi database |
-| ADMIN_NAMA | nama admin pertama |
-| ADMIN_EMAIL | email admin pertama |
-| ADMIN_PASSWORD | kata sandi admin pertama, minimal 12 karakter |
+| Nama           | Isi                                               |
+| -------------- | ------------------------------------------------- |
+| APP_NAME       | Marga Mulya                                       |
+| APP_KEY        | hasil `php artisan key:generate --show` di laptop |
+| APP_URL        | alamat https proyek di Vercel                     |
+| DB_HOST        | host dari penyedia database                       |
+| DB_PORT        | 4000 untuk TiDB, 3306 untuk MySQL biasa           |
+| DB_DATABASE    | nama database                                     |
+| DB_USERNAME    | pengguna database                                 |
+| DB_PASSWORD    | kata sandi database                               |
+| ADMIN_NAMA     | nama admin pertama                                |
+| ADMIN_EMAIL    | email admin pertama                               |
+| ADMIN_PASSWORD | kata sandi admin pertama, minimal 12 karakter     |
 
 Variabel lain (APP_ENV, driver sesi, jalur cache sementara, sertifikat TLS) sudah ada di `vercel.json`.
 

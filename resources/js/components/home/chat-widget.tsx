@@ -17,7 +17,7 @@ type Message = {
 const suggestions = [
     'Di mana kantor desa?',
     'Bagaimana cara kirim aspirasi?',
-    'Info Bank Sampah',
+    'Info Jejak Hijau',
     'Agenda terdekat',
 ];
 

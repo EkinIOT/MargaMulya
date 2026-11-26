@@ -6,7 +6,6 @@ import {
     Map,
     Megaphone,
     MessageSquare,
-    Recycle,
     Store,
     Wallet,
 } from 'lucide-react';
@@ -23,7 +22,6 @@ const icons: Record<(typeof serviceGrid)[number]['id'], LucideIcon> = {
     transparansi: Wallet,
     peta: Map,
     umkm: Store,
-    banksampah: Recycle,
     galeri: Images,
     aspirasi: MessageSquare,
 };

@@ -63,7 +63,6 @@ class KontenDesaSeeder extends Seeder
     private function agenda(): void
     {
         $daftar = [
-            ['judul' => 'Setor sampah Bank Sampah', 'tanggal' => '2026-12-05', 'waktu' => '08.00 – 11.00 WIB', 'tempat' => 'Titik kumpul RT', 'kategori' => 'Lingkungan'],
             ['judul' => 'Kerja bakti bersih pantai', 'tanggal' => '2026-12-13', 'waktu' => '07.00 – 10.00 WIB', 'tempat' => 'Pesisir Desa Marga Mulya', 'kategori' => 'Lingkungan'],
             ['judul' => 'Pelatihan foto produk untuk pelaku UMKM', 'tanggal' => '2026-12-19', 'waktu' => '13.00 – 15.00 WIB', 'tempat' => 'Kantor Desa Marga Mulya', 'kategori' => 'UMKM'],
         ];
@@ -107,7 +106,6 @@ class KontenDesaSeeder extends Seeder
                 'Meningkatkan mutu pelayanan administrasi yang cepat, mudah, dan terbuka.',
                 'Menjaga kawasan pesisir dan mangrove bersama warga.',
                 'Mengembangkan usaha warga dan produk unggulan desa.',
-                'Mendorong pengelolaan sampah berbasis bank sampah di setiap RT.',
                 'Membuka ruang partisipasi warga dalam perencanaan pembangunan.',
             ],
             'sejarah_naskah' => null,

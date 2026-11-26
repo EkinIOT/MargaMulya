@@ -42,10 +42,10 @@ export const searchIndex: SearchEntry[] = [
         keywords: 'umkm jualan produk kerupuk batok anyaman mangrove perikanan',
     },
     {
-        title: 'Jejak Hijau: mangrove dan Bank Sampah',
+        title: 'Jejak Hijau: penanaman mangrove',
         type: 'Halaman',
         href: pages.jejak,
-        keywords: 'bank sampah tabungan setor harga sampah mangrove lingkungan',
+        keywords: 'mangrove bakau tanam bibit pantai lingkungan jejak hijau',
     },
     {
         title: 'Galeri foto',

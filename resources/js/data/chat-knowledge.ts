@@ -1,10 +1,4 @@
-import {
-    informasiHref,
-    jejakHijau,
-    pages,
-    site,
-    statistics,
-} from '@/data/homepage';
+import { informasiHref, pages, site, statistics } from '@/data/homepage';
 import type { AgendaItem, Announcement, NewsItem } from '@/data/homepage';
 
 export type KnowledgeEntry = {
@@ -18,7 +12,6 @@ export type KnowledgeEntry = {
 const stat = (id: string) => statistics.find((item) => item.id === id);
 const penduduk = stat('penduduk');
 const luas = stat('luas');
-const bankSampah = jejakHijau.bankSampah;
 
 /**
  * Bahan jawaban untuk Tanya Desa. Hanya berisi informasi yang sudah ada
@@ -42,12 +35,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         isi: `Penduduk Desa Marga Mulya ${penduduk?.value.toLocaleString('id-ID')} jiwa (${penduduk?.source}). Luas wilayah ${luas?.value.toLocaleString('id-ID')} km² (${luas?.source}).`,
         tautan: `${pages.profil}#wilayah`,
         kata: 'penduduk jiwa warga jumlah luas wilayah km statistik',
-    },
-    {
-        judul: 'Bank Sampah',
-        isi: `Program Bank Sampah di desa mencatat ${bankSampah.facts.map((item) => `${item.value} ${item.label}`).join(', ')}. Jadwal setor dan harga per kilogram akan diumumkan Pemerintah Desa.`,
-        tautan: pages.jejak,
-        kata: 'bank sampah setor tabungan harga pilah plastik kardus nasabah rt',
     },
     {
         judul: 'Mangrove',

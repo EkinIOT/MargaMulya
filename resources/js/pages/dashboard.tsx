@@ -23,7 +23,7 @@ const MODUL = [
     { nama: 'Statistik dan data desa', siap: false },
     { nama: 'Transparansi anggaran', siap: false },
     { nama: 'Potensi dan UMKM', siap: false },
-    { nama: 'Jejak Hijau dan Bank Sampah', siap: false },
+    { nama: 'Jejak Hijau', siap: false },
 ] as const;
 
 function Kartu({

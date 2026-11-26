@@ -1,6 +1,4 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { Plus } from 'lucide-react';
-import { useId, useState } from 'react';
 import { jejakHijau } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, PhotoCredit } from './photo';
@@ -8,9 +6,7 @@ import {
     Container,
     CountUp,
     formatNumber,
-    formatRupiah,
     Reveal,
-    SampleBadge,
     SectionHeading,
 } from './primitives';
 import { Contour, Mangrove } from './ornaments';
@@ -80,82 +76,8 @@ function SeedlingMatrix() {
     );
 }
 
-/* Kalkulator sederhana nilai setoran Bank Sampah dengan harga contoh */
-function WasteCalculator() {
-    const { samplePrices } = jejakHijau.bankSampah;
-    const [type, setType] = useState(samplePrices[0].id);
-    const [kg, setKg] = useState('5');
-    const fieldId = useId();
-
-    const price =
-        samplePrices.find((item) => item.id === type)?.pricePerKg ?? 0;
-    const weight = Math.min(
-        1000,
-        Math.max(0, Number.parseFloat(kg.replace(',', '.')) || 0),
-    );
-    const total = Math.round(price * weight);
-
-    return (
-        <form
-            className="flex flex-col gap-4"
-            onSubmit={(event) => event.preventDefault()}
-            aria-labelledby={`${fieldId}-judul`}
-        >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h4
-                    id={`${fieldId}-judul`}
-                    className="font-display text-[1.0625rem] font-semibold text-white"
-                >
-                    Hitung nilai setoranmu
-                </h4>
-                <SampleBadge tone="dark">Harga contoh</SampleBadge>
-            </div>
-
-            <div className="grid grid-cols-[1fr_6.5rem] gap-3">
-                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-mist">
-                    Jenis sampah
-                    <select
-                        value={type}
-                        onChange={(event) => setType(event.target.value)}
-                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-navy-deep px-3 text-[0.9375rem] text-white"
-                    >
-                        {samplePrices.map((item) => (
-                            <option key={item.id} value={item.id}>
-                                {item.label} ({formatRupiah(item.pricePerKg)}
-                                /kg)
-                            </option>
-                        ))}
-                    </select>
-                </label>
-                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-mist">
-                    Berat (kg)
-                    <input
-                        type="text"
-                        inputMode="decimal"
-                        pattern="[0-9]*[.,]?[0-9]*"
-                        maxLength={6}
-                        value={kg}
-                        onChange={(event) => setKg(event.target.value)}
-                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-navy-deep px-3 text-[0.9375rem] text-white tabular-nums"
-                    />
-                </label>
-            </div>
-
-            <p
-                className="border-t border-white/15 pt-4 text-[0.875rem] text-mist"
-                aria-live="polite"
-            >
-                Perkiraan nilai
-                <output className="mt-1 block font-display text-[2rem] leading-none font-bold tracking-[-0.01em] text-white tabular-nums">
-                    {formatRupiah(total)}
-                </output>
-            </p>
-        </form>
-    );
-}
-
 export function JejakHijau({ page = false }: { page?: boolean }) {
-    const { mangrove, documentation, timeline, bankSampah } = jejakHijau;
+    const { mangrove, documentation, timeline } = jejakHijau;
 
     return (
         <section
@@ -273,44 +195,6 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                             </li>
                         ))}
                     </ol>
-                </Reveal>
-
-                {/* Bank Sampah */}
-                <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
-                    <h3 className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
-                        {bankSampah.title}
-                    </h3>
-                    <dl className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-12">
-                        {bankSampah.facts.map((fact) => (
-                            <div
-                                key={fact.id}
-                                className="grid grid-cols-[6.5rem_1fr] items-center gap-4 sm:flex sm:flex-col sm:items-start sm:gap-2"
-                            >
-                                <dd className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-white tabular-nums">
-                                    {fact.value}
-                                </dd>
-                                <dt className="mm-muted-dark text-[1.0625rem] leading-snug text-mist">
-                                    {fact.label}
-                                </dt>
-                            </div>
-                        ))}
-                    </dl>
-                    <p className="mm-muted-dark mt-8 text-[0.75rem] text-sand">
-                        {bankSampah.source}
-                    </p>
-
-                    <details className="group mt-10 max-w-[28rem] border-t border-line-dark">
-                        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[1.0625rem] font-semibold text-white [&::-webkit-details-marker]:hidden">
-                            {bankSampah.calculatorLabel}
-                            <Plus
-                                className="size-5 text-sand transition-transform duration-200 group-open:rotate-45"
-                                aria-hidden="true"
-                            />
-                        </summary>
-                        <div className="pt-2 pb-2">
-                            <WasteCalculator />
-                        </div>
-                    </details>
                 </Reveal>
             </Container>
         </section>

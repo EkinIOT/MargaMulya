@@ -22,11 +22,6 @@ class PengumumanSeeder extends Seeder
                 'popup' => true,
             ],
             [
-                'judul' => 'Pendaftaran nasabah Bank Sampah dibuka per RT',
-                'isi' => 'Warga yang ingin menabung sampah dapat mendaftar ke petugas Bank Sampah di titik kumpul RT masing-masing. Setiap nasabah mendapat kode untuk mengecek saldo.',
-                'tanggal' => '2026-11-20',
-            ],
-            [
                 'judul' => 'Jam pelayanan administrasi kantor desa',
                 'isi' => 'Pelayanan administrasi kependudukan dilayani di kantor desa pada hari kerja. Bawa dokumen asli dan fotokopi sesuai keperluan.',
                 'tanggal' => '2026-11-17',
