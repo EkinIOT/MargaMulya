@@ -27,6 +27,9 @@ Dari halaman Connect di penyedia database, catat host, port, nama database, peng
 | DB_DATABASE | nama database |
 | DB_USERNAME | pengguna database |
 | DB_PASSWORD | kata sandi database |
+| ADMIN_NAMA | nama admin pertama |
+| ADMIN_EMAIL | email admin pertama |
+| ADMIN_PASSWORD | kata sandi admin pertama, minimal 12 karakter |
 
 Variabel lain (APP_ENV, driver sesi, jalur cache sementara, sertifikat TLS) sudah ada di `vercel.json`.
 
@@ -36,4 +39,4 @@ Skrip `vercel` di `composer.json` menjalankan migrasi, mengisi data awal (aman d
 
 ## 4. Admin pertama
 
-Belum ada cara membuat admin dari situs. Sementara, jalankan `php artisan admin:buat` di laptop dengan `DB_*` di `.env` menunjuk ke database produksi.
+Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD`. Kalau akunnya sudah ada, hanya dipastikan menjadi admin. Kata sandi tidak diubah dari sini, jadi mengganti `ADMIN_PASSWORD` di Vercel tidak mengubah kata sandi akun yang sudah ada.

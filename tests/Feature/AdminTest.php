@@ -114,4 +114,36 @@ class AdminTest extends TestCase
         $this->patch(route('admin.aspirasi.update', $aspirasi), ['status' => 'asal'])
             ->assertSessionHasErrors('status');
     }
+
+    public function test_admin_dari_env_dibuat_dan_tidak_mengubah_kata_sandi_akun_yang_ada(): void
+    {
+        config([
+            'admin.nama' => 'Admin Desa',
+            'admin.email' => 'admin@desa.test',
+            'admin.kata_sandi' => 'kata-sandi-panjang-1',
+        ]);
+
+        $this->artisan('admin:dari-env')->assertSuccessful();
+
+        $admin = User::where('email', 'admin@desa.test')->firstOrFail();
+        $this->assertTrue($admin->is_admin);
+        $sandiAwal = $admin->password;
+
+        config(['admin.kata_sandi' => 'kata-sandi-lain-2']);
+        $this->artisan('admin:dari-env')->assertSuccessful();
+
+        $this->assertSame($sandiAwal, $admin->refresh()->password);
+        $this->assertSame(1, User::where('email', 'admin@desa.test')->count());
+    }
+
+    public function test_admin_dari_env_dilewati_bila_tidak_diisi_dan_menolak_kata_sandi_pendek(): void
+    {
+        config(['admin.email' => null, 'admin.kata_sandi' => null]);
+        $this->artisan('admin:dari-env')->assertSuccessful();
+        $this->assertSame(0, User::count());
+
+        config(['admin.email' => 'admin@desa.test', 'admin.kata_sandi' => 'pendek']);
+        $this->artisan('admin:dari-env')->assertFailed();
+        $this->assertSame(0, User::count());
+    }
 }
