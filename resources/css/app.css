@@ -33,6 +33,14 @@
     --color-ink-soft: #55625a;
     --color-mist: #cfe0d2;
     --color-mist-soft: #d5e3d8;
+    --color-status-red: #b42318;
+    --color-status-red-soft: #fdecea;
+    --color-status-amber: #d99a06;
+    --color-status-amber-ink: #7a4f00;
+    --color-status-amber-soft: #fdf3d6;
+    --color-status-green: #2e7d4f;
+    --color-status-green-ink: #1f6a3f;
+    --color-status-green-soft: #e4f2e8;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);

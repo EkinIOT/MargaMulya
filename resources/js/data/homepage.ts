@@ -1144,6 +1144,12 @@ export const transparency = {
     year: 2026,
     asOf: '31 Oktober 2026',
     isSample: true,
+    /**
+     * Batas persentase realisasi untuk warna status. Di bawah `rendah` merah,
+     * dari `rendah` sampai di bawah `baik` kuning, `baik` ke atas hijau.
+     * Pemerintah Desa dapat mengubahnya.
+     */
+    statusScale: { rendah: 50, baik: 80 },
     legalNote:
         'Kepala Desa wajib menginformasikan APBDes dan laporan realisasinya kepada masyarakat (Permendagri 20/2018 tentang Pengelolaan Keuangan Desa).',
     groups: [
@@ -1192,7 +1198,7 @@ export const transparency = {
                 {
                     label: 'Penyelenggaraan Pemerintahan Desa',
                     anggaran: 900_000_000,
-                    realisasi: 630_000_000,
+                    realisasi: 765_000_000,
                 },
                 {
                     label: 'Pelaksanaan Pembangunan Desa',

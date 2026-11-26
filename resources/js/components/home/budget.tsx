@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck, Clock } from 'lucide-react';
 import { transparency } from '@/data/homepage';
 import type { BudgetGroup, BudgetLine } from '@/data/homepage';
 import { cn } from '@/lib/utils';
@@ -16,13 +17,108 @@ export function percent(realisasi: number, anggaran: number) {
 
 const pct = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
 
+export type BudgetStatus = 'rendah' | 'sedang' | 'baik';
+
+export function statusOf(value: number): BudgetStatus {
+    const { rendah, baik } = transparency.statusScale;
+
+    if (value < rendah) {
+        return 'rendah';
+    }
+
+    return value < baik ? 'sedang' : 'baik';
+}
+
+/** Warna batang, warna teks lencana, dan ikon. Teks selalu menyertai warna. */
+const statusStyle = {
+    rendah: {
+        label: 'Rendah',
+        bar: 'bg-status-red',
+        badge: 'bg-status-red-soft text-status-red',
+        Icon: CircleAlert,
+    },
+    sedang: {
+        label: 'Sedang',
+        bar: 'bg-status-amber',
+        badge: 'bg-status-amber-soft text-status-amber-ink',
+        Icon: Clock,
+    },
+    baik: {
+        label: 'Baik',
+        bar: 'bg-status-green',
+        badge: 'bg-status-green-soft text-status-green-ink',
+        Icon: CircleCheck,
+    },
+} as const;
+
+export function StatusBadge({ value }: { value: number }) {
+    const { label, badge, Icon } = statusStyle[statusOf(value)];
+
+    return (
+        <span
+            className={cn(
+                'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[0.75rem] font-semibold',
+                badge,
+            )}
+        >
+            <Icon className="size-3.5" aria-hidden="true" />
+            {label}
+        </span>
+    );
+}
+
+/** Keterangan warna. Batasnya dibaca dari data, bukan ditulis ulang. */
+export function StatusLegend() {
+    const { rendah, baik } = transparency.statusScale;
+    const items: { status: BudgetStatus; range: string }[] = [
+        { status: 'rendah', range: `di bawah ${rendah}%` },
+        { status: 'sedang', range: `${rendah}% sampai di bawah ${baik}%` },
+        { status: 'baik', range: `${baik}% ke atas` },
+    ];
+
+    return (
+        <div className="rounded-lg border border-stone bg-white p-5">
+            <p className="text-[0.9375rem] font-semibold text-forest">
+                Cara membaca warna
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                {items.map(({ status, range }) => (
+                    <li
+                        key={status}
+                        className="flex items-center gap-2 text-[0.875rem] text-ink"
+                    >
+                        <StatusBadge
+                            value={
+                                status === 'rendah'
+                                    ? 0
+                                    : status === 'sedang'
+                                      ? rendah
+                                      : baik
+                            }
+                        />
+                        <span className="tabular-nums">{range}</span>
+                    </li>
+                ))}
+            </ul>
+            <p className="mm-muted mt-3 max-w-[52rem] text-[0.8125rem] leading-relaxed text-ink-muted">
+                Warna menunjukkan seberapa jauh anggaran sudah terealisasi
+                (pendapatan yang sudah diterima, belanja yang sudah
+                dibelanjakan). Warna tidak menilai mutu penggunaannya.
+                Pembiayaan tidak diberi warna karena berupa selisih.
+            </p>
+        </div>
+    );
+}
+
 /** Batang realisasi terhadap anggaran. Teks angka selalu ada di sampingnya. */
 export function ProgressBar({
     value,
     className,
+    colored = true,
 }: {
     value: number;
     className?: string;
+    colored?: boolean;
 }) {
     return (
         <div
@@ -33,7 +129,10 @@ export function ProgressBar({
             )}
         >
             <div
-                className="h-full rounded-full bg-forest"
+                className={cn(
+                    'h-full rounded-full',
+                    colored ? statusStyle[statusOf(value)].bar : 'bg-forest',
+                )}
                 style={{ width: `${Math.min(value, 100)}%` }}
             />
         </div>
@@ -63,7 +162,10 @@ export function BudgetSummaryCard({ group }: { group: BudgetGroup }) {
             {net ? (
                 <p className="text-[0.8125rem] font-semibold text-moss">Neto</p>
             ) : (
-                <ProgressBar value={value} />
+                <div className="flex items-center gap-3">
+                    <ProgressBar value={value} className="flex-1" />
+                    <StatusBadge value={value} />
+                </div>
             )}
             <dl className="grid grid-cols-2 gap-3 text-[0.875rem]">
                 <div>
@@ -88,6 +190,8 @@ export function BudgetSummaryCard({ group }: { group: BudgetGroup }) {
 
 /** Rincian per baris: label, angka, dan batang persentase. */
 export function BudgetDetail({ group }: { group: BudgetGroup }) {
+    const net = group.id === 'pembiayaan';
+
     return (
         <section
             aria-labelledby={`apbdes-${group.id}`}
@@ -123,10 +227,15 @@ export function BudgetDetail({ group }: { group: BudgetGroup }) {
                                 {formatRupiah(line.anggaran)}
                             </p>
                             <div className="flex items-center gap-3 sm:col-span-4">
-                                <ProgressBar value={value} className="flex-1" />
+                                <ProgressBar
+                                    value={value}
+                                    colored={!net}
+                                    className="flex-1"
+                                />
                                 <span className="w-14 text-right text-[0.875rem] font-semibold text-forest tabular-nums">
                                     {pct.format(value)}%
                                 </span>
+                                {!net && <StatusBadge value={value} />}
                             </div>
                         </li>
                     );

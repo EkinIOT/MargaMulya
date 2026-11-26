@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import {
     BudgetDetail,
     BudgetSummaryCard,
+    StatusLegend,
     budgetGroups,
 } from '@/components/home/budget';
 import {
@@ -38,6 +39,7 @@ export default function Transparansi() {
                             <BudgetSummaryCard key={group.id} group={group} />
                         ))}
                     </div>
+                    <StatusLegend />
                 </Container>
             </section>
 
