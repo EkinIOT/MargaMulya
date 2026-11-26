@@ -352,6 +352,7 @@ export const pages = {
     informasi: '/informasi-desa',
     potensi: '/potensi',
     jejak: '/jejak-hijau',
+    transparansi: '/transparansi',
     galeri: '/galeri',
     kontak: '/kontak',
 } as const;
@@ -387,7 +388,37 @@ export const informasiHref = (tab: InformasiTab) =>
 
 export const navItems: NavItem[] = [
     { label: 'Beranda', href: pages.beranda },
-    { label: 'Profil Desa', href: pages.profil },
+    {
+        label: 'Profil Desa',
+        href: pages.profil,
+        children: [
+            {
+                label: 'Sekilas Desa',
+                href: pages.profil,
+                description: 'Identitas dan foto kantor desa',
+            },
+            {
+                label: 'Visi dan Misi',
+                href: `${pages.profil}#visi-misi`,
+                description: 'Arah pembangunan desa',
+            },
+            {
+                label: 'Sejarah',
+                href: `${pages.profil}#sejarah`,
+                description: 'Asal-usul dan catatan desa',
+            },
+            {
+                label: 'Peta Desa',
+                href: `${pages.profil}#peta`,
+                description: 'Wilayah dan lokasi',
+            },
+            {
+                label: 'Perangkat Desa',
+                href: `${pages.profil}#perangkat`,
+                description: 'Susunan pemerintahan desa',
+            },
+        ],
+    },
     {
         label: 'Informasi Desa',
         href: pages.informasi,
@@ -413,9 +444,74 @@ export const navItems: NavItem[] = [
             },
         ],
     },
+    { label: 'Transparansi', href: pages.transparansi },
     { label: 'Galeri', href: pages.galeri },
     { label: 'Kontak', href: pages.kontak },
 ];
+
+/** Grid layanan di bawah hero Beranda. `icon` adalah nama ikon lucide. */
+export const serviceGrid = [
+    {
+        id: 'profil',
+        label: 'Profil Desa',
+        description: 'Visi misi, sejarah, perangkat',
+        href: pages.profil,
+    },
+    {
+        id: 'pengumuman',
+        label: 'Pengumuman',
+        description: 'Informasi resmi untuk warga',
+        href: '/informasi-desa?tab=pengumuman',
+    },
+    {
+        id: 'agenda',
+        label: 'Agenda Desa',
+        description: 'Jadwal kegiatan terdekat',
+        href: '/informasi-desa?tab=agenda',
+    },
+    {
+        id: 'data',
+        label: 'Data Desa',
+        description: 'Penduduk, pekerjaan, pendidikan',
+        href: '/informasi-desa?tab=data',
+    },
+    {
+        id: 'transparansi',
+        label: 'Transparansi',
+        description: 'Anggaran dan realisasi APBDes',
+        href: pages.transparansi,
+    },
+    {
+        id: 'peta',
+        label: 'Peta Desa',
+        description: 'Wilayah dan lokasi kantor',
+        href: `${pages.profil}#peta`,
+    },
+    {
+        id: 'umkm',
+        label: 'Potensi & UMKM',
+        description: 'Produk dan usaha warga',
+        href: pages.potensi,
+    },
+    {
+        id: 'banksampah',
+        label: 'Bank Sampah',
+        description: 'Mangrove dan pengelolaan sampah',
+        href: pages.jejak,
+    },
+    {
+        id: 'galeri',
+        label: 'Galeri',
+        description: 'Dokumentasi desa',
+        href: pages.galeri,
+    },
+    {
+        id: 'aspirasi',
+        label: 'Kirim Aspirasi',
+        description: 'Usulan, pertanyaan, laporan',
+        href: pages.kontak,
+    },
+] as const;
 
 /* ------------------------------------------------------------------ */
 /* Hero dan statistik                                                  */
@@ -426,7 +522,7 @@ export const hero = {
     title: 'Selamat Datang di Desa Marga Mulya',
     description:
         'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang. Cari pengumuman, jadwal kegiatan, dan sampaikan aspirasi Anda di sini.',
-    image: 'kantorDesa' as ImageKey,
+    image: 'heroMangrove' as ImageKey,
     quickLinks: [
         {
             id: 'pengumuman',
@@ -1014,4 +1110,201 @@ export const aspirationCategories = [
     'Laporan lingkungan',
     'Pertanyaan',
     'Lainnya',
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Transparansi APBDes (Data Contoh)                                   */
+/* ------------------------------------------------------------------ */
+
+export type BudgetLine = {
+    label: string;
+    anggaran: number;
+    realisasi: number;
+    /** -1 untuk pengeluaran pembiayaan, supaya neto = penerimaan - pengeluaran. */
+    sign?: -1;
+};
+
+export type BudgetGroup = {
+    id: 'pendapatan' | 'belanja' | 'pembiayaan';
+    title: string;
+    description: string;
+    lines: BudgetLine[];
+};
+
+/**
+ * Struktur mengikuti APBDes menurut Permendagri 20/2018: pendapatan,
+ * belanja per bidang, dan pembiayaan. Semua angka adalah Data Contoh,
+ * bukan anggaran Desa Marga Mulya.
+ */
+export const transparency = {
+    eyebrow: 'Transparansi',
+    title: 'Anggaran Pendapatan dan Belanja Desa',
+    description:
+        'Ringkasan APBDes: berapa yang direncanakan dan berapa yang sudah terlaksana. Angka diperbarui Pemerintah Desa lewat CMS.',
+    year: 2026,
+    asOf: '31 Oktober 2026',
+    isSample: true,
+    legalNote:
+        'Kepala Desa wajib menginformasikan APBDes dan laporan realisasinya kepada masyarakat (Permendagri 20/2018 tentang Pengelolaan Keuangan Desa).',
+    groups: [
+        {
+            id: 'pendapatan',
+            title: 'Pendapatan',
+            description: 'Uang yang diterima desa',
+            lines: [
+                {
+                    label: 'Pendapatan Asli Desa',
+                    anggaran: 120_000_000,
+                    realisasi: 84_000_000,
+                },
+                {
+                    label: 'Dana Desa',
+                    anggaran: 1_050_000_000,
+                    realisasi: 735_000_000,
+                },
+                {
+                    label: 'Alokasi Dana Desa',
+                    anggaran: 620_000_000,
+                    realisasi: 465_000_000,
+                },
+                {
+                    label: 'Bagi Hasil Pajak dan Retribusi',
+                    anggaran: 60_000_000,
+                    realisasi: 15_000_000,
+                },
+                {
+                    label: 'Bantuan Keuangan Provinsi',
+                    anggaran: 300_000_000,
+                    realisasi: 0,
+                },
+                {
+                    label: 'Bantuan Keuangan Kabupaten',
+                    anggaran: 150_000_000,
+                    realisasi: 100_000_000,
+                },
+            ],
+        },
+        {
+            id: 'belanja',
+            title: 'Belanja',
+            description: 'Uang yang dipakai desa, per bidang',
+            lines: [
+                {
+                    label: 'Penyelenggaraan Pemerintahan Desa',
+                    anggaran: 900_000_000,
+                    realisasi: 630_000_000,
+                },
+                {
+                    label: 'Pelaksanaan Pembangunan Desa',
+                    anggaran: 950_000_000,
+                    realisasi: 420_000_000,
+                },
+                {
+                    label: 'Pembinaan Kemasyarakatan',
+                    anggaran: 180_000_000,
+                    realisasi: 126_000_000,
+                },
+                {
+                    label: 'Pemberdayaan Masyarakat',
+                    anggaran: 220_000_000,
+                    realisasi: 88_000_000,
+                },
+                {
+                    label: 'Penanggulangan Bencana, Darurat, dan Mendesak',
+                    anggaran: 100_000_000,
+                    realisasi: 25_000_000,
+                },
+            ],
+        },
+        {
+            id: 'pembiayaan',
+            title: 'Pembiayaan',
+            description: 'Penerimaan dikurangi pengeluaran pembiayaan',
+            lines: [
+                {
+                    label: 'Penerimaan: sisa anggaran tahun lalu',
+                    anggaran: 80_000_000,
+                    realisasi: 80_000_000,
+                },
+                {
+                    label: 'Pengeluaran: penyertaan modal BUMDes',
+                    anggaran: 30_000_000,
+                    realisasi: 0,
+                },
+            ],
+        },
+    ] satisfies BudgetGroup[],
+};
+
+/* ------------------------------------------------------------------ */
+/* Lokasi dan jam pelayanan                                            */
+/* ------------------------------------------------------------------ */
+
+export const office = {
+    address: site.address,
+    /**
+     * Peta memakai pencarian nama wilayah di Google Maps, bukan titik
+     * koordinat karangan. Titik kantor dicek saat survei lapangan.
+     */
+    mapEmbedUrl:
+        'https://www.google.com/maps?q=Marga+Mulya,+Mauk,+Tangerang,+Banten&z=14&output=embed',
+    mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Kantor+Desa+Marga+Mulya+Mauk+Tangerang',
+    /** Jam pelayanan menunggu konfirmasi Pemerintah Desa. */
+    hours: null as { day: string; time: string }[] | null,
+};
+
+/* ------------------------------------------------------------------ */
+/* Visi, misi, dan sejarah                                             */
+/* ------------------------------------------------------------------ */
+
+export const visionMission = {
+    isSample: true,
+    vision: 'Terwujudnya Desa Marga Mulya yang maju, mandiri, dan lestari, dengan pelayanan yang terbuka bagi seluruh warga.',
+    missions: [
+        'Meningkatkan mutu pelayanan administrasi yang cepat, mudah, dan terbuka.',
+        'Menjaga kawasan pesisir dan mangrove bersama warga.',
+        'Mengembangkan usaha warga dan produk unggulan desa.',
+        'Mendorong pengelolaan sampah berbasis bank sampah di setiap RT.',
+        'Membuka ruang partisipasi warga dalam perencanaan pembangunan.',
+    ],
+};
+
+export const history = {
+    /** Naskah sejarah resmi belum tersedia. */
+    narrative: null as string | null,
+    pendingNote:
+        'Naskah sejarah desa akan dimuat setelah diterima dari Pemerintah Desa. Sementara itu, berikut catatan kegiatan desa yang sudah terverifikasi dari sumber publik.',
+    timeline: [
+        {
+            date: '24 April 2025',
+            title: 'Penanaman 1.000 bibit mangrove',
+            source: 'TFI',
+        },
+        {
+            date: '29–30 Agustus 2025',
+            title: 'Bale dan 14 warung Pantai Pasir Putih dicat ulang bersama warga',
+            source: 'Program SENANDUNG, Universitas Pembangunan Jaya',
+        },
+        {
+            date: '6 September 2025',
+            title: 'Peluncuran katalog produk UMKM Mak-Pin',
+            source: 'Program pengabdian Universitas Mercu Buana',
+        },
+        {
+            date: '15 Agustus 2026',
+            title: 'Greener Day: 1.000 bibit mangrove dan bersih-bersih pantai',
+            source: 'TFI, TFI Student Community, dan Telkomsigma',
+        },
+    ],
+};
+
+/** Bagian halaman Profil Desa, dipakai untuk navigasi di halaman dan menu. */
+export const profileSections = [
+    { id: 'sekilas', label: 'Sekilas Desa' },
+    { id: 'visi-misi', label: 'Visi dan Misi' },
+    { id: 'sejarah', label: 'Sejarah' },
+    { id: 'wilayah', label: 'Wilayah dan Penduduk' },
+    { id: 'peta', label: 'Peta Desa' },
+    { id: 'perangkat', label: 'Perangkat Desa' },
 ] as const;

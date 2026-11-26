@@ -1,0 +1,57 @@
+import { Head } from '@inertiajs/react';
+import {
+    BudgetDetail,
+    BudgetSummaryCard,
+    budgetGroups,
+} from '@/components/home/budget';
+import {
+    Container,
+    PageHeader,
+    SampleBadge,
+} from '@/components/home/primitives';
+import { transparency } from '@/data/homepage';
+
+export default function Transparansi() {
+    return (
+        <>
+            <Head title="Transparansi APBDes">
+                <meta name="description" content={transparency.description} />
+            </Head>
+
+            <PageHeader
+                eyebrow={transparency.eyebrow}
+                title={transparency.title}
+                description={transparency.description}
+                badge={transparency.isSample ? <SampleBadge /> : undefined}
+            />
+
+            <section aria-label="Ringkasan APBDes" className="pb-12">
+                <Container className="flex flex-col gap-6">
+                    <p className="text-[0.9375rem] text-ink">
+                        Tahun anggaran {transparency.year} · posisi per{' '}
+                        {transparency.asOf}
+                        {transparency.isSample &&
+                            ' · angka contoh untuk memperlihatkan cara kerja CMS, bukan APBDes Desa Marga Mulya'}
+                    </p>
+                    <div className="grid gap-4 md:grid-cols-3">
+                        {budgetGroups.map((group) => (
+                            <BudgetSummaryCard key={group.id} group={group} />
+                        ))}
+                    </div>
+                </Container>
+            </section>
+
+            <section aria-label="Rincian APBDes" className="pb-16 sm:pb-20">
+                <Container className="flex flex-col gap-6">
+                    {budgetGroups.map((group) => (
+                        <BudgetDetail key={group.id} group={group} />
+                    ))}
+                    <p className="mm-muted max-w-[52rem] text-[0.875rem] leading-relaxed text-ink-muted">
+                        {transparency.legalNote} Ada pertanyaan tentang
+                        anggaran? Sampaikan lewat halaman Kontak.
+                    </p>
+                </Container>
+            </section>
+        </>
+    );
+}

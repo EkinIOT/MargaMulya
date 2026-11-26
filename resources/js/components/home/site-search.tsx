@@ -15,7 +15,8 @@ const popular = [
 ];
 
 /** Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari. */
-export function SiteSearch() {
+export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+    const dark = tone === 'dark';
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(-1);
     const listId = useId();
@@ -41,7 +42,12 @@ export function SiteSearch() {
                 <label htmlFor="cari-desa" className="sr-only">
                     Cari informasi desa
                 </label>
-                <div className="flex overflow-hidden rounded-lg border-[1.5px] border-forest bg-white focus-within:ring-2 focus-within:ring-sprout">
+                <div
+                    className={cn(
+                        'flex overflow-hidden rounded-lg border-[1.5px] bg-white focus-within:ring-2 focus-within:ring-sprout',
+                        dark ? 'border-white' : 'border-forest',
+                    )}
+                >
                     <input
                         id="cari-desa"
                         type="search"
@@ -128,12 +134,23 @@ export function SiteSearch() {
             </form>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]">
-                <span className="mm-muted text-ink-muted">Sering dicari:</span>
+                <span
+                    className={
+                        dark ? 'text-white/85' : 'mm-muted text-ink-muted'
+                    }
+                >
+                    Sering dicari:
+                </span>
                 {popular.map((link) => (
                     <AppLink
                         key={link.href}
                         href={link.href}
-                        className="inline-flex min-h-9 items-center rounded-md border border-stone bg-white px-3 text-forest no-underline transition-colors hover:border-forest"
+                        className={cn(
+                            'inline-flex min-h-9 items-center rounded-md border px-3 no-underline transition-colors',
+                            dark
+                                ? 'border-white/60 text-white hover:border-white hover:bg-white hover:text-forest'
+                                : 'border-stone bg-white text-forest hover:border-forest',
+                        )}
                     >
                         {link.label}
                     </AppLink>

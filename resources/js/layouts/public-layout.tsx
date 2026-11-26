@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { ChatWidget } from '@/components/home/chat-widget';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
 import { UtilityBar } from '@/components/home/utility-bar';
@@ -87,6 +88,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
             </main>
             <SiteFooter />
+            <ChatWidget />
         </div>
     );
 }

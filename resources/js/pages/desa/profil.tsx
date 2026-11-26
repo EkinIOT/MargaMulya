@@ -1,6 +1,8 @@
 import { Head } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
+import { useEffect } from 'react';
 import { Photo, PhotoCredit } from '@/components/home/photo';
+import { VillageMap } from '@/components/home/village-map';
 import {
     AppLink,
     buttonClass,
@@ -11,7 +13,15 @@ import {
     textLinkClass,
     formatNumber,
 } from '@/components/home/primitives';
-import { pages, profile, site, statistics } from '@/data/homepage';
+import {
+    history,
+    pages,
+    profile,
+    profileSections,
+    site,
+    statistics,
+    visionMission,
+} from '@/data/homepage';
 
 export default function Profil() {
     const penduduk = statistics.find((item) => item.id === 'penduduk');
@@ -25,6 +35,18 @@ export default function Profil() {
         { label: 'Alamat kantor', value: site.address },
     ];
 
+    // Buka langsung bagian yang diminta, misalnya /profil-desa#visi-misi.
+    useEffect(() => {
+        const id = window.location.hash.slice(1);
+
+        if (id) {
+            document.getElementById(id)?.scrollIntoView();
+        }
+    }, []);
+
+    const heading =
+        'font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest';
+
     return (
         <>
             <Head title="Profil Desa">
@@ -37,10 +59,31 @@ export default function Profil() {
                 description={profile.description}
             />
 
+            <Container className="mb-10">
+                <nav
+                    aria-label="Bagian Profil Desa"
+                    className="overflow-x-auto border-b border-stone"
+                >
+                    <ul className="flex min-w-max gap-7">
+                        {profileSections.map((section) => (
+                            <li key={section.id}>
+                                <a
+                                    href={`#${section.id}`}
+                                    className="-mb-px inline-flex min-h-12 items-center border-b-2 border-transparent text-[1rem] text-ink-muted no-underline transition-colors hover:border-sprout hover:text-forest"
+                                >
+                                    {section.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </Container>
+
             {/* Sekilas desa */}
             <section
+                id="sekilas"
                 aria-labelledby="sekilas-title"
-                className="pb-16 sm:pb-20 lg:pb-24"
+                className="scroll-mt-24 pb-16 sm:pb-20"
             >
                 <Container>
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
@@ -83,10 +126,105 @@ export default function Profil() {
                 </Container>
             </section>
 
+            {/* Visi dan misi */}
+            <section
+                id="visi-misi"
+                aria-labelledby="visi-title"
+                className="scroll-mt-24 py-16 sm:py-20"
+            >
+                <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <h2 id="visi-title" className={heading}>
+                                Visi dan misi
+                            </h2>
+                            {visionMission.isSample && <SampleBadge />}
+                        </div>
+                        <p className="mm-muted text-[0.9375rem] text-ink-muted">
+                            Contoh isi. Visi dan misi resmi diisi Pemerintah
+                            Desa lewat CMS.
+                        </p>
+                    </Reveal>
+                    <Reveal
+                        delay={100}
+                        className="flex flex-col gap-8 lg:col-span-7"
+                    >
+                        <div className="rounded-lg border border-stone bg-white p-6 sm:p-8">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-moss uppercase">
+                                Visi
+                            </p>
+                            <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold text-forest sm:text-[1.375rem]">
+                                {visionMission.vision}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-moss uppercase">
+                                Misi
+                            </p>
+                            <ol className="mt-3 flex flex-col">
+                                {visionMission.missions.map(
+                                    (mission, index) => (
+                                        <li
+                                            key={mission}
+                                            className="flex gap-4 border-b border-stone py-3 text-[1.0625rem] text-ink last:border-b-0"
+                                        >
+                                            <span className="w-6 shrink-0 font-display font-bold text-moss tabular-nums">
+                                                {index + 1}.
+                                            </span>
+                                            {mission}
+                                        </li>
+                                    ),
+                                )}
+                            </ol>
+                        </div>
+                    </Reveal>
+                </Container>
+            </section>
+
+            {/* Sejarah */}
+            <section
+                id="sejarah"
+                aria-labelledby="sejarah-title"
+                className="scroll-mt-24 border-t border-stone py-16 sm:py-20"
+            >
+                <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                        <h2 id="sejarah-title" className={heading}>
+                            Sejarah desa
+                        </h2>
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            {history.narrative ?? history.pendingNote}
+                        </p>
+                    </Reveal>
+                    <Reveal delay={100} className="lg:col-span-7">
+                        <ol className="relative flex flex-col gap-6 border-l-2 border-stone pl-6">
+                            {history.timeline.map((entry) => (
+                                <li key={entry.date} className="relative">
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-white bg-forest"
+                                    />
+                                    <p className="text-[0.875rem] font-semibold text-moss">
+                                        {entry.date}
+                                    </p>
+                                    <p className="mt-1 text-[1.0625rem] font-medium text-ink">
+                                        {entry.title}
+                                    </p>
+                                    <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
+                                        Sumber: {entry.source}
+                                    </p>
+                                </li>
+                            ))}
+                        </ol>
+                    </Reveal>
+                </Container>
+            </section>
+
             {/* Wilayah dan kependudukan */}
             <section
+                id="wilayah"
                 aria-labelledby="angka-title"
-                className="bg-pale py-16 sm:py-20 lg:py-24"
+                className="scroll-mt-24 bg-pale py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="max-w-[40rem]">
@@ -154,10 +292,31 @@ export default function Profil() {
                 </Container>
             </section>
 
+            {/* Peta desa */}
+            <section
+                id="peta"
+                aria-labelledby="peta-title"
+                className="scroll-mt-24 py-16 sm:py-20"
+            >
+                <Container className="flex flex-col gap-6">
+                    <Reveal className="max-w-[40rem]">
+                        <h2 id="peta-title" className={heading}>
+                            Peta desa
+                        </h2>
+                        <p className="mm-muted mt-3 text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            Wilayah Desa Marga Mulya di pesisir utara Kecamatan
+                            Mauk. Luas wilayah 6,14 km² (BPS).
+                        </p>
+                    </Reveal>
+                    <VillageMap />
+                </Container>
+            </section>
+
             {/* Susunan pemerintahan */}
             <section
+                id="perangkat"
                 aria-labelledby="struktur-title"
-                className="py-16 sm:py-20 lg:py-24"
+                className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">
@@ -222,10 +381,9 @@ export default function Profil() {
                                 Informasi resmi lainnya
                             </h2>
                             <p className="mm-muted mt-4 max-w-[34rem] text-[1.0625rem] leading-[1.65] text-ink-muted">
-                                Visi, misi, dan sejarah desa akan ditampilkan di
-                                sini setelah Pemerintah Desa mengisinya lewat
-                                CMS. Sementara itu, rujukan resminya ada di
-                                situs desa.
+                                Bagian bertanda Data Contoh akan diganti isi
+                                resmi setelah Pemerintah Desa mengisinya lewat
+                                CMS. Rujukan resminya ada di situs desa.
                             </p>
                         </Reveal>
                         <Reveal

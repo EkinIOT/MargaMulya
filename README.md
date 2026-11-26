@@ -15,17 +15,18 @@ composer run dev        # atau: php artisan serve + npm run dev
 
 Buka http://localhost:8000.
 
-## Halaman publik (7 dari batas 10)
+## Halaman publik (8 dari batas 10)
 
-| URL               | Halaman                                                             | Berkas                       |
-| ----------------- | ------------------------------------------------------------------- | ---------------------------- |
-| `/`               | Beranda                                                             | `pages/home.tsx`             |
-| `/profil-desa`    | Profil Desa                                                         | `pages/desa/profil.tsx`      |
-| `/informasi-desa` | Informasi Desa: tab Berita, Pengumuman, Agenda, Data Desa (`?tab=`) | `pages/desa/informasi.tsx`   |
-| `/potensi`        | Potensi dan Etalase UMKM                                            | `pages/desa/potensi.tsx`     |
-| `/jejak-hijau`    | Jejak Hijau                                                         | `pages/desa/jejak-hijau.tsx` |
-| `/galeri`         | Galeri                                                              | `pages/desa/galeri.tsx`      |
-| `/kontak`         | Kontak dan formulir aspirasi                                        | `pages/desa/kontak.tsx`      |
+| URL               | Halaman                                                             | Berkas                        |
+| ----------------- | ------------------------------------------------------------------- | ----------------------------- |
+| `/`               | Beranda                                                             | `pages/home.tsx`              |
+| `/profil-desa`    | Profil Desa                                                         | `pages/desa/profil.tsx`       |
+| `/informasi-desa` | Informasi Desa: tab Berita, Pengumuman, Agenda, Data Desa (`?tab=`) | `pages/desa/informasi.tsx`    |
+| `/potensi`        | Potensi dan Etalase UMKM                                            | `pages/desa/potensi.tsx`      |
+| `/jejak-hijau`    | Jejak Hijau                                                         | `pages/desa/jejak-hijau.tsx`  |
+| `/transparansi`   | Transparansi APBDes (Data Contoh)                                   | `pages/desa/transparansi.tsx` |
+| `/galeri`         | Galeri                                                              | `pages/desa/galeri.tsx`       |
+| `/kontak`         | Kontak dan formulir aspirasi                                        | `pages/desa/kontak.tsx`       |
 
 Navbar dibuat ringkas dengan menu tarik-turun (Informasi Desa dan Potensi). Alamat lama `/kegiatan` dialihkan ke `/informasi-desa`.
 
@@ -71,3 +72,16 @@ In order to ensure that the Laravel community is welcoming to all, please review
 ## License
 
 The Laravel + React starter kit is open-sourced software licensed under the MIT license.
+
+## Tanya Desa (asisten AI)
+
+Tombol "Tanya Desa" muncul di kanan bawah semua halaman publik. Pertanyaan dicocokkan dulu dengan isi situs (`resources/js/data/chat-knowledge.ts`), lalu dikirim ke `POST /tanya-desa` bersama konteks itu. Server memanggil Gemini dan memintanya menjawab hanya dari konteks tersebut.
+
+Isi di `.env`:
+
+```
+GEMINI_API_KEY=isi-kunci-anda
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+Tanpa kunci, server membalas 503 dan widget memakai jawaban cadangan dari isi situs, jadi fitur tetap berjalan saat demo.

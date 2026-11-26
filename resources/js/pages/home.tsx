@@ -1,11 +1,13 @@
 import { Head } from '@inertiajs/react';
 import { AnnouncementBar } from '@/components/home/announcement-bar';
-import { ClosingCta } from '@/components/home/closing-cta';
 import { Hero } from '@/components/home/hero';
 import { HomeUpdates } from '@/components/home/home-updates';
 import { JejakHijau } from '@/components/home/jejak-hijau';
 import { MSMEShowcase } from '@/components/home/msme-showcase';
+import { OfficeInfo } from '@/components/home/office-info';
 import { srcSet } from '@/components/home/photo';
+import { ServiceGrid } from '@/components/home/service-grid';
+import { TransparencyPreview } from '@/components/home/transparency-preview';
 import { VillagePotential } from '@/components/home/village-potential';
 import { VillageStatistics } from '@/components/home/village-statistics';
 import { hero } from '@/data/homepage';
@@ -15,29 +17,29 @@ export default function Home() {
         <>
             <Head title="Beranda">
                 <meta name="description" content={hero.description} />
-                <meta name="theme-color" content="#FFFFFF" />
+                <meta name="theme-color" content="#123E2C" />
                 <link
                     rel="preload"
                     as="image"
-                    imageSrcSet={srcSet('heroMangrove')}
-                    imageSizes="(min-width: 1024px) 30vw, 60vw"
+                    imageSrcSet={srcSet(hero.image)}
+                    imageSizes="100vw"
                 />
             </Head>
 
             <AnnouncementBar />
-            <div className="border-b border-stone bg-wash">
-                <Hero />
+            <Hero />
+            <ServiceGrid />
+            <div className="pt-16 sm:pt-20">
                 <VillageStatistics />
             </div>
-            <div className="pt-16 sm:pt-20">
-                <HomeUpdates />
-            </div>
+            <HomeUpdates />
             <div className="border-y border-stone bg-wash pt-16 sm:pt-20">
                 <VillagePotential />
             </div>
             <JejakHijau />
             <MSMEShowcase />
-            <ClosingCta />
+            <TransparencyPreview />
+            <OfficeInfo />
         </>
     );
 }
