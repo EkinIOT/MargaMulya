@@ -1,14 +1,15 @@
 import { usePage } from '@inertiajs/react';
 import { Clock, MapPin } from 'lucide-react';
-import { site } from '@/data/homepage';
 import { Container, SectionHeading } from './primitives';
 import { VillageMap } from './village-map';
 import { Contour } from './ornaments';
+import { useKontak } from '@/hooks/use-kontak';
 
 const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 /** Lokasi kantor desa dan jam pelayanan. */
 export function OfficeInfo() {
+    const kontak = useKontak();
     const { jamPelayanan } = usePage().props;
     // Admin mengisi jam apa adanya (misalnya "Senin – Jumat"). Bila kosong, tampil hari dengan
     // keterangan menunggu konfirmasi.
@@ -35,7 +36,7 @@ export function OfficeInfo() {
                             className="mt-0.5 size-5 shrink-0 text-steel"
                             aria-hidden="true"
                         />
-                        {site.address}
+                        {kontak.address}
                     </p>
                     <div className="rounded-lg border border-stone bg-white">
                         <p className="flex items-center gap-2 border-b border-stone px-5 py-3 font-semibold text-navy">

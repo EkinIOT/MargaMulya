@@ -6,6 +6,7 @@ use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Galeri;
 use App\Models\Pengaturan;
+use App\Support\KontenDesa;
 use Illuminate\Database\Seeder;
 
 class KontenDesaSeeder extends Seeder
@@ -129,6 +130,7 @@ class KontenDesaSeeder extends Seeder
             ],
             // Jam pelayanan menunggu konfirmasi Pemerintah Desa.
             'jam_pelayanan' => [],
+            'kontak' => KontenDesa::KONTAK_AWAL,
         ];
 
         foreach ($awal as $kunci => $nilai) {

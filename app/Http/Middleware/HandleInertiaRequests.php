@@ -6,6 +6,7 @@ use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Pengaturan;
 use App\Models\Pengumuman;
+use App\Support\KontenDesa;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -63,6 +64,7 @@ class HandleInertiaRequests extends Middleware
                 ? Agenda::where('diterbitkan', true)->whereDate('tanggal', '>=', today()->subDays(30))->orderBy('tanggal')->orderBy('id')->limit(50)->get()->map->toPublik()->all()
                 : [],
             'jamPelayanan' => fn () => $this->untukPublik($request) ? Pengaturan::ambil('jam_pelayanan', []) : [],
+            'kontak' => fn () => $this->untukPublik($request) ? KontenDesa::kontak() : null,
             // Pesan singkat setelah admin menyimpan atau menghapus sesuatu.
             'pesan' => fn () => $request->session()->get('pesan'),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',

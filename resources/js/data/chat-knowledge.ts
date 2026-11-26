@@ -1,5 +1,10 @@
-import { informasiHref, pages, site, statistics } from '@/data/homepage';
-import type { AgendaItem, Announcement, NewsItem } from '@/data/homepage';
+import { informasiHref, pages, statistics } from '@/data/homepage';
+import type {
+    AgendaItem,
+    Announcement,
+    KontakDesa,
+    NewsItem,
+} from '@/data/homepage';
 
 export type KnowledgeEntry = {
     judul: string;
@@ -18,12 +23,6 @@ const luas = stat('luas');
  * di situs, supaya jawaban tidak mengarang.
  */
 export const chatKnowledge: KnowledgeEntry[] = [
-    {
-        judul: 'Alamat kantor desa',
-        isi: `Kantor Desa Marga Mulya berada di ${site.address}. Jam pelayanan masih menunggu konfirmasi Pemerintah Desa.`,
-        tautan: `${pages.profil}#peta`,
-        kata: 'alamat lokasi kantor balai desa dimana letak jam buka pelayanan',
-    },
     {
         judul: 'Cara mengirim aspirasi',
         isi: 'Usulan, pertanyaan, atau laporan bisa dikirim lewat formulir aspirasi di halaman Kontak. Pilih kategori, tulis pesan, lalu kirim.',
@@ -60,12 +59,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         tautan: pages.potensi,
         kata: 'umkm produk jualan beli kerupuk batok anyaman usaha',
     },
-    {
-        judul: 'Situs resmi desa',
-        isi: `Situs resmi Pemerintah Desa Marga Mulya ada di ${site.officialWebsiteLabel}.`,
-        tautan: site.officialWebsite,
-        kata: 'situs resmi website resmi surat layanan administrasi',
-    },
 ];
 
 const stopwords = new Set(
@@ -76,17 +69,40 @@ const stopwords = new Set(
 
 /** Konten dari database dikirim dari halaman, bukan ditulis di sini. */
 export type KontenCms = {
+    kontak: KontakDesa;
     pengumuman: Announcement[];
     berita: NewsItem[];
     agenda: AgendaItem[];
 };
 
 function kontenKnowledge({
+    kontak,
     pengumuman,
     berita,
     agenda,
 }: KontenCms): KnowledgeEntry[] {
+    const kontakEntries: KnowledgeEntry[] = [];
+
+    if (kontak.address) {
+        kontakEntries.push({
+            judul: 'Alamat kantor desa',
+            isi: `Kantor Desa Marga Mulya berada di ${kontak.address}. Jam pelayanan masih menunggu konfirmasi Pemerintah Desa.`,
+            tautan: `${pages.profil}#peta`,
+            kata: 'alamat lokasi kantor balai desa dimana letak jam buka pelayanan',
+        });
+    }
+
+    if (kontak.officialWebsite) {
+        kontakEntries.push({
+            judul: 'Situs resmi desa',
+            isi: `Situs resmi Pemerintah Desa Marga Mulya ada di ${kontak.officialWebsiteLabel ?? kontak.officialWebsite}.`,
+            tautan: kontak.officialWebsite,
+            kata: 'situs resmi website resmi surat layanan administrasi',
+        });
+    }
+
     return [
+        ...kontakEntries,
         ...pengumuman.map((item) => ({
             judul: `Pengumuman: ${item.title}`,
             isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,

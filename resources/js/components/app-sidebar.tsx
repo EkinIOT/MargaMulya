@@ -8,6 +8,7 @@ import {
     Landmark,
     Megaphone,
     Newspaper,
+    Phone,
 } from 'lucide-react';
 import { PengaturUkuran } from '@/components/admin/pengatur-ukuran';
 import AppLogo from '@/components/app-logo';
@@ -56,6 +57,11 @@ const mainNavItems: NavItem[] = [
         title: 'Profil desa',
         href: '/admin/profil',
         icon: Landmark,
+    },
+    {
+        title: 'Kontak desa',
+        href: '/admin/kontak',
+        icon: Phone,
     },
     {
         title: 'Kotak aspirasi',

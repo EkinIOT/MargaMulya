@@ -27,6 +27,7 @@ import {
     site,
     statistics,
 } from '@/data/homepage';
+import { useKontak } from '@/hooks/use-kontak';
 
 type ProfilDesa = {
     visi: string;
@@ -46,6 +47,7 @@ type ProfilDesa = {
 };
 
 export default function Profil({ profil }: { profil: ProfilDesa }) {
+    const kontak = useKontak();
     const penduduk = statistics.find((item) => item.id === 'penduduk');
     const luas = statistics.find((item) => item.id === 'luas');
 
@@ -54,7 +56,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
         { label: 'Kecamatan', value: site.district },
         { label: 'Kabupaten', value: site.regency },
         { label: 'Provinsi', value: site.province },
-        { label: 'Alamat kantor', value: site.address },
+        { label: 'Alamat kantor', value: kontak.address },
     ];
 
     // Buka langsung bagian yang diminta, misalnya /profil-desa#visi-misi.
@@ -426,21 +428,23 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                             delay={100}
                             className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-5 lg:justify-end"
                         >
-                            <a
-                                href={site.officialWebsite}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={buttonClass('outline')}
-                            >
-                                {site.officialWebsiteLabel}
-                                <ExternalLink
-                                    className="size-4"
-                                    aria-hidden="true"
-                                />
-                                <span className="sr-only">
-                                    (membuka tab baru)
-                                </span>
-                            </a>
+                            {kontak.officialWebsite && (
+                                <a
+                                    href={kontak.officialWebsite}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={buttonClass('outline')}
+                                >
+                                    {kontak.officialWebsiteLabel}
+                                    <ExternalLink
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    <span className="sr-only">
+                                        (membuka tab baru)
+                                    </span>
+                                </a>
+                            )}
                             <AppLink
                                 href={pages.informasi}
                                 className={textLinkClass()}

@@ -202,6 +202,65 @@ class KontenDesaTest extends TestCase
         ])->assertSessionHasErrors(['perangkat', 'jam_pelayanan']);
     }
 
+    public function test_admin_menyimpan_kontak_dan_tampil_di_halaman_publik(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->get('/admin/kontak')->assertInertia(fn ($page) => $page
+            ->component('admin/kontak')
+            ->where('kontak.alamat', KontenDesa::KONTAK_AWAL['alamat'])
+            ->where('kontak.whatsapp', ''));
+
+        $this->put('/admin/kontak', [
+            'alamat' => 'Jl. Contoh No. 1, Mauk',
+            'whatsapp' => '6281234567890',
+            'email' => 'desa@example.test',
+            'situs_resmi' => 'https://www.contoh-desa.test/beranda',
+            'instagram' => '',
+            'facebook' => 'https://facebook.com/contoh',
+            'youtube' => '',
+        ])->assertRedirect();
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->where('kontak.address', 'Jl. Contoh No. 1, Mauk')
+            ->where('kontak.whatsapp', '6281234567890')
+            ->where('kontak.officialWebsiteLabel', 'contoh-desa.test')
+            ->where('kontak.socials.0.href', null)
+            ->where('kontak.socials.1.href', 'https://facebook.com/contoh'));
+
+        // Mengosongkan situs resmi membuatnya hilang dari situs, bukan kembali ke bawaan.
+        $this->put('/admin/kontak', [
+            'alamat' => 'Jl. Contoh No. 1, Mauk',
+            'situs_resmi' => '',
+        ])->assertRedirect();
+
+        $this->get(route('desa.kontak'))->assertInertia(fn ($page) => $page
+            ->where('kontak.officialWebsite', null)
+            ->where('kontak.whatsapp', null));
+    }
+
+    public function test_kontak_dengan_nomor_atau_tautan_tidak_valid_ditolak(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->put('/admin/kontak', [
+            'alamat' => 'Jl. Contoh',
+            'whatsapp' => '+62 812 3456',
+            'email' => 'bukan-email',
+            'situs_resmi' => 'javascript:alert(1)',
+            'instagram' => 'instagram.com/contoh',
+        ])->assertSessionHasErrors(['whatsapp', 'email', 'situs_resmi', 'instagram']);
+
+        $this->put('/admin/kontak', ['alamat' => ''])->assertSessionHasErrors('alamat');
+    }
+
+    public function test_kontak_tidak_dikirim_ke_halaman_admin(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->get('/admin')->assertInertia(fn ($page) => $page->where('kontak', null));
+    }
+
     public function test_seeder_konten_aman_dijalankan_berulang(): void
     {
         $this->seed(KontenDesaSeeder::class);

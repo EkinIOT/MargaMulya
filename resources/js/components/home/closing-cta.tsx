@@ -1,4 +1,4 @@
-import { closing, site } from '@/data/homepage';
+import { closing } from '@/data/homepage';
 import {
     AppLink,
     buttonClass,
@@ -6,9 +6,11 @@ import {
     Reveal,
     textLinkClass,
 } from './primitives';
+import { useKontak } from '@/hooks/use-kontak';
 
 /** Penutup Beranda: ajakan menyampaikan aspirasi dan alamat kantor desa. */
 export function ClosingCta() {
+    const kontak = useKontak();
     return (
         <section aria-labelledby="penutup-title" className="pb-16 sm:pb-20">
             <Container>
@@ -25,7 +27,7 @@ export function ClosingCta() {
                         </p>
                         <p className="text-[0.9375rem] text-ink">
                             <span className="font-semibold">Kantor desa:</span>{' '}
-                            {site.address}
+                            {kontak.address}
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:col-span-5 lg:justify-end">

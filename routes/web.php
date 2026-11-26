@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AspirasiController as AdminAspirasiController;
 use App\Http\Controllers\Admin\BeritaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
+use App\Http\Controllers\Admin\KontakController;
 use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\AspirasiController;
@@ -44,6 +45,8 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('galeri', AdminGaleriController::class)->except('show');
         Route::get('profil', [ProfilController::class, 'edit'])->name('profil.edit');
         Route::put('profil', [ProfilController::class, 'update'])->name('profil.update');
+        Route::get('kontak', [KontakController::class, 'edit'])->name('kontak.edit');
+        Route::put('kontak', [KontakController::class, 'update'])->name('kontak.update');
         Route::get('aspirasi', [AdminAspirasiController::class, 'index'])->name('aspirasi.index');
         Route::patch('aspirasi/{aspirasi}', [AdminAspirasiController::class, 'update'])->name('aspirasi.update');
     });

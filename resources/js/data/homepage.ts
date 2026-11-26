@@ -327,24 +327,22 @@ export type ImageKey = keyof typeof images;
 /* Identitas dan navigasi                                              */
 /* ------------------------------------------------------------------ */
 
+/** Kontak desa dari CMS. Dikirim ke setiap halaman publik lewat props Inertia. */
+export type KontakDesa = {
+    address: string;
+    whatsapp: string | null;
+    email: string | null;
+    officialWebsite: string | null;
+    officialWebsiteLabel: string | null;
+    socials: { id: string; label: string; href: string | null }[];
+};
+
 export const site = {
     name: 'Marga Mulya',
     village: 'Desa Marga Mulya',
     district: 'Kecamatan Mauk',
     regency: 'Kabupaten Tangerang',
     province: 'Banten',
-    officialWebsite: 'https://margamulya-mauk.desa.id',
-    officialWebsiteLabel: 'margamulya-mauk.desa.id',
-    address:
-        'Jl. Raya Tanjung Kait, Desa Marga Mulya, Kec. Mauk, Kabupaten Tangerang, Banten',
-    /** Belum dikonfirmasi Pemerintah Desa. */
-    whatsapp: null as string | null,
-    email: null as string | null,
-    socials: [
-        { id: 'instagram', label: 'Instagram', href: null as string | null },
-        { id: 'facebook', label: 'Facebook', href: null as string | null },
-        { id: 'youtube', label: 'YouTube', href: null as string | null },
-    ],
 };
 
 /** Rute halaman publik. Batas lomba: maksimal 10 halaman publik. */
@@ -1012,7 +1010,6 @@ export const transparency = {
 /* ------------------------------------------------------------------ */
 
 export const office = {
-    address: site.address,
     /**
      * Peta memakai pencarian nama wilayah di Google Maps, bukan titik
      * koordinat karangan. Titik kantor dicek saat survei lapangan.

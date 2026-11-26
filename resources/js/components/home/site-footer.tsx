@@ -4,12 +4,14 @@ import { images, navItems, site } from '@/data/homepage';
 import { Contour } from './ornaments';
 import { buttonClass, Container } from './primitives';
 import { Wordmark } from './site-navbar';
+import { useKontak } from '@/hooks/use-kontak';
 
 function Pending({ children }: { children: string }) {
     return <span className="mm-muted-dark text-mist">{children}</span>;
 }
 
 export function SiteFooter() {
+    const kontak = useKontak();
     const masuk = Boolean(usePage().props.auth?.user);
     const credits = Object.values(images);
 
@@ -33,49 +35,51 @@ export function SiteFooter() {
                             Potensi Lokal. Lingkungan Lestari.
                         </p>
                         <address className="mm-muted-dark max-w-[23rem] text-[0.9375rem] leading-[1.7] text-mist-soft not-italic">
-                            {site.address}
+                            {kontak.address}
                             <br />
                             WhatsApp:{' '}
-                            {site.whatsapp ? (
+                            {kontak.whatsapp ? (
                                 <a
-                                    href={`https://wa.me/${site.whatsapp}`}
+                                    href={`https://wa.me/${kontak.whatsapp}`}
                                     className="text-white underline underline-offset-4"
                                 >
-                                    +{site.whatsapp}
+                                    +{kontak.whatsapp}
                                 </a>
                             ) : (
                                 <Pending>menunggu konfirmasi</Pending>
                             )}
                             <br />
                             Email:{' '}
-                            {site.email ? (
+                            {kontak.email ? (
                                 <a
-                                    href={`mailto:${site.email}`}
+                                    href={`mailto:${kontak.email}`}
                                     className="text-white underline underline-offset-4"
                                 >
-                                    {site.email}
+                                    {kontak.email}
                                 </a>
                             ) : (
                                 <Pending>menunggu konfirmasi</Pending>
                             )}
                         </address>
-                        <div className="pt-1">
-                            <a
-                                href={site.officialWebsite}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={buttonClass('outline-light')}
-                            >
-                                {site.officialWebsiteLabel}
-                                <ExternalLink
-                                    className="size-4"
-                                    aria-hidden="true"
-                                />
-                                <span className="sr-only">
-                                    (membuka tab baru)
-                                </span>
-                            </a>
-                        </div>
+                        {kontak.officialWebsite && (
+                            <div className="pt-1">
+                                <a
+                                    href={kontak.officialWebsite}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={buttonClass('outline-light')}
+                                >
+                                    {kontak.officialWebsiteLabel}
+                                    <ExternalLink
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    <span className="sr-only">
+                                        (membuka tab baru)
+                                    </span>
+                                </a>
+                            </div>
+                        )}
                     </div>
 
                     <nav

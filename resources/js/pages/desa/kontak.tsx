@@ -8,7 +8,8 @@ import {
     Reveal,
     textLinkClass,
 } from '@/components/home/primitives';
-import { contactIntro, site } from '@/data/homepage';
+import { contactIntro } from '@/data/homepage';
+import { useKontak } from '@/hooks/use-kontak';
 
 function Pending() {
     return (
@@ -19,14 +20,15 @@ function Pending() {
 }
 
 export default function Kontak() {
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+    const kontak = useKontak();
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kontak.address)}`;
 
     const rows: { label: string; value: React.ReactNode }[] = [
         {
             label: 'Alamat kantor desa',
             value: (
                 <>
-                    <address className="not-italic">{site.address}</address>
+                    <address className="not-italic">{kontak.address}</address>
                     <a
                         href={mapsUrl}
                         target="_blank"
@@ -42,27 +44,29 @@ export default function Kontak() {
         },
         {
             label: 'Situs resmi',
-            value: (
+            value: kontak.officialWebsite ? (
                 <a
-                    href={site.officialWebsite}
+                    href={kontak.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={textLinkClass('text-[1.0625rem]')}
                 >
-                    {site.officialWebsiteLabel}
+                    {kontak.officialWebsiteLabel}
                     <ExternalLink className="size-4" aria-hidden="true" />
                     <span className="sr-only">(membuka tab baru)</span>
                 </a>
+            ) : (
+                <Pending />
             ),
         },
         {
             label: 'WhatsApp',
-            value: site.whatsapp ? (
+            value: kontak.whatsapp ? (
                 <a
-                    href={`https://wa.me/${site.whatsapp}`}
+                    href={`https://wa.me/${kontak.whatsapp}`}
                     className={textLinkClass('text-[1.0625rem]')}
                 >
-                    +{site.whatsapp}
+                    +{kontak.whatsapp}
                 </a>
             ) : (
                 <Pending />
@@ -70,20 +74,20 @@ export default function Kontak() {
         },
         {
             label: 'Email',
-            value: site.email ? (
+            value: kontak.email ? (
                 <a
-                    href={`mailto:${site.email}`}
+                    href={`mailto:${kontak.email}`}
                     className={textLinkClass('text-[1.0625rem]')}
                 >
-                    {site.email}
+                    {kontak.email}
                 </a>
             ) : (
                 <Pending />
             ),
         },
         // Media sosial: satu baris saja selama belum ada akun yang dikonfirmasi.
-        ...(site.socials.some((social) => social.href)
-            ? site.socials
+        ...(kontak.socials.some((social) => social.href)
+            ? kontak.socials
                   .filter((social) => social.href)
                   .map((social) => ({
                       label: social.label,

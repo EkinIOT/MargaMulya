@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Pengaturan;
+
 /**
  * Pilihan tetap untuk konten desa. Daftar GAMBAR harus sama dengan kunci `images`
  * di resources/js/data/homepage.ts (dijaga oleh KontenDesaTest).
@@ -21,6 +23,20 @@ class KontenDesa
         'kabarPantai',
         'kabarUmkm',
         'kantorDesa',
+    ];
+
+    /**
+     * Isi awal kontak desa. Nomor, email, dan media sosial resmi menunggu Pemerintah Desa.
+     * Dipakai seeder dan sebagai cadangan bila tabel pengaturan belum terisi.
+     */
+    public const KONTAK_AWAL = [
+        'alamat' => 'Jl. Raya Tanjung Kait, Desa Marga Mulya, Kec. Mauk, Kabupaten Tangerang, Banten',
+        'whatsapp' => null,
+        'email' => null,
+        'situs_resmi' => 'https://margamulya-mauk.desa.id',
+        'instagram' => null,
+        'facebook' => null,
+        'youtube' => null,
     ];
 
     public const KATEGORI_BERITA = ['Lingkungan', 'UMKM', 'Wisata', 'Pemerintahan', 'Kegiatan Warga'];
@@ -83,5 +99,30 @@ class KontenDesa
         return collect($daftar)
             ->map(fn (array $entri) => rtrim(implode(' | ', array_map(fn (string $nama) => (string) ($entri[$nama] ?? ''), $kolom)), ' |'))
             ->implode("\n");
+    }
+
+    /**
+     * Kontak desa dalam bentuk yang dikirim ke halaman publik.
+     *
+     * @return array{address: string, whatsapp: string|null, email: string|null, officialWebsite: string|null, officialWebsiteLabel: string|null, socials: list<array{id: string, label: string, href: string|null}>}
+     */
+    public static function kontak(): array
+    {
+        $data = array_merge(self::KONTAK_AWAL, array_filter((array) Pengaturan::ambil('kontak', []), fn ($nilai) => $nilai !== ''));
+        $situs = filled($data['situs_resmi'] ?? null) ? $data['situs_resmi'] : null;
+        $host = $situs ? preg_replace('/^www\./', '', (string) parse_url($situs, PHP_URL_HOST)) : null;
+
+        return [
+            'address' => $data['alamat'],
+            'whatsapp' => $data['whatsapp'] ?? null,
+            'email' => $data['email'] ?? null,
+            'officialWebsite' => $situs,
+            'officialWebsiteLabel' => $host ?: $situs,
+            'socials' => [
+                ['id' => 'instagram', 'label' => 'Instagram', 'href' => $data['instagram'] ?? null],
+                ['id' => 'facebook', 'label' => 'Facebook', 'href' => $data['facebook'] ?? null],
+                ['id' => 'youtube', 'label' => 'YouTube', 'href' => $data['youtube'] ?? null],
+            ],
+        ];
     }
 }

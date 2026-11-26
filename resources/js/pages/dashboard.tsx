@@ -20,6 +20,7 @@ const MODUL = [
     { nama: 'Agenda', href: '/admin/agenda', siap: true },
     { nama: 'Galeri foto', href: '/admin/galeri', siap: true },
     { nama: 'Profil desa dan perangkat', href: '/admin/profil', siap: true },
+    { nama: 'Kontak desa', href: '/admin/kontak', siap: true },
     { nama: 'Statistik dan data desa', siap: false },
     { nama: 'Transparansi anggaran', siap: false },
     { nama: 'Potensi dan UMKM', siap: false },

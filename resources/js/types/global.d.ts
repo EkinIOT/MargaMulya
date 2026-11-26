@@ -1,4 +1,9 @@
-import type { AgendaItem, Announcement, NewsItem } from '@/data/homepage';
+import type {
+    AgendaItem,
+    Announcement,
+    KontakDesa,
+    NewsItem,
+} from '@/data/homepage';
 import type { Auth } from '@/types/auth';
 
 declare module 'react' {
@@ -20,6 +25,8 @@ declare module '@inertiajs/core' {
             agenda: AgendaItem[];
             /** Jam pelayanan kantor desa dari CMS. */
             jamPelayanan: { day: string; time: string | null }[];
+            /** Alamat, nomor, email, dan media sosial desa dari CMS. Null di halaman admin. */
+            kontak: KontakDesa | null;
             /** Pesan singkat setelah admin menyimpan sesuatu. */
             pesan: string | null;
             [key: string]: unknown;
