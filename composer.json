@@ -53,6 +53,13 @@
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
         ],
+        "vercel": [
+            "@php artisan migrate --force",
+            "@php artisan db:seed --class=KontenDesaSeeder --force",
+            "@php artisan db:seed --class=PengumumanSeeder --force",
+            "npm install",
+            "npm run build"
+        ],
         "lint": [
             "pint --parallel"
         ],
