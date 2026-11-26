@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { images, navItems, site } from '@/data/homepage';
 import { Contour } from './ornaments';
@@ -10,6 +10,7 @@ function Pending({ children }: { children: string }) {
 }
 
 export function SiteFooter() {
+    const masuk = Boolean(usePage().props.auth?.user);
     const credits = Object.values(images);
 
     return (
@@ -109,6 +110,14 @@ export function SiteFooter() {
                         <p className="mm-muted-dark">
                             Prototipe untuk IIT Challenge 2026, bukan situs
                             resmi Pemerintah Desa.
+                        </p>
+                        <p>
+                            <Link
+                                href="/admin"
+                                className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-[6px]"
+                            >
+                                {masuk ? 'Dashboard admin' : 'Masuk admin'}
+                            </Link>
                         </p>
                     </div>
                     <details className="group md:max-w-[34rem]">
