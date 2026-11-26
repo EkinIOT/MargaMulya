@@ -127,8 +127,8 @@ export default function Kontak() {
                 <Mangrove className="-right-28 hidden h-[22rem] w-[22rem] lg:block" />
                 <PlusMarks />
                 <Container className="relative">
-                    <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-12">
-                        <Reveal className="lg:col-span-5">
+                    <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-0">
+                        <Reveal className="lg:col-span-5 lg:pr-12">
                             <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-navy">
                                 Kontak desa
                             </h2>
@@ -149,7 +149,10 @@ export default function Kontak() {
                             </dl>
                         </Reveal>
 
-                        <Reveal delay={100} className="lg:col-span-7">
+                        <Reveal
+                            delay={100}
+                            className="border-t border-stone pt-12 lg:col-span-7 lg:border-t-0 lg:border-l lg:border-sky lg:pt-0 lg:pl-12"
+                        >
                             <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-navy">
                                 Kirim aspirasi
                             </h2>

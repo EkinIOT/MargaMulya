@@ -57,8 +57,8 @@ export function HomeUpdates() {
         >
             <DotGrid className="top-auto bottom-0" />
             <PlusMarks />
-            <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-10">
-                <Reveal as="div" className="lg:col-span-7">
+            <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-0">
+                <Reveal as="div" className="lg:col-span-7 lg:pr-8">
                     <ColumnHeader
                         id="berita-terbaru"
                         title="Berita terbaru"
@@ -107,7 +107,11 @@ export function HomeUpdates() {
                     </ul>
                 </Reveal>
 
-                <Reveal as="div" delay={100} className="lg:col-span-5">
+                <Reveal
+                    as="div"
+                    delay={100}
+                    className="border-t-2 border-navy pt-10 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-sky lg:pt-0 lg:pl-8"
+                >
                     <ColumnHeader
                         id="agenda-terdekat"
                         title="Agenda terdekat"
@@ -131,7 +135,7 @@ export function HomeUpdates() {
                                 >
                                     <time
                                         dateTime={item.date}
-                                        className="w-16 shrink-0 rounded-md border border-stone bg-white py-2 text-center font-display text-[0.9375rem] leading-tight font-bold text-navy"
+                                        className="w-16 shrink-0 self-start rounded-md border border-stone bg-white py-2 text-center font-display text-[0.9375rem] leading-tight font-bold text-navy"
                                     >
                                         {short.format(date)}
                                     </time>

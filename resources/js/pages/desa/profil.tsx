@@ -276,7 +276,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                         </p>
                     </Reveal>
 
-                    <dl className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
+                    <dl className="mt-12 grid divide-y divide-stone *:py-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-sky sm:*:px-8 sm:*:py-0 sm:*:first:pl-0 sm:*:last:pr-0">
                         {penduduk && (
                             <Reveal className="flex flex-col gap-2">
                                 <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
