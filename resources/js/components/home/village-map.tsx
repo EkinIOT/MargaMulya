@@ -24,7 +24,7 @@ export function VillageMap({ className }: { className?: string }) {
                     href={office.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-forest underline decoration-[1.5px] underline-offset-4 hover:text-moss"
+                    className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
                 >
                     Buka di Google Maps
                     <ExternalLink className="size-4" aria-hidden="true" />

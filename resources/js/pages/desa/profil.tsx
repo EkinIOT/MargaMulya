@@ -45,7 +45,7 @@ export default function Profil() {
     }, []);
 
     const heading =
-        'font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest';
+        'font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy';
 
     return (
         <>
@@ -69,7 +69,7 @@ export default function Profil() {
                             <li key={section.id}>
                                 <a
                                     href={`#${section.id}`}
-                                    className="-mb-px inline-flex min-h-12 items-center border-b-2 border-transparent text-[1rem] text-ink-muted no-underline transition-colors hover:border-sprout hover:text-forest"
+                                    className="-mb-px inline-flex min-h-12 items-center border-b-2 border-transparent text-[1rem] text-ink-muted no-underline transition-colors hover:border-sand hover:text-navy"
                                 >
                                     {section.label}
                                 </a>
@@ -102,7 +102,7 @@ export default function Profil() {
                         <Reveal className="lg:col-span-6">
                             <h2
                                 id="sekilas-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest"
+                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
                             >
                                 Sekilas desa
                             </h2>
@@ -150,15 +150,15 @@ export default function Profil() {
                         className="flex flex-col gap-8 lg:col-span-7"
                     >
                         <div className="rounded-lg border border-stone bg-white p-6 sm:p-8">
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-moss uppercase">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
                                 Visi
                             </p>
-                            <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold text-forest sm:text-[1.375rem]">
+                            <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold text-navy sm:text-[1.375rem]">
                                 {visionMission.vision}
                             </p>
                         </div>
                         <div>
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-moss uppercase">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
                                 Misi
                             </p>
                             <ol className="mt-3 flex flex-col">
@@ -168,7 +168,7 @@ export default function Profil() {
                                             key={mission}
                                             className="flex gap-4 border-b border-stone py-3 text-[1.0625rem] text-ink last:border-b-0"
                                         >
-                                            <span className="w-6 shrink-0 font-display font-bold text-moss tabular-nums">
+                                            <span className="w-6 shrink-0 font-display font-bold text-steel tabular-nums">
                                                 {index + 1}.
                                             </span>
                                             {mission}
@@ -202,9 +202,9 @@ export default function Profil() {
                                 <li key={entry.date} className="relative">
                                     <span
                                         aria-hidden="true"
-                                        className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-white bg-forest"
+                                        className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-white bg-navy"
                                     />
-                                    <p className="text-[0.875rem] font-semibold text-moss">
+                                    <p className="text-[0.875rem] font-semibold text-steel">
                                         {entry.date}
                                     </p>
                                     <p className="mt-1 text-[1.0625rem] font-medium text-ink">
@@ -230,7 +230,7 @@ export default function Profil() {
                     <Reveal className="max-w-[40rem]">
                         <h2
                             id="angka-title"
-                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
                         >
                             Wilayah dan kependudukan
                         </h2>
@@ -244,7 +244,7 @@ export default function Profil() {
                     <dl className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
                         {penduduk && (
                             <Reveal className="flex flex-col gap-2">
-                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-forest tabular-nums">
+                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
                                     {formatNumber(penduduk.value)}{' '}
                                     <span className="text-[1.25rem] font-bold">
                                         {penduduk.unit}
@@ -260,7 +260,7 @@ export default function Profil() {
                         )}
                         {luas && (
                             <Reveal delay={90} className="flex flex-col gap-2">
-                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-forest tabular-nums">
+                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
                                     {formatNumber(luas.value, luas.decimals)}{' '}
                                     <span className="text-[1.25rem] font-bold">
                                         {luas.unit}
@@ -275,7 +275,7 @@ export default function Profil() {
                             </Reveal>
                         )}
                         <Reveal delay={180} className="flex flex-col gap-2">
-                            <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-forest tabular-nums">
+                            <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
                                 {formatNumber(profile.density)}{' '}
                                 <span className="text-[1.25rem] font-bold">
                                     jiwa/km²
@@ -323,7 +323,7 @@ export default function Profil() {
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <h2
                                 id="struktur-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest"
+                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
                             >
                                 {profile.structure.title}
                             </h2>
@@ -340,9 +340,9 @@ export default function Profil() {
                                 as="li"
                                 key={group.id}
                                 delay={index * 80}
-                                className="border-t-2 border-forest pt-5"
+                                className="border-t-2 border-navy pt-5"
                             >
-                                <h3 className="font-display text-[1.125rem] font-bold text-forest">
+                                <h3 className="font-display text-[1.125rem] font-bold text-navy">
                                     {group.title}
                                 </h3>
                                 <ul className="mt-4 flex flex-col">
@@ -376,7 +376,7 @@ export default function Profil() {
                         <Reveal className="lg:col-span-7">
                             <h2
                                 id="sumber-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest"
+                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
                             >
                                 Informasi resmi lainnya
                             </h2>

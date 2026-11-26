@@ -40,7 +40,7 @@ export function VillagePotential() {
                                 className="aspect-[4/3] rounded-lg"
                             />
                             <div className="flex flex-col gap-1.5">
-                                <h3 className="font-display text-[1.375rem] font-bold text-forest">
+                                <h3 className="font-display text-[1.375rem] font-bold text-navy">
                                     {item.title}
                                 </h3>
                                 <p className="mm-muted text-[1rem] leading-relaxed text-ink-muted">

@@ -44,8 +44,8 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                 </label>
                 <div
                     className={cn(
-                        'flex overflow-hidden rounded-lg border-[1.5px] bg-white focus-within:ring-2 focus-within:ring-sprout',
-                        dark ? 'border-white' : 'border-forest',
+                        'flex overflow-hidden rounded-lg border-[1.5px] bg-white focus-within:ring-2 focus-within:ring-sand',
+                        dark ? 'border-white' : 'border-navy',
                     )}
                 >
                     <input
@@ -85,7 +85,7 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                     />
                     <button
                         type="submit"
-                        className="inline-flex min-h-14 items-center gap-2 bg-sea px-5 font-semibold text-white transition-colors hover:bg-sea-deep sm:px-6"
+                        className="inline-flex min-h-14 items-center gap-2 bg-navy px-5 font-semibold text-white transition-colors hover:bg-navy-deep sm:px-6"
                     >
                         <Search className="size-5" aria-hidden="true" />
                         <span className="hidden sm:inline">Cari</span>
@@ -116,11 +116,11 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                                     className={cn(
                                         'flex items-center justify-between gap-4 px-5 py-3 no-underline',
                                         index === active
-                                            ? 'bg-mint'
+                                            ? 'bg-tint'
                                             : 'hover:bg-pale',
                                     )}
                                 >
-                                    <span className="font-medium text-forest">
+                                    <span className="font-medium text-navy">
                                         {entry.title}
                                     </span>
                                     <span className="shrink-0 text-[0.8125rem] text-ink-muted">
@@ -148,8 +148,8 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                         className={cn(
                             'inline-flex min-h-9 items-center rounded-md border px-3 no-underline transition-colors',
                             dark
-                                ? 'border-white/60 text-white hover:border-white hover:bg-white hover:text-forest'
-                                : 'border-stone bg-white text-forest hover:border-forest',
+                                ? 'border-white/60 text-white hover:border-white hover:bg-white hover:text-navy'
+                                : 'border-stone bg-white text-navy hover:border-navy',
                         )}
                     >
                         {link.label}

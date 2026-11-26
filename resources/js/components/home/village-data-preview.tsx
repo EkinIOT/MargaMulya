@@ -23,10 +23,10 @@ import {
     textLinkClass,
 } from './primitives';
 
-const COLOR_MAX = '#123E2C';
-const COLOR_REST = '#75957C';
-const COLOR_INK = '#1F2D26';
-const COLOR_MUTED = '#55625A';
+const COLOR_MAX = '#193B50';
+const COLOR_REST = '#8FA9B9';
+const COLOR_INK = '#232D35';
+const COLOR_MUTED = '#566570';
 
 function toCsv(dataset: VillageDataset) {
     const rows = [['Kategori', `Jumlah (${dataset.unit})`, 'Keterangan']];
@@ -71,10 +71,10 @@ function ChartTooltip({ active, payload, unit, total }: ChartTooltipProps) {
     const share = total > 0 ? (point.value / total) * 100 : 0;
 
     return (
-        <div className="rounded-md border border-stone bg-white px-3.5 py-2.5 text-[0.8125rem] shadow-[0_4px_16px_rgba(31,45,38,0.12)]">
+        <div className="rounded-md border border-stone bg-white px-3.5 py-2.5 text-[0.8125rem] shadow-[0_4px_16px_rgba(35,45,53,0.12)]">
             <p className="font-semibold text-ink">{point.label}</p>
             <p className="mt-0.5 text-ink">
-                <span className="font-display text-[1rem] font-bold text-forest">
+                <span className="font-display text-[1rem] font-bold text-navy">
                     {formatNumber(point.value)}
                 </span>{' '}
                 {unit}
@@ -150,7 +150,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                 <Eyebrow>{villageDataIntro.eyebrow}</Eyebrow>
                                 <h2
                                     id="data-title"
-                                    className="font-display text-[clamp(1.625rem,2.8vw,2rem)] leading-[1.12] font-bold tracking-[-0.01em] text-forest"
+                                    className="font-display text-[clamp(1.625rem,2.8vw,2rem)] leading-[1.12] font-bold tracking-[-0.01em] text-navy"
                                 >
                                     {villageDataIntro.title}
                                 </h2>
@@ -205,8 +205,8 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                             className={cn(
                                                 'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200 sm:px-5',
                                                 selected
-                                                    ? 'border-forest bg-forest font-semibold text-white'
-                                                    : 'border-stone font-medium text-ink hover:border-forest',
+                                                    ? 'border-navy bg-navy font-semibold text-white'
+                                                    : 'border-stone font-medium text-ink hover:border-navy',
                                             )}
                                         >
                                             {item.tab}
@@ -283,7 +283,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                         />
                                         <Tooltip
                                             cursor={{
-                                                fill: 'rgba(18,62,44,0.06)',
+                                                fill: 'rgba(25,59,80,0.06)',
                                             }}
                                             content={(props) => (
                                                 <ChartTooltip
@@ -342,7 +342,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                     {dataset.isSample ? 'data contoh' : ''}
                                 </caption>
                                 <thead>
-                                    <tr className="border-b border-forest">
+                                    <tr className="border-b border-navy">
                                         <th
                                             scope="col"
                                             className="py-2 font-semibold text-ink"
@@ -396,7 +396,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                                     <span
                                         aria-hidden="true"
-                                        className="inline-block size-2.5 rounded-[2px] bg-forest"
+                                        className="inline-block size-2.5 rounded-[2px] bg-navy"
                                     />
                                     dibahas di kalimat samping
                                 </span>
@@ -411,7 +411,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                     onClick={() =>
                                         setShowTable((value) => !value)
                                     }
-                                    className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-forest underline-offset-[5px] hover:underline"
+                                    className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-navy underline-offset-[5px] hover:underline"
                                 >
                                     <Table2
                                         className="size-4"
@@ -424,7 +424,7 @@ export function VillageDataPreview({ page = false }: { page?: boolean }) {
                                 <button
                                     type="button"
                                     onClick={() => downloadCsv(dataset)}
-                                    className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-forest underline-offset-[5px] hover:underline"
+                                    className="inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-navy underline-offset-[5px] hover:underline"
                                 >
                                     <Download
                                         className="size-4"

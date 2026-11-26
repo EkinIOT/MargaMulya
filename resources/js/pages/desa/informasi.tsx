@@ -60,8 +60,8 @@ export default function Informasi() {
                                         className={cn(
                                             '-mb-px inline-flex min-h-12 items-center border-b-2 text-[1rem] no-underline transition-colors duration-200',
                                             selected
-                                                ? 'border-forest font-semibold text-forest'
-                                                : 'border-transparent text-ink-muted hover:border-sprout hover:text-forest',
+                                                ? 'border-navy font-semibold text-navy'
+                                                : 'border-transparent text-ink-muted hover:border-sand hover:text-navy',
                                         )}
                                     >
                                         {item.label}

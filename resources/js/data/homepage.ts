@@ -170,11 +170,11 @@ export const images = {
         alt: 'Rumpun mangrove muda dengan akar napas di tepi pantai berpasir',
         illustrative: true,
         credit: {
-            title: 'Benoa Bali Indonesia Mangrove forest 01',
+            title: 'Benoa Bali Indonesia Mangrove navy 01',
             author: 'CEphoto, Uwe Aranas',
             license: 'CC BY-SA 3.0',
             source: wikimedia,
-            url: 'https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Mangrove-forest-01.jpg',
+            url: 'https://commons.wikimedia.org/wiki/File:Benoa_Bali_Indonesia-Mangrove-navy-01.jpg',
         },
     },
     potensiTempurung: {

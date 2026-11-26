@@ -46,8 +46,8 @@ export function NewsArchive() {
                                 className={cn(
                                     'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
                                     selected
-                                        ? 'border-forest bg-forest font-semibold text-white'
-                                        : 'border-stone font-medium text-ink hover:border-forest',
+                                        ? 'border-navy bg-navy font-semibold text-white'
+                                        : 'border-stone font-medium text-ink hover:border-navy',
                                 )}
                             >
                                 {name}
@@ -85,16 +85,16 @@ export function NewsArchive() {
                             <article className="md:col-span-8">
                                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                     <Meta item={item} />
-                                    <span className="rounded-[4px] bg-mint px-2 py-1 text-[0.75rem] font-semibold text-forest">
+                                    <span className="rounded-[4px] bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
                                         {item.category}
                                     </span>
                                 </p>
-                                <h2 className="mt-2 font-display text-[clamp(1.375rem,2.6vw,1.75rem)] leading-snug font-bold text-forest">
+                                <h2 className="mt-2 font-display text-[clamp(1.375rem,2.6vw,1.75rem)] leading-snug font-bold text-navy">
                                     <button
                                         type="button"
                                         onClick={() => open(item)}
                                         aria-haspopup="dialog"
-                                        className="text-left decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-moss hover:underline"
+                                        className="text-left decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-steel hover:underline"
                                     >
                                         {item.title}
                                     </button>

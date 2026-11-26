@@ -8,7 +8,7 @@ import { buttonClass } from './primitives';
 const MAX_MESSAGE = 2000;
 
 const fieldClass =
-    'block min-h-12 w-full rounded-lg border-[1.5px] border-stone bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-ink-soft focus:border-forest aria-invalid:border-status-red';
+    'block min-h-12 w-full rounded-lg border-[1.5px] border-stone bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-ink-soft focus:border-navy aria-invalid:border-status-red';
 
 function Field({
     id,
@@ -94,15 +94,15 @@ export function AspirationForm() {
         return (
             <div
                 role="status"
-                className="flex flex-col items-start gap-5 rounded-lg border-[1.5px] border-forest bg-mint p-8"
+                className="flex flex-col items-start gap-5 rounded-lg border-[1.5px] border-navy bg-tint p-8"
             >
                 <CheckCircle2
-                    className="size-9 text-forest"
+                    className="size-9 text-navy"
                     strokeWidth={1.6}
                     aria-hidden="true"
                 />
                 <div className="flex flex-col gap-2">
-                    <h3 className="font-display text-[1.5rem] font-bold text-forest">
+                    <h3 className="font-display text-[1.5rem] font-bold text-navy">
                         Terima kasih, aspirasi terkirim.
                     </h3>
                     <p className="text-[1.0625rem] leading-relaxed text-ink">
@@ -260,7 +260,7 @@ export function AspirationForm() {
                     type="submit"
                     disabled={form.processing}
                     className={cn(
-                        buttonClass('accent', 'min-h-14 px-8 text-[1.0625rem]'),
+                        buttonClass('navy', 'min-h-14 px-8 text-[1.0625rem]'),
                         'disabled:cursor-wait disabled:opacity-70',
                     )}
                 >

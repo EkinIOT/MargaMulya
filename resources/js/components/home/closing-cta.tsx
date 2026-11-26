@@ -16,7 +16,7 @@ export function ClosingCta() {
                     <div className="flex flex-col gap-3 lg:col-span-7">
                         <h2
                             id="penutup-title"
-                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-balance text-forest"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-balance text-navy"
                         >
                             {closing.title}
                         </h2>
@@ -31,7 +31,7 @@ export function ClosingCta() {
                     <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:col-span-5 lg:justify-end">
                         <AppLink
                             href={closing.primaryCta.href}
-                            className={buttonClass('forest')}
+                            className={buttonClass('navy')}
                         >
                             {closing.primaryCta.label}
                         </AppLink>

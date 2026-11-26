@@ -71,7 +71,7 @@ export function PageLoader() {
             {visible && <span className="sr-only">Memuat halaman</span>}
             <div className="mm-loader-mark" aria-hidden="true">
                 <span className="mm-loader-ring" />
-                <Leaf className="size-7 text-forest" strokeWidth={1.6} />
+                <Leaf className="size-7 text-navy" strokeWidth={1.6} />
             </div>
             <p aria-hidden="true" className="mm-loader-text">
                 Memuat halaman

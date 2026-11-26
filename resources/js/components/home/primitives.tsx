@@ -164,7 +164,7 @@ export function Eyebrow({
         <p
             className={cn(
                 'text-[0.8125rem] font-semibold tracking-[0.12em] uppercase',
-                tone === 'light' ? 'text-moss' : 'text-sprout',
+                tone === 'light' ? 'text-steel' : 'text-sand',
                 className,
             )}
         >
@@ -206,7 +206,7 @@ export function SectionHeading({
                 id={id}
                 className={cn(
                     'font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance',
-                    dark ? 'text-white' : 'text-forest',
+                    dark ? 'text-white' : 'text-navy',
                 )}
             >
                 {title}
@@ -246,7 +246,7 @@ export function SampleBadge({
                 'inline-flex items-center gap-2 rounded-[6px] border-[1.5px] border-dashed px-3 py-1.5 text-[0.75rem] leading-none font-semibold',
                 tone === 'light'
                     ? 'border-ink-muted bg-white text-ink-muted'
-                    : 'border-sprout text-sprout',
+                    : 'border-sand text-sand',
                 className,
             )}
         >
@@ -254,7 +254,7 @@ export function SampleBadge({
                 aria-hidden="true"
                 className={cn(
                     'size-[7px] rounded-full',
-                    tone === 'light' ? 'bg-ink-muted' : 'bg-sprout',
+                    tone === 'light' ? 'bg-ink-muted' : 'bg-sand',
                 )}
             />
             {children}
@@ -289,20 +289,18 @@ export function Container({
 /* Gaya tombol dan tautan                                              */
 /* ------------------------------------------------------------------ */
 
-type ButtonVariant = 'forest' | 'accent' | 'outline' | 'outline-light';
+type ButtonVariant = 'navy' | 'outline' | 'outline-light';
 
 const buttonVariants: Record<ButtonVariant, string> = {
-    forest: 'bg-forest text-white hover:bg-forest-deep',
-    /** Biru laut. Hanya untuk satu aksi utama per layar. */
-    accent: 'bg-sea text-white hover:bg-sea-deep',
+    navy: 'bg-navy text-white hover:bg-navy-deep',
     outline:
-        'border-[1.5px] border-forest text-forest hover:bg-forest hover:text-white',
+        'border-[1.5px] border-navy text-navy hover:bg-navy hover:text-white',
     'outline-light':
-        'border-[1.5px] border-white text-white hover:bg-white hover:text-forest',
+        'border-[1.5px] border-white text-white hover:bg-white hover:text-navy',
 };
 
 export function buttonClass(
-    variant: ButtonVariant = 'forest',
+    variant: ButtonVariant = 'navy',
     className?: string,
 ) {
     return cn(
@@ -315,7 +313,7 @@ export function buttonClass(
 /** Tautan teks bergaris bawah dengan panah, untuk aksi kedua. */
 export function textLinkClass(className?: string) {
     return cn(
-        'inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold text-forest underline decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-moss',
+        'inline-flex min-h-11 items-center gap-1.5 text-[1.0625rem] font-semibold text-navy underline decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-steel',
         className,
     );
 }
@@ -373,7 +371,7 @@ export function PageHeader({
                         <li>
                             <Link
                                 href="/"
-                                className="mm-muted inline-flex min-h-11 items-center underline-offset-4 hover:text-forest hover:underline"
+                                className="mm-muted inline-flex min-h-11 items-center underline-offset-4 hover:text-navy hover:underline"
                             >
                                 Beranda
                             </Link>
@@ -381,7 +379,7 @@ export function PageHeader({
                         <li aria-hidden="true">/</li>
                         <li
                             aria-current="page"
-                            className="font-semibold text-forest"
+                            className="font-semibold text-navy"
                         >
                             {eyebrow}
                         </li>
@@ -393,7 +391,7 @@ export function PageHeader({
                             <Eyebrow>{eyebrow}</Eyebrow>
                             {badge}
                         </div>
-                        <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.01em] text-balance text-forest">
+                        <h1 className="font-display text-[clamp(1.875rem,3.4vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.01em] text-balance text-navy">
                             {title}
                         </h1>
                         {description && (

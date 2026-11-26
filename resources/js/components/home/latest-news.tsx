@@ -21,7 +21,12 @@ export function Meta({
     className?: string;
 }) {
     return (
-        <p className={cn('text-[0.875rem] font-semibold text-moss', className)}>
+        <p
+            className={cn(
+                'text-[0.875rem] font-semibold text-steel',
+                className,
+            )}
+        >
             <time>{item.date}</time>
         </p>
     );
@@ -43,7 +48,7 @@ function TitleButton({
                 type="button"
                 onClick={() => onOpen(item)}
                 aria-haspopup="dialog"
-                className="text-left decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-moss hover:underline"
+                className="text-left decoration-[1.5px] underline-offset-[6px] transition-colors hover:text-steel hover:underline"
             >
                 {item.title}
             </button>
@@ -89,7 +94,7 @@ export function NewsDialog({
                             />
                             <div className="px-6 pt-6 pb-8 sm:px-10 sm:pt-8 sm:pb-10">
                                 <Meta item={item} />
-                                <DialogPrimitive.Title className="mt-3 font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-[1.15] font-bold tracking-[-0.01em] text-forest">
+                                <DialogPrimitive.Title className="mt-3 font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy">
                                     {item.title}
                                 </DialogPrimitive.Title>
                                 <DialogPrimitive.Description className="sr-only">
@@ -172,7 +177,7 @@ export function LatestNews() {
                         <TitleButton
                             item={lead}
                             onOpen={open}
-                            className="mt-2 font-display text-[clamp(1.625rem,3vw,2rem)] leading-[1.2] font-bold text-forest"
+                            className="mt-2 font-display text-[clamp(1.625rem,3vw,2rem)] leading-[1.2] font-bold text-navy"
                         />
                         <p className="mm-muted mt-3 max-w-[36rem] text-[1.0625rem] leading-[1.65] text-ink-muted">
                             {lead.excerpt}
@@ -195,7 +200,7 @@ export function LatestNews() {
                                     <TitleButton
                                         item={item}
                                         onOpen={open}
-                                        className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-forest"
+                                        className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-navy"
                                     />
                                     <p className="mm-muted mt-2.5 text-[1rem] leading-relaxed text-ink-muted">
                                         {item.excerpt}

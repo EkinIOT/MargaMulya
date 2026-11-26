@@ -122,7 +122,7 @@ export default function Kontak() {
                 <Container>
                     <div className="grid gap-16 lg:grid-cols-12 lg:gap-x-12">
                         <Reveal className="lg:col-span-5">
-                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-forest">
+                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-navy">
                                 Kontak desa
                             </h2>
                             <dl className="mt-6 divide-y divide-stone border-y border-stone">
@@ -143,7 +143,7 @@ export default function Kontak() {
                         </Reveal>
 
                         <Reveal delay={100} className="lg:col-span-7">
-                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-forest">
+                            <h2 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] font-bold tracking-[-0.01em] text-navy">
                                 Kirim aspirasi
                             </h2>
                             <p className="mm-muted mt-3 mb-8 max-w-[34rem] text-[1.0625rem] leading-[1.65] text-ink-muted">

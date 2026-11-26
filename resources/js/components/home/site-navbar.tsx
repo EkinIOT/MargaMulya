@@ -48,7 +48,7 @@ export function Wordmark({
         <span
             className={cn(
                 'inline-flex items-center gap-2 font-display font-bold tracking-[-0.01em]',
-                tone === 'dark' ? 'text-forest' : 'text-white',
+                tone === 'dark' ? 'text-navy' : 'text-white',
                 className,
             )}
         >
@@ -82,7 +82,7 @@ function ScrollProgress() {
         <motion.span
             aria-hidden="true"
             style={{ scaleX, opacity }}
-            className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-forest"
+            className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-navy"
         />
     );
 }
@@ -165,10 +165,10 @@ function NavDropdown({
                 onClick={() => setOpen((value) => !value)}
                 className={cn(
                     'relative inline-flex min-h-11 items-center gap-1 px-3 text-[0.9375rem] transition-colors duration-200',
-                    'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
+                    'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-sky after:transition-transform after:duration-300',
                     active
-                        ? 'font-semibold text-forest after:scale-x-100'
-                        : 'text-ink after:scale-x-0 hover:text-forest',
+                        ? 'font-semibold text-navy after:scale-x-100'
+                        : 'text-ink after:scale-x-0 hover:text-navy',
                 )}
             >
                 {item.label}
@@ -186,7 +186,7 @@ function NavDropdown({
                 hidden={!open}
                 className="absolute top-full left-0 z-50 pt-2"
             >
-                <ul className="w-[18rem] rounded-lg border border-stone bg-white p-2 shadow-[0_8px_24px_-12px_rgba(18,62,44,0.25)]">
+                <ul className="w-[18rem] rounded-lg border border-stone bg-white p-2 shadow-[0_8px_24px_-12px_rgba(25,59,80,0.25)]">
                     {item.children?.map((child) => {
                         const current = activeFull === child.href;
 
@@ -199,11 +199,11 @@ function NavDropdown({
                                     className={cn(
                                         'flex flex-col gap-0.5 rounded-md px-3 py-2.5 no-underline transition-colors duration-150',
                                         current
-                                            ? 'bg-mint'
+                                            ? 'bg-tint'
                                             : 'hover:bg-pale focus-visible:bg-pale',
                                     )}
                                 >
-                                    <span className="text-[0.9375rem] font-semibold text-forest">
+                                    <span className="text-[0.9375rem] font-semibold text-navy">
                                         {child.label}
                                     </span>
                                     {child.description && (
@@ -269,19 +269,17 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
     const topLinkClass = (isActive: boolean) =>
         cn(
             'relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] no-underline transition-colors duration-200',
-            'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-leaf after:transition-transform after:duration-300',
+            'after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:origin-left after:bg-sky after:transition-transform after:duration-300',
             isActive
-                ? 'font-semibold text-forest after:scale-x-100'
-                : 'text-ink after:scale-x-0 hover:text-forest hover:after:scale-x-100',
+                ? 'font-semibold text-navy after:scale-x-100'
+                : 'text-ink after:scale-x-0 hover:text-navy hover:after:scale-x-100',
         );
 
     const mobileLinkClass = (isActive: boolean, nested = false) =>
         cn(
             'flex min-h-12 items-center no-underline',
             nested ? 'pl-10 text-[1rem]' : 'gap-4 text-[1.0625rem]',
-            isActive
-                ? 'font-semibold text-forest'
-                : 'text-ink hover:text-forest',
+            isActive ? 'font-semibold text-navy' : 'text-ink hover:text-navy',
         );
 
     return (
@@ -295,7 +293,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
         >
             <a
                 href="#konten"
-                className="sr-only rounded-md bg-forest px-4 py-3 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+                className="sr-only rounded-md bg-navy px-4 py-3 font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
             >
                 Lewati ke konten utama
             </a>
@@ -354,8 +352,8 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                         className={cn(
                             'inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-[0.8125rem] font-semibold transition-colors duration-200',
                             easyRead
-                                ? 'border-forest bg-forest text-white'
-                                : 'border-forest/70 text-forest hover:bg-stone',
+                                ? 'border-navy bg-navy text-white'
+                                : 'border-navy/70 text-navy hover:bg-stone',
                         )}
                     >
                         <span
@@ -378,7 +376,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                         onClick={() => setOpen((value) => !value)}
                         aria-expanded={open}
                         aria-controls="menu-seluler"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone bg-white px-3 text-[0.8125rem] font-semibold text-ink transition-colors hover:border-forest lg:hidden"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone bg-white px-3 text-[0.8125rem] font-semibold text-ink transition-colors hover:border-navy lg:hidden"
                     >
                         {open ? (
                             <X className="size-4" aria-hidden="true" />
@@ -407,7 +405,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                         {navItems.map((item, index) => {
                             const isActive = isItemActive(item, active);
                             const number = (
-                                <span className="w-6 font-display text-[0.8125rem] font-semibold text-moss tabular-nums">
+                                <span className="w-6 font-display text-[0.8125rem] font-semibold text-steel tabular-nums">
                                     {String(index + 1).padStart(2, '0')}
                                 </span>
                             );
@@ -422,7 +420,7 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                                             className={cn(
                                                 'flex min-h-11 items-center gap-4 text-[1.0625rem]',
                                                 isActive
-                                                    ? 'font-semibold text-forest'
+                                                    ? 'font-semibold text-navy'
                                                     : 'text-ink',
                                             )}
                                         >

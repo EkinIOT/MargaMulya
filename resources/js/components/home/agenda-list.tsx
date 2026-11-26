@@ -28,7 +28,7 @@ export function AgendaList() {
                                 <time
                                     dateTime={item.date}
                                     aria-label={full.format(date)}
-                                    className="flex flex-col items-center justify-center rounded-lg border border-stone bg-white py-3 text-forest"
+                                    className="flex flex-col items-center justify-center rounded-lg border border-stone bg-white py-3 text-navy"
                                 >
                                     <span className="text-[0.75rem] font-semibold tracking-[0.08em] uppercase">
                                         {month.format(date).replace('.', '')}
@@ -39,27 +39,27 @@ export function AgendaList() {
                                 </time>
                                 <article className="flex flex-col gap-2">
                                     <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                                        <span className="text-[0.875rem] font-semibold text-moss capitalize">
+                                        <span className="text-[0.875rem] font-semibold text-steel capitalize">
                                             {weekday.format(date)}
                                         </span>
-                                        <span className="rounded-[4px] bg-mint px-2 py-1 text-[0.75rem] font-semibold text-forest">
+                                        <span className="rounded-[4px] bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
                                             {item.category}
                                         </span>
                                     </p>
-                                    <h2 className="font-display text-[clamp(1.25rem,2.4vw,1.5rem)] leading-snug font-bold text-forest">
+                                    <h2 className="font-display text-[clamp(1.25rem,2.4vw,1.5rem)] leading-snug font-bold text-navy">
                                         {item.title}
                                     </h2>
                                     <ul className="mm-muted flex flex-col gap-1 text-[1rem] text-ink-muted sm:flex-row sm:gap-6">
                                         <li className="inline-flex items-center gap-2">
                                             <Clock
-                                                className="size-4 text-moss"
+                                                className="size-4 text-steel"
                                                 aria-hidden="true"
                                             />
                                             {item.time}
                                         </li>
                                         <li className="inline-flex items-center gap-2">
                                             <MapPin
-                                                className="size-4 text-moss"
+                                                className="size-4 text-steel"
                                                 aria-hidden="true"
                                             />
                                             {item.place}

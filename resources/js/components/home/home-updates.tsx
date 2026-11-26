@@ -26,14 +26,14 @@ function ColumnHeader({
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-stone pb-4">
             <h2
                 id={id}
-                className="flex items-center gap-3 font-display text-[1.5rem] font-bold text-forest"
+                className="flex items-center gap-3 font-display text-[1.5rem] font-bold text-navy"
             >
                 {title}
                 {badge && <SampleBadge className="py-1" />}
             </h2>
             <AppLink
                 href={href}
-                className="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-semibold text-forest underline decoration-[1.5px] underline-offset-4 hover:text-moss"
+                className="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
             >
                 {linkLabel}
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -71,14 +71,14 @@ export function HomeUpdates() {
                                 />
                                 <div className="flex flex-col gap-1.5">
                                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem]">
-                                        <span className="font-semibold text-moss">
+                                        <span className="font-semibold text-steel">
                                             {item.date}
                                         </span>
-                                        <span className="rounded-[4px] bg-mint px-2 py-0.5 font-semibold text-forest">
+                                        <span className="rounded-[4px] bg-tint px-2 py-0.5 font-semibold text-navy">
                                             {item.category}
                                         </span>
                                     </p>
-                                    <h3 className="font-display text-[1.0625rem] leading-snug font-bold text-forest sm:text-[1.1875rem]">
+                                    <h3 className="font-display text-[1.0625rem] leading-snug font-bold text-navy sm:text-[1.1875rem]">
                                         <AppLink
                                             href="/informasi-desa"
                                             className="no-underline hover:underline hover:underline-offset-4"
@@ -114,12 +114,12 @@ export function HomeUpdates() {
                                 >
                                     <time
                                         dateTime={item.date}
-                                        className="w-16 shrink-0 rounded-md border border-stone bg-white py-2 text-center font-display text-[0.9375rem] leading-tight font-bold text-forest"
+                                        className="w-16 shrink-0 rounded-md border border-stone bg-white py-2 text-center font-display text-[0.9375rem] leading-tight font-bold text-navy"
                                     >
                                         {short.format(date)}
                                     </time>
                                     <div className="flex flex-col gap-1">
-                                        <p className="text-[1.0625rem] font-semibold text-forest">
+                                        <p className="text-[1.0625rem] font-semibold text-navy">
                                             {item.title}
                                         </p>
                                         <p className="mm-muted text-[0.875rem] text-ink-muted">

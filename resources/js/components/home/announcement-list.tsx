@@ -20,11 +20,11 @@ export function AnnouncementList() {
                             <article>
                                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                                     {item.important && <ImportantBadge />}
-                                    <time className="text-[0.875rem] font-semibold text-moss">
+                                    <time className="text-[0.875rem] font-semibold text-steel">
                                         {item.date}
                                     </time>
                                 </p>
-                                <h2 className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.5rem)] leading-snug font-bold text-forest">
+                                <h2 className="mt-3 font-display text-[clamp(1.25rem,2.4vw,1.5rem)] leading-snug font-bold text-navy">
                                     {item.title}
                                 </h2>
                                 <p className="mm-muted mt-2 text-[1.0625rem] leading-[1.65] text-ink-muted">

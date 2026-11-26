@@ -18,13 +18,13 @@ export function OfficeInfo() {
                     />
                     <p className="flex gap-3 text-[1rem] text-ink">
                         <MapPin
-                            className="mt-0.5 size-5 shrink-0 text-moss"
+                            className="mt-0.5 size-5 shrink-0 text-steel"
                             aria-hidden="true"
                         />
                         {site.address}
                     </p>
                     <div className="rounded-lg border border-stone bg-white">
-                        <p className="flex items-center gap-2 border-b border-stone px-5 py-3 font-semibold text-forest">
+                        <p className="flex items-center gap-2 border-b border-stone px-5 py-3 font-semibold text-navy">
                             <Clock className="size-4" aria-hidden="true" />
                             Jam pelayanan
                         </p>

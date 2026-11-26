@@ -53,8 +53,8 @@ export function GalleryGrid() {
                                 className={cn(
                                     'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
                                     selected
-                                        ? 'border-forest bg-forest font-semibold text-white'
-                                        : 'border-stone font-medium text-ink hover:border-forest',
+                                        ? 'border-navy bg-navy font-semibold text-white'
+                                        : 'border-stone font-medium text-ink hover:border-navy',
                                 )}
                             >
                                 {name}
@@ -144,7 +144,7 @@ export function GalleryGrid() {
                                     className="max-h-[68dvh] w-full bg-stone object-contain"
                                 />
                                 <figcaption className="px-6 pt-5 pb-7 sm:px-8">
-                                    <DialogPrimitive.Title className="font-display text-[1.375rem] font-bold text-forest">
+                                    <DialogPrimitive.Title className="font-display text-[1.375rem] font-bold text-navy">
                                         {current.caption}
                                     </DialogPrimitive.Title>
                                     <DialogPrimitive.Description className="sr-only">
@@ -158,7 +158,7 @@ export function GalleryGrid() {
                                             href={asset.credit.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="underline underline-offset-2 hover:text-forest"
+                                            className="underline underline-offset-2 hover:text-navy"
                                         >
                                             {asset.credit.title}
                                             <span className="sr-only">

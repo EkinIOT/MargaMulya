@@ -10,7 +10,7 @@
         justify-content: center;
         gap: 1rem;
         background: #ffffff;
-        color: #123e2c;
+        color: #193b50;
         font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         opacity: 0;
         visibility: hidden;
@@ -35,8 +35,8 @@
         position: absolute;
         inset: 0;
         border-radius: 9999px;
-        border: 3px solid #e4eee5;
-        border-top-color: #123e2c;
+        border: 3px solid #e6ebee;
+        border-top-color: #193b50;
         animation: mm-splash-spin 0.9s linear infinite;
     }
 
@@ -49,7 +49,7 @@
     .mm-splash-note {
         margin: 0;
         font-size: 0.875rem;
-        color: #55625a;
+        color: #566570;
     }
 
     @keyframes mm-splash-spin {
@@ -58,7 +58,7 @@
 
     @media (prefers-reduced-motion: reduce) {
         .mm-splash, .mm-splash.show { transition: none; }
-        .mm-splash-ring { animation: none; border-top-color: #e4eee5; }
+        .mm-splash-ring { animation: none; border-top-color: #e6ebee; }
     }
 </style>
 <noscript><style>.mm-splash { display: none; }</style></noscript>
@@ -66,7 +66,7 @@
 <div id="mm-splash" class="mm-splash" role="status" aria-live="polite">
     <div class="mm-splash-mark" aria-hidden="true">
         <span class="mm-splash-ring"></span>
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#123e2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#193b50" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
         </svg>

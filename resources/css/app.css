@@ -14,27 +14,30 @@
         'Noto Color Emoji';
     --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Marga Mulya: palet hijau. Hijau tengah (leaf) hanya untuk batang,
-       titik, dan garis, kontrasnya sekitar 3:1 dan tidak dipakai untuk teks. */
-    --color-forest: #123e2c;
-    --color-forest-deep: #0c2e20;
-    --color-cream: #ffffff;
-    --color-pale: #ecefe7;
+    /* Marga Mulya: palet Coastal Navy. Biru laut sebagai warna utama, pasir
+       sebagai aksen. Biru tengah (sky) hanya untuk batang, titik, dan garis,
+       tidak dipakai untuk teks. Hijau (eco) khusus konten lingkungan. */
+    --color-navy: #193b50;
+    --color-navy-deep: #112c3c;
+    --color-cream: #f7f6f2;
+    --color-pale: #ece9e1;
     /* Latar bagian yang lebih muda dari pale, untuk ritme antarbagian. */
-    --color-wash: #f3f6f1;
-    --color-moss: #2f5e49;
-    --color-leaf: #75957c;
-    --color-sprout: #a9c4ae;
-    --color-mint: #e4eee5;
-    --color-stone: #d8ddd2;
-    --color-line-dark: #3a6a55;
-    --color-ink: #1f2d26;
-    --color-ink-muted: #55625a;
-    --color-ink-soft: #55625a;
-    --color-mist: #cfe0d2;
-    --color-mist-soft: #d5e3d8;
-    --color-sea: #1f6f8b;
-    --color-sea-deep: #185a73;
+    --color-wash: #f1efe8;
+    --color-steel: #456880;
+    --color-sky: #8fa9b9;
+    --color-sand: #c8b89e;
+    --color-tint: #e6ebee;
+    --color-stone: #dad7cd;
+    --color-line-dark: #3c6078;
+    --color-ink: #232d35;
+    --color-ink-muted: #566570;
+    --color-ink-soft: #566570;
+    --color-mist: #cfdce4;
+    --color-mist-soft: #d6e1e8;
+    --color-eco: #1f5a3f;
+    --color-eco-deep: #17452f;
+    --color-eco-light: #bdd4c2;
+    --color-eco-mist: #cfe0d2;
     --color-status-red: #b42318;
     --color-status-red-soft: #fdecea;
     --color-status-amber: #d99a06;
@@ -204,7 +207,7 @@ html.mm-public.mm-easy {
 
     .mm-root
         :where(a, button, input, select, summary, [tabindex]):focus-visible {
-        outline: 3px solid var(--color-forest);
+        outline: 3px solid var(--color-navy);
         outline-offset: 3px;
     }
 
@@ -287,15 +290,15 @@ html.mm-public.mm-easy {
     position: absolute;
     inset: 0;
     border-radius: 9999px;
-    border: 3px solid var(--color-mint);
-    border-top-color: var(--color-forest);
+    border: 3px solid var(--color-tint);
+    border-top-color: var(--color-navy);
     animation: mm-spin 0.9s linear infinite;
 }
 
 .mm-loader-text {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--color-forest);
+    color: var(--color-navy);
 }
 
 @keyframes mm-spin {
@@ -312,6 +315,6 @@ html.mm-public.mm-easy {
 
     .mm-loader-ring {
         animation: none;
-        border-top-color: var(--color-mint);
+        border-top-color: var(--color-tint);
     }
 }

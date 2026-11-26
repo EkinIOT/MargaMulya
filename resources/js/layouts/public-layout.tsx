@@ -72,7 +72,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             {enabled && (
                 <p
                     role="status"
-                    className="bg-forest px-4 py-2.5 text-center text-[0.9375rem] font-medium text-white"
+                    className="bg-navy px-4 py-2.5 text-center text-[0.9375rem] font-medium text-white"
                 >
                     Mode Mudah Baca aktif. Huruf lebih besar dan teks lebih
                     kontras.

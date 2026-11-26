@@ -25,11 +25,11 @@ export function Hero() {
             />
             <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-forest/70"
+                className="absolute inset-0 -z-10 bg-navy/70"
             />
 
             <Container className="flex min-h-[34rem] flex-col justify-center gap-6 py-16 sm:min-h-[38rem] lg:min-h-[40rem]">
-                <p className="text-[0.875rem] font-semibold tracking-[0.12em] text-sprout uppercase">
+                <p className="text-[0.875rem] font-semibold tracking-[0.12em] text-sand uppercase">
                     Selamat datang di
                 </p>
                 <div className="flex flex-col gap-2">

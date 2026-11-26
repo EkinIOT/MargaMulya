@@ -4,7 +4,7 @@ import { site } from '@/data/homepage';
 /** Strip identitas di atas navbar: wilayah dan tautan ke situs resmi desa. */
 export function UtilityBar() {
     return (
-        <div className="bg-forest text-white">
+        <div className="bg-navy text-white">
             <div className="mx-auto flex min-h-9 max-w-[1280px] items-center justify-between gap-4 px-5 text-[0.8125rem] sm:px-8">
                 <p className="hidden md:block">
                     {site.village} · {site.district} · {site.regency} ·{' '}

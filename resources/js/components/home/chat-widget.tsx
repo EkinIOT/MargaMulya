@@ -156,9 +156,9 @@ export function ChatWidget() {
                 aria-label="Tanya Desa"
                 hidden={!open}
                 data-lenis-prevent
-                className="fixed inset-x-3 bottom-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-xl border border-stone bg-white shadow-[0_18px_48px_-16px_rgba(18,62,44,0.45)] sm:inset-x-auto sm:right-5 sm:bottom-24 sm:w-[24rem]"
+                className="fixed inset-x-3 bottom-3 z-50 flex h-[min(36rem,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-xl border border-stone bg-white shadow-[0_18px_48px_-16px_rgba(25,59,80,0.45)] sm:inset-x-auto sm:right-5 sm:bottom-24 sm:w-[24rem]"
             >
-                <div className="flex items-center gap-3 bg-forest px-4 py-3 text-white">
+                <div className="flex items-center gap-3 bg-navy px-4 py-3 text-white">
                     <span className="grid size-9 place-items-center rounded-full bg-white/15">
                         <Bot className="size-5" aria-hidden="true" />
                     </span>
@@ -192,7 +192,7 @@ export function ChatWidget() {
                             className={cn(
                                 'flex max-w-[85%] flex-col gap-2 rounded-lg px-3.5 py-2.5 text-[0.9375rem] leading-relaxed',
                                 message.from === 'warga'
-                                    ? 'self-end bg-forest text-white'
+                                    ? 'self-end bg-navy text-white'
                                     : 'self-start border border-stone bg-white text-ink',
                             )}
                         >
@@ -203,7 +203,7 @@ export function ChatWidget() {
                                         <li key={source.tautan + source.judul}>
                                             <AppLink
                                                 href={source.tautan}
-                                                className="font-semibold text-forest underline underline-offset-2 hover:text-moss"
+                                                className="font-semibold text-navy underline underline-offset-2 hover:text-steel"
                                             >
                                                 {source.judul}
                                             </AppLink>
@@ -221,7 +221,7 @@ export function ChatWidget() {
                                     key={suggestion}
                                     type="button"
                                     onClick={() => void ask(suggestion)}
-                                    className="min-h-9 rounded-full border border-forest/40 bg-white px-3 text-[0.8125rem] text-forest transition-colors hover:border-forest hover:bg-mint"
+                                    className="min-h-9 rounded-full border border-navy/40 bg-white px-3 text-[0.8125rem] text-navy transition-colors hover:border-navy hover:bg-tint"
                                 >
                                     {suggestion}
                                 </button>
@@ -251,12 +251,12 @@ export function ChatWidget() {
                         maxLength={500}
                         autoComplete="off"
                         placeholder="Tulis pertanyaan…"
-                        className="min-h-11 flex-1 rounded-md border border-stone px-3 text-[0.9375rem] outline-none focus:border-forest"
+                        className="min-h-11 flex-1 rounded-md border border-stone px-3 text-[0.9375rem] outline-none focus:border-navy"
                     />
                     <button
                         type="submit"
                         disabled={busy || input.trim() === ''}
-                        className="grid size-11 place-items-center rounded-md bg-forest text-white transition-colors hover:bg-forest-deep disabled:opacity-50"
+                        className="grid size-11 place-items-center rounded-md bg-navy text-white transition-colors hover:bg-navy-deep disabled:opacity-50"
                     >
                         <Send className="size-4" aria-hidden="true" />
                         <span className="sr-only">Kirim</span>
@@ -275,7 +275,7 @@ export function ChatWidget() {
                 aria-expanded={open}
                 aria-controls="tanya-desa"
                 className={cn(
-                    'fixed right-4 bottom-4 z-50 items-center gap-2 rounded-full bg-forest px-4 text-white shadow-[0_10px_28px_-10px_rgba(18,62,44,0.6)] ring-2 ring-white transition-colors hover:bg-forest-deep sm:right-5 sm:bottom-5',
+                    'fixed right-4 bottom-4 z-50 items-center gap-2 rounded-full bg-navy px-4 text-white shadow-[0_10px_28px_-10px_rgba(25,59,80,0.6)] ring-2 ring-white transition-colors hover:bg-navy-deep sm:right-5 sm:bottom-5',
                     open
                         ? 'hidden sm:inline-flex sm:min-h-14'
                         : 'inline-flex min-h-14',

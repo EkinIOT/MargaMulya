@@ -33,7 +33,7 @@ function WhatsappButton({ product }: { product: Product }) {
                     aria-describedby={`wa-${product.id}`}
                     className={buttonClass(
                         'outline',
-                        'cursor-not-allowed whitespace-nowrap opacity-70 hover:bg-transparent hover:text-forest',
+                        'cursor-not-allowed whitespace-nowrap opacity-70 hover:bg-transparent hover:text-navy',
                     )}
                 >
                     {content}
@@ -97,7 +97,7 @@ export function MSMEShowcase() {
                             />
 
                             <div className="flex min-w-0 flex-col gap-1.5">
-                                <h3 className="font-display text-[1.375rem] font-bold text-forest">
+                                <h3 className="font-display text-[1.375rem] font-bold text-navy">
                                     {product.name}
                                 </h3>
                                 <p className="mm-muted text-[1rem] leading-snug text-ink-muted">
@@ -110,7 +110,7 @@ export function MSMEShowcase() {
                             </div>
 
                             <p className="flex flex-col md:col-start-2 lg:col-start-auto">
-                                <span className="font-display text-[1.375rem] font-bold text-forest tabular-nums">
+                                <span className="font-display text-[1.375rem] font-bold text-navy tabular-nums">
                                     {formatRupiah(product.price)}
                                 </span>
                                 <span className="mm-muted text-[0.8125rem] text-ink-muted">

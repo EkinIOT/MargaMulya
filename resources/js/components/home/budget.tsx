@@ -78,7 +78,7 @@ export function StatusLegend() {
 
     return (
         <div className="rounded-lg border border-stone bg-white p-5">
-            <p className="text-[0.9375rem] font-semibold text-forest">
+            <p className="text-[0.9375rem] font-semibold text-navy">
                 Cara membaca warna
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -131,7 +131,7 @@ export function ProgressBar({
             <div
                 className={cn(
                     'h-full rounded-full',
-                    colored ? statusStyle[statusOf(value)].bar : 'bg-forest',
+                    colored ? statusStyle[statusOf(value)].bar : 'bg-navy',
                 )}
                 style={{ width: `${Math.min(value, 100)}%` }}
             />
@@ -150,17 +150,19 @@ export function BudgetSummaryCard({ group }: { group: BudgetGroup }) {
     return (
         <div className="flex h-full flex-col gap-4 rounded-lg border border-stone bg-white p-6">
             <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-display text-[1.25rem] font-bold text-forest">
+                <h3 className="font-display text-[1.25rem] font-bold text-navy">
                     {group.title}
                 </h3>
                 {!net && (
-                    <span className="font-display text-[1.5rem] font-bold text-forest tabular-nums">
+                    <span className="font-display text-[1.5rem] font-bold text-navy tabular-nums">
                         {pct.format(value)}%
                     </span>
                 )}
             </div>
             {net ? (
-                <p className="text-[0.8125rem] font-semibold text-moss">Neto</p>
+                <p className="text-[0.8125rem] font-semibold text-steel">
+                    Neto
+                </p>
             ) : (
                 <div className="flex items-center gap-3">
                     <ProgressBar value={value} className="flex-1" />
@@ -200,7 +202,7 @@ export function BudgetDetail({ group }: { group: BudgetGroup }) {
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone px-5 py-4 sm:px-6">
                 <h2
                     id={`apbdes-${group.id}`}
-                    className="font-display text-[1.25rem] font-bold text-forest"
+                    className="font-display text-[1.25rem] font-bold text-navy"
                 >
                     {group.title}
                 </h2>
@@ -232,7 +234,7 @@ export function BudgetDetail({ group }: { group: BudgetGroup }) {
                                     colored={!net}
                                     className="flex-1"
                                 />
-                                <span className="w-14 text-right text-[0.875rem] font-semibold text-forest tabular-nums">
+                                <span className="w-14 text-right text-[0.875rem] font-semibold text-navy tabular-nums">
                                     {pct.format(value)}%
                                 </span>
                                 {!net && <StatusBadge value={value} />}
