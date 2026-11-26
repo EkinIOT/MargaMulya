@@ -6,8 +6,6 @@ use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 
-use function Laravel\Prompts\password;
-
 class BuatAdmin extends Command
 {
     protected $signature = 'admin:buat {nama : Nama admin} {email : Email untuk masuk}';
@@ -30,7 +28,9 @@ class BuatAdmin extends Command
             return self::SUCCESS;
         }
 
-        $kataSandi = password('Kata sandi (minimal 12 karakter)');
+        // Input tersembunyi. Bila terminal tidak mendukung (sebagian terminal Windows),
+        // Symfony otomatis memakai input biasa, jadi perintah tetap bisa dipakai.
+        $kataSandi = (string) $this->secret('Kata sandi (minimal 12 karakter, tidak tampil saat diketik)');
 
         $validator = Validator::make(
             ['email' => $email, 'password' => $kataSandi],
