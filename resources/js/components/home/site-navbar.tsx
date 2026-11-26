@@ -13,11 +13,6 @@ import { navItems, site } from '@/data/homepage';
 import type { NavItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 
-type NavbarProps = {
-    easyRead: boolean;
-    onToggleEasyRead: () => void;
-};
-
 /**
  * `path`: rute tanpa query, untuk menandai menu induk.
  * `full`: rute dengan query, untuk menandai submenu seperti `?tab=agenda`.
@@ -221,7 +216,7 @@ function NavDropdown({
     );
 }
 
-export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
+export function SiteNavbar() {
     const { path: active, full: activeFull } = useActiveUrl();
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -344,32 +339,6 @@ export function SiteNavbar({ easyRead, onToggleEasyRead }: NavbarProps) {
                 </nav>
 
                 <div className="flex shrink-0 items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={onToggleEasyRead}
-                        aria-pressed={easyRead}
-                        title="Perbesar huruf dan tingkatkan kontras"
-                        className={cn(
-                            'inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-[0.8125rem] font-semibold transition-colors duration-200',
-                            easyRead
-                                ? 'border-navy bg-navy text-white'
-                                : 'border-navy/70 text-navy hover:bg-stone',
-                        )}
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="font-display text-[0.9375rem] leading-none"
-                        >
-                            Aa
-                        </span>
-                        <span className="hidden sm:inline">
-                            Mode Mudah Baca
-                        </span>
-                        <span className="sr-only sm:hidden">
-                            Mode Mudah Baca
-                        </span>
-                    </button>
-
                     <button
                         ref={toggleRef}
                         type="button"

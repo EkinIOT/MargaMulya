@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ChatWidget } from '@/components/home/chat-widget';
+import { EasyReadButton } from '@/components/home/easy-read-button';
 import { EmergencyPopup } from '@/components/home/emergency-popup';
 import { PageLoader } from '@/components/home/page-loader';
 import { SiteFooter } from '@/components/home/site-footer';
@@ -80,7 +81,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 </p>
             )}
             <UtilityBar />
-            <SiteNavbar easyRead={enabled} onToggleEasyRead={toggle} />
+            <SiteNavbar />
             <main
                 id="konten"
                 ref={mainRef}
@@ -90,6 +91,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 {children}
             </main>
             <SiteFooter />
+            <EasyReadButton enabled={enabled} onToggle={toggle} />
             <ChatWidget />
             <EmergencyPopup />
             <PageLoader />
