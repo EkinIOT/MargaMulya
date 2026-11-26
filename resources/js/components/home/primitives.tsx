@@ -413,14 +413,21 @@ export function PageHeader({
 }
 
 /* ------------------------------------------------------------------ */
-/* Label Penting: kuning tua supaya beda dari warna utama (hijau)      */
+/* Label Penting: navy, sama dengan warna utama. `inverse` untuk latar navy. */
 /* ------------------------------------------------------------------ */
 
-export function ImportantBadge({ className }: { className?: string }) {
+export function ImportantBadge({
+    className,
+    inverse = false,
+}: {
+    className?: string;
+    inverse?: boolean;
+}) {
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1 rounded-[4px] bg-status-amber-ink px-2 py-1 text-[0.75rem] font-semibold text-white',
+                'inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[0.75rem] font-semibold',
+                inverse ? 'bg-cream text-navy' : 'bg-navy text-white',
                 className,
             )}
         >
