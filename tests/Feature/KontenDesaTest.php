@@ -200,11 +200,33 @@ class KontenDesaTest extends TestCase
             ->where('galeri.1.caption', 'Kedua'));
     }
 
+    public function test_seeder_mengisi_sambutan_dan_sejarah_pembentukan_desa(): void
+    {
+        $this->seed(KontenDesaSeeder::class);
+
+        $this->get(route('desa.profil'))->assertInertia(fn ($page) => $page
+            ->where('profil.sambutan.dataContoh', true)
+            ->where('profil.sambutan.nama', null)
+            ->where('profil.sejarahTimeline.0.date', '28 September 1983'));
+
+        // Basis data lama: naskah kosong dan tanpa tonggak pembentukan.
+        Pengaturan::simpan('sejarah_naskah', null);
+        Pengaturan::simpan('sejarah_timeline', [['date' => '1 Januari 2026', 'title' => 'Rapat desa', 'source' => null]]);
+        $this->seed(KontenDesaSeeder::class);
+
+        $this->assertNotNull(Pengaturan::ambil('sejarah_naskah'));
+        $this->assertCount(2, Pengaturan::ambil('sejarah_timeline'));
+        $this->assertSame('28 September 1983', Pengaturan::ambil('sejarah_timeline')[0]['date']);
+    }
+
     public function test_admin_menyimpan_profil_dan_tampil_di_halaman_publik(): void
     {
         $this->actingAs($this->admin());
 
         $this->put('/admin/profil', [
+            'sambutan_naskah' => "Salam.\n\nTerima kasih.",
+            'sambutan_nama' => '',
+            'sambutan_data_contoh' => false,
             'visi' => 'Desa mandiri dan lestari.',
             'visi_data_contoh' => false,
             'misi' => "Misi satu.\nMisi dua.\n\n",
@@ -216,11 +238,15 @@ class KontenDesaTest extends TestCase
 
         $this->assertSame(['Misi satu.', 'Misi dua.'], Pengaturan::ambil('misi'));
         $this->assertNull(Pengaturan::ambil('sejarah_naskah'));
+        $this->assertNull(Pengaturan::ambil('sambutan_nama'));
         $this->assertSame('TFI', Pengaturan::ambil('sejarah_timeline')[0]['source']);
         $this->assertNull(Pengaturan::ambil('sejarah_timeline')[1]['source']);
 
         $this->get(route('desa.profil'))->assertInertia(fn ($page) => $page
             ->where('profil.visi', 'Desa mandiri dan lestari.')
+            ->where('profil.sambutan.naskah', "Salam.\n\nTerima kasih.")
+            ->where('profil.sambutan.nama', null)
+            ->where('profil.sambutan.dataContoh', false)
             ->where('profil.visiDataContoh', false)
             ->has('profil.perangkat', 2)
             ->where('profil.perangkat.0.title', 'Pimpinan')

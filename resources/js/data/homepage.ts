@@ -980,8 +980,9 @@ export const history = {
 /** Bagian halaman Profil Desa, dipakai untuk navigasi di halaman dan menu. */
 export const profileSections = [
     { id: 'sekilas', label: 'Sekilas Desa' },
+    { id: 'sambutan', label: 'Sambutan' },
     { id: 'visi-misi', label: 'Visi dan Misi' },
-    { id: 'sejarah', label: 'Sejarah' },
+    { id: 'sejarah', label: 'Sejarah Desa' },
     { id: 'wilayah', label: 'Wilayah dan Penduduk' },
     { id: 'peta', label: 'Peta Desa' },
     { id: 'perangkat', label: 'Perangkat Desa' },

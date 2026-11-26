@@ -128,6 +128,21 @@ class KontenDesaSeeder extends Seeder
         }
     }
 
+    /**
+     * Sambutan contoh. Isinya sengaja umum, tanpa angka atau klaim, dan ditandai Data Contoh
+     * sampai Kepala Desa menyerahkan sambutan resmi.
+     */
+    private const SAMBUTAN_CONTOH = "Assalamu'alaikum warahmatullahi wabarakatuh, salam sejahtera bagi kita semua.\n\nPuji syukur kita panjatkan atas terbitnya situs resmi Desa Marga Mulya. Situs ini kami harapkan menjadi pintu bagi warga untuk mengetahui kabar desa, jadwal kegiatan, dan layanan yang tersedia, tanpa harus datang ke kantor desa lebih dulu.\n\nDesa kita menyimpan banyak kekayaan, dari pantai dan pesisir, hasil laut dan kelapa, sampai usaha rumahan warga. Melalui situs ini kami ingin kekayaan itu lebih dikenal, dan usaha warga mudah ditemui oleh calon pembeli.\n\nKami mengajak seluruh warga ikut menjaga lingkungan, menyampaikan saran, dan terlibat dalam kegiatan desa. Desa yang maju dibangun bersama.\n\nWassalamu'alaikum warahmatullahi wabarakatuh.";
+
+    private const SEJARAH_AWAL = "Desa Marga Mulya di Kecamatan Mauk, Kabupaten Tangerang, terbentuk pada 28 September 1983 melalui pemekaran dari Desa Ketapang. Tanggal itu kini diperingati warga sebagai hari ulang tahun desa. Pada 2025 desa merayakan HUT ke-42.\n\nNama Marga Mulya dipilih melalui musyawarah. Marga berarti kelompok atau keturunan, sedangkan Mulya berarti baik. Nama ini mengandung harapan agar masyarakatnya hidup rukun dan sejahtera.\n\nRingkasan ini disusun dari pemberitaan publik dan belum menjadi naskah resmi. Pemerintah Desa dapat menggantinya dengan naskah sendiri lewat CMS.";
+
+    /** @var array{date: string, title: string, source: string} */
+    private const TONGGAK_PEMEKARAN = [
+        'date' => '28 September 1983',
+        'title' => 'Desa Marga Mulya terbentuk dari pemekaran Desa Ketapang',
+        'source' => 'Banten Ekspres, 28 September 2025',
+    ];
+
     private function profil(): void
     {
         $awal = [
@@ -139,8 +154,12 @@ class KontenDesaSeeder extends Seeder
                 'Mengembangkan usaha warga dan produk unggulan desa.',
                 'Membuka ruang partisipasi warga dalam perencanaan pembangunan.',
             ],
-            'sejarah_naskah' => null,
+            'sambutan_naskah' => self::SAMBUTAN_CONTOH,
+            'sambutan_nama' => null,
+            'sambutan_data_contoh' => true,
+            'sejarah_naskah' => self::SEJARAH_AWAL,
             'sejarah_timeline' => [
+                self::TONGGAK_PEMEKARAN,
                 ['date' => '24 April 2025', 'title' => 'Penanaman 1.000 bibit mangrove', 'source' => 'TFI'],
                 ['date' => '29–30 Agustus 2025', 'title' => 'Bale dan 14 warung Pantai Pasir Putih dicat ulang bersama warga', 'source' => 'Program SENANDUNG, Universitas Pembangunan Jaya'],
                 ['date' => '6 September 2025', 'title' => 'Peluncuran katalog produk UMKM Mak-Pin', 'source' => 'Program pengabdian Universitas Mercu Buana'],
@@ -167,6 +186,17 @@ class KontenDesaSeeder extends Seeder
             if (Pengaturan::find($kunci) === null) {
                 Pengaturan::simpan($kunci, $nilai);
             }
+        }
+
+        // Basis data lama menyimpan naskah sejarah kosong dan catatan tanpa tonggak pembentukan desa.
+        if (Pengaturan::ambil('sejarah_naskah') === null) {
+            Pengaturan::simpan('sejarah_naskah', self::SEJARAH_AWAL);
+        }
+
+        $catatan = Pengaturan::ambil('sejarah_timeline', []);
+
+        if (! collect($catatan)->contains(fn (array $c) => str_starts_with($c['date'], '28 September 1983'))) {
+            Pengaturan::simpan('sejarah_timeline', [self::TONGGAK_PEMEKARAN, ...$catatan]);
         }
     }
 }

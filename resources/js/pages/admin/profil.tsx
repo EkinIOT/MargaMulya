@@ -2,9 +2,13 @@ import { Form, Head } from '@inertiajs/react';
 import { FormAksi } from '@/components/admin/form-aksi';
 import { Kolom, Pilihan } from '@/components/admin/form-fields';
 import Heading from '@/components/heading';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 type Profil = {
+    sambutan_naskah: string;
+    sambutan_nama: string;
+    sambutan_data_contoh: boolean;
     visi: string;
     visi_data_contoh: boolean;
     misi: string;
@@ -21,7 +25,7 @@ export default function ProfilAdmin({ profil }: { profil: Profil }) {
             <div className="p-4 md:p-6">
                 <Heading
                     title="Profil desa"
-                    description="Visi, misi, sejarah, perangkat desa, dan jam pelayanan. Tampil di halaman Profil Desa dan Beranda."
+                    description="Sambutan, visi, misi, sejarah, perangkat desa, dan jam pelayanan. Tampil di halaman Profil Desa dan Beranda."
                 />
                 <Form
                     method="put"
@@ -30,6 +34,49 @@ export default function ProfilAdmin({ profil }: { profil: Profil }) {
                 >
                     {({ processing, errors }) => (
                         <>
+                            <section className="grid gap-6">
+                                <h3 className="font-medium">
+                                    Sambutan Kepala Desa
+                                </h3>
+                                <Kolom
+                                    id="sambutan_naskah"
+                                    label="Naskah sambutan"
+                                    hint="Pisahkan paragraf dengan satu baris kosong. Kosongkan bila belum ada, situs akan menampilkan catatan bahwa sambutan menyusul."
+                                    error={errors.sambutan_naskah}
+                                >
+                                    <Textarea
+                                        id="sambutan_naskah"
+                                        name="sambutan_naskah"
+                                        rows={10}
+                                        maxLength={4000}
+                                        defaultValue={profil.sambutan_naskah}
+                                    />
+                                </Kolom>
+                                <Kolom
+                                    id="sambutan_nama"
+                                    label="Nama Kepala Desa"
+                                    hint="Boleh dikosongkan. Situs menampilkan jabatan saja."
+                                    error={errors.sambutan_nama}
+                                >
+                                    <Input
+                                        id="sambutan_nama"
+                                        name="sambutan_nama"
+                                        maxLength={100}
+                                        defaultValue={profil.sambutan_nama}
+                                    />
+                                </Kolom>
+                                <div className="rounded-lg border p-4">
+                                    <Pilihan
+                                        name="sambutan_data_contoh"
+                                        label="Tandai Data Contoh"
+                                        hint="Hilangkan centang setelah sambutan resmi dari Kepala Desa."
+                                        defaultChecked={
+                                            profil.sambutan_data_contoh
+                                        }
+                                    />
+                                </div>
+                            </section>
+
                             <section className="grid gap-6">
                                 <h3 className="font-medium">Visi dan misi</h3>
                                 <Kolom
@@ -76,20 +123,20 @@ export default function ProfilAdmin({ profil }: { profil: Profil }) {
                                 <Kolom
                                     id="sejarah_naskah"
                                     label="Naskah sejarah"
-                                    hint="Kosongkan bila naskah resmi belum ada. Situs akan menampilkan catatan bahwa naskah menyusul."
+                                    hint="Fokus pada sejarah terbentuknya desa. Pisahkan paragraf dengan satu baris kosong. Kosongkan bila belum ada, situs akan menampilkan catatan bahwa naskah menyusul."
                                     error={errors.sejarah_naskah}
                                 >
                                     <Textarea
                                         id="sejarah_naskah"
                                         name="sejarah_naskah"
-                                        rows={6}
+                                        rows={10}
                                         maxLength={8000}
                                         defaultValue={profil.sejarah_naskah}
                                     />
                                 </Kolom>
                                 <Kolom
                                     id="sejarah_timeline"
-                                    label="Catatan kegiatan"
+                                    label="Tonggak dan catatan kegiatan"
                                     hint="Satu catatan per baris, format: tanggal | judul | sumber. Contoh: 15 Agustus 2026 | Greener Day | TFI"
                                     error={errors.sejarah_timeline}
                                 >

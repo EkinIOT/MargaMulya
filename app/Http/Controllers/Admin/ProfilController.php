@@ -22,6 +22,9 @@ class ProfilController extends Controller
     {
         return Inertia::render('admin/profil', [
             'profil' => [
+                'sambutan_naskah' => Pengaturan::ambil('sambutan_naskah', ''),
+                'sambutan_nama' => Pengaturan::ambil('sambutan_nama', ''),
+                'sambutan_data_contoh' => (bool) Pengaturan::ambil('sambutan_data_contoh', true),
                 'visi' => Pengaturan::ambil('visi', ''),
                 'visi_data_contoh' => (bool) Pengaturan::ambil('visi_data_contoh', true),
                 'misi' => implode("\n", Pengaturan::ambil('misi', [])),
@@ -37,6 +40,9 @@ class ProfilController extends Controller
     {
         $data = $request->validated();
 
+        Pengaturan::simpan('sambutan_naskah', filled($data['sambutan_naskah'] ?? null) ? trim($data['sambutan_naskah']) : null);
+        Pengaturan::simpan('sambutan_nama', filled($data['sambutan_nama'] ?? null) ? trim($data['sambutan_nama']) : null);
+        Pengaturan::simpan('sambutan_data_contoh', (bool) ($data['sambutan_data_contoh'] ?? false));
         Pengaturan::simpan('visi', trim($data['visi']));
         Pengaturan::simpan('visi_data_contoh', (bool) ($data['visi_data_contoh'] ?? false));
         Pengaturan::simpan('misi', array_column(KontenDesa::barisKeDaftar($data['misi'], ['misi']), 'misi'));

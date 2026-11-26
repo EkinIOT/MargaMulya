@@ -30,6 +30,11 @@ import {
 import { useKontak } from '@/hooks/use-kontak';
 
 type ProfilDesa = {
+    sambutan: {
+        naskah: string | null;
+        nama: string | null;
+        dataContoh: boolean;
+    };
     visi: string;
     visiDataContoh: boolean;
     misi: string[];
@@ -151,6 +156,59 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 </Container>
             </section>
 
+            {/* Sambutan Kepala Desa */}
+            <section
+                id="sambutan"
+                aria-labelledby="sambutan-title"
+                className="relative scroll-mt-24 overflow-hidden border-t border-sky py-16 sm:py-20"
+            >
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <h2 id="sambutan-title" className={heading}>
+                                Sambutan Kepala Desa
+                            </h2>
+                            {profil.sambutan.dataContoh && <SampleBadge />}
+                        </div>
+                        {profil.sambutan.dataContoh && (
+                            <p className="mm-muted text-[0.9375rem] text-ink-muted">
+                                Contoh isi. Sambutan resmi diisi Pemerintah Desa
+                                lewat CMS.
+                            </p>
+                        )}
+                    </Reveal>
+                    <Reveal delay={100} className="lg:col-span-7">
+                        {profil.sambutan.naskah ? (
+                            <figure className="border-l-2 border-navy pl-6 sm:pl-8">
+                                <div className="flex flex-col gap-4 text-[1.0625rem] leading-[1.7] text-ink">
+                                    {profil.sambutan.naskah
+                                        .split(/\n{2,}/)
+                                        .map((paragraf) => (
+                                            <p key={paragraf}>{paragraf}</p>
+                                        ))}
+                                </div>
+                                <figcaption className="mt-6">
+                                    <p className="font-display text-[1.0625rem] font-bold text-navy">
+                                        {profil.sambutan.nama ??
+                                            'Kepala Desa Marga Mulya'}
+                                    </p>
+                                    {profil.sambutan.nama && (
+                                        <p className="mm-muted text-[0.9375rem] text-ink-muted">
+                                            Kepala Desa Marga Mulya
+                                        </p>
+                                    )}
+                                </figcaption>
+                            </figure>
+                        ) : (
+                            <p className="mm-muted text-[1.0625rem] text-ink-muted">
+                                Sambutan Kepala Desa akan dimuat setelah
+                                diterima dari Pemerintah Desa.
+                            </p>
+                        )}
+                    </Reveal>
+                </Container>
+            </section>
+
             {/* Visi dan misi */}
             <section
                 id="visi-misi"
@@ -219,11 +277,15 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                     <Reveal className="flex flex-col gap-4 lg:col-span-5">
                         <h2 id="sejarah-title" className={heading}>
-                            Sejarah desa
+                            Sejarah terbentuknya desa
                         </h2>
-                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            {profil.sejarahNaskah ?? history.pendingNote}
-                        </p>
+                        <div className="mm-muted flex flex-col gap-4 text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            {(profil.sejarahNaskah ?? history.pendingNote)
+                                .split(/\n{2,}/)
+                                .map((paragraf) => (
+                                    <p key={paragraf}>{paragraf}</p>
+                                ))}
+                        </div>
                     </Reveal>
                     <Reveal delay={100} className="lg:col-span-7">
                         <ol className="relative flex flex-col gap-6 border-l-2 border-stone pl-6">

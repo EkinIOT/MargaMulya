@@ -10,7 +10,7 @@ use Inertia\Response;
 class ProfilDesaController extends Controller
 {
     /**
-     * Halaman Profil Desa. Visi, misi, sejarah, dan perangkat desa dari CMS.
+     * Halaman Profil Desa. Sambutan, visi, misi, sejarah, dan perangkat desa dari CMS.
      */
     public function __invoke(): Response
     {
@@ -29,6 +29,11 @@ class ProfilDesaController extends Controller
 
         return Inertia::render('desa/profil', [
             'profil' => [
+                'sambutan' => [
+                    'naskah' => Pengaturan::ambil('sambutan_naskah'),
+                    'nama' => Pengaturan::ambil('sambutan_nama'),
+                    'dataContoh' => (bool) Pengaturan::ambil('sambutan_data_contoh', true),
+                ],
                 'visi' => Pengaturan::ambil('visi', ''),
                 'visiDataContoh' => (bool) Pengaturan::ambil('visi_data_contoh', true),
                 'misi' => Pengaturan::ambil('misi', []),

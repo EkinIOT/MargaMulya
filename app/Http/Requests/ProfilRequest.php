@@ -22,6 +22,9 @@ class ProfilRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'sambutan_naskah' => ['nullable', 'string', 'max:4000'],
+            'sambutan_nama' => ['nullable', 'string', 'max:100'],
+            'sambutan_data_contoh' => ['boolean'],
             'visi' => ['required', 'string', 'max:500'],
             'visi_data_contoh' => ['boolean'],
             'misi' => ['required', 'string', 'max:2000'],
