@@ -1,3 +1,4 @@
+import { pisahAgenda } from '@/lib/agenda';
 import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { Photo } from './photo';
@@ -46,9 +47,7 @@ function ColumnHeader({
 /** Berita terbaru dan agenda terdekat, berdampingan di Beranda. */
 export function HomeUpdates() {
     const { berita: news, agenda } = usePage().props;
-    const upcoming = [...agenda]
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .slice(0, 3);
+    const upcoming = pisahAgenda(agenda).mendatang.slice(0, 3);
 
     return (
         <section
@@ -147,7 +146,8 @@ export function HomeUpdates() {
                                             <span className="capitalize">
                                                 {weekday.format(date)}
                                             </span>
-                                            , {item.time} · {item.place}
+                                            {item.time && `, ${item.time}`} ·{' '}
+                                            {item.place}
                                         </p>
                                     </div>
                                 </li>

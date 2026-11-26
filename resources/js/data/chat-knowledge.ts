@@ -1,4 +1,5 @@
 import { informasiHref, pages, statistics } from '@/data/homepage';
+import { hariIni } from '@/lib/agenda';
 import type {
     AgendaItem,
     Announcement,
@@ -36,12 +37,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         kata: 'penduduk jiwa warga jumlah luas wilayah km statistik',
     },
     {
-        judul: 'Mangrove',
-        isi: 'Sebanyak 2.000 bibit mangrove sudah ditanam di pesisir desa: 1.000 bibit pada April 2025 dan 1.000 bibit pada Greener Day, Agustus 2026.',
-        tautan: pages.jejak,
-        kata: 'mangrove bakau tanam bibit pantai pesisir lingkungan',
-    },
-    {
         judul: 'Transparansi anggaran desa',
         isi: 'Ringkasan APBDes (pendapatan, belanja per bidang, dan pembiayaan) ada di halaman Transparansi. Angka yang tampil saat ini masih Data Contoh.',
         tautan: pages.transparansi,
@@ -75,6 +70,35 @@ export type KontenCms = {
     agenda: AgendaItem[];
 };
 
+/** Jawaban soal mangrove dihitung dari agenda yang ditandai Jejak Hijau. */
+function jejakHijauEntries(agenda: AgendaItem[]): KnowledgeEntry[] {
+    const today = hariIni();
+    const selesai = agenda.filter(
+        (item) => item.greenTrail && item.seedlings && item.date < today,
+    );
+
+    if (selesai.length === 0) {
+        return [];
+    }
+
+    const total = selesai.reduce((sum, item) => sum + (item.seedlings ?? 0), 0);
+    const rincian = selesai
+        .map(
+            (item) =>
+                `${(item.seedlings ?? 0).toLocaleString('id-ID')} bibit (${item.title}, ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })})`,
+        )
+        .join('; ');
+
+    return [
+        {
+            judul: 'Mangrove',
+            isi: `Sebanyak ${total.toLocaleString('id-ID')} bibit mangrove sudah ditanam di pesisir desa: ${rincian}.`,
+            tautan: '/#jejak-hijau',
+            kata: 'mangrove bakau tanam bibit pantai pesisir lingkungan jejak hijau',
+        },
+    ];
+}
+
 function kontenKnowledge({
     kontak,
     pengumuman,
@@ -103,6 +127,7 @@ function kontenKnowledge({
 
     return [
         ...kontakEntries,
+        ...jejakHijauEntries(agenda),
         ...pengumuman.map((item) => ({
             judul: `Pengumuman: ${item.title}`,
             isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,
@@ -111,7 +136,7 @@ function kontenKnowledge({
         })),
         ...agenda.map((item) => ({
             judul: `Agenda: ${item.title}`,
-            isi: `${item.title} pada ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, pukul ${item.time}, di ${item.place}.${item.isSample ? ' (Data Contoh)' : ''}`,
+            isi: `${item.title} pada ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${item.time ? `, pukul ${item.time}` : ''}, di ${item.place}.${item.isSample ? ' (Data Contoh)' : ''}`,
             tautan: informasiHref('agenda'),
             kata: `agenda jadwal kegiatan kapan ${item.category}`,
         })),

@@ -99,10 +99,13 @@ export function PilihGambar({
     id,
     name,
     defaultValue,
+    bolehKosong = false,
 }: {
     id: string;
     name: string;
     defaultValue?: string;
+    /** Tambahkan pilihan "Tanpa foto" untuk isian yang tidak wajib. */
+    bolehKosong?: boolean;
 }) {
     const keys = Object.keys(images) as ImageKey[];
 
@@ -111,9 +114,10 @@ export function PilihGambar({
             <select
                 id={id}
                 name={name}
-                defaultValue={defaultValue ?? keys[0]}
+                defaultValue={defaultValue ?? (bolehKosong ? '' : keys[0])}
                 className={selectClass}
             >
+                {bolehKosong && <option value="">Tanpa foto</option>}
                 {keys.map((key) => (
                     <option key={key} value={key}>
                         {images[key].alt}

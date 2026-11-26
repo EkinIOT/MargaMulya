@@ -71,6 +71,36 @@ class KontenDesaSeeder extends Seeder
         foreach ($daftar as $data) {
             Agenda::firstOrCreate(['judul' => $data['judul']], $data + ['diterbitkan' => true, 'data_contoh' => true]);
         }
+
+        // Kegiatan yang sudah berlangsung. Angka dan sumbernya dari catatan TFI, bukan Data Contoh.
+        $arsip = [
+            [
+                'judul' => 'Penanaman 1.000 bibit mangrove',
+                'tanggal' => '2025-04-24',
+                'tempat' => 'Pesisir Desa Marga Mulya',
+                'kategori' => 'Lingkungan',
+                'gambar' => 'jejakPenanaman',
+                'hasil' => 'Dilakukan bersama 100 relawan.',
+                'sumber' => 'TFI',
+                'jejak_hijau' => true,
+                'jumlah_bibit' => 1000,
+            ],
+            [
+                'judul' => 'Greener Day di Pantai Madhato',
+                'tanggal' => '2026-08-15',
+                'tempat' => 'Pantai Madhato',
+                'kategori' => 'Lingkungan',
+                'gambar' => 'kabarMangrove',
+                'hasil' => 'Disertai bersih-bersih pantai.',
+                'sumber' => 'TFI, TFISC, Telkomsigma',
+                'jejak_hijau' => true,
+                'jumlah_bibit' => 1000,
+            ],
+        ];
+
+        foreach ($arsip as $data) {
+            Agenda::firstOrCreate(['judul' => $data['judul']], $data + ['diterbitkan' => true, 'data_contoh' => false]);
+        }
     }
 
     private function galeri(): void

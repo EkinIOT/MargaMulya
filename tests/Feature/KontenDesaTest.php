@@ -121,7 +121,7 @@ class KontenDesaTest extends TestCase
         $this->get('/admin/galeri')->assertOk();
     }
 
-    public function test_publik_hanya_menerima_berita_terbit_dan_agenda_yang_masih_relevan(): void
+    public function test_publik_hanya_menerima_berita_dan_agenda_terbit_termasuk_arsip(): void
     {
         $dasar = [
             'kategori' => 'Lingkungan', 'ringkasan' => 'R', 'isi' => 'Isi.', 'sumber' => 'S',
@@ -138,8 +138,54 @@ class KontenDesaTest extends TestCase
         $this->get(route('home'))->assertInertia(fn ($page) => $page
             ->has('berita', 1)
             ->where('berita.0.title', 'Tampil')
-            ->has('agenda', 1)
-            ->where('agenda.0.title', 'Mendatang'));
+            ->has('agenda', 2)
+            ->where('agenda.0.title', 'Sudah lama')
+            ->where('agenda.1.title', 'Mendatang'));
+    }
+
+    public function test_agenda_jejak_hijau_menyimpan_hasil_foto_dan_jumlah_bibit(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->post('/admin/agenda', [
+            'judul' => 'Penanaman mangrove',
+            'tanggal' => '2025-04-24',
+            'waktu' => '',
+            'tempat' => 'Pesisir',
+            'kategori' => 'Lingkungan',
+            'gambar' => 'jejakPenanaman',
+            'hasil' => 'Dilakukan bersama 100 relawan.',
+            'sumber' => 'TFI',
+            'jejak_hijau' => true,
+            'jumlah_bibit' => '1000',
+            'diterbitkan' => true,
+            'data_contoh' => false,
+        ])->assertRedirect('/admin/agenda');
+
+        $agenda = Agenda::firstOrFail();
+        $this->assertNull($agenda->waktu);
+        $this->assertSame(1000, $agenda->jumlah_bibit);
+        $this->assertTrue($agenda->jejak_hijau);
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->where('agenda.0.greenTrail', true)
+            ->where('agenda.0.seedlings', 1000)
+            ->where('agenda.0.image', 'jejakPenanaman')
+            ->where('agenda.0.time', null));
+
+        $this->get("/admin/agenda/{$agenda->id}/edit")->assertInertia(fn ($page) => $page
+            ->where('agenda.jumlah_bibit', 1000)
+            ->where('agenda.waktu', null));
+    }
+
+    public function test_agenda_dengan_foto_asing_atau_bibit_tidak_valid_ditolak(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->post('/admin/agenda', [
+            'judul' => 'X', 'tanggal' => '2026-12-01', 'tempat' => 'Balai', 'kategori' => 'Lingkungan',
+            'gambar' => 'tidak-ada', 'jumlah_bibit' => 'banyak',
+        ])->assertSessionHasErrors(['gambar', 'jumlah_bibit']);
     }
 
     public function test_galeri_publik_menyembunyikan_foto_draf_dan_mengikuti_urutan(): void
@@ -267,7 +313,7 @@ class KontenDesaTest extends TestCase
         $this->seed(KontenDesaSeeder::class);
 
         $this->assertSame(3, Berita::count());
-        $this->assertSame(3, Agenda::count());
+        $this->assertSame(4, Agenda::count());
         $this->assertSame(12, Galeri::count());
         $this->assertNotEmpty(Pengaturan::ambil('misi'));
 

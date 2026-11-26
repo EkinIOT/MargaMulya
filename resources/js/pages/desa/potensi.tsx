@@ -22,7 +22,7 @@ export default function Potensi() {
             <PageHeader
                 eyebrow="Potensi Desa"
                 title={potentialIntro.title}
-                description="Tiga potensi yang membentuk keseharian warga pesisir: mangrove, olahan kelapa, dan perikanan. Di bawahnya ada etalase produk UMKM."
+                description="Tiga potensi yang membentuk keseharian warga pesisir: wisata pantai, olahan kelapa, dan perikanan. Di bawahnya ada etalase produk UMKM."
             />
 
             <section aria-label="Potensi desa" className="pb-16 sm:pb-20">

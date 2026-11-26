@@ -66,10 +66,18 @@ export type AgendaItem = {
     id: string;
     /** Format ISO, contoh 2026-12-06. */
     date: string;
-    time: string;
+    time: string | null;
     title: string;
     place: string;
     category: string;
+    /** Foto kegiatan, kunci dari `images`. */
+    image: ImageKey | null;
+    /** Hasil atau catatan setelah kegiatan berlangsung. */
+    result: string | null;
+    source: string | null;
+    /** Kegiatan lingkungan yang masuk ke bagian Jejak Hijau. */
+    greenTrail: boolean;
+    seedlings: number | null;
     isSample: boolean;
 };
 
@@ -90,15 +98,6 @@ export type Potential = {
     detail: string;
     link: { label: string; href: string } | null;
     image: ImageKey;
-};
-
-export type TimelineEntry = {
-    id: string;
-    date: string;
-    title: string;
-    description: string;
-    source: string | null;
-    upcoming?: boolean;
 };
 
 export type ProductCategory = 'pangan' | 'kerajinan';
@@ -351,7 +350,6 @@ export const pages = {
     profil: '/profil-desa',
     informasi: '/informasi-desa',
     potensi: '/potensi',
-    jejak: '/jejak-hijau',
     transparansi: '/transparansi',
     galeri: '/galeri',
     kontak: '/kontak',
@@ -428,22 +426,7 @@ export const navItems: NavItem[] = [
             description: tab.description,
         })),
     },
-    {
-        label: 'Potensi',
-        href: pages.potensi,
-        children: [
-            {
-                label: 'Potensi & UMKM',
-                href: pages.potensi,
-                description: 'Laut, mangrove, kelapa, produk warga',
-            },
-            {
-                label: 'Jejak Hijau',
-                href: pages.jejak,
-                description: 'Penanaman mangrove di desa',
-            },
-        ],
-    },
+    { label: 'Potensi', href: pages.potensi },
     { label: 'Transparansi', href: pages.transparansi },
     { label: 'Galeri', href: pages.galeri },
     { label: 'Kontak', href: pages.kontak },
@@ -573,18 +556,18 @@ export const statistics: Statistic[] = [
 export const potentialIntro = {
     eyebrow: 'Potensi desa',
     title: 'Potensi alam dan ekonomi desa',
-    description: 'Laut, mangrove, dan kebun kelapa membentuk keseharian warga.',
+    description: 'Pantai, kebun kelapa, dan laut membentuk keseharian warga.',
     link: { label: 'Kenali potensi desa', href: pages.potensi },
 };
 
 export const potentials: Potential[] = [
     {
-        id: 'mangrove',
-        title: 'Hutan mangrove',
-        description: 'Penahan abrasi dan rumah bagi biota pesisir.',
-        detail: 'Akar mangrove menahan lumpur dan meredam ombak, sehingga membantu mengurangi abrasi. Hutan mangrove juga menjadi tempat berlindung dan berkembang biak bagi ikan, kepiting, dan burung pantai. Warga dan relawan sudah menanam 2.000 bibit dalam dua aksi, pada 2025 dan 2026.',
-        link: { label: 'Lihat Jejak Hijau', href: pages.jejak },
-        image: 'potensiMangrove',
+        id: 'wisata-pantai',
+        title: 'Wisata pantai',
+        description: 'Pantai Pasir Putih dengan bale dan 14 warung.',
+        detail: 'Kawasan Pantai Pasir Putih memiliki bale dan 14 warung. Pada 29–30 Agustus 2025 warga dan mahasiswa bergotong royong mengecat ulang bale dan warung tersebut. Data jumlah pengunjung akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
+        link: { label: 'Lihat Informasi Desa', href: pages.informasi },
+        image: 'kabarPantai',
     },
     {
         id: 'kelapa',
@@ -612,44 +595,9 @@ export const jejakHijau = {
     eyebrow: 'Jejak Hijau',
     titleLines: ['Mangrove', 'di Desa Marga Mulya'],
     description:
-        'Catatan penanaman mangrove di Desa Marga Mulya. Setiap angka mencantumkan sumbernya.',
-    mangrove: {
-        total: 2000,
-        caption: 'bibit mangrove ditanam',
-        dotValue: 100,
-        batches: [
-            { id: 'apr-2025', label: '2025', value: 1000 },
-            { id: 'agu-2026', label: '2026', value: 1000 },
-        ],
-        source: 'Sumber: TFI, TFISC, Telkomsigma',
-    },
-    documentation: {
-        image: 'jejakPenanaman' as ImageKey,
-    },
-    timeline: [
-        {
-            id: 'tanam-2025',
-            date: '24 April 2025',
-            title: 'Penanaman 1.000 bibit mangrove',
-            description: 'Dilakukan bersama 100 relawan.',
-            source: 'TFI',
-        },
-        {
-            id: 'greener-day',
-            date: '15 Agustus 2026',
-            title: 'Greener Day di Pantai Madhato',
-            description: '1.000 bibit mangrove dan bersih-bersih pantai.',
-            source: 'TFI, TFISC, Telkomsigma',
-        },
-        {
-            id: 'berikutnya',
-            date: 'Jadwal menyusul',
-            title: 'Aksi berikutnya',
-            description: 'Belum ada jadwal yang diumumkan.',
-            source: null,
-            upcoming: true,
-        },
-    ] satisfies TimelineEntry[],
+        'Catatan penanaman mangrove di Desa Marga Mulya, diambil dari agenda kegiatan lingkungan. Setiap angka mencantumkan sumbernya.',
+    /** Foto bila belum ada kegiatan yang membawa foto. */
+    fallbackImage: 'jejakPenanaman' as ImageKey,
 };
 
 /* ------------------------------------------------------------------ */

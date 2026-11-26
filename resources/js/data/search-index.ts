@@ -43,8 +43,8 @@ export const searchIndex: SearchEntry[] = [
     },
     {
         title: 'Jejak Hijau: penanaman mangrove',
-        type: 'Halaman',
-        href: pages.jejak,
+        type: 'Bagian Beranda',
+        href: '/#jejak-hijau',
         keywords: 'mangrove bakau tanam bibit pantai lingkungan jejak hijau',
     },
     {

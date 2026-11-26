@@ -61,7 +61,7 @@ class HandleInertiaRequests extends Middleware
                 ? Berita::where('diterbitkan', true)->latest('tanggal')->latest('id')->limit(30)->get()->map->toPublik()->all()
                 : [],
             'agenda' => fn () => $this->untukPublik($request)
-                ? Agenda::where('diterbitkan', true)->whereDate('tanggal', '>=', today()->subDays(30))->orderBy('tanggal')->orderBy('id')->limit(50)->get()->map->toPublik()->all()
+                ? Agenda::where('diterbitkan', true)->orderBy('tanggal')->orderBy('id')->limit(200)->get()->map->toPublik()->all()
                 : [],
             'jamPelayanan' => fn () => $this->untukPublik($request) ? Pengaturan::ambil('jam_pelayanan', []) : [],
             'kontak' => fn () => $this->untukPublik($request) ? KontenDesa::kontak() : null,

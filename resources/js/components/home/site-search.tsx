@@ -9,7 +9,7 @@ import { AppLink } from './primitives';
 const popular = [
     { label: 'Pengumuman', href: '/informasi-desa?tab=pengumuman' },
     { label: 'Agenda desa', href: '/informasi-desa?tab=agenda' },
-    { label: 'Jejak Hijau', href: '/jejak-hijau' },
+    { label: 'Jejak Hijau', href: '/#jejak-hijau' },
     { label: 'Produk UMKM', href: '/potensi' },
     { label: 'Kirim aspirasi', href: '/kontak' },
 ];

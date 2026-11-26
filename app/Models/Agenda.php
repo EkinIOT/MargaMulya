@@ -10,13 +10,18 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $judul
  * @property Carbon $tanggal
- * @property string $waktu
+ * @property string|null $waktu
  * @property string $tempat
  * @property string $kategori
+ * @property string|null $gambar
+ * @property string|null $hasil
+ * @property string|null $sumber
+ * @property bool $jejak_hijau
+ * @property int|null $jumlah_bibit
  * @property bool $diterbitkan
  * @property bool $data_contoh
  */
-#[Fillable(['judul', 'tanggal', 'waktu', 'tempat', 'kategori', 'diterbitkan', 'data_contoh'])]
+#[Fillable(['judul', 'tanggal', 'waktu', 'tempat', 'kategori', 'gambar', 'hasil', 'sumber', 'jejak_hijau', 'jumlah_bibit', 'diterbitkan', 'data_contoh'])]
 class Agenda extends Model
 {
     protected $table = 'agenda';
@@ -29,6 +34,8 @@ class Agenda extends Model
         return [
             'tanggal' => 'date',
             'diterbitkan' => 'boolean',
+            'jejak_hijau' => 'boolean',
+            'jumlah_bibit' => 'integer',
             'data_contoh' => 'boolean',
         ];
     }
@@ -47,6 +54,11 @@ class Agenda extends Model
             'title' => $this->judul,
             'place' => $this->tempat,
             'category' => $this->kategori,
+            'image' => $this->gambar,
+            'result' => $this->hasil,
+            'source' => $this->sumber,
+            'greenTrail' => $this->jejak_hijau,
+            'seedlings' => $this->jumlah_bibit,
             'isSample' => $this->data_contoh,
         ];
     }

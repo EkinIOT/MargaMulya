@@ -1,16 +1,27 @@
 import { Form, Head } from '@inertiajs/react';
 import { FormAksi } from '@/components/admin/form-aksi';
-import { Kolom, Pilihan, PilihanDaftar } from '@/components/admin/form-fields';
+import {
+    Kolom,
+    Pilihan,
+    PilihanDaftar,
+    PilihGambar,
+} from '@/components/admin/form-fields';
 import Heading from '@/components/heading';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 type Agenda = {
     id: number;
     judul: string;
     tanggal: string;
-    waktu: string;
+    waktu: string | null;
     tempat: string;
     kategori: string;
+    gambar: string | null;
+    hasil: string | null;
+    sumber: string | null;
+    jejak_hijau: boolean;
+    jumlah_bibit: number | null;
     diterbitkan: boolean;
     data_contoh: boolean;
 };
@@ -69,7 +80,7 @@ export default function AgendaForm({
                                 <Kolom
                                     id="waktu"
                                     label="Waktu"
-                                    hint="Contoh: 08.00 – 11.00 WIB"
+                                    hint="Contoh: 08.00 – 11.00 WIB. Boleh dikosongkan untuk kegiatan yang sudah lewat."
                                     error={errors.waktu}
                                 >
                                     <Input
@@ -77,7 +88,6 @@ export default function AgendaForm({
                                         name="waktu"
                                         maxLength={60}
                                         defaultValue={agenda?.waktu ?? ''}
-                                        required
                                     />
                                 </Kolom>
                             </div>
@@ -109,6 +119,85 @@ export default function AgendaForm({
                                     />
                                 </Kolom>
                             </div>
+
+                            <section className="grid gap-6 rounded-lg border p-4">
+                                <div className="grid gap-1">
+                                    <h3 className="font-medium">
+                                        Dokumentasi dan hasil
+                                    </h3>
+                                    <p className="text-sm text-muted-foreground">
+                                        Diisi setelah kegiatan berlangsung.
+                                        Kegiatan yang sudah lewat tampil di
+                                        arsip Agenda lengkap dengan foto dan
+                                        hasilnya.
+                                    </p>
+                                </div>
+                                <Kolom
+                                    id="hasil"
+                                    label="Hasil atau catatan"
+                                    hint="Contoh: Dilakukan bersama 100 relawan."
+                                    error={errors.hasil}
+                                >
+                                    <Textarea
+                                        id="hasil"
+                                        name="hasil"
+                                        rows={3}
+                                        maxLength={500}
+                                        defaultValue={agenda?.hasil ?? ''}
+                                    />
+                                </Kolom>
+                                <Kolom
+                                    id="sumber"
+                                    label="Sumber"
+                                    hint="Pihak yang mencatat atau menyelenggarakan, misalnya TFI."
+                                    error={errors.sumber}
+                                >
+                                    <Input
+                                        id="sumber"
+                                        name="sumber"
+                                        maxLength={150}
+                                        defaultValue={agenda?.sumber ?? ''}
+                                    />
+                                </Kolom>
+                                <Kolom
+                                    id="gambar"
+                                    label="Foto kegiatan"
+                                    error={errors.gambar}
+                                >
+                                    <PilihGambar
+                                        id="gambar"
+                                        name="gambar"
+                                        defaultValue={
+                                            agenda?.gambar ?? undefined
+                                        }
+                                        bolehKosong
+                                    />
+                                </Kolom>
+                                <Pilihan
+                                    name="jejak_hijau"
+                                    label="Tampilkan di Jejak Hijau"
+                                    hint="Centang untuk kegiatan penanaman atau perawatan mangrove. Jumlah bibit di bawah ikut dihitung di Beranda."
+                                    defaultChecked={
+                                        agenda?.jejak_hijau ?? false
+                                    }
+                                />
+                                <Kolom
+                                    id="jumlah_bibit"
+                                    label="Jumlah bibit ditanam"
+                                    hint="Isi hanya untuk kegiatan penanaman. Kosongkan bila tidak ada."
+                                    error={errors.jumlah_bibit}
+                                >
+                                    <Input
+                                        id="jumlah_bibit"
+                                        name="jumlah_bibit"
+                                        type="number"
+                                        min={1}
+                                        defaultValue={
+                                            agenda?.jumlah_bibit ?? ''
+                                        }
+                                    />
+                                </Kolom>
+                            </section>
 
                             <div className="grid gap-5 rounded-lg border p-4">
                                 <Pilihan

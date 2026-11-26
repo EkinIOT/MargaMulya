@@ -25,9 +25,14 @@ class AgendaRequest extends FormRequest
         return [
             'judul' => ['required', 'string', 'max:150'],
             'tanggal' => ['required', 'date'],
-            'waktu' => ['required', 'string', 'max:60'],
+            'waktu' => ['nullable', 'string', 'max:60'],
             'tempat' => ['required', 'string', 'max:120'],
             'kategori' => ['required', Rule::in(KontenDesa::KATEGORI_AGENDA)],
+            'gambar' => ['nullable', Rule::in(KontenDesa::GAMBAR)],
+            'hasil' => ['nullable', 'string', 'max:500'],
+            'sumber' => ['nullable', 'string', 'max:150'],
+            'jejak_hijau' => ['boolean'],
+            'jumlah_bibit' => ['nullable', 'integer', 'min:1', 'max:1000000'],
             'diterbitkan' => ['boolean'],
             'data_contoh' => ['boolean'],
         ];
@@ -41,7 +46,8 @@ class AgendaRequest extends FormRequest
         return [
             'judul.required' => 'Judul belum diisi.',
             'tanggal.required' => 'Tanggal belum diisi.',
-            'waktu.required' => 'Waktu belum diisi. Contoh: 08.00 – 11.00 WIB.',
+            'jumlah_bibit.integer' => 'Jumlah bibit harus berupa angka bulat.',
+            'gambar.in' => 'Pilih salah satu foto dari daftar.',
             'tempat.required' => 'Tempat belum diisi.',
             'kategori.in' => 'Pilih salah satu kategori.',
         ];
