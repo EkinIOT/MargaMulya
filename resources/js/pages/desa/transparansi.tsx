@@ -49,7 +49,10 @@ export default function Transparansi() {
                 </Container>
             </section>
 
-            <section aria-label="Rincian APBDes" className="pb-16 sm:pb-20">
+            <section
+                aria-label="Rincian APBDes"
+                className="border-t border-stone bg-wash py-16 sm:py-20"
+            >
                 <Container className="flex flex-col gap-6">
                     {budgetGroups.map((group) => (
                         <BudgetDetail key={group.id} group={group} />

@@ -155,7 +155,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="visi-misi"
                 aria-labelledby="visi-title"
-                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20"
             >
                 <DotGrid />
                 <PlusMarks />
@@ -210,7 +210,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sejarah"
                 aria-labelledby="sejarah-title"
-                className="relative scroll-mt-24 overflow-hidden border-t border-stone py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
             >
                 <Contour
                     anchor="bottom"
@@ -258,7 +258,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="wilayah"
                 aria-labelledby="angka-title"
-                className="relative scroll-mt-24 overflow-hidden bg-pale py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-24 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
             >
                 <Mangrove className="top-0 bottom-auto h-[18rem] w-[18rem] -scale-y-100 sm:h-[22rem] sm:w-[22rem]" />
                 <Container className="relative">
@@ -352,7 +352,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="perangkat"
                 aria-labelledby="struktur-title"
-                className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
+                className="scroll-mt-24 border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">
@@ -405,10 +405,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             </section>
 
             {/* Sumber resmi */}
-            <section
-                aria-labelledby="sumber-title"
-                className="bg-pale py-14 sm:py-16"
-            >
+            <section aria-labelledby="sumber-title" className="py-14 sm:py-16">
                 <Container>
                     <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">
                         <Reveal className="lg:col-span-7">
