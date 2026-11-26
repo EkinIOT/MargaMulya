@@ -1,13 +1,11 @@
 import {
-    agenda,
     informasiHref,
     jejakHijau,
-    news,
     pages,
     site,
     statistics,
 } from '@/data/homepage';
-import type { Announcement } from '@/data/homepage';
+import type { AgendaItem, Announcement, NewsItem } from '@/data/homepage';
 
 export type KnowledgeEntry = {
     judul: string;
@@ -81,18 +79,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         tautan: site.officialWebsite,
         kata: 'situs resmi website resmi surat layanan administrasi',
     },
-    ...agenda.map((item) => ({
-        judul: `Agenda: ${item.title}`,
-        isi: `${item.title} pada ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, pukul ${item.time}, di ${item.place}.${item.isSample ? ' (Data Contoh)' : ''}`,
-        tautan: informasiHref('agenda'),
-        kata: `agenda jadwal kegiatan kapan ${item.category}`,
-    })),
-    ...news.map((item) => ({
-        judul: `Berita: ${item.title}`,
-        isi: `${item.excerpt} (${item.date})`,
-        tautan: pages.informasi,
-        kata: `berita kabar ${item.category}`,
-    })),
 ];
 
 const stopwords = new Set(
@@ -101,22 +87,42 @@ const stopwords = new Set(
     ),
 );
 
-/** Pengumuman berasal dari database, jadi dikirim dari halaman, bukan ditulis di sini. */
-function pengumumanKnowledge(pengumuman: Announcement[]): KnowledgeEntry[] {
-    return pengumuman.map((item) => ({
-        judul: `Pengumuman: ${item.title}`,
-        isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,
-        tautan: informasiHref('pengumuman'),
-        kata: 'pengumuman info terbaru',
-    }));
+/** Konten dari database dikirim dari halaman, bukan ditulis di sini. */
+export type KontenCms = {
+    pengumuman: Announcement[];
+    berita: NewsItem[];
+    agenda: AgendaItem[];
+};
+
+function kontenKnowledge({
+    pengumuman,
+    berita,
+    agenda,
+}: KontenCms): KnowledgeEntry[] {
+    return [
+        ...pengumuman.map((item) => ({
+            judul: `Pengumuman: ${item.title}`,
+            isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,
+            tautan: informasiHref('pengumuman'),
+            kata: 'pengumuman info terbaru',
+        })),
+        ...agenda.map((item) => ({
+            judul: `Agenda: ${item.title}`,
+            isi: `${item.title} pada ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, pukul ${item.time}, di ${item.place}.${item.isSample ? ' (Data Contoh)' : ''}`,
+            tautan: informasiHref('agenda'),
+            kata: `agenda jadwal kegiatan kapan ${item.category}`,
+        })),
+        ...berita.map((item) => ({
+            judul: `Berita: ${item.title}`,
+            isi: `${item.excerpt} (${item.date})`,
+            tautan: pages.informasi,
+            kata: `berita kabar ${item.category}`,
+        })),
+    ];
 }
 
 /** Cari bahan jawaban yang paling cocok dengan pertanyaan. */
-export function findKnowledge(
-    question: string,
-    pengumuman: Announcement[] = [],
-    limit = 4,
-) {
+export function findKnowledge(question: string, konten: KontenCms, limit = 4) {
     const terms = question
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -127,7 +133,7 @@ export function findKnowledge(
         return [];
     }
 
-    return [...chatKnowledge, ...pengumumanKnowledge(pengumuman)]
+    return [...chatKnowledge, ...kontenKnowledge(konten)]
         .map((entry) => {
             const title = entry.judul.toLowerCase();
             const text =

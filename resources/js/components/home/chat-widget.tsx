@@ -81,7 +81,7 @@ async function askServer(question: string, context: KnowledgeEntry[]) {
 
 /** Tombol chat di kanan bawah dan panel Tanya Desa. */
 export function ChatWidget() {
-    const { pengumuman } = usePage().props;
+    const { pengumuman, berita, agenda } = usePage().props;
     const [open, setOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([greeting]);
     const [input, setInput] = useState('');
@@ -128,7 +128,7 @@ export function ChatWidget() {
         ]);
         setBusy(true);
 
-        const context = findKnowledge(text, pengumuman);
+        const context = findKnowledge(text, { pengumuman, berita, agenda });
         let reply: Omit<Message, 'id' | 'from'>;
 
         try {

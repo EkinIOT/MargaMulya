@@ -1,5 +1,14 @@
 import { Link } from '@inertiajs/react';
-import { ExternalLink, Inbox, LayoutGrid, Megaphone } from 'lucide-react';
+import {
+    CalendarDays,
+    ExternalLink,
+    Image,
+    Inbox,
+    LayoutGrid,
+    Landmark,
+    Megaphone,
+    Newspaper,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -26,6 +35,26 @@ const mainNavItems: NavItem[] = [
         title: 'Pengumuman',
         href: '/admin/pengumuman',
         icon: Megaphone,
+    },
+    {
+        title: 'Berita',
+        href: '/admin/berita',
+        icon: Newspaper,
+    },
+    {
+        title: 'Agenda',
+        href: '/admin/agenda',
+        icon: CalendarDays,
+    },
+    {
+        title: 'Galeri foto',
+        href: '/admin/galeri',
+        icon: Image,
+    },
+    {
+        title: 'Profil desa',
+        href: '/admin/profil',
+        icon: Landmark,
     },
     {
         title: 'Kotak aspirasi',

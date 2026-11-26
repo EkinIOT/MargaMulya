@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
+import { Pilihan } from './form-fields';
 
 export type PengumumanData = {
     id: number;
@@ -18,37 +19,6 @@ export type PengumumanData = {
     diterbitkan: boolean;
     data_contoh: boolean;
 };
-
-function Pilihan({
-    name,
-    label,
-    hint,
-    defaultChecked,
-}: {
-    name: string;
-    label: string;
-    hint: string;
-    defaultChecked: boolean;
-}) {
-    return (
-        <div className="flex items-start gap-3">
-            {/* Nilai 0 dikirim saat kotak tidak dicentang, supaya validasi boolean lolos. */}
-            <input type="hidden" name={name} value="0" />
-            <input
-                type="checkbox"
-                id={name}
-                name={name}
-                value="1"
-                defaultChecked={defaultChecked}
-                className="mt-1 size-4 shrink-0 accent-primary"
-            />
-            <div className="grid gap-0.5">
-                <Label htmlFor={name}>{label}</Label>
-                <p className="text-sm text-muted-foreground">{hint}</p>
-            </div>
-        </div>
-    );
-}
 
 export function PengumumanForm({
     pengumuman,

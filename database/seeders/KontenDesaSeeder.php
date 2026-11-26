@@ -1,0 +1,142 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Agenda;
+use App\Models\Berita;
+use App\Models\Galeri;
+use App\Models\Pengaturan;
+use Illuminate\Database\Seeder;
+
+class KontenDesaSeeder extends Seeder
+{
+    /**
+     * Isi awal berita, agenda, galeri, dan profil desa.
+     * Berita bersumber dari kegiatan publik yang dicantumkan sumbernya. Agenda, visi misi,
+     * dan perangkat adalah Data Contoh sampai Pemerintah Desa mengisinya lewat /admin.
+     */
+    public function run(): void
+    {
+        $this->berita();
+        $this->agenda();
+        $this->galeri();
+        $this->profil();
+    }
+
+    private function berita(): void
+    {
+        $daftar = [
+            [
+                'judul' => 'Greener Day di Pantai Madhato',
+                'kategori' => 'Lingkungan',
+                'tanggal' => '2026-08-15',
+                'ringkasan' => 'Aksi Greener Day menggabungkan penanaman 1.000 bibit mangrove dengan bersih-bersih pantai bersama relawan.',
+                'isi' => "Kegiatan Greener Day berlangsung di Pantai Madhato, Desa Marga Mulya. Relawan menanam 1.000 bibit mangrove, lalu membersihkan sampah di sepanjang pantai.\n\nKegiatan ini melanjutkan penanaman 1.000 bibit pada April 2025, sehingga jumlah bibit yang ditanam dalam dua aksi tersebut menjadi 2.000.",
+                'sumber' => 'TFI, TFI Student Community, dan Telkomsigma',
+                'gambar' => 'kabarMangrove',
+            ],
+            [
+                'judul' => 'Katalog produk UMKM Mak-Pin diluncurkan',
+                'kategori' => 'UMKM',
+                'tanggal' => '2025-09-06',
+                'ringkasan' => 'Katalog digital disusun untuk membantu pelaku usaha desa memperkenalkan produknya ke pembeli yang lebih luas.',
+                'isi' => "Katalog produk Mak-Pin diluncurkan sebagai bagian dari pendampingan pemasaran digital bagi pelaku usaha di Desa Marga Mulya.\n\nPendampingan ini menyasar anggota PKK dan pemuda desa yang ingin memasarkan produk secara daring.",
+                'sumber' => 'Program pengabdian Universitas Mercu Buana',
+                'gambar' => 'kabarUmkm',
+            ],
+            [
+                'judul' => 'Bale dan 14 warung Pantai Pasir Putih dicat ulang',
+                'kategori' => 'Wisata',
+                'tanggal' => '2025-08-30',
+                'ringkasan' => 'Warga dan mahasiswa bergotong royong merapikan kawasan wisata pantai.',
+                'isi' => "Selama dua hari, bale dan 14 warung di kawasan Pantai Pasir Putih dicat ulang bersama warga.\n\nKegiatan ini bagian dari program pengabdian yang juga mendampingi 12 pelaku UMKM desa.",
+                'sumber' => 'Program SENANDUNG, Universitas Pembangunan Jaya',
+                'gambar' => 'kabarPantai',
+            ],
+        ];
+
+        foreach ($daftar as $data) {
+            Berita::firstOrCreate(['judul' => $data['judul']], $data + ['diterbitkan' => true, 'data_contoh' => false]);
+        }
+    }
+
+    private function agenda(): void
+    {
+        $daftar = [
+            ['judul' => 'Setor sampah Bank Sampah', 'tanggal' => '2026-12-05', 'waktu' => '08.00 – 11.00 WIB', 'tempat' => 'Titik kumpul RT', 'kategori' => 'Lingkungan'],
+            ['judul' => 'Kerja bakti bersih pantai', 'tanggal' => '2026-12-13', 'waktu' => '07.00 – 10.00 WIB', 'tempat' => 'Pesisir Desa Marga Mulya', 'kategori' => 'Lingkungan'],
+            ['judul' => 'Pelatihan foto produk untuk pelaku UMKM', 'tanggal' => '2026-12-19', 'waktu' => '13.00 – 15.00 WIB', 'tempat' => 'Kantor Desa Marga Mulya', 'kategori' => 'UMKM'],
+        ];
+
+        foreach ($daftar as $data) {
+            Agenda::firstOrCreate(['judul' => $data['judul']], $data + ['diterbitkan' => true, 'data_contoh' => true]);
+        }
+    }
+
+    private function galeri(): void
+    {
+        $daftar = [
+            ['kantorDesa', 'Kantor Desa', 'Kantor Desa Marga Mulya'],
+            ['heroMangrove', 'Lingkungan', 'Sungai berkelok di antara hutan mangrove'],
+            ['potensiMangrove', 'Lingkungan', 'Rumpun mangrove muda di tepi pantai'],
+            ['jejakPenanaman', 'Lingkungan', 'Penanaman bibit mangrove saat air surut'],
+            ['kabarMangrove', 'Lingkungan', 'Lorong sungai di bawah kanopi mangrove'],
+            ['potensiPerahu', 'Pesisir', 'Perahu nelayan tertambat di laut dangkal'],
+            ['kabarPantai', 'Pesisir', 'Perahu nelayan beristirahat di pantai saat senja'],
+            ['potensiTempurung', 'UMKM', 'Kerajinan dari tempurung kelapa'],
+            ['produkBatok', 'UMKM', 'Tas tangan dari batok kelapa'],
+            ['produkKerupuk', 'UMKM', 'Kerupuk ikan dijemur di tampah'],
+            ['produkAnyaman', 'UMKM', 'Tas dan topi anyaman'],
+            ['kabarUmkm', 'UMKM', 'Detail anyaman bambu'],
+        ];
+
+        foreach ($daftar as $urutan => [$gambar, $kategori, $keterangan]) {
+            Galeri::firstOrCreate(
+                ['gambar' => $gambar],
+                ['kategori' => $kategori, 'keterangan' => $keterangan, 'urutan' => $urutan + 1, 'diterbitkan' => true],
+            );
+        }
+    }
+
+    private function profil(): void
+    {
+        $awal = [
+            'visi' => 'Terwujudnya Desa Marga Mulya yang maju, mandiri, dan lestari, dengan pelayanan yang terbuka bagi seluruh warga.',
+            'visi_data_contoh' => true,
+            'misi' => [
+                'Meningkatkan mutu pelayanan administrasi yang cepat, mudah, dan terbuka.',
+                'Menjaga kawasan pesisir dan mangrove bersama warga.',
+                'Mengembangkan usaha warga dan produk unggulan desa.',
+                'Mendorong pengelolaan sampah berbasis bank sampah di setiap RT.',
+                'Membuka ruang partisipasi warga dalam perencanaan pembangunan.',
+            ],
+            'sejarah_naskah' => null,
+            'sejarah_timeline' => [
+                ['date' => '24 April 2025', 'title' => 'Penanaman 1.000 bibit mangrove', 'source' => 'TFI'],
+                ['date' => '29–30 Agustus 2025', 'title' => 'Bale dan 14 warung Pantai Pasir Putih dicat ulang bersama warga', 'source' => 'Program SENANDUNG, Universitas Pembangunan Jaya'],
+                ['date' => '6 September 2025', 'title' => 'Peluncuran katalog produk UMKM Mak-Pin', 'source' => 'Program pengabdian Universitas Mercu Buana'],
+                ['date' => '15 Agustus 2026', 'title' => 'Greener Day: 1.000 bibit mangrove dan bersih-bersih pantai', 'source' => 'TFI, TFI Student Community, dan Telkomsigma'],
+            ],
+            // Susunan jabatan umum. Nama pejabat menunggu data dari Pemerintah Desa.
+            'perangkat' => [
+                ['kelompok' => 'Pimpinan', 'jabatan' => 'Kepala Desa', 'nama' => null],
+                ['kelompok' => 'Pimpinan', 'jabatan' => 'Sekretaris Desa', 'nama' => null],
+                ['kelompok' => 'Kepala Urusan', 'jabatan' => 'Tata Usaha dan Umum', 'nama' => null],
+                ['kelompok' => 'Kepala Urusan', 'jabatan' => 'Keuangan', 'nama' => null],
+                ['kelompok' => 'Kepala Urusan', 'jabatan' => 'Perencanaan', 'nama' => null],
+                ['kelompok' => 'Kepala Seksi', 'jabatan' => 'Pemerintahan', 'nama' => null],
+                ['kelompok' => 'Kepala Seksi', 'jabatan' => 'Kesejahteraan', 'nama' => null],
+                ['kelompok' => 'Kepala Seksi', 'jabatan' => 'Pelayanan', 'nama' => null],
+                ['kelompok' => 'Wilayah', 'jabatan' => 'Kepala Dusun', 'nama' => null],
+            ],
+            // Jam pelayanan menunggu konfirmasi Pemerintah Desa.
+            'jam_pelayanan' => [],
+        ];
+
+        foreach ($awal as $kunci => $nilai) {
+            if (Pengaturan::find($kunci) === null) {
+                Pengaturan::simpan($kunci, $nilai);
+            }
+        }
+    }
+}

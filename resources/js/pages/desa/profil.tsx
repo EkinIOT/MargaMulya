@@ -26,10 +26,26 @@ import {
     profileSections,
     site,
     statistics,
-    visionMission,
 } from '@/data/homepage';
 
-export default function Profil() {
+type ProfilDesa = {
+    visi: string;
+    visiDataContoh: boolean;
+    misi: string[];
+    sejarahNaskah: string | null;
+    sejarahTimeline: {
+        date: string;
+        title: string;
+        source: string | null;
+    }[];
+    perangkat: {
+        id: string;
+        title: string;
+        roles: { jabatan: string; nama: string | null }[];
+    }[];
+};
+
+export default function Profil({ profil }: { profil: ProfilDesa }) {
     const penduduk = statistics.find((item) => item.id === 'penduduk');
     const luas = statistics.find((item) => item.id === 'luas');
 
@@ -147,7 +163,7 @@ export default function Profil() {
                             <h2 id="visi-title" className={heading}>
                                 Visi dan misi
                             </h2>
-                            {visionMission.isSample && <SampleBadge />}
+                            {profil.visiDataContoh && <SampleBadge />}
                         </div>
                         <p className="mm-muted text-[0.9375rem] text-ink-muted">
                             Contoh isi. Visi dan misi resmi diisi Pemerintah
@@ -163,7 +179,7 @@ export default function Profil() {
                                 Visi
                             </p>
                             <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold text-navy sm:text-[1.375rem]">
-                                {visionMission.vision}
+                                {profil.visi}
                             </p>
                         </div>
                         <div>
@@ -171,19 +187,17 @@ export default function Profil() {
                                 Misi
                             </p>
                             <ol className="mt-3 flex flex-col">
-                                {visionMission.missions.map(
-                                    (mission, index) => (
-                                        <li
-                                            key={mission}
-                                            className="flex gap-4 border-b border-stone py-3 text-[1.0625rem] text-ink last:border-b-0"
-                                        >
-                                            <span className="w-6 shrink-0 font-display font-bold text-steel tabular-nums">
-                                                {index + 1}.
-                                            </span>
-                                            {mission}
-                                        </li>
-                                    ),
-                                )}
+                                {profil.misi.map((mission, index) => (
+                                    <li
+                                        key={mission}
+                                        className="flex gap-4 border-b border-stone py-3 text-[1.0625rem] text-ink last:border-b-0"
+                                    >
+                                        <span className="w-6 shrink-0 font-display font-bold text-steel tabular-nums">
+                                            {index + 1}.
+                                        </span>
+                                        {mission}
+                                    </li>
+                                ))}
                             </ol>
                         </div>
                     </Reveal>
@@ -206,13 +220,16 @@ export default function Profil() {
                             Sejarah desa
                         </h2>
                         <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            {history.narrative ?? history.pendingNote}
+                            {profil.sejarahNaskah ?? history.pendingNote}
                         </p>
                     </Reveal>
                     <Reveal delay={100} className="lg:col-span-7">
                         <ol className="relative flex flex-col gap-6 border-l-2 border-stone pl-6">
-                            {history.timeline.map((entry) => (
-                                <li key={entry.date} className="relative">
+                            {profil.sejarahTimeline.map((entry) => (
+                                <li
+                                    key={`${entry.date}-${entry.title}`}
+                                    className="relative"
+                                >
                                     <span
                                         aria-hidden="true"
                                         className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-white bg-navy"
@@ -223,9 +240,11 @@ export default function Profil() {
                                     <p className="mt-1 text-[1.0625rem] font-medium text-ink">
                                         {entry.title}
                                     </p>
-                                    <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
-                                        Sumber: {entry.source}
-                                    </p>
+                                    {entry.source && (
+                                        <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
+                                            Sumber: {entry.source}
+                                        </p>
+                                    )}
                                 </li>
                             ))}
                         </ol>
@@ -340,17 +359,19 @@ export default function Profil() {
                                 id="struktur-title"
                                 className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
                             >
-                                {profile.structure.title}
+                                {profile.structureTitle}
                             </h2>
-                            <SampleBadge />
+                            {profil.perangkat.some((group) =>
+                                group.roles.some((role) => !role.nama),
+                            ) && <SampleBadge />}
                         </div>
                         <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            {profile.structure.note}
+                            {profile.structureNote}
                         </p>
                     </Reveal>
 
                     <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                        {profile.structure.groups.map((group, index) => (
+                        {profil.perangkat.map((group, index) => (
                             <Reveal
                                 as="li"
                                 key={group.id}
@@ -363,14 +384,14 @@ export default function Profil() {
                                 <ul className="mt-4 flex flex-col">
                                     {group.roles.map((role) => (
                                         <li
-                                            key={role}
+                                            key={role.jabatan}
                                             className="border-b border-stone py-3"
                                         >
                                             <p className="text-[1rem] font-semibold text-ink">
-                                                {role}
+                                                {role.jabatan}
                                             </p>
                                             <p className="mm-muted text-[0.875rem] text-ink-muted">
-                                                Nama menyusul
+                                                {role.nama ?? 'Nama menyusul'}
                                             </p>
                                         </li>
                                     ))}

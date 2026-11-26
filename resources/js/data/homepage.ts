@@ -820,54 +820,6 @@ export const newsIntro = {
     link: { label: 'Lihat semua berita', href: pages.informasi },
 };
 
-export const news: NewsItem[] = [
-    {
-        id: 'greener-day-2026',
-        slug: 'greener-day-pantai-madhato',
-        category: 'Lingkungan',
-        date: '15 Agustus 2026',
-        title: 'Greener Day di Pantai Madhato',
-        excerpt:
-            'Aksi Greener Day menggabungkan penanaman 1.000 bibit mangrove dengan bersih-bersih pantai bersama relawan.',
-        body: [
-            'Kegiatan Greener Day berlangsung di Pantai Madhato, Desa Marga Mulya. Relawan menanam 1.000 bibit mangrove, lalu membersihkan sampah di sepanjang pantai.',
-            'Kegiatan ini melanjutkan penanaman 1.000 bibit pada April 2025, sehingga jumlah bibit yang ditanam dalam dua aksi tersebut menjadi 2.000.',
-        ],
-        source: 'TFI, TFI Student Community, dan Telkomsigma',
-        image: 'kabarMangrove',
-    },
-    {
-        id: 'katalog-mak-pin',
-        slug: 'katalog-umkm-mak-pin',
-        category: 'UMKM',
-        date: '6 September 2025',
-        title: 'Katalog produk UMKM Mak-Pin diluncurkan',
-        excerpt:
-            'Katalog digital disusun untuk membantu pelaku usaha desa memperkenalkan produknya ke pembeli yang lebih luas.',
-        body: [
-            'Katalog produk Mak-Pin diluncurkan sebagai bagian dari pendampingan pemasaran digital bagi pelaku usaha di Desa Marga Mulya.',
-            'Pendampingan ini menyasar anggota PKK dan pemuda desa yang ingin memasarkan produk secara daring.',
-        ],
-        source: 'Program pengabdian Universitas Mercu Buana',
-        image: 'kabarUmkm',
-    },
-    {
-        id: 'pantai-pasir-putih',
-        slug: 'revitalisasi-pantai-pasir-putih',
-        category: 'Wisata',
-        date: '29–30 Agustus 2025',
-        title: 'Bale dan 14 warung Pantai Pasir Putih dicat ulang',
-        excerpt:
-            'Warga dan mahasiswa bergotong royong merapikan kawasan wisata pantai.',
-        body: [
-            'Selama dua hari, bale dan 14 warung di kawasan Pantai Pasir Putih dicat ulang bersama warga.',
-            'Kegiatan ini bagian dari program pengabdian yang juga mendampingi 12 pelaku UMKM desa.',
-        ],
-        source: 'Program SENANDUNG, Universitas Pembangunan Jaya',
-        image: 'kabarPantai',
-    },
-];
-
 /* ------------------------------------------------------------------ */
 /* Intro dan agenda (Data Contoh sampai diisi lewat CMS)               */
 /* ------------------------------------------------------------------ */
@@ -880,36 +832,6 @@ export const informasiIntro = {
     sampleNote:
         'Pengumuman dan agenda di bawah ini adalah Data Contoh untuk memperlihatkan cara kerja CMS. Isi resmi diterbitkan Pemerintah Desa.',
 };
-
-export const agenda: AgendaItem[] = [
-    {
-        id: 'setor-sampah-des',
-        date: '2026-12-05',
-        time: '08.00 – 11.00 WIB',
-        title: 'Setor sampah Bank Sampah',
-        place: 'Titik kumpul RT',
-        category: 'Lingkungan',
-        isSample: true,
-    },
-    {
-        id: 'bersih-pantai',
-        date: '2026-12-13',
-        time: '07.00 – 10.00 WIB',
-        title: 'Kerja bakti bersih pantai',
-        place: 'Pesisir Desa Marga Mulya',
-        category: 'Lingkungan',
-        isSample: true,
-    },
-    {
-        id: 'pelatihan-umkm',
-        date: '2026-12-19',
-        time: '13.00 – 15.00 WIB',
-        title: 'Pelatihan foto produk untuk pelaku UMKM',
-        place: 'Kantor Desa Marga Mulya',
-        category: 'UMKM',
-        isSample: true,
-    },
-];
 
 /* ------------------------------------------------------------------ */
 /* Penutup                                                             */
@@ -938,32 +860,9 @@ export const profile = {
     image: 'kantorDesa' as ImageKey,
     /** Kepadatan dihitung dari dua angka BPS di atas: 8.449 jiwa / 6,14 km². */
     density: Math.round(8449 / 6.14),
-    structure: {
-        title: 'Susunan pemerintahan desa',
-        note: 'Susunan jabatan umum pemerintah desa. Nama pejabat dan susunan resmi menunggu data dari Pemerintah Desa.',
-        groups: [
-            {
-                id: 'pimpinan',
-                title: 'Pimpinan',
-                roles: ['Kepala Desa', 'Sekretaris Desa'],
-            },
-            {
-                id: 'kaur',
-                title: 'Kepala Urusan',
-                roles: ['Tata Usaha dan Umum', 'Keuangan', 'Perencanaan'],
-            },
-            {
-                id: 'kasi',
-                title: 'Kepala Seksi',
-                roles: ['Pemerintahan', 'Kesejahteraan', 'Pelayanan'],
-            },
-            {
-                id: 'dusun',
-                title: 'Wilayah',
-                roles: ['Kepala Dusun'],
-            },
-        ],
-    },
+    structureTitle: 'Susunan pemerintahan desa',
+    structureNote:
+        'Susunan jabatan dan nama pejabat diisi Pemerintah Desa lewat CMS. Jabatan yang belum ada namanya ditandai Data Contoh.',
 };
 
 /* ------------------------------------------------------------------ */
@@ -992,81 +891,6 @@ export const galleryCategories: GalleryCategory[] = [
     'Pesisir',
     'UMKM',
     'Kantor Desa',
-];
-
-export const gallery: GalleryItem[] = [
-    {
-        id: 'kantor-desa',
-        image: 'kantorDesa',
-        category: 'Kantor Desa',
-        caption: 'Kantor Desa Marga Mulya',
-    },
-    {
-        id: 'sungai-mangrove',
-        image: 'heroMangrove',
-        category: 'Lingkungan',
-        caption: 'Sungai berkelok di antara hutan mangrove',
-    },
-    {
-        id: 'akar-mangrove',
-        image: 'potensiMangrove',
-        category: 'Lingkungan',
-        caption: 'Rumpun mangrove muda di tepi pantai',
-    },
-    {
-        id: 'penanaman',
-        image: 'jejakPenanaman',
-        category: 'Lingkungan',
-        caption: 'Penanaman bibit mangrove saat air surut',
-    },
-    {
-        id: 'lorong-mangrove',
-        image: 'kabarMangrove',
-        category: 'Lingkungan',
-        caption: 'Lorong sungai di bawah kanopi mangrove',
-    },
-    {
-        id: 'perahu-warna',
-        image: 'potensiPerahu',
-        category: 'Pesisir',
-        caption: 'Perahu nelayan tertambat di laut dangkal',
-    },
-    {
-        id: 'perahu-senja',
-        image: 'kabarPantai',
-        category: 'Pesisir',
-        caption: 'Perahu nelayan beristirahat di pantai saat senja',
-    },
-    {
-        id: 'tempurung',
-        image: 'potensiTempurung',
-        category: 'UMKM',
-        caption: 'Kerajinan dari tempurung kelapa',
-    },
-    {
-        id: 'tas-batok',
-        image: 'produkBatok',
-        category: 'UMKM',
-        caption: 'Tas tangan dari batok kelapa',
-    },
-    {
-        id: 'kerupuk',
-        image: 'produkKerupuk',
-        category: 'UMKM',
-        caption: 'Kerupuk ikan dijemur di tampah',
-    },
-    {
-        id: 'anyaman-tas',
-        image: 'produkAnyaman',
-        category: 'UMKM',
-        caption: 'Tas dan topi anyaman',
-    },
-    {
-        id: 'anyaman-bambu',
-        image: 'kabarUmkm',
-        category: 'UMKM',
-        caption: 'Detail anyaman bambu',
-    },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1231,53 +1055,15 @@ export const office = {
         'https://www.google.com/maps?q=Marga+Mulya,+Mauk,+Tangerang,+Banten&z=14&output=embed',
     mapsUrl:
         'https://www.google.com/maps/search/?api=1&query=Kantor+Desa+Marga+Mulya+Mauk+Tangerang',
-    /** Jam pelayanan menunggu konfirmasi Pemerintah Desa. */
-    hours: null as { day: string; time: string }[] | null,
 };
 
 /* ------------------------------------------------------------------ */
 /* Visi, misi, dan sejarah                                             */
 /* ------------------------------------------------------------------ */
 
-export const visionMission = {
-    isSample: true,
-    vision: 'Terwujudnya Desa Marga Mulya yang maju, mandiri, dan lestari, dengan pelayanan yang terbuka bagi seluruh warga.',
-    missions: [
-        'Meningkatkan mutu pelayanan administrasi yang cepat, mudah, dan terbuka.',
-        'Menjaga kawasan pesisir dan mangrove bersama warga.',
-        'Mengembangkan usaha warga dan produk unggulan desa.',
-        'Mendorong pengelolaan sampah berbasis bank sampah di setiap RT.',
-        'Membuka ruang partisipasi warga dalam perencanaan pembangunan.',
-    ],
-};
-
 export const history = {
-    /** Naskah sejarah resmi belum tersedia. */
-    narrative: null as string | null,
     pendingNote:
         'Naskah sejarah desa akan dimuat setelah diterima dari Pemerintah Desa. Sementara itu, berikut catatan kegiatan desa yang sudah terverifikasi dari sumber publik.',
-    timeline: [
-        {
-            date: '24 April 2025',
-            title: 'Penanaman 1.000 bibit mangrove',
-            source: 'TFI',
-        },
-        {
-            date: '29–30 Agustus 2025',
-            title: 'Bale dan 14 warung Pantai Pasir Putih dicat ulang bersama warga',
-            source: 'Program SENANDUNG, Universitas Pembangunan Jaya',
-        },
-        {
-            date: '6 September 2025',
-            title: 'Peluncuran katalog produk UMKM Mak-Pin',
-            source: 'Program pengabdian Universitas Mercu Buana',
-        },
-        {
-            date: '15 Agustus 2026',
-            title: 'Greener Day: 1.000 bibit mangrove dan bersih-bersih pantai',
-            source: 'TFI, TFI Student Community, dan Telkomsigma',
-        },
-    ],
 };
 
 /** Bagian halaman Profil Desa, dipakai untuk navigasi di halaman dan menu. */

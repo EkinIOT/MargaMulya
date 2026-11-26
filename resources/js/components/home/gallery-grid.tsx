@@ -1,8 +1,9 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
-import { galleryCategories, gallery, images } from '@/data/homepage';
-import type { GalleryCategory } from '@/data/homepage';
+import { galleryCategories, images } from '@/data/homepage';
+import type { GalleryCategory, GalleryItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
@@ -14,6 +15,7 @@ const filters: Filter[] = ['Semua', ...galleryCategories];
 
 /** Galeri foto dengan penyaring kategori dan pembesar foto (lightbox). */
 export function GalleryGrid() {
+    const { galeri: gallery } = usePage<{ galeri: GalleryItem[] }>().props;
     const [filter, setFilter] = useState<Filter>('Semua');
     const [index, setIndex] = useState<number | null>(null);
     const triggerRef = useRef<HTMLElement | null>(null);
@@ -75,6 +77,12 @@ export function GalleryGrid() {
                 >
                     Menampilkan {items.length} dari {gallery.length} foto
                 </p>
+
+                {items.length === 0 && (
+                    <p className="mm-muted mt-6 text-[1.0625rem] text-ink-muted">
+                        Belum ada foto di kategori ini.
+                    </p>
+                )}
 
                 <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
                     {items.map((item, i) => {

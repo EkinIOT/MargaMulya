@@ -17,11 +17,11 @@ const popular = [
 /** Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari. */
 export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     const dark = tone === 'dark';
-    const { pengumuman } = usePage().props;
+    const { pengumuman, berita, agenda } = usePage().props;
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(-1);
     const listId = useId();
-    const results = searchSite(query, pengumuman);
+    const results = searchSite(query, { pengumuman, berita, agenda });
     const open = query.trim().length > 1;
 
     const submit = (event: FormEvent) => {

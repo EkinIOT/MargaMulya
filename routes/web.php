@@ -1,23 +1,29 @@
 <?php
 
+use App\Http\Controllers\Admin\AgendaController;
 use App\Http\Controllers\Admin\AspirasiController as AdminAspirasiController;
+use App\Http\Controllers\Admin\BeritaController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\AspirasiController;
+use App\Http\Controllers\Publik\GaleriController;
+use App\Http\Controllers\Publik\ProfilDesaController;
 use App\Http\Controllers\TanyaDesaController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'home')->name('home');
 
 // Halaman publik. Batas lomba: maksimal 10 halaman publik.
-Route::inertia('profil-desa', 'desa/profil')->name('desa.profil');
+Route::get('profil-desa', ProfilDesaController::class)->name('desa.profil');
 Route::inertia('informasi-desa', 'desa/informasi')->name('desa.informasi');
 Route::inertia('potensi', 'desa/potensi')->name('desa.potensi');
 Route::inertia('jejak-hijau', 'desa/jejak-hijau')->name('desa.jejak');
 // Berita, pengumuman, dan agenda sekarang menjadi bagian Informasi Desa.
 Route::redirect('kegiatan', '/informasi-desa', 301);
 Route::inertia('transparansi', 'desa/transparansi')->name('desa.transparansi');
-Route::inertia('galeri', 'desa/galeri')->name('desa.galeri');
+Route::get('galeri', GaleriController::class)->name('desa.galeri');
 Route::inertia('kontak', 'desa/kontak')->name('desa.kontak');
 Route::post('kontak', [AspirasiController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -33,6 +39,11 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('pengumuman', PengumumanController::class)->except('show');
+        Route::resource('berita', BeritaController::class)->except('show');
+        Route::resource('agenda', AgendaController::class)->except('show');
+        Route::resource('galeri', AdminGaleriController::class)->except('show');
+        Route::get('profil', [ProfilController::class, 'edit'])->name('profil.edit');
+        Route::put('profil', [ProfilController::class, 'update'])->name('profil.update');
         Route::get('aspirasi', [AdminAspirasiController::class, 'index'])->name('aspirasi.index');
         Route::patch('aspirasi/{aspirasi}', [AdminAspirasiController::class, 'update'])->name('aspirasi.update');
     });

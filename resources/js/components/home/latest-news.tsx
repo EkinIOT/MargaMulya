@@ -1,7 +1,8 @@
+import { usePage } from '@inertiajs/react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { images, news, newsIntro } from '@/data/homepage';
+import { images, newsIntro } from '@/data/homepage';
 import type { NewsItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, PhotoCredit } from './photo';
@@ -140,6 +141,7 @@ export function NewsDialog({
 }
 
 export function LatestNews() {
+    const { berita: news } = usePage().props;
     const [lead, ...others] = news;
     const [openItem, setOpenItem] = useState<NewsItem | null>(null);
     const triggerRef = useRef<HTMLElement | null>(null);
@@ -148,6 +150,10 @@ export function LatestNews() {
         triggerRef.current = document.activeElement as HTMLElement | null;
         setOpenItem(item);
     };
+
+    if (!lead) {
+        return null;
+    }
 
     return (
         <section

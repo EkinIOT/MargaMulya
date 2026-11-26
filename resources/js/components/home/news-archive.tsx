@@ -1,18 +1,18 @@
+import { usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
-import { news } from '@/data/homepage';
 import type { NewsItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Meta, NewsDialog } from './latest-news';
 import { Photo, PhotoCredit } from './photo';
 import { Container, Reveal } from './primitives';
 
-const categories = [
-    'Semua',
-    ...Array.from(new Set(news.map((n) => n.category))),
-];
-
 /** Arsip berita: saring per kategori, ketuk judul untuk membaca. */
 export function NewsArchive() {
+    const { berita: news } = usePage().props;
+    const categories = [
+        'Semua',
+        ...Array.from(new Set(news.map((n) => n.category))),
+    ];
     const [category, setCategory] = useState('Semua');
     const [openItem, setOpenItem] = useState<NewsItem | null>(null);
     const triggerRef = useRef<HTMLElement | null>(null);

@@ -1,5 +1,5 @@
-import { agenda, informasiHref, news, pages } from '@/data/homepage';
-import type { Announcement } from '@/data/homepage';
+import { informasiHref, pages } from '@/data/homepage';
+import type { AgendaItem, Announcement, NewsItem } from '@/data/homepage';
 
 export type SearchEntry = {
     title: string;
@@ -59,42 +59,50 @@ export const searchIndex: SearchEntry[] = [
         href: pages.kontak,
         keywords: 'lapor pengaduan usulan saran keluhan kontak alamat',
     },
-    ...news.map((item) => ({
-        title: item.title,
-        type: 'Berita',
-        href: pages.informasi,
-        keywords: `${item.category} ${item.excerpt}`,
-    })),
-    ...agenda.map((item) => ({
-        title: item.title,
-        type: 'Agenda',
-        href: informasiHref('agenda'),
-        keywords: `${item.place} ${item.category}`,
-    })),
 ];
 
-/** Pengumuman berasal dari database, jadi dikirim dari halaman, bukan ditulis di sini. */
-function pengumumanEntries(pengumuman: Announcement[]): SearchEntry[] {
-    return pengumuman.map((item) => ({
-        title: item.title,
-        type: 'Pengumuman',
-        href: informasiHref('pengumuman'),
-        keywords: item.body,
-    }));
+/** Konten dari database dikirim dari halaman, bukan ditulis di sini. */
+export type KontenCms = {
+    pengumuman: Announcement[];
+    berita: NewsItem[];
+    agenda: AgendaItem[];
+};
+
+function kontenEntries({
+    pengumuman,
+    berita,
+    agenda,
+}: KontenCms): SearchEntry[] {
+    return [
+        ...berita.map((item) => ({
+            title: item.title,
+            type: 'Berita',
+            href: pages.informasi,
+            keywords: `${item.category} ${item.excerpt}`,
+        })),
+        ...pengumuman.map((item) => ({
+            title: item.title,
+            type: 'Pengumuman',
+            href: informasiHref('pengumuman'),
+            keywords: item.body,
+        })),
+        ...agenda.map((item) => ({
+            title: item.title,
+            type: 'Agenda',
+            href: informasiHref('agenda'),
+            keywords: `${item.place} ${item.category}`,
+        })),
+    ];
 }
 
-export function searchSite(
-    query: string,
-    pengumuman: Announcement[] = [],
-    limit = 6,
-) {
+export function searchSite(query: string, konten: KontenCms, limit = 6) {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
     if (terms.length === 0) {
         return [];
     }
 
-    return [...searchIndex, ...pengumumanEntries(pengumuman)]
+    return [...searchIndex, ...kontenEntries(konten)]
         .map((entry) => {
             const title = entry.title.toLowerCase();
             const haystack = `${title} ${entry.keywords ?? ''}`.toLowerCase();

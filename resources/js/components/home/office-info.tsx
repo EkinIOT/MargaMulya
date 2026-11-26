@@ -1,5 +1,6 @@
+import { usePage } from '@inertiajs/react';
 import { Clock, MapPin } from 'lucide-react';
-import { office, site } from '@/data/homepage';
+import { site } from '@/data/homepage';
 import { Container, SectionHeading } from './primitives';
 import { VillageMap } from './village-map';
 import { Contour } from './ornaments';
@@ -8,6 +9,14 @@ const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 /** Lokasi kantor desa dan jam pelayanan. */
 export function OfficeInfo() {
+    const { jamPelayanan } = usePage().props;
+    // Admin mengisi jam apa adanya (misalnya "Senin – Jumat"). Bila kosong, tampil hari dengan
+    // keterangan menunggu konfirmasi.
+    const rows =
+        jamPelayanan.length > 0
+            ? jamPelayanan
+            : days.map((day) => ({ day, time: null }));
+
     return (
         <section
             aria-labelledby="kantor-title"
@@ -34,23 +43,17 @@ export function OfficeInfo() {
                             Jam pelayanan
                         </p>
                         <ul>
-                            {days.map((day) => {
-                                const row = office.hours?.find(
-                                    (item) => item.day === day,
-                                );
-
-                                return (
-                                    <li
-                                        key={day}
-                                        className="flex justify-between border-b border-stone px-5 py-2.5 text-[0.9375rem] last:border-b-0"
-                                    >
-                                        <span className="text-ink">{day}</span>
-                                        <span className="mm-muted text-ink-muted">
-                                            {row?.time ?? 'Menunggu konfirmasi'}
-                                        </span>
-                                    </li>
-                                );
-                            })}
+                            {rows.map((row) => (
+                                <li
+                                    key={row.day}
+                                    className="flex justify-between gap-4 border-b border-stone px-5 py-2.5 text-[0.9375rem] last:border-b-0"
+                                >
+                                    <span className="text-ink">{row.day}</span>
+                                    <span className="mm-muted text-right text-ink-muted">
+                                        {row.time ?? 'Menunggu konfirmasi'}
+                                    </span>
+                                </li>
+                            ))}
                         </ul>
                     </div>
                 </div>

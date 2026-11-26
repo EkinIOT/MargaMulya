@@ -1,5 +1,5 @@
+import { usePage } from '@inertiajs/react';
 import { Clock, MapPin } from 'lucide-react';
-import { agenda } from '@/data/homepage';
 import { Container, Reveal } from './primitives';
 
 const day = new Intl.DateTimeFormat('id-ID', { day: 'numeric' });
@@ -9,7 +9,21 @@ const full = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' });
 
 /** Agenda kegiatan mendatang, urut dari yang paling dekat. */
 export function AgendaList() {
+    const { agenda } = usePage().props;
     const sorted = [...agenda].sort((a, b) => a.date.localeCompare(b.date));
+
+    if (sorted.length === 0) {
+        return (
+            <section aria-label="Daftar agenda" className="pb-16 sm:pb-20">
+                <Container>
+                    <p className="mm-muted max-w-[52rem] border-t border-stone pt-8 text-[1.0625rem] text-ink-muted">
+                        Belum ada agenda. Jadwal kegiatan dari Pemerintah Desa
+                        akan tampil di sini.
+                    </p>
+                </Container>
+            </section>
+        );
+    }
 
     return (
         <section aria-label="Daftar agenda" className="pb-16 sm:pb-20">

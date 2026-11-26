@@ -1,5 +1,5 @@
+import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
-import { agenda, news } from '@/data/homepage';
 import { Photo } from './photo';
 import { AppLink, Container, Reveal, SampleBadge } from './primitives';
 import { DotGrid, PlusMarks } from './ornaments';
@@ -45,6 +45,7 @@ function ColumnHeader({
 
 /** Berita terbaru dan agenda terdekat, berdampingan di Beranda. */
 export function HomeUpdates() {
+    const { berita: news, agenda } = usePage().props;
     const upcoming = [...agenda]
         .sort((a, b) => a.date.localeCompare(b.date))
         .slice(0, 3);
@@ -64,6 +65,11 @@ export function HomeUpdates() {
                         href="/informasi-desa"
                         linkLabel="Semua berita"
                     />
+                    {news.length === 0 && (
+                        <p className="mm-muted border-b border-stone py-5 text-[1rem] text-ink-muted">
+                            Belum ada berita.
+                        </p>
+                    )}
                     <ul>
                         {news.slice(0, 3).map((item) => (
                             <li
@@ -109,6 +115,11 @@ export function HomeUpdates() {
                         linkLabel="Semua agenda"
                         badge={upcoming.some((item) => item.isSample)}
                     />
+                    {upcoming.length === 0 && (
+                        <p className="mm-muted border-b border-stone py-5 text-[1rem] text-ink-muted">
+                            Belum ada agenda.
+                        </p>
+                    )}
                     <ul>
                         {upcoming.map((item) => {
                             const date = new Date(`${item.date}T12:00:00`);
