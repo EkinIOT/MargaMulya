@@ -1,4 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { SplashHider } from '@/components/splash-hider';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -31,6 +32,7 @@ void createInertiaApp({
         return (
             <TooltipProvider delayDuration={0}>
                 {app}
+                <SplashHider />
                 <Toaster />
             </TooltipProvider>
         );

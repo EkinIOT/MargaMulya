@@ -43,6 +43,7 @@
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
+        @include('partials.splash')
         <x-inertia::app />
     </body>
 </html>
