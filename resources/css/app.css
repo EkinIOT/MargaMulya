@@ -190,6 +190,11 @@ html.mm-public.mm-easy {
     font-size: 118.75%;
 }
 
+/* Halaman admin: ukuran dasar lebih besar daripada bawaan (16px) */
+html.mm-admin {
+    font-size: 118.75%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html.mm-public {
         scroll-behavior: smooth;
