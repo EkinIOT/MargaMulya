@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Pengumuman;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,6 +42,18 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Pengumuman yang sedang tampil untuk warga. Dipakai bar, daftar, dan pop-up.
+            'pengumuman' => fn () => $request->is('admin*', 'settings*')
+                ? []
+                : Pengumuman::tampil()
+                    ->latest('tanggal')
+                    ->latest('id')
+                    ->limit(20)
+                    ->get()
+                    ->map->toPublik()
+                    ->all(),
+            // Pesan singkat setelah admin menyimpan atau menghapus sesuatu.
+            'pesan' => fn () => $request->session()->get('pesan'),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

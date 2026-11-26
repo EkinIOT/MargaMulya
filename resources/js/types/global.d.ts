@@ -1,3 +1,4 @@
+import type { Announcement } from '@/data/homepage';
 import type { Auth } from '@/types/auth';
 
 declare module 'react' {
@@ -12,6 +13,10 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            /** Pengumuman yang sedang tampil untuk warga. Kosong di halaman admin. */
+            pengumuman: Announcement[];
+            /** Pesan singkat setelah admin menyimpan sesuatu. */
+            pesan: string | null;
             [key: string]: unknown;
         };
     }

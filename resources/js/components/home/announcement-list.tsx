@@ -1,11 +1,25 @@
-import { announcements } from '@/data/homepage';
+import { usePage } from '@inertiajs/react';
 import { Container, ImportantBadge, Reveal } from './primitives';
 
 /** Pengumuman resmi. Yang ditandai penting selalu di atas. */
 export function AnnouncementList() {
-    const sorted = [...announcements].sort(
+    const { pengumuman } = usePage().props;
+    const sorted = [...pengumuman].sort(
         (a, b) => Number(b.important) - Number(a.important),
     );
+
+    if (sorted.length === 0) {
+        return (
+            <section aria-label="Daftar pengumuman" className="pb-16 sm:pb-20">
+                <Container>
+                    <p className="mm-muted max-w-[52rem] border-t border-stone pt-8 text-[1.0625rem] text-ink-muted">
+                        Belum ada pengumuman. Pengumuman resmi dari Pemerintah
+                        Desa akan tampil di sini.
+                    </p>
+                </Container>
+            </section>
+        );
+    }
 
     return (
         <section aria-label="Daftar pengumuman" className="pb-16 sm:pb-20">

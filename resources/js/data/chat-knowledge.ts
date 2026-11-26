@@ -1,6 +1,5 @@
 import {
     agenda,
-    announcements,
     informasiHref,
     jejakHijau,
     news,
@@ -8,6 +7,7 @@ import {
     site,
     statistics,
 } from '@/data/homepage';
+import type { Announcement } from '@/data/homepage';
 
 export type KnowledgeEntry = {
     judul: string;
@@ -81,12 +81,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         tautan: site.officialWebsite,
         kata: 'situs resmi website resmi surat layanan administrasi',
     },
-    ...announcements.map((item) => ({
-        judul: `Pengumuman: ${item.title}`,
-        isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,
-        tautan: informasiHref('pengumuman'),
-        kata: 'pengumuman info terbaru',
-    })),
     ...agenda.map((item) => ({
         judul: `Agenda: ${item.title}`,
         isi: `${item.title} pada ${new Date(`${item.date}T12:00:00`).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, pukul ${item.time}, di ${item.place}.${item.isSample ? ' (Data Contoh)' : ''}`,
@@ -107,8 +101,22 @@ const stopwords = new Set(
     ),
 );
 
+/** Pengumuman berasal dari database, jadi dikirim dari halaman, bukan ditulis di sini. */
+function pengumumanKnowledge(pengumuman: Announcement[]): KnowledgeEntry[] {
+    return pengumuman.map((item) => ({
+        judul: `Pengumuman: ${item.title}`,
+        isi: `${item.body}${item.isSample ? ' (Data Contoh)' : ''}`,
+        tautan: informasiHref('pengumuman'),
+        kata: 'pengumuman info terbaru',
+    }));
+}
+
 /** Cari bahan jawaban yang paling cocok dengan pertanyaan. */
-export function findKnowledge(question: string, limit = 4) {
+export function findKnowledge(
+    question: string,
+    pengumuman: Announcement[] = [],
+    limit = 4,
+) {
     const terms = question
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s]/gu, ' ')
@@ -119,7 +127,7 @@ export function findKnowledge(question: string, limit = 4) {
         return [];
     }
 
-    return chatKnowledge
+    return [...chatKnowledge, ...pengumumanKnowledge(pengumuman)]
         .map((entry) => {
             const title = entry.judul.toLowerCase();
             const text =

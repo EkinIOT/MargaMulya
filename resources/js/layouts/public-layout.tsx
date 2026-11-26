@@ -4,6 +4,7 @@ import 'lenis/dist/lenis.css';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ChatWidget } from '@/components/home/chat-widget';
+import { EmergencyPopup } from '@/components/home/emergency-popup';
 import { PageLoader } from '@/components/home/page-loader';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
@@ -90,6 +91,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             </main>
             <SiteFooter />
             <ChatWidget />
+            <EmergencyPopup />
             <PageLoader />
         </div>
     );

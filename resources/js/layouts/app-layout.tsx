@@ -1,3 +1,4 @@
+import { FlashToast } from '@/components/admin/flash-toast';
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -11,6 +12,7 @@ export default function AppLayout({
     return (
         <AppLayoutTemplate breadcrumbs={breadcrumbs}>
             {children}
+            <FlashToast />
         </AppLayoutTemplate>
     );
 }

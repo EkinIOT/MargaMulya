@@ -1,26 +1,126 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Head, Link } from '@inertiajs/react';
+import { Inbox, Megaphone, TriangleAlert } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import Heading from '@/components/heading';
+import { Badge } from '@/components/ui/badge';
 import { dashboard } from '@/routes';
 
-export default function Dashboard() {
+type Ringkasan = {
+    aspirasiBaru: number;
+    aspirasiTotal: number;
+    pengumumanTampil: number;
+    pengumumanPopup: number;
+};
+
+/** Modul CMS dan keadaannya. Yang belum dibuat masih memakai Data Contoh di situs. */
+const MODUL = [
+    { nama: 'Pengumuman', href: '/admin/pengumuman', siap: true },
+    { nama: 'Kotak aspirasi', href: '/admin/aspirasi', siap: true },
+    { nama: 'Berita', siap: false },
+    { nama: 'Agenda', siap: false },
+    { nama: 'Galeri foto', siap: false },
+    { nama: 'Profil dan perangkat desa', siap: false },
+    { nama: 'Statistik dan data desa', siap: false },
+    { nama: 'Transparansi anggaran', siap: false },
+    { nama: 'Potensi dan UMKM', siap: false },
+    { nama: 'Jejak Hijau dan Bank Sampah', siap: false },
+] as const;
+
+function Kartu({
+    ikon: Ikon,
+    judul,
+    angka,
+    keterangan,
+    href,
+}: {
+    ikon: LucideIcon;
+    judul: string;
+    angka: number;
+    keterangan: string;
+    href: string;
+}) {
+    return (
+        <Link
+            href={href}
+            className="rounded-xl border p-5 transition-colors hover:bg-accent"
+        >
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Ikon className="size-4" aria-hidden="true" />
+                {judul}
+            </div>
+            <p className="mt-2 text-3xl font-semibold tabular-nums">{angka}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{keterangan}</p>
+        </Link>
+    );
+}
+
+export default function Dashboard({ ringkasan }: { ringkasan: Ringkasan }) {
     return (
         <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
+            <div className="grid gap-8 p-4 md:p-6">
+                <Heading
+                    title="Dashboard admin"
+                    description="Kelola isi situs Desa Marga Mulya. Perubahan langsung tampil di situs publik."
+                />
+
+                <div className="grid gap-4 md:grid-cols-3">
+                    <Kartu
+                        ikon={Inbox}
+                        judul="Aspirasi baru"
+                        angka={ringkasan.aspirasiBaru}
+                        keterangan={`Dari ${ringkasan.aspirasiTotal} aspirasi yang masuk`}
+                        href="/admin/aspirasi?status=baru"
+                    />
+                    <Kartu
+                        ikon={Megaphone}
+                        judul="Pengumuman tampil"
+                        angka={ringkasan.pengumumanTampil}
+                        keterangan="Terbit dan dalam jadwal tampil"
+                        href="/admin/pengumuman"
+                    />
+                    <Kartu
+                        ikon={TriangleAlert}
+                        judul="Pop-up darurat aktif"
+                        angka={ringkasan.pengumumanPopup}
+                        keterangan="Muncul sekali per kunjungan"
+                        href="/admin/pengumuman"
+                    />
                 </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+
+                <section aria-labelledby="modul">
+                    <h3 id="modul" className="mb-3 font-medium">
+                        Modul CMS
+                    </h3>
+                    <ul className="grid gap-2 sm:grid-cols-2">
+                        {MODUL.map((modul) => (
+                            <li
+                                key={modul.nama}
+                                className="flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm"
+                            >
+                                {'href' in modul ? (
+                                    <Link
+                                        href={modul.href}
+                                        className="font-medium underline-offset-4 hover:underline"
+                                    >
+                                        {modul.nama}
+                                    </Link>
+                                ) : (
+                                    <span>{modul.nama}</span>
+                                )}
+                                <Badge
+                                    variant={modul.siap ? 'default' : 'outline'}
+                                >
+                                    {modul.siap ? 'Aktif' : 'Belum dibuat'}
+                                </Badge>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                        Modul yang belum dibuat masih memakai Data Contoh di
+                        situs publik.
+                    </p>
+                </section>
             </div>
         </>
     );

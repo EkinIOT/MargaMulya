@@ -1,12 +1,12 @@
+import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
-import { announcements } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { AppLink, Container, ImportantBadge } from './primitives';
 
 /** Satu pengumuman terpenting, tampil di bawah navbar Beranda. */
 export function AnnouncementBar() {
-    const item =
-        announcements.find((entry) => entry.important) ?? announcements[0];
+    const { pengumuman } = usePage().props;
+    const item = pengumuman.find((entry) => entry.important) ?? pengumuman[0];
 
     if (!item) {
         return null;

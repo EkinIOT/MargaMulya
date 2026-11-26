@@ -57,6 +57,8 @@ export type Announcement = {
     body: string;
     /** Disematkan di atas daftar. */
     important: boolean;
+    /** Muncul sebagai pop-up sekali per kunjungan. Untuk keadaan darurat. */
+    popup: boolean;
     isSample: boolean;
 };
 
@@ -867,7 +869,7 @@ export const news: NewsItem[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Pengumuman dan agenda (Data Contoh sampai diisi lewat CMS)          */
+/* Intro dan agenda (Data Contoh sampai diisi lewat CMS)               */
 /* ------------------------------------------------------------------ */
 
 export const informasiIntro = {
@@ -878,33 +880,6 @@ export const informasiIntro = {
     sampleNote:
         'Pengumuman dan agenda di bawah ini adalah Data Contoh untuk memperlihatkan cara kerja CMS. Isi resmi diterbitkan Pemerintah Desa.',
 };
-
-export const announcements: Announcement[] = [
-    {
-        id: 'waspada-rob',
-        date: '24 November 2026',
-        title: 'Imbauan waspada rob saat pasang tinggi',
-        body: 'Warga di sekitar pesisir diimbau memantau peringatan dari BMKG, mengamankan barang berharga di tempat yang lebih tinggi, dan melapor ke perangkat desa bila air mulai masuk ke permukiman.',
-        important: true,
-        isSample: true,
-    },
-    {
-        id: 'nasabah-bank-sampah',
-        date: '20 November 2026',
-        title: 'Pendaftaran nasabah Bank Sampah dibuka per RT',
-        body: 'Warga yang ingin menabung sampah dapat mendaftar ke petugas Bank Sampah di titik kumpul RT masing-masing. Setiap nasabah mendapat kode untuk mengecek saldo.',
-        important: false,
-        isSample: true,
-    },
-    {
-        id: 'pelayanan-kantor',
-        date: '17 November 2026',
-        title: 'Jam pelayanan administrasi kantor desa',
-        body: 'Pelayanan administrasi kependudukan dilayani di kantor desa pada hari kerja. Bawa dokumen asli dan fotokopi sesuai keperluan.',
-        important: false,
-        isSample: true,
-    },
-];
 
 export const agenda: AgendaItem[] = [
     {

@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { Bot, MessageCircle, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -80,6 +81,7 @@ async function askServer(question: string, context: KnowledgeEntry[]) {
 
 /** Tombol chat di kanan bawah dan panel Tanya Desa. */
 export function ChatWidget() {
+    const { pengumuman } = usePage().props;
     const [open, setOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([greeting]);
     const [input, setInput] = useState('');
@@ -126,7 +128,7 @@ export function ChatWidget() {
         ]);
         setBusy(true);
 
-        const context = findKnowledge(text);
+        const context = findKnowledge(text, pengumuman);
         let reply: Omit<Message, 'id' | 'from'>;
 
         try {

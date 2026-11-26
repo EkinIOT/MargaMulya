@@ -28,5 +28,8 @@ class Aspirasi extends Model
         'Lainnya',
     ];
 
+    /** Urutan alur penanganan. */
+    public const STATUS = ['baru', 'ditinjau', 'selesai'];
+
     protected $table = 'aspirasi';
 }

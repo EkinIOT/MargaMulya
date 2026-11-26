@@ -73,7 +73,7 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/admin',
 
     /*
     |--------------------------------------------------------------------------
@@ -167,9 +167,7 @@ return [
     */
 
     'features' => [
-        /* @chisel-registration */
-        Features::registration(),
-        /* @end-chisel-registration */
+        // Pendaftaran publik dimatikan. Admin dibuat lewat `php artisan admin:buat`.
         Features::resetPasswords(),
         /* @chisel-email-verification */
         Features::emailVerification(),

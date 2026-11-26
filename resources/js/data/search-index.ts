@@ -1,10 +1,5 @@
-import {
-    agenda,
-    announcements,
-    informasiHref,
-    news,
-    pages,
-} from '@/data/homepage';
+import { agenda, informasiHref, news, pages } from '@/data/homepage';
+import type { Announcement } from '@/data/homepage';
 
 export type SearchEntry = {
     title: string;
@@ -70,12 +65,6 @@ export const searchIndex: SearchEntry[] = [
         href: pages.informasi,
         keywords: `${item.category} ${item.excerpt}`,
     })),
-    ...announcements.map((item) => ({
-        title: item.title,
-        type: 'Pengumuman',
-        href: informasiHref('pengumuman'),
-        keywords: item.body,
-    })),
     ...agenda.map((item) => ({
         title: item.title,
         type: 'Agenda',
@@ -84,14 +73,28 @@ export const searchIndex: SearchEntry[] = [
     })),
 ];
 
-export function searchSite(query: string, limit = 6) {
+/** Pengumuman berasal dari database, jadi dikirim dari halaman, bukan ditulis di sini. */
+function pengumumanEntries(pengumuman: Announcement[]): SearchEntry[] {
+    return pengumuman.map((item) => ({
+        title: item.title,
+        type: 'Pengumuman',
+        href: informasiHref('pengumuman'),
+        keywords: item.body,
+    }));
+}
+
+export function searchSite(
+    query: string,
+    pengumuman: Announcement[] = [],
+    limit = 6,
+) {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
 
     if (terms.length === 0) {
         return [];
     }
 
-    return searchIndex
+    return [...searchIndex, ...pengumumanEntries(pengumuman)]
         .map((entry) => {
             const title = entry.title.toLowerCase();
             const haystack = `${title} ${entry.keywords ?? ''}`.toLowerCase();

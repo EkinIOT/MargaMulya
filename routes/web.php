@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AspirasiController as AdminAspirasiController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\AspirasiController;
 use App\Http\Controllers\TanyaDesaController;
 use Illuminate\Support\Facades\Route;
@@ -23,8 +26,16 @@ Route::post('tanya-desa', TanyaDesaController::class)
     ->middleware('throttle:10,1')
     ->name('tanya-desa');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+// CMS desa. Hanya untuk akun admin (dibuat lewat `php artisan admin:buat`).
+// Nama `dashboard` dipertahankan karena dipakai tata letak dan halaman pengaturan.
+Route::middleware(['auth', 'verified', 'admin'])->group(function () {
+    Route::get('admin', DashboardController::class)->name('dashboard');
+
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('pengumuman', PengumumanController::class)->except('show');
+        Route::get('aspirasi', [AdminAspirasiController::class, 'index'])->name('aspirasi.index');
+        Route::patch('aspirasi/{aspirasi}', [AdminAspirasiController::class, 'update'])->name('aspirasi.update');
+    });
 });
 
 require __DIR__.'/settings.php';

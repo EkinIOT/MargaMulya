@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -17,10 +17,11 @@ const popular = [
 /** Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari. */
 export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     const dark = tone === 'dark';
+    const { pengumuman } = usePage().props;
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(-1);
     const listId = useId();
-    const results = searchSite(query);
+    const results = searchSite(query, pengumuman);
     const open = query.trim().length > 1;
 
     const submit = (event: FormEvent) => {
