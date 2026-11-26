@@ -9,6 +9,7 @@ import {
     Megaphone,
     Newspaper,
 } from 'lucide-react';
+import { PengaturUkuran } from '@/components/admin/pengatur-ukuran';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -91,6 +92,7 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
+                <PengaturUkuran />
                 <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>

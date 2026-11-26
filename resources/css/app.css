@@ -190,9 +190,18 @@ html.mm-public.mm-easy {
     font-size: 118.75%;
 }
 
-/* Halaman admin: ukuran dasar lebih besar daripada bawaan (16px) */
+/* Halaman admin: ukuran dasar lebih besar daripada bawaan (16px).
+   Bawaan "besar" (20px). Admin bisa memilih sendiri lewat sidebar. */
 html.mm-admin {
-    font-size: 118.75%;
+    font-size: 125%;
+}
+
+html.mm-admin.mm-admin-sedang {
+    font-size: 112.5%;
+}
+
+html.mm-admin.mm-admin-terbesar {
+    font-size: 143.75%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
