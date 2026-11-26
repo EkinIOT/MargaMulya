@@ -260,7 +260,7 @@ export function AspirationForm() {
                     type="submit"
                     disabled={form.processing}
                     className={cn(
-                        buttonClass('forest', 'min-h-14 px-8 text-[1.0625rem]'),
+                        buttonClass('accent', 'min-h-14 px-8 text-[1.0625rem]'),
                         'disabled:cursor-wait disabled:opacity-70',
                     )}
                 >

@@ -288,10 +288,12 @@ export function Container({
 /* Gaya tombol dan tautan                                              */
 /* ------------------------------------------------------------------ */
 
-type ButtonVariant = 'forest' | 'outline' | 'outline-light';
+type ButtonVariant = 'forest' | 'accent' | 'outline' | 'outline-light';
 
 const buttonVariants: Record<ButtonVariant, string> = {
     forest: 'bg-forest text-white hover:bg-forest-deep',
+    /** Biru laut. Hanya untuk satu aksi utama per layar. */
+    accent: 'bg-sea text-white hover:bg-sea-deep',
     outline:
         'border-[1.5px] border-forest text-forest hover:bg-forest hover:text-white',
     'outline-light':

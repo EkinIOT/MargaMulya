@@ -85,7 +85,7 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                     />
                     <button
                         type="submit"
-                        className="inline-flex min-h-14 items-center gap-2 bg-forest px-5 font-semibold text-white transition-colors hover:bg-forest-deep sm:px-6"
+                        className="inline-flex min-h-14 items-center gap-2 bg-sea px-5 font-semibold text-white transition-colors hover:bg-sea-deep sm:px-6"
                     >
                         <Search className="size-5" aria-hidden="true" />
                         <span className="hidden sm:inline">Cari</span>

@@ -275,7 +275,7 @@ export function ChatWidget() {
                 aria-expanded={open}
                 aria-controls="tanya-desa"
                 className={cn(
-                    'fixed right-4 bottom-4 z-50 items-center gap-2 rounded-full bg-forest px-4 text-white shadow-[0_10px_28px_-10px_rgba(18,62,44,0.6)] transition-colors hover:bg-forest-deep sm:right-5 sm:bottom-5',
+                    'fixed right-4 bottom-4 z-50 items-center gap-2 rounded-full bg-forest px-4 text-white shadow-[0_10px_28px_-10px_rgba(18,62,44,0.6)] ring-2 ring-white transition-colors hover:bg-forest-deep sm:right-5 sm:bottom-5',
                     open
                         ? 'hidden sm:inline-flex sm:min-h-14'
                         : 'inline-flex min-h-14',
