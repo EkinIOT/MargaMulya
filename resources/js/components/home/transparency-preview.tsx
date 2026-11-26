@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { pages, transparency } from '@/data/homepage';
 import { BudgetSummaryCard, budgetGroups } from './budget';
+import { DotGrid, PlusMarks } from './ornaments';
 import {
     AppLink,
     Container,
@@ -14,9 +15,11 @@ export function TransparencyPreview() {
     return (
         <section
             aria-labelledby="transparansi-title"
-            className="border-y border-stone bg-wash py-16 sm:py-20"
+            className="relative overflow-hidden border-y border-stone bg-wash py-16 sm:py-20"
         >
-            <Container>
+            <DotGrid />
+            <PlusMarks />
+            <Container className="relative">
                 <SectionHeading
                     id="transparansi-title"
                     eyebrow="Transparansi"

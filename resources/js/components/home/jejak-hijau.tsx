@@ -13,6 +13,7 @@ import {
     SampleBadge,
     SectionHeading,
 } from './primitives';
+import { Mangrove } from './ornaments';
 
 /* Matriks titik: 1 titik = 100 bibit, satu baris per aksi tanam */
 function SeedlingMatrix() {
@@ -161,9 +162,10 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
             id="jejak-hijau"
             aria-labelledby={page ? undefined : 'jejak-title'}
             aria-label={page ? 'Catatan Jejak Hijau' : undefined}
-            className="mm-dark bg-navy py-24 text-white sm:py-32 lg:py-36"
+            className="mm-dark relative overflow-hidden bg-navy py-24 text-white sm:py-32 lg:py-36"
         >
-            <Container>
+            <Mangrove tone="dark" />
+            <Container className="relative">
                 {!page && (
                     <Reveal>
                         <SectionHeading

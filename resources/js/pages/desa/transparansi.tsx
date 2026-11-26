@@ -5,6 +5,7 @@ import {
     StatusLegend,
     budgetGroups,
 } from '@/components/home/budget';
+import { DotGrid, PlusMarks } from '@/components/home/ornaments';
 import {
     Container,
     PageHeader,
@@ -26,8 +27,13 @@ export default function Transparansi() {
                 badge={transparency.isSample ? <SampleBadge /> : undefined}
             />
 
-            <section aria-label="Ringkasan APBDes" className="pb-12">
-                <Container className="flex flex-col gap-6">
+            <section
+                aria-label="Ringkasan APBDes"
+                className="relative overflow-hidden pb-12"
+            >
+                <DotGrid />
+                <PlusMarks />
+                <Container className="relative flex flex-col gap-6">
                     <p className="text-[0.9375rem] text-ink">
                         Tahun anggaran {transparency.year} · posisi per{' '}
                         {transparency.asOf}

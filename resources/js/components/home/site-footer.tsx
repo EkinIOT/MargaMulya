@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { images, navItems, site } from '@/data/homepage';
+import { Contour } from './ornaments';
 import { buttonClass, Container } from './primitives';
 import { Wordmark } from './site-navbar';
 
@@ -14,9 +15,13 @@ export function SiteFooter() {
     return (
         <footer
             aria-labelledby="footer-title"
-            className="mm-dark bg-navy-deep text-white"
+            className="mm-dark relative overflow-hidden bg-navy-deep text-white"
         >
-            <Container className="pt-20 pb-10 sm:pt-24">
+            <Contour
+                tone="dark"
+                className="h-52 w-[min(22rem,55%)] opacity-60"
+            />
+            <Container className="relative pt-20 pb-10 sm:pt-24">
                 <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-6">
                     <div className="flex flex-col gap-5 lg:col-span-5">
                         <h2 id="footer-title" className="sr-only">

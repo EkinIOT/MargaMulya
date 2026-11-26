@@ -1,4 +1,5 @@
 import { potentialIntro, potentials } from '@/data/homepage';
+import { Mangrove } from './ornaments';
 import { Photo, PhotoCredit } from './photo';
 import {
     AppLink,
@@ -13,9 +14,10 @@ export function VillagePotential() {
         <section
             id="potensi"
             aria-labelledby="potensi-title"
-            className="pb-16 sm:pb-20 lg:pb-24"
+            className="relative overflow-hidden pb-16 sm:pb-20 lg:pb-24"
         >
-            <Container>
+            <Mangrove className="top-0 bottom-auto h-[18rem] w-[18rem] -scale-y-100 sm:h-[24rem] sm:w-[24rem]" />
+            <Container className="relative">
                 <Reveal>
                     <SectionHeading
                         id="potensi-title"
