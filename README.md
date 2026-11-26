@@ -81,7 +81,7 @@ Isi di `.env`:
 
 ```
 GEMINI_API_KEY=isi-kunci-anda
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 Tanpa kunci, server membalas 503 dan widget memakai jawaban cadangan dari isi situs, jadi fitur tetap berjalan saat demo.
