@@ -14,7 +14,7 @@ export function SiteFooter() {
     return (
         <footer
             aria-labelledby="footer-title"
-            className="mm-dark bg-navy text-white"
+            className="mm-dark bg-navy-deep text-white"
         >
             <Container className="pt-20 pb-10 sm:pt-24">
                 <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-6">

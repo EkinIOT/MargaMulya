@@ -16,7 +16,7 @@
 
     /* Marga Mulya: palet Coastal Navy. Biru laut sebagai warna utama, pasir
        sebagai aksen. Biru tengah (sky) hanya untuk batang, titik, dan garis,
-       tidak dipakai untuk teks. Hijau (eco) khusus konten lingkungan. */
+       tidak dipakai untuk teks. Hijau (eco) hanya untuk penanda kecil konten lingkungan. */
     --color-navy: #193b50;
     --color-navy-deep: #112c3c;
     --color-cream: #f7f6f2;
@@ -34,8 +34,6 @@
     --color-ink-soft: #566570;
     --color-mist: #cfdce4;
     --color-mist-soft: #d6e1e8;
-    --color-eco: #1f5a3f;
-    --color-eco-deep: #17452f;
     --color-eco-light: #bdd4c2;
     --color-eco-mist: #cfe0d2;
     --color-status-red: #b42318;

@@ -66,13 +66,13 @@ function SeedlingMatrix() {
                                 />
                             ))}
                         </motion.div>
-                        <p className="mm-muted-dark text-[0.875rem] text-eco-mist">
+                        <p className="mm-muted-dark text-[0.875rem] text-mist">
                             {batch.label} · {formatNumber(batch.value)} bibit
                         </p>
                     </div>
                 ))}
             </div>
-            <p className="mm-muted-dark mt-4 text-[0.8125rem] text-eco-mist">
+            <p className="mm-muted-dark mt-4 text-[0.8125rem] text-mist">
                 1 titik = {dotValue} bibit
             </p>
         </div>
@@ -111,12 +111,12 @@ function WasteCalculator() {
             </div>
 
             <div className="grid grid-cols-[1fr_6.5rem] gap-3">
-                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-eco-mist">
+                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-mist">
                     Jenis sampah
                     <select
                         value={type}
                         onChange={(event) => setType(event.target.value)}
-                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-eco-deep px-3 text-[0.9375rem] text-white"
+                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-navy-deep px-3 text-[0.9375rem] text-white"
                     >
                         {samplePrices.map((item) => (
                             <option key={item.id} value={item.id}>
@@ -126,7 +126,7 @@ function WasteCalculator() {
                         ))}
                     </select>
                 </label>
-                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-eco-mist">
+                <label className="flex min-w-0 flex-col gap-1.5 text-[0.8125rem] text-mist">
                     Berat (kg)
                     <input
                         type="text"
@@ -135,13 +135,13 @@ function WasteCalculator() {
                         maxLength={6}
                         value={kg}
                         onChange={(event) => setKg(event.target.value)}
-                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-eco-deep px-3 text-[0.9375rem] text-white tabular-nums"
+                        className="min-h-12 w-full min-w-0 rounded-lg border border-white/30 bg-navy-deep px-3 text-[0.9375rem] text-white tabular-nums"
                     />
                 </label>
             </div>
 
             <p
-                className="border-t border-white/15 pt-4 text-[0.875rem] text-eco-mist"
+                className="border-t border-white/15 pt-4 text-[0.875rem] text-mist"
                 aria-live="polite"
             >
                 Perkiraan nilai
@@ -161,7 +161,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
             id="jejak-hijau"
             aria-labelledby={page ? undefined : 'jejak-title'}
             aria-label={page ? 'Catatan Jejak Hijau' : undefined}
-            className="mm-dark bg-eco py-24 text-white sm:py-32 lg:py-36"
+            className="mm-dark bg-navy py-24 text-white sm:py-32 lg:py-36"
         >
             <Container>
                 {!page && (
@@ -201,7 +201,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                         <div className="mt-8">
                             <SeedlingMatrix />
                         </div>
-                        <p className="mm-muted-dark mt-4 text-[0.75rem] text-eco-light">
+                        <p className="mm-muted-dark mt-4 text-[0.75rem] text-sand">
                             {mangrove.source}
                         </p>
                     </Reveal>
@@ -215,7 +215,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                             image={documentation.image}
                             sizes="(min-width: 1024px) 42vw, 100vw"
                             zoom
-                            className="aspect-[4/3] rounded-lg bg-eco-deep lg:aspect-[5/4]"
+                            className="aspect-[4/3] rounded-lg bg-navy-deep lg:aspect-[5/4]"
                         />
                         <PhotoCredit
                             image={documentation.image}
@@ -227,7 +227,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
 
                 {/* Perjalanan penanaman */}
                 <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
-                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-eco-light uppercase">
+                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                         Perjalanan penanaman
                     </p>
                     <ol className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
@@ -249,21 +249,21 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                                     className={cn(
                                         'absolute top-1 left-0 size-3.5 rounded-full md:top-0',
                                         entry.upcoming
-                                            ? 'border-2 border-dashed border-eco-light bg-eco'
-                                            : 'bg-eco-light',
+                                            ? 'border-2 border-dashed border-sand bg-navy'
+                                            : 'bg-sand',
                                     )}
                                 />
-                                <p className="text-[0.875rem] font-semibold text-eco-light">
+                                <p className="text-[0.875rem] font-semibold text-sand">
                                     {entry.date}
                                 </p>
                                 <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
                                     {entry.title}
                                 </h3>
-                                <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-eco-mist">
+                                <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist">
                                     {entry.description}
                                 </p>
                                 {entry.source && (
-                                    <p className="mm-muted-dark mt-2 text-[0.75rem] text-eco-light">
+                                    <p className="mm-muted-dark mt-2 text-[0.75rem] text-sand">
                                         Sumber: {entry.source}
                                     </p>
                                 )}
@@ -274,7 +274,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
 
                 {/* Bank Sampah */}
                 <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
-                    <h3 className="text-[0.8125rem] font-semibold tracking-[0.12em] text-eco-light uppercase">
+                    <h3 className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                         {bankSampah.title}
                     </h3>
                     <dl className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-12">
@@ -286,13 +286,13 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                                 <dd className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-white tabular-nums">
                                     {fact.value}
                                 </dd>
-                                <dt className="mm-muted-dark text-[1.0625rem] leading-snug text-eco-mist">
+                                <dt className="mm-muted-dark text-[1.0625rem] leading-snug text-mist">
                                     {fact.label}
                                 </dt>
                             </div>
                         ))}
                     </dl>
-                    <p className="mm-muted-dark mt-8 text-[0.75rem] text-eco-light">
+                    <p className="mm-muted-dark mt-8 text-[0.75rem] text-sand">
                         {bankSampah.source}
                     </p>
 
@@ -300,7 +300,7 @@ export function JejakHijau({ page = false }: { page?: boolean }) {
                         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[1.0625rem] font-semibold text-white [&::-webkit-details-marker]:hidden">
                             {bankSampah.calculatorLabel}
                             <Plus
-                                className="size-5 text-eco-light transition-transform duration-200 group-open:rotate-45"
+                                className="size-5 text-sand transition-transform duration-200 group-open:rotate-45"
                                 aria-hidden="true"
                             />
                         </summary>
