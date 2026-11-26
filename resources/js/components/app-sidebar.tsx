@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import {
     CalendarDays,
+    ClipboardCheck,
     ExternalLink,
     Image,
     Inbox,
@@ -52,6 +53,11 @@ const mainNavItems: NavItem[] = [
         title: 'Galeri foto',
         href: '/admin/galeri',
         icon: Image,
+    },
+    {
+        title: 'Kegiatan dan bukti',
+        href: '/admin/kegiatan',
+        icon: ClipboardCheck,
     },
     {
         title: 'Profil desa',

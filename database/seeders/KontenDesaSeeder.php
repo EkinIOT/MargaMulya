@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Galeri;
+use App\Models\Kegiatan;
 use App\Models\Pengaturan;
 use App\Support\KontenDesa;
 use Illuminate\Database\Seeder;
@@ -22,6 +23,7 @@ class KontenDesaSeeder extends Seeder
         $this->agenda();
         $this->galeri();
         $this->profil();
+        $this->kegiatan();
     }
 
     private function berita(): void
@@ -142,6 +144,92 @@ class KontenDesaSeeder extends Seeder
         'title' => 'Desa Marga Mulya terbentuk dari pemekaran Desa Ketapang',
         'source' => 'Banten Ekspres, 28 September 2025',
     ];
+
+    /**
+     * Kegiatan contoh untuk memperlihatkan cara kerja bukti dokumentasi di Transparansi.
+     * Semua angka dan foto adalah Data Contoh, bukan kegiatan atau anggaran Desa Marga Mulya.
+     */
+    private function kegiatan(): void
+    {
+        $daftar = [
+            [
+                'judul' => 'Penataan kawasan Pantai Pasir Putih',
+                'bidang' => 'Pelaksanaan Pembangunan Desa',
+                'lokasi' => 'Pantai Pasir Putih',
+                'deskripsi' => 'Contoh uraian kegiatan: penataan bale dan warung pantai agar nyaman dikunjungi warga dan wisatawan.',
+                'sumber_dana' => 'Dana Desa',
+                'anggaran' => 150_000_000,
+                'realisasi' => 142_500_000,
+                'status' => 'selesai',
+                'mulai' => '2026-06-02',
+                'selesai' => '2026-08-20',
+                'foto' => [
+                    ['tahap' => 'sebelum', 'gambar' => 'kabarPantai', 'keterangan' => 'Contoh foto kondisi sebelum pengerjaan', 'tanggal' => '2026-06-02'],
+                    ['tahap' => 'sesudah', 'gambar' => 'potensiPerahu', 'keterangan' => 'Contoh foto hasil setelah pengerjaan', 'tanggal' => '2026-08-20'],
+                ],
+            ],
+            [
+                'judul' => 'Penanaman mangrove di sempadan pantai',
+                'bidang' => 'Pelaksanaan Pembangunan Desa',
+                'lokasi' => 'Pesisir utara desa',
+                'deskripsi' => 'Contoh uraian kegiatan: penanaman bibit mangrove bersama relawan dan warga untuk menahan abrasi.',
+                'sumber_dana' => 'Alokasi Dana Desa',
+                'anggaran' => 45_000_000,
+                'realisasi' => 20_000_000,
+                'status' => 'berjalan',
+                'mulai' => '2026-09-01',
+                'selesai' => null,
+                'foto' => [
+                    ['tahap' => 'sebelum', 'gambar' => 'potensiMangrove', 'keterangan' => 'Contoh foto lokasi sebelum penanaman', 'tanggal' => '2026-09-01'],
+                    ['tahap' => 'proses', 'gambar' => 'jejakPenanaman', 'keterangan' => 'Contoh foto penanaman bibit saat air surut', 'tanggal' => '2026-10-10'],
+                ],
+            ],
+            [
+                'judul' => 'Perawatan dan pengecatan Kantor Desa',
+                'bidang' => 'Penyelenggaraan Pemerintahan Desa',
+                'lokasi' => 'Kantor Desa Marga Mulya',
+                'deskripsi' => 'Contoh uraian kegiatan: perawatan bangunan kantor desa agar pelayanan warga tetap nyaman.',
+                'sumber_dana' => 'Pendapatan Asli Desa',
+                'anggaran' => 35_000_000,
+                'realisasi' => 35_000_000,
+                'status' => 'selesai',
+                'mulai' => '2026-03-09',
+                'selesai' => '2026-03-27',
+                'foto' => [
+                    ['tahap' => 'sesudah', 'gambar' => 'kantorDesa', 'keterangan' => 'Contoh foto kantor desa setelah dirawat', 'tanggal' => '2026-03-27'],
+                ],
+            ],
+            [
+                'judul' => 'Pelatihan pengemasan produk UMKM',
+                'bidang' => 'Pemberdayaan Masyarakat',
+                'lokasi' => 'Balai desa',
+                'deskripsi' => 'Contoh uraian kegiatan: pelatihan pengemasan dan foto produk bagi pelaku UMKM desa. Dokumentasi akan ditambahkan setelah kegiatan berlangsung.',
+                'sumber_dana' => 'Dana Desa',
+                'anggaran' => 25_000_000,
+                'realisasi' => 0,
+                'status' => 'direncanakan',
+                'mulai' => '2026-12-05',
+                'selesai' => null,
+                'foto' => [],
+            ],
+        ];
+
+        foreach ($daftar as $data) {
+            $foto = $data['foto'];
+            unset($data['foto']);
+
+            $kegiatan = Kegiatan::firstOrCreate(
+                ['judul' => $data['judul']],
+                $data + ['diterbitkan' => true, 'data_contoh' => true],
+            );
+
+            if ($kegiatan->wasRecentlyCreated) {
+                foreach ($foto as $urutan => $f) {
+                    $kegiatan->foto()->create($f + ['urutan' => $urutan]);
+                }
+            }
+        }
+    }
 
     private function profil(): void
     {

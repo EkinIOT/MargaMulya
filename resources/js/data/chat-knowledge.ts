@@ -38,7 +38,7 @@ export const chatKnowledge: KnowledgeEntry[] = [
     },
     {
         judul: 'Transparansi anggaran desa',
-        isi: 'Ringkasan APBDes (pendapatan, belanja per bidang, dan pembiayaan) ada di halaman Transparansi. Angka yang tampil saat ini masih Data Contoh.',
+        isi: 'Ringkasan APBDes (pendapatan, belanja per bidang, dan pembiayaan) ada di halaman Transparansi, bersama daftar kegiatan desa dengan foto bukti sebelum, saat, dan sesudah pengerjaan. Angka dan foto yang tampil saat ini masih Data Contoh.',
         tautan: pages.transparansi,
         kata: 'apbdes anggaran dana desa keuangan belanja pendapatan transparansi',
     },

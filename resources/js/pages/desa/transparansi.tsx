@@ -5,6 +5,8 @@ import {
     StatusLegend,
     budgetGroups,
 } from '@/components/home/budget';
+import { KegiatanSection } from '@/components/home/kegiatan';
+import type { KegiatanDesa } from '@/components/home/kegiatan';
 import { DotGrid, PlusMarks } from '@/components/home/ornaments';
 import {
     Container,
@@ -13,7 +15,11 @@ import {
 } from '@/components/home/primitives';
 import { transparency } from '@/data/homepage';
 
-export default function Transparansi() {
+export default function Transparansi({
+    kegiatan,
+}: {
+    kegiatan: KegiatanDesa[];
+}) {
     return (
         <>
             <Head title="Transparansi APBDes">
@@ -49,10 +55,9 @@ export default function Transparansi() {
                 </Container>
             </section>
 
-            <section
-                aria-label="Rincian APBDes"
-                className="border-t border-stone bg-wash py-16 sm:py-20"
-            >
+            <KegiatanSection kegiatan={kegiatan} />
+
+            <section aria-label="Rincian APBDes" className="py-16 sm:py-20">
                 <Container className="flex flex-col gap-6">
                     {budgetGroups.map((group) => (
                         <BudgetDetail key={group.id} group={group} />
