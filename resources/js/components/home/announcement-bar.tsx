@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { announcements } from '@/data/homepage';
-import { AppLink, Container } from './primitives';
+import { cn } from '@/lib/utils';
+import { AppLink, Container, ImportantBadge } from './primitives';
 
 /** Satu pengumuman terpenting, tampil di bawah navbar Beranda. */
 export function AnnouncementBar() {
@@ -12,11 +13,22 @@ export function AnnouncementBar() {
     }
 
     return (
-        <div className="border-b border-stone bg-mint">
+        <div
+            className={cn(
+                'border-b',
+                item.important
+                    ? 'border-status-amber bg-status-amber-soft'
+                    : 'border-stone bg-mint',
+            )}
+        >
             <Container className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
-                <span className="rounded-[4px] bg-forest px-2 py-1 text-[0.75rem] font-semibold text-white">
-                    {item.important ? 'Penting' : 'Pengumuman'}
-                </span>
+                {item.important ? (
+                    <ImportantBadge />
+                ) : (
+                    <span className="rounded-[4px] bg-forest px-2 py-1 text-[0.75rem] font-semibold text-white">
+                        Pengumuman
+                    </span>
+                )}
                 <p className="min-w-0 flex-1 basis-[calc(100%-6rem)] text-[0.9375rem] font-medium text-forest sm:basis-auto">
                     {item.title}
                     {item.isSample && (

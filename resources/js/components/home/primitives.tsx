@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { TriangleAlert } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -244,7 +245,7 @@ export function SampleBadge({
             className={cn(
                 'inline-flex items-center gap-2 rounded-[6px] border-[1.5px] border-dashed px-3 py-1.5 text-[0.75rem] leading-none font-semibold',
                 tone === 'light'
-                    ? 'border-forest bg-pale text-forest'
+                    ? 'border-ink-muted bg-white text-ink-muted'
                     : 'border-sprout text-sprout',
                 className,
             )}
@@ -253,7 +254,7 @@ export function SampleBadge({
                 aria-hidden="true"
                 className={cn(
                     'size-[7px] rounded-full',
-                    tone === 'light' ? 'bg-forest' : 'bg-sprout',
+                    tone === 'light' ? 'bg-ink-muted' : 'bg-sprout',
                 )}
             />
             {children}
@@ -407,5 +408,23 @@ export function PageHeader({
                 </div>
             </Container>
         </header>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Label Penting: kuning tua supaya beda dari warna utama (hijau)      */
+/* ------------------------------------------------------------------ */
+
+export function ImportantBadge({ className }: { className?: string }) {
+    return (
+        <span
+            className={cn(
+                'inline-flex items-center gap-1 rounded-[4px] bg-status-amber-ink px-2 py-1 text-[0.75rem] font-semibold text-white',
+                className,
+            )}
+        >
+            <TriangleAlert className="size-3.5" aria-hidden="true" />
+            Penting
+        </span>
     );
 }

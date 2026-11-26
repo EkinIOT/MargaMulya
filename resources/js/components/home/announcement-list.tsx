@@ -1,5 +1,5 @@
 import { announcements } from '@/data/homepage';
-import { Container, Reveal } from './primitives';
+import { Container, ImportantBadge, Reveal } from './primitives';
 
 /** Pengumuman resmi. Yang ditandai penting selalu di atas. */
 export function AnnouncementList() {
@@ -19,11 +19,7 @@ export function AnnouncementList() {
                         >
                             <article>
                                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                                    {item.important && (
-                                        <span className="rounded-[4px] bg-forest px-2 py-1 text-[0.75rem] font-semibold text-white">
-                                            Penting
-                                        </span>
-                                    )}
+                                    {item.important && <ImportantBadge />}
                                     <time className="text-[0.875rem] font-semibold text-moss">
                                         {item.date}
                                     </time>

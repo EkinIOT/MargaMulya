@@ -8,7 +8,7 @@ import { buttonClass } from './primitives';
 const MAX_MESSAGE = 2000;
 
 const fieldClass =
-    'block min-h-12 w-full rounded-lg border-[1.5px] border-stone bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-ink-soft focus:border-forest';
+    'block min-h-12 w-full rounded-lg border-[1.5px] border-stone bg-white px-4 text-[1rem] text-ink transition-colors placeholder:text-ink-soft focus:border-forest aria-invalid:border-status-red';
 
 function Field({
     id,
@@ -51,7 +51,7 @@ function Field({
                 <p
                     id={`${id}-error`}
                     role="alert"
-                    className="text-[0.875rem] font-semibold text-[#9b2c1d]"
+                    className="text-[0.875rem] font-semibold text-status-red"
                 >
                     {error}
                 </p>
