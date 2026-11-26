@@ -117,20 +117,6 @@ export type Product = {
     isSample: boolean;
 };
 
-export type DataPoint = { label: string; value: number };
-
-export type VillageDataset = {
-    id: string;
-    tab: string;
-    title: string;
-    unit: string;
-    insight: string;
-    /** Label batang yang dibahas pada kalimat `insight`. */
-    highlight: string[];
-    points: DataPoint[];
-    isSample: boolean;
-};
-
 export type NewsItem = {
     id: string;
     slug: string;
@@ -651,73 +637,6 @@ export const products: Product[] = [
         legal: null,
         whatsapp: null,
         image: 'produkAnyaman',
-        isSample: true,
-    },
-];
-
-/* ------------------------------------------------------------------ */
-/* Data desa (pratinjau grafik)                                        */
-/* ------------------------------------------------------------------ */
-
-export const villageDataIntro = {
-    eyebrow: 'Informasi desa',
-    title: 'Data kependudukan desa',
-    description:
-        'Pilih topik, lalu arahkan kursor atau ketuk batang untuk melihat angkanya.',
-    source: 'Sumber: Pemerintah Desa Marga Mulya. Menunggu data resmi.',
-    link: { label: 'Lihat semua data', href: pages.informasi },
-};
-
-export const villageDatasets: VillageDataset[] = [
-    {
-        id: 'umur',
-        tab: 'Kelompok umur',
-        title: 'Penduduk menurut kelompok umur',
-        unit: 'jiwa',
-        insight:
-            'Pada data contoh ini, lebih dari separuh warga berusia di bawah 30 tahun.',
-        highlight: ['0–14', '15–29'],
-        points: [
-            { label: '0–14', value: 2230 },
-            { label: '15–29', value: 2150 },
-            { label: '30–44', value: 1900 },
-            { label: '45–59', value: 1390 },
-            { label: '60+', value: 779 },
-        ],
-        isSample: true,
-    },
-    {
-        id: 'pekerjaan',
-        tab: 'Pekerjaan',
-        title: 'Warga bekerja menurut jenis pekerjaan',
-        unit: 'orang',
-        insight:
-            'Pada data contoh ini, nelayan adalah kelompok terbesar, sekitar sepertiga dari warga yang bekerja.',
-        highlight: ['Nelayan'],
-        points: [
-            { label: 'Nelayan', value: 1180 },
-            { label: 'Petani dan petambak', value: 940 },
-            { label: 'Wiraswasta', value: 610 },
-            { label: 'Pekerja lepas', value: 520 },
-            { label: 'Lainnya', value: 390 },
-        ],
-        isSample: true,
-    },
-    {
-        id: 'pendidikan',
-        tab: 'Pendidikan',
-        title: 'Warga dewasa menurut pendidikan terakhir',
-        unit: 'orang',
-        insight:
-            'Pada data contoh ini, lulusan SD adalah kelompok terbesar, sekitar 36% dari warga dewasa.',
-        highlight: ['SD'],
-        points: [
-            { label: 'Tidak/belum sekolah', value: 690 },
-            { label: 'SD', value: 2310 },
-            { label: 'SMP', value: 1640 },
-            { label: 'SMA/SMK', value: 1520 },
-            { label: 'Diploma/S1', value: 310 },
-        ],
         isSample: true,
     },
 ];

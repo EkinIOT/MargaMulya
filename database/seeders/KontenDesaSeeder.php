@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Agenda;
 use App\Models\Berita;
+use App\Models\DataKelompok;
 use App\Models\Galeri;
 use App\Models\Kegiatan;
 use App\Models\Pengaturan;
@@ -24,6 +25,7 @@ class KontenDesaSeeder extends Seeder
         $this->galeri();
         $this->profil();
         $this->kegiatan();
+        $this->dataDesa();
     }
 
     private function berita(): void
@@ -149,6 +151,41 @@ class KontenDesaSeeder extends Seeder
      * Kegiatan contoh untuk memperlihatkan cara kerja bukti dokumentasi di Transparansi.
      * Semua angka dan foto adalah Data Contoh, bukan kegiatan atau anggaran Desa Marga Mulya.
      */
+    /**
+     * Grafik data desa. Semua Data Contoh sampai Pemerintah Desa menyerahkan data resmi.
+     * Tidak menimpa grafik yang sudah ada (dicocokkan lewat judul), jadi aman dijalankan ulang.
+     */
+    private function dataDesa(): void
+    {
+        $daftar = [
+            ['C. Kependudukan dan angkatan kerja', 'Penduduk menurut jenis kelamin', 'jiwa', [
+                ['Laki-laki', 4290], ['Perempuan', 4159],
+            ]],
+            ['C. Kependudukan dan angkatan kerja', 'Penduduk menurut kelompok umur', 'jiwa', [
+                ['0–14', 2230], ['15–29', 2150], ['30–44', 1900], ['45–59', 1390], ['60+', 779],
+            ]],
+            ['C. Kependudukan dan angkatan kerja', 'Warga bekerja menurut jenis pekerjaan', 'orang', [
+                ['Nelayan', 1180], ['Petani dan petambak', 940], ['Wiraswasta', 610], ['Pekerja lepas', 520], ['Lainnya', 390],
+            ]],
+            ['E. Pendidikan', 'Warga dewasa menurut pendidikan terakhir', 'orang', [
+                ['Tidak/belum sekolah', 690], ['SD', 2310], ['SMP', 1640], ['SMA/SMK', 1520], ['Diploma/S1', 310],
+            ]],
+        ];
+
+        foreach ($daftar as $urutan => [$kategori, $judul, $satuan, $baris]) {
+            $kelompok = DataKelompok::firstOrCreate(
+                ['judul' => $judul],
+                ['kategori' => $kategori, 'satuan' => $satuan, 'urutan' => $urutan, 'diterbitkan' => true, 'data_contoh' => true],
+            );
+
+            if ($kelompok->wasRecentlyCreated) {
+                foreach ($baris as $i => [$label, $nilai]) {
+                    $kelompok->baris()->create(['label' => $label, 'nilai' => $nilai, 'urutan' => $i]);
+                }
+            }
+        }
+    }
+
     private function kegiatan(): void
     {
         $daftar = [

@@ -26,7 +26,7 @@ const MODUL = [
         href: '/admin/kegiatan',
         siap: true,
     },
-    { nama: 'Statistik dan data desa', siap: false },
+    { nama: 'Data desa (grafik)', href: '/admin/data-desa', siap: true },
     { nama: 'Ringkasan APBDes', siap: false },
     { nama: 'Potensi dan UMKM', siap: false },
 ] as const;

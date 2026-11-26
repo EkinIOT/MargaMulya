@@ -1,5 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { AgendaList } from '@/components/home/agenda-list';
+import { DataDesa } from '@/components/home/data-desa';
+import type { DataDesaKelompok } from '@/components/home/data-desa';
 import { AnnouncementList } from '@/components/home/announcement-list';
 import { NewsArchive } from '@/components/home/news-archive';
 import {
@@ -7,7 +9,6 @@ import {
     PageHeader,
     SampleBadge,
 } from '@/components/home/primitives';
-import { VillageDataPreview } from '@/components/home/village-data-preview';
 import { VillageStatistics } from '@/components/home/village-statistics';
 import { informasiHref, informasiIntro, informasiTabs } from '@/data/homepage';
 import type { InformasiTab } from '@/data/homepage';
@@ -23,7 +24,11 @@ function useTab(): InformasiTab {
         : 'berita';
 }
 
-export default function Informasi() {
+export default function Informasi({
+    dataDesa,
+}: {
+    dataDesa: DataDesaKelompok[];
+}) {
     const tab = useTab();
     const current = informasiTabs.find((item) => item.id === tab)!;
 
@@ -78,11 +83,12 @@ export default function Informasi() {
                         {informasiIntro.sampleNote}
                     </p>
                 )}
-                {tab === 'data' && (
+                {tab === 'data' && dataDesa.some((k) => k.isSample) && (
                     <p className="mm-muted mt-6 flex max-w-[52rem] flex-wrap items-center gap-3 text-[0.9375rem] text-ink-muted">
                         <SampleBadge>Grafik: Data Contoh</SampleBadge>
-                        Angka di atas sudah terverifikasi. Grafik memakai Data
-                        Contoh sampai Pemerintah Desa menyerahkan data resmi.
+                        Angka ringkasan di atas sudah terverifikasi. Grafik yang
+                        berlabel Data Contoh akan diganti data resmi dari
+                        Pemerintah Desa.
                     </p>
                 )}
             </Container>
@@ -93,7 +99,7 @@ export default function Informasi() {
             {tab === 'data' && (
                 <>
                     <VillageStatistics />
-                    <VillageDataPreview page />
+                    <DataDesa kelompok={dataDesa} />
                 </>
             )}
         </>

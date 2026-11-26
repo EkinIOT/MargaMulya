@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import {
     CalendarDays,
+    ChartColumn,
     ClipboardCheck,
     ExternalLink,
     Image,
@@ -58,6 +59,11 @@ const mainNavItems: NavItem[] = [
         title: 'Kegiatan dan bukti',
         href: '/admin/kegiatan',
         icon: ClipboardCheck,
+    },
+    {
+        title: 'Data desa',
+        href: '/admin/data-desa',
+        icon: ChartColumn,
     },
     {
         title: 'Profil desa',
