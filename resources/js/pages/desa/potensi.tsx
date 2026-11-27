@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { MSMEShowcase } from '@/components/home/msme-showcase';
-import { Mangrove } from '@/components/home/ornaments';
+import { SectionOrnament } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import {
     AppLink,
@@ -25,8 +25,12 @@ export default function Potensi() {
                 description="Tiga potensi yang membentuk keseharian warga pesisir: wisata pantai, olahan kelapa, dan perikanan. Di bawahnya ada etalase produk UMKM."
             />
 
-            <section aria-label="Potensi desa" className="pb-16 sm:pb-20">
-                <Container>
+            <section
+                aria-label="Potensi desa"
+                className="relative overflow-hidden pb-16 sm:pb-20"
+            >
+                <SectionOrnament variant="kelapa" />
+                <Container className="relative">
                     <ul className="flex flex-col gap-20 lg:gap-28">
                         {potentials.map((item, index) => (
                             <Reveal
@@ -84,7 +88,6 @@ export default function Potensi() {
             </section>
 
             <div className="relative overflow-hidden bg-wash">
-                <Mangrove className="-right-24 z-0 sm:-right-32" />
                 <MSMEShowcase />
             </div>
         </>

@@ -13,7 +13,7 @@ import {
     Reveal,
     SectionHeading,
 } from './primitives';
-import { Contour, Mangrove } from './ornaments';
+import { SectionOrnament } from './ornaments';
 
 const tanggal = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
 
@@ -126,8 +126,7 @@ export function JejakHijau() {
             aria-labelledby="jejak-title"
             className="mm-dark relative overflow-hidden bg-navy py-24 text-white sm:py-32 lg:py-36"
         >
-            <Contour tone="dark" className="h-64" />
-            <Mangrove tone="dark" />
+            <SectionOrnament variant="mangrove" tone="dark" />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

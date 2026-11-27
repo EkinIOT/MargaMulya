@@ -7,7 +7,7 @@ import {
 } from '@/components/home/budget';
 import { KegiatanSection } from '@/components/home/kegiatan';
 import type { KegiatanDesa } from '@/components/home/kegiatan';
-import { DotGrid, PlusMarks } from '@/components/home/ornaments';
+import { SectionOrnament } from '@/components/home/ornaments';
 import {
     Container,
     PageHeader,
@@ -37,8 +37,7 @@ export default function Transparansi({
                 aria-label="Ringkasan APBDes"
                 className="relative overflow-hidden pb-12"
             >
-                <DotGrid />
-                <PlusMarks />
+                <SectionOrnament variant="akar" />
                 <Container className="relative flex flex-col gap-6">
                     <p className="text-[0.9375rem] text-ink">
                         Tahun anggaran {transparency.year} · posisi per{' '}

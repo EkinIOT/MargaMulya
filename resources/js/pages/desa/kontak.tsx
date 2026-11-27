@@ -1,7 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { AspirationForm } from '@/components/home/aspiration-form';
-import { Mangrove, PlusMarks } from '@/components/home/ornaments';
+import { SectionOrnament } from '@/components/home/ornaments';
 import {
     Container,
     PageHeader,
@@ -124,8 +124,7 @@ export default function Kontak() {
                 aria-label="Kontak dan formulir aspirasi"
                 className="relative overflow-hidden pb-16 sm:pb-20"
             >
-                <Mangrove className="-right-28 hidden h-[22rem] w-[22rem] lg:block" />
-                <PlusMarks />
+                <SectionOrnament variant="mangrove" />
                 <Container className="relative">
                     <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-0">
                         <Reveal className="lg:col-span-5 lg:pr-12">

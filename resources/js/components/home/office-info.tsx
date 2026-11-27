@@ -2,7 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { Clock, MapPin } from 'lucide-react';
 import { Container, SectionHeading } from './primitives';
 import { VillageMap } from './village-map';
-import { Contour } from './ornaments';
+import { SectionOrnament } from './ornaments';
 import { useKontak } from '@/hooks/use-kontak';
 
 const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -23,7 +23,7 @@ export function OfficeInfo() {
             aria-labelledby="kantor-title"
             className="relative overflow-hidden py-16 sm:py-20"
         >
-            <Contour anchor="bottom" className="h-52 w-[min(24rem,60%)]" />
+            <SectionOrnament variant="akar" />
             <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <SectionHeading

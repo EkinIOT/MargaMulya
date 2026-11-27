@@ -3,7 +3,7 @@ import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { Photo } from './photo';
 import { AppLink, Container, Reveal, SampleBadge } from './primitives';
-import { DotGrid, PlusMarks } from './ornaments';
+import { SectionOrnament } from './ornaments';
 
 const short = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
@@ -54,8 +54,7 @@ export function HomeUpdates() {
             aria-label="Informasi terkini"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <DotGrid className="top-auto bottom-0" />
-            <PlusMarks />
+            <SectionOrnament variant="akar" />
             <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-0">
                 <Reveal as="div" className="lg:col-span-7 lg:pr-8">
                     <ColumnHeader

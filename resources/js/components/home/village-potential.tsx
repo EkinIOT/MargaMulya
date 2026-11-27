@@ -1,5 +1,5 @@
 import { potentialIntro, potentials } from '@/data/homepage';
-import { Mangrove, PlusMarks } from './ornaments';
+import { SectionOrnament } from './ornaments';
 import { Photo, PhotoCredit } from './photo';
 import {
     AppLink,
@@ -16,8 +16,7 @@ export function VillagePotential() {
             aria-labelledby="potensi-title"
             className="relative overflow-hidden pb-16 sm:pb-20 lg:pb-24"
         >
-            <Mangrove className="top-0 bottom-auto h-[18rem] w-[18rem] -scale-y-100 sm:h-[24rem] sm:w-[24rem]" />
-            <PlusMarks />
+            <SectionOrnament variant="kelapa" />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

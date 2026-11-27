@@ -1,5 +1,4 @@
 import { statistics } from '@/data/homepage';
-import { DotGrid, PlusMarks } from './ornaments';
 import { Container, CountUp, Reveal } from './primitives';
 
 export function VillageStatistics() {
@@ -8,8 +7,6 @@ export function VillageStatistics() {
             aria-label="Angka desa"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <DotGrid />
-            <PlusMarks />
             <Container className="relative">
                 <Reveal className="grid gap-4 sm:grid-cols-3 sm:gap-5">
                     {statistics.map((item) => (
