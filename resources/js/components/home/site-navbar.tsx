@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ChevronDown, Leaf, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import {
     motion,
     useReducedMotion,
@@ -48,10 +48,16 @@ export function Wordmark({
                 className,
             )}
         >
-            <Leaf
-                className="size-[1.1em]"
-                strokeWidth={1.8}
-                aria-hidden="true"
+            <img
+                src={
+                    tone === 'dark'
+                        ? '/images/logo/marga-mulya.svg'
+                        : '/images/logo/marga-mulya-putih.svg'
+                }
+                alt=""
+                width={760}
+                height={486}
+                className="h-[1.6em] w-auto shrink-0"
             />
             Marga Mulya
         </span>

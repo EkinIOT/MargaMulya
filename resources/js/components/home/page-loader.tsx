@@ -1,5 +1,4 @@
 import { router } from '@inertiajs/react';
-import { Leaf } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 /** Loader baru muncul bila pindah halaman lebih lama dari ini (ms). */
@@ -71,7 +70,13 @@ export function PageLoader() {
             {visible && <span className="sr-only">Memuat halaman</span>}
             <div className="mm-loader-mark" aria-hidden="true">
                 <span className="mm-loader-ring" />
-                <Leaf className="size-7 text-navy" strokeWidth={1.6} />
+                <img
+                    src="/images/logo/marga-mulya.svg"
+                    alt=""
+                    width={760}
+                    height={486}
+                    className="h-7 w-auto"
+                />
             </div>
             <p aria-hidden="true" className="mm-loader-text">
                 Memuat halaman

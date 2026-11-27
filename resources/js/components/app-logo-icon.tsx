@@ -1,13 +1,25 @@
-import { Leaf } from 'lucide-react';
-
-/** Ikon Marga Mulya untuk halaman login dan header. Garis saja, tanpa isian. */
-export default function AppLogoIcon({ className }: { className?: string }) {
+/**
+ * Logo Marga Mulya untuk panel admin dan halaman login.
+ * `tone="light"` dipakai di atas latar gelap.
+ */
+export default function AppLogoIcon({
+    className,
+    tone = 'dark',
+}: {
+    className?: string;
+    tone?: 'dark' | 'light';
+}) {
     return (
-        <Leaf
+        <img
+            src={
+                tone === 'dark'
+                    ? '/images/logo/marga-mulya.svg'
+                    : '/images/logo/marga-mulya-putih.svg'
+            }
+            alt=""
+            width={760}
+            height={486}
             className={className}
-            style={{ fill: 'none' }}
-            strokeWidth={1.8}
-            aria-hidden="true"
         />
     );
 }
