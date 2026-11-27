@@ -42,6 +42,20 @@ export const searchIndex: SearchEntry[] = [
         keywords: 'umkm jualan produk kerupuk batok anyaman mangrove perikanan',
     },
     {
+        title: 'Wisata desa: peta dan destinasi',
+        type: 'Bagian Halaman',
+        href: `${pages.potensi}#wisata`,
+        keywords:
+            'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan',
+    },
+    {
+        title: 'Produk UMKM: cari dan pesan lewat WhatsApp',
+        type: 'Bagian Halaman',
+        href: `${pages.potensi}#umkm`,
+        keywords:
+            'produk umkm cari beli pesan whatsapp harga kerajinan makanan oleh-oleh',
+    },
+    {
         title: 'Jejak Hijau: penanaman mangrove',
         type: 'Bagian Beranda',
         href: '/#jejak-hijau',

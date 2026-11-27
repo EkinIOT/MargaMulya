@@ -100,23 +100,6 @@ export type Potential = {
     image: ImageKey;
 };
 
-export type ProductCategory = 'pangan' | 'kerajinan';
-
-export type Product = {
-    id: string;
-    name: string;
-    category: ProductCategory;
-    description: string;
-    maker: string | null;
-    price: number;
-    priceUnit: string;
-    legal: { type: string; number: string; verified: boolean } | null;
-    /** Nomor WhatsApp format internasional tanpa "+", null jika belum ada. */
-    whatsapp: string | null;
-    image: ImageKey;
-    isSample: boolean;
-};
-
 export type NewsItem = {
     id: string;
     slug: string;
@@ -429,9 +412,9 @@ export const navItems: NavItem[] = [
         href: pages.potensi,
         children: [
             {
-                label: 'Wisata dan potensi alam',
-                href: pages.potensi,
-                description: 'Pantai, mangrove, kelapa, dan perikanan',
+                label: 'Wisata desa',
+                href: `${pages.potensi}#wisata`,
+                description: 'Peta dan destinasi wisata pesisir',
             },
             {
                 label: 'Produk UMKM',
@@ -590,25 +573,18 @@ export const statistics: Statistic[] = [
 
 export const potentialIntro = {
     eyebrow: 'Potensi desa',
-    title: 'Potensi alam dan ekonomi desa',
-    description: 'Pantai, kebun kelapa, dan laut membentuk keseharian warga.',
+    title: 'Dari kelapa dan laut',
+    description:
+        'Dua potensi yang mendukung usaha warga dan hasil produk di etalase UMKM.',
     link: { label: 'Kenali potensi desa', href: pages.potensi },
 };
 
 export const potentials: Potential[] = [
     {
-        id: 'wisata-pantai',
-        title: 'Wisata pantai',
-        description: 'Pantai Pasir Putih dengan bale dan 14 warung.',
-        detail: 'Kawasan Pantai Pasir Putih memiliki bale dan 14 warung. Pada 29–30 Agustus 2025 warga dan mahasiswa bergotong royong mengecat ulang bale dan warung tersebut. Data jumlah pengunjung akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
-        link: { label: 'Lihat Informasi Desa', href: pages.informasi },
-        image: 'kabarPantai',
-    },
-    {
         id: 'kelapa',
         title: 'Olahan kelapa',
         description: 'Batok dan hasil kelapa diolah menjadi kerajinan.',
-        detail: 'Batok kelapa yang sering terbuang dapat diolah menjadi tas, mangkuk, dan wadah. Olahan seperti ini memberi nilai tambah dari bahan yang mudah ditemukan di pesisir. Contoh tampilan produk ada di Etalase UMKM di bawah.',
+        detail: 'Batok kelapa yang sering terbuang dapat diolah menjadi tas, mangkuk, dan wadah. Olahan seperti ini memberi nilai tambah dari bahan yang mudah ditemukan di pesisir. Produk olahannya ada di etalase UMKM di atas.',
         link: { label: 'Lihat Etalase UMKM', href: '#umkm' },
         image: 'potensiTempurung',
     },
@@ -634,61 +610,6 @@ export const jejakHijau = {
     /** Foto bila belum ada kegiatan yang membawa foto. */
     fallbackImage: 'jejakPenanaman' as ImageKey,
 };
-
-/* ------------------------------------------------------------------ */
-/* Etalase UMKM                                                        */
-/* ------------------------------------------------------------------ */
-
-export const msmeIntro = {
-    eyebrow: 'Etalase UMKM',
-    title: 'Produk UMKM warga desa',
-    description:
-        'Hubungi pembuatnya langsung lewat WhatsApp, tanpa perantara dan tanpa potongan.',
-    sampleNote:
-        'Contoh tampilan etalase. Produk, harga, dan kontak asli akan diisi pelaku UMKM desa lewat CMS.',
-};
-
-export const products: Product[] = [
-    {
-        id: 'kerupuk-ikan',
-        name: 'Kerupuk Ikan Pesisir',
-        category: 'pangan',
-        description: 'Kerupuk ikan gurih, siap goreng.',
-        maker: null,
-        price: 15000,
-        priceUnit: 'per bungkus',
-        legal: null,
-        whatsapp: null,
-        image: 'produkKerupuk',
-        isSample: true,
-    },
-    {
-        id: 'batok-kelapa',
-        name: 'Kerajinan Batok Kelapa',
-        category: 'kerajinan',
-        description: 'Tas dan wadah dari batok kelapa.',
-        maker: null,
-        price: 85000,
-        priceUnit: 'per buah',
-        legal: null,
-        whatsapp: null,
-        image: 'produkBatok',
-        isSample: true,
-    },
-    {
-        id: 'tas-anyaman',
-        name: 'Tas Anyaman',
-        category: 'kerajinan',
-        description: 'Tas anyaman tangan, ringan dan kuat.',
-        maker: null,
-        price: 65000,
-        priceUnit: 'per buah',
-        legal: null,
-        whatsapp: null,
-        image: 'produkAnyaman',
-        isSample: true,
-    },
-];
 
 /* ------------------------------------------------------------------ */
 /* Kabar kegiatan                                                      */

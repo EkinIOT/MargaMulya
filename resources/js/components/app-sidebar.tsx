@@ -8,9 +8,11 @@ import {
     Inbox,
     LayoutGrid,
     Landmark,
+    MapPin,
     Megaphone,
     Newspaper,
     Phone,
+    Store,
 } from 'lucide-react';
 import { PengaturUkuran } from '@/components/admin/pengatur-ukuran';
 import AppLogo from '@/components/app-logo';
@@ -54,6 +56,16 @@ const mainNavItems: NavItem[] = [
         title: 'Galeri foto',
         href: '/admin/galeri',
         icon: Image,
+    },
+    {
+        title: 'Produk UMKM',
+        href: '/admin/produk-umkm',
+        icon: Store,
+    },
+    {
+        title: 'Destinasi wisata',
+        href: '/admin/destinasi-wisata',
+        icon: MapPin,
     },
     {
         title: 'Kegiatan dan bukti',

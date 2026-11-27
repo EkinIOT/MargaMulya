@@ -5,9 +5,11 @@ namespace Database\Seeders;
 use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\DataKelompok;
+use App\Models\DestinasiWisata;
 use App\Models\Galeri;
 use App\Models\Kegiatan;
 use App\Models\Pengaturan;
+use App\Models\ProdukUmkm;
 use App\Support\KontenDesa;
 use Illuminate\Database\Seeder;
 
@@ -23,6 +25,8 @@ class KontenDesaSeeder extends Seeder
         $this->berita();
         $this->agenda();
         $this->galeri();
+        $this->produkUmkm();
+        $this->destinasiWisata();
         $this->profil();
         $this->kegiatan();
         $this->dataDesa();
@@ -105,6 +109,73 @@ class KontenDesaSeeder extends Seeder
         foreach ($arsip as $data) {
             Agenda::firstOrCreate(['judul' => $data['judul']], $data + ['diterbitkan' => true, 'data_contoh' => false]);
         }
+    }
+
+    /**
+     * Tiga produk contoh dengan foto ilustrasi. Nama usaha dan nomor WhatsApp sengaja kosong:
+     * tombol pesan tetap nonaktif sampai pelaku UMKM mengisinya lewat /admin/produk-umkm.
+     */
+    private function produkUmkm(): void
+    {
+        $daftar = [
+            [
+                'nama' => 'Kerajinan Batok Kelapa',
+                'kategori' => 'Kerajinan',
+                'harga' => 85000,
+                'satuan_harga' => 'per buah',
+                'deskripsi' => 'Tas dan wadah dari batok kelapa.',
+                'gambar' => 'produkBatok',
+                'unggulan' => true,
+            ],
+            [
+                'nama' => 'Kerupuk Ikan Pesisir',
+                'kategori' => 'Pangan',
+                'harga' => 15000,
+                'satuan_harga' => 'per bungkus',
+                'deskripsi' => 'Kerupuk ikan gurih, siap goreng.',
+                'gambar' => 'produkKerupuk',
+                'unggulan' => false,
+            ],
+            [
+                'nama' => 'Tas Anyaman',
+                'kategori' => 'Kerajinan',
+                'harga' => 65000,
+                'satuan_harga' => 'per buah',
+                'deskripsi' => 'Tas anyaman tangan, ringan dan kuat.',
+                'gambar' => 'produkAnyaman',
+                'unggulan' => false,
+            ],
+        ];
+
+        foreach ($daftar as $urutan => $data) {
+            ProdukUmkm::firstOrCreate(
+                ['nama' => $data['nama']],
+                $data + ['urutan' => $urutan + 1, 'diterbitkan' => true, 'data_contoh' => true],
+            );
+        }
+    }
+
+    /**
+     * Satu destinasi yang punya sumber: bale dan 14 warung di Pantai Pasir Putih, dicat ulang
+     * warga dan mahasiswa pada 29 sampai 30 Agustus 2025. Koordinat sengaja kosong sampai dicek
+     * di lapangan. Setelah diisi di /admin/destinasi-wisata, penandanya muncul di peta.
+     */
+    private function destinasiWisata(): void
+    {
+        DestinasiWisata::firstOrCreate(
+            ['nama' => 'Pantai Pasir Putih'],
+            [
+                'kategori' => 'Pantai',
+                'ringkasan' => 'Pantai dengan bale dan 14 warung di pesisir Desa Marga Mulya.',
+                'deskripsi' => "Kawasan Pantai Pasir Putih memiliki bale dan 14 warung. Pada 29–30 Agustus 2025 warga dan mahasiswa bergotong royong mengecat ulang bale dan warung tersebut.\n\nData jumlah pengunjung akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.",
+                'gambar' => 'kabarPantai',
+                'alamat' => 'Desa Marga Mulya, Kec. Mauk, Kab. Tangerang, Banten',
+                'fasilitas' => "Bale\n14 warung",
+                'urutan' => 1,
+                'diterbitkan' => true,
+                'data_contoh' => false,
+            ],
+        );
     }
 
     private function galeri(): void

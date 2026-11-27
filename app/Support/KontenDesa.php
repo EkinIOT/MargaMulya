@@ -45,6 +45,10 @@ class KontenDesa
 
     public const KATEGORI_GALERI = ['Lingkungan', 'Pesisir', 'UMKM', 'Kantor Desa'];
 
+    public const KATEGORI_PRODUK = ['Pangan', 'Kerajinan', 'Lainnya'];
+
+    public const KATEGORI_WISATA = ['Pantai', 'Mangrove', 'Kuliner', 'Budaya', 'Lainnya'];
+
     /**
      * Pecah teks menjadi paragraf berdasarkan baris kosong.
      *

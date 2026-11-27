@@ -28,7 +28,8 @@ const MODUL = [
     },
     { nama: 'Data desa (grafik)', href: '/admin/data-desa', siap: true },
     { nama: 'Ringkasan APBDes', siap: false },
-    { nama: 'Potensi dan UMKM', siap: false },
+    { nama: 'Produk UMKM', href: '/admin/produk-umkm', siap: true },
+    { nama: 'Destinasi wisata', href: '/admin/destinasi-wisata', siap: true },
 ] as const;
 
 function Kartu({

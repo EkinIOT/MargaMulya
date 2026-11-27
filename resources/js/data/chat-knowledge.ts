@@ -50,9 +50,15 @@ export const chatKnowledge: KnowledgeEntry[] = [
     },
     {
         judul: 'Produk UMKM warga',
-        isi: 'Produk warga seperti olahan ikan, kerajinan batok kelapa, dan anyaman ditampilkan di halaman UMKM dan Wisata.',
-        tautan: pages.potensi,
-        kata: 'umkm produk jualan beli kerupuk batok anyaman usaha',
+        isi: 'Produk warga seperti olahan ikan, kerajinan batok kelapa, dan anyaman ditampilkan di halaman UMKM dan Wisata. Produk bisa dicari dan disaring menurut kategori, dan dipesan langsung lewat WhatsApp pembuatnya.',
+        tautan: `${pages.potensi}#umkm`,
+        kata: 'umkm produk jualan beli kerupuk batok anyaman usaha pesan whatsapp cari',
+    },
+    {
+        judul: 'Wisata desa',
+        isi: 'Destinasi wisata desa tampil di halaman UMKM dan Wisata, dengan peta, fasilitas bila sudah diisi, dan tombol buka di Google Maps.',
+        tautan: `${pages.potensi}#wisata`,
+        kata: 'wisata pantai peta destinasi rute lokasi jalan-jalan liburan',
     },
 ];
 

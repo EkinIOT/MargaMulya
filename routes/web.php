@@ -5,27 +5,31 @@ use App\Http\Controllers\Admin\AspirasiController as AdminAspirasiController;
 use App\Http\Controllers\Admin\BeritaController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DataDesaController;
+use App\Http\Controllers\Admin\DestinasiWisataController;
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KontakController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\Admin\ProdukUmkmController;
 use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\AspirasiController;
+use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\GaleriController;
 use App\Http\Controllers\Publik\InformasiDesaController;
 use App\Http\Controllers\Publik\MediaController;
+use App\Http\Controllers\Publik\PotensiController;
 use App\Http\Controllers\Publik\ProfilDesaController;
 use App\Http\Controllers\Publik\TransparansiController;
 use App\Http\Controllers\TanyaDesaController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'home')->name('home');
+Route::get('/', BerandaController::class)->name('home');
 
 // Halaman publik. Batas lomba: maksimal 10 halaman publik.
 Route::get('profil-desa', ProfilDesaController::class)->name('desa.profil');
 Route::get('informasi-desa', InformasiDesaController::class)->name('desa.informasi');
-Route::inertia('potensi', 'desa/potensi')->name('desa.potensi');
+Route::get('potensi', PotensiController::class)->name('desa.potensi');
 // Berita, pengumuman, dan agenda sekarang menjadi bagian Informasi Desa.
 Route::redirect('kegiatan', '/informasi-desa', 301);
 Route::get('transparansi', TransparansiController::class)->name('desa.transparansi');
@@ -51,6 +55,8 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('agenda', AgendaController::class)->except('show');
         Route::resource('galeri', AdminGaleriController::class)->except('show');
         Route::resource('kegiatan', KegiatanController::class)->except('show');
+        Route::resource('produk-umkm', ProdukUmkmController::class)->except('show');
+        Route::resource('destinasi-wisata', DestinasiWisataController::class)->except('show');
         Route::resource('data-desa', DataDesaController::class)->except('show');
         Route::post('media', [AdminMediaController::class, 'store'])->middleware('throttle:60,1')->name('media.store');
         Route::get('profil', [ProfilController::class, 'edit'])->name('profil.edit');
