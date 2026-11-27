@@ -37,7 +37,7 @@ export default function Transparansi({
                 aria-label="Ringkasan APBDes"
                 className="relative overflow-hidden pb-12"
             >
-                <CoastOrnament shape={4} position="bottom" />
+                <CoastOrnament shape={1} corner="bottom-left" />
                 <Container className="relative flex flex-col gap-6">
                     <p className="text-[0.9375rem] text-ink">
                         Tahun anggaran {transparency.year} · posisi per{' '}

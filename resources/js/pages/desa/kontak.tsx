@@ -124,7 +124,7 @@ export default function Kontak() {
                 aria-label="Kontak dan formulir aspirasi"
                 className="relative overflow-hidden pb-16 sm:pb-20"
             >
-                <CoastOrnament shape={5} side="left" position="bottom" />
+                <CoastOrnament shape={3} corner="bottom-left" />
                 <Container className="relative">
                     <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-0">
                         <Reveal className="lg:col-span-5 lg:pr-12">

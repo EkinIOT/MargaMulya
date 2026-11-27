@@ -38,7 +38,7 @@ export function GalleryGrid() {
             aria-label="Foto galeri"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <CoastOrnament shape={3} />
+            <CoastOrnament shape={6} />
             <Container className="relative">
                 <div
                     role="group"

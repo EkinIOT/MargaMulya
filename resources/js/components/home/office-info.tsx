@@ -23,7 +23,7 @@ export function OfficeInfo() {
             aria-labelledby="kantor-title"
             className="relative overflow-hidden py-16 sm:py-20"
         >
-            <CoastOrnament shape={6} side="left" position="bottom" />
+            <CoastOrnament shape={2} corner="bottom-left" />
             <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                 <div className="flex flex-col gap-6 lg:col-span-5">
                     <SectionHeading

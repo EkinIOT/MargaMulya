@@ -71,7 +71,7 @@ export function MSMEShowcase() {
             aria-labelledby="umkm-title"
             className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
         >
-            <CoastOrnament shape={4} side="left" />
+            <CoastOrnament shape={5} corner="top-left" />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

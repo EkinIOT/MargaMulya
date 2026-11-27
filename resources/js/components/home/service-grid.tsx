@@ -33,7 +33,7 @@ export function ServiceGrid() {
             aria-labelledby="layanan-title"
             className="relative overflow-hidden border-b border-stone bg-wash py-14 sm:py-16"
         >
-            <CoastOrnament shape={1} tone="wash" />
+            <CoastOrnament shape={2} corner="top-right" tone="wash" />
             <Container className="relative">
                 <SectionHeading
                     id="layanan-title"

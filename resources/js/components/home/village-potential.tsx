@@ -16,7 +16,7 @@ export function VillagePotential() {
             aria-labelledby="potensi-title"
             className="relative overflow-hidden pb-16 sm:pb-20 lg:pb-24"
         >
-            <CoastOrnament shape={3} position="bottom" />
+            <CoastOrnament shape={1} />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

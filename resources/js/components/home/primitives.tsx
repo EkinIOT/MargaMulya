@@ -367,7 +367,7 @@ export function PageHeader({
 }) {
     return (
         <header className="relative mb-12 overflow-hidden border-b border-stone bg-wash pt-8 pb-12 sm:mb-14 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
-            <CoastOrnament shape={2} tone="wash" />
+            <CoastOrnament shape={1} corner="top-right" tone="wash" />
             <Container className="relative">
                 <nav aria-label="Jejak halaman" className="mb-8">
                     <ol className="flex items-center gap-2 text-[0.875rem] text-ink-muted">

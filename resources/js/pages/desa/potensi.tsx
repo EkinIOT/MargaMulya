@@ -29,7 +29,7 @@ export default function Potensi() {
                 aria-label="Potensi desa"
                 className="relative overflow-hidden pb-16 sm:pb-20"
             >
-                <CoastOrnament shape={6} />
+                <CoastOrnament shape={5} corner="top-right" />
                 <Container className="relative">
                     <ul className="flex flex-col gap-20 lg:gap-28">
                         {potentials.map((item, index) => (

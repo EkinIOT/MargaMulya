@@ -109,7 +109,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sekilas-title"
                 className="relative scroll-mt-24 overflow-hidden pb-16 sm:pb-20"
             >
-                <CoastOrnament shape={4} side="left" position="bottom" />
+                <CoastOrnament shape={3} corner="bottom-left" />
                 <Container className="relative">
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
                         <Reveal as="figure" className="group lg:col-span-6">
@@ -210,7 +210,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="visi-title"
                 className="relative scroll-mt-24 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20"
             >
-                <CoastOrnament shape={5} position="bottom" tone="wash" />
+                <CoastOrnament shape={2} tone="wash" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                     <Reveal className="flex flex-col gap-4 lg:col-span-5">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -264,7 +264,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sejarah-title"
                 className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
             >
-                <CoastOrnament shape={6} side="left" />
+                <CoastOrnament shape={4} corner="top-left" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
                     <Reveal className="flex flex-col gap-4 lg:col-span-5">
                         <h2 id="sejarah-title" className={heading}>
@@ -313,7 +313,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="angka-title"
                 className="relative scroll-mt-24 overflow-hidden border-t border-stone py-16 sm:py-20 lg:py-24"
             >
-                <CoastOrnament shape={1} />
+                <CoastOrnament shape={6} corner="top-right" />
                 <Container className="relative">
                     <Reveal className="max-w-[40rem]">
                         <h2
@@ -386,7 +386,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="peta-title"
                 className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
             >
-                <CoastOrnament shape={3} side="left" position="bottom" />
+                <CoastOrnament shape={5} corner="bottom-left" />
                 <Container className="relative flex flex-col gap-6">
                     <Reveal className="max-w-[40rem]">
                         <h2 id="peta-title" className={heading}>
