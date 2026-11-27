@@ -14,7 +14,7 @@ export function ClosingCta() {
     return (
         <section aria-labelledby="penutup-title" className="pb-16 sm:pb-20">
             <Container>
-                <Reveal className="grid gap-8 rounded-lg border border-stone bg-pale p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+                <Reveal className="grid gap-8 rounded-lg border border-stone bg-wash p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-x-10">
                     <div className="flex flex-col gap-3 lg:col-span-7">
                         <h2
                             id="penutup-title"

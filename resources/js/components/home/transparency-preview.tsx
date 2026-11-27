@@ -15,7 +15,7 @@ export function TransparencyPreview() {
     return (
         <section
             aria-labelledby="transparansi-title"
-            className="relative overflow-hidden border-y border-stone bg-wash py-16 sm:py-20"
+            className="relative overflow-hidden border-t border-stone py-16 sm:py-20"
         >
             <DotGrid />
             <PlusMarks />

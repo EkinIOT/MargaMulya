@@ -320,7 +320,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="wilayah"
                 aria-labelledby="angka-title"
-                className="relative scroll-mt-24 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-24 overflow-hidden border-t border-stone py-16 sm:py-20 lg:py-24"
             >
                 <Mangrove className="top-0 bottom-auto h-[18rem] w-[18rem] -scale-y-100 sm:h-[22rem] sm:w-[22rem]" />
                 <Container className="relative">
@@ -414,7 +414,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="perangkat"
                 aria-labelledby="struktur-title"
-                className="scroll-mt-24 border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
+                className="scroll-mt-24 border-t border-stone py-16 sm:py-20 lg:py-24"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">

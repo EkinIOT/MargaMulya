@@ -210,7 +210,7 @@ function KartuKegiatan({
                             className="[&>div]:rounded-none"
                         />
                     ) : (
-                        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 bg-pale px-6 text-center">
+                        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 bg-wash px-6 text-center">
                             <Camera
                                 className="size-7 text-steel"
                                 aria-hidden="true"
@@ -292,7 +292,7 @@ function RincianKegiatan({ kegiatan }: { kegiatan: KegiatanDesa }) {
                 ))}
             </dl>
 
-            <div className="rounded-lg border border-stone bg-pale/50 p-4">
+            <div className="rounded-lg border border-stone bg-wash/50 p-4">
                 <div className="flex items-center gap-3">
                     <ProgressBar
                         value={value}
@@ -426,7 +426,7 @@ export function KegiatanSection({ kegiatan }: { kegiatan: KegiatanDesa[] }) {
                                         'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[0.9375rem] font-medium transition-colors',
                                         filter === item.id
                                             ? 'border-navy bg-navy text-white'
-                                            : 'border-sky bg-white text-navy hover:bg-pale',
+                                            : 'border-sky bg-white text-navy hover:bg-wash',
                                     )}
                                 >
                                     {item.label}

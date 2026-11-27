@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 export function VillageMap({ className }: { className?: string }) {
     return (
         <div className={cn('flex flex-col gap-3', className)}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-stone bg-pale sm:aspect-[16/9]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-stone bg-wash sm:aspect-[16/9]">
                 <iframe
                     title="Peta wilayah Desa Marga Mulya"
                     src={office.mapEmbedUrl}

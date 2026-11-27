@@ -32,7 +32,7 @@ export default function Home() {
             <div className="pt-16 sm:pt-20">
                 <VillageStatistics />
             </div>
-            <div className="border-y border-stone bg-wash pt-16 sm:pt-20">
+            <div className="border-t border-stone pt-16 sm:pt-20">
                 <HomeUpdates />
             </div>
             <div className="pt-16 sm:pt-20">

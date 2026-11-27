@@ -83,7 +83,7 @@ export default function Potensi() {
                 </Container>
             </section>
 
-            <div className="relative overflow-hidden bg-pale">
+            <div className="relative overflow-hidden bg-wash">
                 <Mangrove className="-right-24 z-0 sm:-right-32" />
                 <MSMEShowcase />
             </div>

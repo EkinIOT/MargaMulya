@@ -110,7 +110,7 @@ function Grafik({
                                 </span>
                             </div>
                             <div
-                                className="mt-1.5 h-3.5 rounded-[4px] bg-pale"
+                                className="mt-1.5 h-3.5 rounded-[4px] bg-wash"
                                 aria-hidden="true"
                             >
                                 <div
@@ -170,7 +170,7 @@ function Grafik({
                                 {kelompok.rows.map((row, i) => (
                                     <tr
                                         key={`${row.label}-${i}`}
-                                        className="border-b border-pale"
+                                        className="border-b border-wash"
                                     >
                                         <th
                                             scope="row"
