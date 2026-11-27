@@ -36,24 +36,18 @@ export const searchIndex: SearchEntry[] = [
         keywords: 'statistik penduduk umur pekerjaan pendidikan grafik',
     },
     {
-        title: 'UMKM dan Wisata',
+        title: 'UMKM Desa: katalog produk warga',
         type: 'Halaman',
-        href: pages.potensi,
-        keywords: 'umkm jualan produk kerupuk batok anyaman mangrove perikanan',
+        href: pages.umkm,
+        keywords:
+            'umkm produk jualan beli pesan whatsapp harga kerajinan makanan oleh-oleh kerupuk batok anyaman kelapa potensi',
     },
     {
-        title: 'Wisata desa: peta dan destinasi',
-        type: 'Bagian Halaman',
-        href: `${pages.potensi}#wisata`,
+        title: 'Wisata Desa: destinasi, peta, dan panduan kunjungan',
+        type: 'Halaman',
+        href: pages.wisata,
         keywords:
-            'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan',
-    },
-    {
-        title: 'Produk UMKM: cari dan pesan lewat WhatsApp',
-        type: 'Bagian Halaman',
-        href: `${pages.potensi}#umkm`,
-        keywords:
-            'produk umkm cari beli pesan whatsapp harga kerajinan makanan oleh-oleh',
+            'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan liburan mangrove nelayan pesisir potensi',
     },
     {
         title: 'Jejak Hijau: penanaman mangrove',

@@ -41,7 +41,7 @@ export default function ProdukUmkmForm({
             <div className="p-4 md:p-6">
                 <Heading
                     title={judul}
-                    description="Produk tampil di etalase UMKM. Pembeli memesan lewat WhatsApp pembuatnya, tanpa keranjang atau pembayaran di situs."
+                    description="Produk tampil di katalog UMKM Desa. Pembeli memesan lewat WhatsApp pembuatnya, tanpa keranjang atau pembayaran di situs."
                 />
                 <Form {...formProps} className="grid max-w-2xl gap-6">
                     {({ processing, errors }) => (
@@ -187,7 +187,7 @@ export default function ProdukUmkmForm({
                                 <Pilihan
                                     name="unggulan"
                                     label="Produk unggulan"
-                                    hint="Tampil sebagai blok besar di atas etalase dan paling depan di Beranda."
+                                    hint="Tampil paling awal di katalog dan di Beranda, dengan label Unggulan."
                                     defaultChecked={produk?.unggulan ?? false}
                                 />
                                 <Pilihan

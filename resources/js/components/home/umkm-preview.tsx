@@ -10,7 +10,7 @@ import {
     SampleBadge,
 } from './primitives';
 
-const HREF = `${pages.potensi}#umkm`;
+const HREF = pages.umkm;
 
 export function UmkmPreview({
     produk,
@@ -32,27 +32,23 @@ export function UmkmPreview({
         >
             <Container>
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-x-8">
-                    <Reveal className="flex flex-col justify-between gap-8 rounded-2xl bg-navy p-6 text-white sm:p-10 lg:col-span-4">
+                    <Reveal className="flex flex-col justify-between gap-8 rounded-2xl border border-t-[3px] border-stone border-t-navy bg-white p-6 sm:p-10 lg:col-span-4">
                         <div className="flex flex-col gap-5">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
-                                    Pasar desa
+                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                                    Katalog warga
                                 </p>
-                                {adaSampel && (
-                                    <SampleBadge tone="dark">
-                                        Data Contoh
-                                    </SampleBadge>
-                                )}
+                                {adaSampel && <SampleBadge />}
                             </div>
                             <h2
                                 id="umkm-preview-title"
-                                className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance"
+                                className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
                             >
                                 Produk UMKM warga desa
                             </h2>
-                            <p className="mm-muted-dark text-[1.0625rem] leading-[1.65] text-mist-soft">
-                                Hubungi pembuatnya langsung lewat WhatsApp,
-                                tanpa perantara dan tanpa potongan.
+                            <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                                Pilih produknya, lalu hubungi pembuatnya
+                                langsung lewat WhatsApp.
                                 {adaSampel &&
                                     ' Tampilan ini masih contoh; produk dan kontak asli diisi pelaku UMKM lewat CMS.'}
                             </p>
@@ -60,21 +56,21 @@ export function UmkmPreview({
 
                         <div className="flex flex-col gap-4">
                             {jumlah > 0 && (
-                                <p className="font-display text-[1.125rem] font-semibold">
+                                <p className="font-display text-[1.125rem] font-semibold text-navy">
                                     <span className="text-[2.5rem] leading-none tabular-nums">
                                         {jumlah}
                                     </span>{' '}
-                                    produk di etalase
+                                    produk di katalog
                                 </p>
                             )}
                             <AppLink
                                 href={HREF}
                                 className={buttonClass(
-                                    'outline-light',
+                                    'outline',
                                     'w-full sm:w-auto',
                                 )}
                             >
-                                Jelajahi semua produk
+                                Buka katalog UMKM
                                 <span aria-hidden="true">→</span>
                             </AppLink>
                         </div>
@@ -106,7 +102,7 @@ export function UmkmPreview({
                                         </span>
                                         <span className="mm-muted text-[0.9375rem] text-ink-muted">
                                             Cari berdasarkan nama atau kategori
-                                            di halaman UMKM.
+                                            di halaman UMKM Desa.
                                         </span>
                                         <span
                                             aria-hidden="true"

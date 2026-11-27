@@ -12,7 +12,7 @@ import {
     SampleBadge,
 } from './primitives';
 
-const HREF = `${pages.potensi}#wisata`;
+const HREF = pages.wisata;
 
 /** Kartu utama: foto besar dengan panel nama menimpa tepi bawahnya. */
 function DestinasiUtama({ d }: { d: Destinasi }) {

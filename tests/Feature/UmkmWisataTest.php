@@ -170,26 +170,40 @@ class UmkmWisataTest extends TestCase
         $this->assertSame(0, DestinasiWisata::count());
     }
 
-    public function test_halaman_potensi_hanya_memuat_yang_terbit_dan_unggulan_lebih_dulu(): void
+    public function test_halaman_umkm_hanya_memuat_produk_terbit_dan_unggulan_lebih_dulu(): void
     {
         ProdukUmkm::create(['nama' => 'Biasa', 'kategori' => 'Pangan', 'deskripsi' => 'a', 'gambar' => 'produkKerupuk', 'urutan' => 1, 'diterbitkan' => true]);
         ProdukUmkm::create(['nama' => 'Unggulan', 'kategori' => 'Kerajinan', 'deskripsi' => 'b', 'gambar' => 'produkBatok', 'urutan' => 5, 'unggulan' => true, 'diterbitkan' => true]);
         ProdukUmkm::create(['nama' => 'Draf', 'kategori' => 'Pangan', 'deskripsi' => 'c', 'gambar' => 'produkAnyaman', 'urutan' => 0, 'diterbitkan' => false]);
-        DestinasiWisata::create(['nama' => 'Kedua', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 2, 'diterbitkan' => true]);
-        DestinasiWisata::create(['nama' => 'Pertama', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 1, 'diterbitkan' => true, 'lintang' => -6.03, 'bujur' => 106.5]);
-        DestinasiWisata::create(['nama' => 'Tersembunyi', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 0, 'diterbitkan' => false]);
 
-        $this->get(route('desa.potensi'))->assertInertia(fn ($page) => $page
+        $this->get(route('desa.umkm'))->assertInertia(fn ($page) => $page
+            ->component('desa/umkm')
             ->has('produk', 2)
             ->where('produk.0.name', 'Unggulan')
             ->where('produk.0.featured', true)
             ->where('produk.1.name', 'Biasa')
+            ->has('kategoriProduk'));
+    }
+
+    public function test_halaman_wisata_hanya_memuat_destinasi_terbit_sesuai_urutan(): void
+    {
+        DestinasiWisata::create(['nama' => 'Kedua', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 2, 'diterbitkan' => true]);
+        DestinasiWisata::create(['nama' => 'Pertama', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 1, 'diterbitkan' => true, 'lintang' => -6.03, 'bujur' => 106.5]);
+        DestinasiWisata::create(['nama' => 'Tersembunyi', 'kategori' => 'Pantai', 'ringkasan' => 'x', 'deskripsi' => 'x', 'gambar' => 'kabarPantai', 'urutan' => 0, 'diterbitkan' => false]);
+
+        $this->get(route('desa.wisata'))->assertInertia(fn ($page) => $page
+            ->component('desa/wisata')
             ->has('destinasi', 2)
             ->where('destinasi.0.name', 'Pertama')
             ->where('destinasi.0.lat', fn ($v) => abs($v - -6.03) < 0.00001)
             ->where('destinasi.1.name', 'Kedua')
             ->where('destinasi.1.lat', null)
             ->where('destinasi.1.lng', null));
+    }
+
+    public function test_alamat_potensi_lama_dialihkan_ke_umkm(): void
+    {
+        $this->get('/potensi')->assertRedirect('/umkm')->assertStatus(301);
     }
 
     public function test_beranda_memuat_cuplikan_dan_jumlah(): void
@@ -219,7 +233,8 @@ class UmkmWisataTest extends TestCase
         $this->assertSame(0, ProdukUmkm::where('data_contoh', false)->count());
         $this->assertSame(0, DestinasiWisata::whereNotNull('lintang')->count());
 
-        $this->get(route('desa.potensi'))->assertOk();
+        $this->get(route('desa.umkm'))->assertOk();
+        $this->get(route('desa.wisata'))->assertOk();
         $this->get(route('home'))->assertOk();
     }
 

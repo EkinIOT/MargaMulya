@@ -19,7 +19,7 @@ function pesanWhatsapp(produk: Produk): string {
             ? ` (${formatRupiah(produk.price)}${produk.priceUnit ? ` ${produk.priceUnit}` : ''})`
             : '';
 
-    return `Halo, saya tertarik dengan ${produk.name}${harga} dari etalase UMKM Desa Marga Mulya. Apakah masih tersedia?`;
+    return `Halo, saya tertarik dengan ${produk.name}${harga} dari katalog UMKM Desa Marga Mulya. Apakah masih tersedia?`;
 }
 
 /**
@@ -156,35 +156,57 @@ export function Harga({
 /* Kartu produk                                                        */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Kartu katalog: foto persegi sebagai fokus, lalu nama, penjual, harga, dan
+ * pemesanan. Seluruh kartu bisa diklik untuk membuka detail.
+ * `mendatar`: foto di kiri, dipakai bila katalog baru berisi satu produk.
+ */
 export function KartuProduk({
     produk,
     onBuka,
+    mendatar = false,
 }: {
     produk: Produk;
     onBuka: (produk: Produk) => void;
+    mendatar?: boolean;
 }) {
     return (
-        <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-stone bg-white transition-shadow duration-200 focus-within:shadow-md hover:shadow-md">
-            <FotoCms
-                foto={produk}
-                alt={produk.name}
-                sizes="(min-width: 1280px) 280px, (min-width: 640px) 33vw, 100vw"
-                zoom
-                showTag
-                tagPosition="bottom-left"
-                className="aspect-[4/5]"
-            />
-            <span className="absolute top-3 left-3 rounded-[4px] bg-cream px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-navy">
-                {produk.category}
-            </span>
-            {produk.featured && (
-                <span className="absolute top-3 right-3 rounded-[4px] bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
-                    Unggulan
-                </span>
+        <article
+            className={cn(
+                'group relative flex h-full overflow-hidden rounded-xl border border-stone bg-white transition-shadow duration-200 focus-within:shadow-md hover:shadow-md',
+                mendatar ? 'flex-col sm:flex-row' : 'flex-col',
             )}
+        >
+            <div className={cn('relative', mendatar && 'sm:w-1/2 sm:shrink-0')}>
+                <FotoCms
+                    foto={produk}
+                    alt={produk.name}
+                    sizes={
+                        mendatar
+                            ? '(min-width: 640px) 440px, 100vw'
+                            : '(min-width: 1280px) 290px, (min-width: 640px) 33vw, 100vw'
+                    }
+                    zoom
+                    showTag
+                    tagPosition="bottom-left"
+                    className={
+                        mendatar
+                            ? 'aspect-[4/3]'
+                            : 'aspect-[4/3] sm:aspect-square'
+                    }
+                />
+                {produk.featured && (
+                    <span className="absolute top-3 left-3 rounded-[4px] bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
+                        Unggulan
+                    </span>
+                )}
+            </div>
 
             <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
                 <div className="flex flex-col gap-1">
+                    <p className="text-[0.75rem] font-semibold tracking-[0.1em] text-steel uppercase">
+                        {produk.category}
+                    </p>
                     <h3 className="font-display text-[1.1875rem] leading-snug font-bold text-navy">
                         <button
                             type="button"
@@ -207,11 +229,21 @@ export function KartuProduk({
                 </p>
 
                 <div className="relative z-10 mt-auto pt-1">
-                    <TombolWhatsapp
-                        produk={produk}
-                        varian="garis"
-                        teks="Pesan WhatsApp"
-                    />
+                    {produk.whatsapp ? (
+                        <TombolWhatsapp
+                            produk={produk}
+                            varian="garis"
+                            teks="Pesan WhatsApp"
+                        />
+                    ) : (
+                        <p className="mm-muted flex items-center gap-2 text-[0.8125rem] text-ink-muted">
+                            <MessageCircle
+                                className="size-4 shrink-0"
+                                aria-hidden="true"
+                            />
+                            Nomor WhatsApp penjual menyusul
+                        </p>
+                    )}
                 </div>
             </div>
         </article>

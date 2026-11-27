@@ -26,7 +26,7 @@ export default function DestinasiWisataIndex({ daftar }: { daftar: Baris[] }) {
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Destinasi wisata"
-                        description="Destinasi di halaman UMKM dan Wisata. Hanya destinasi yang titik koordinatnya diisi yang muncul sebagai penanda di peta."
+                        description="Destinasi di halaman Wisata Desa. Peta hanya tampil bila ada destinasi yang titik koordinatnya diisi."
                     />
                     <Button asChild>
                         <Link href="/admin/destinasi-wisata/create">

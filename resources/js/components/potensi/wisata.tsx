@@ -2,18 +2,18 @@ import {
     Check,
     Clock,
     ExternalLink,
+    Footprints,
     MapPin,
-    MapPinOff,
-    Navigation,
+    Route,
+    Store,
     Ticket,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { SampleBadge } from '@/components/home/primitives';
-import { adaTitik, tautanGoogleMaps, tautanRute } from '@/lib/peta';
+import { SampleBadge, buttonClass } from '@/components/home/primitives';
+import { adaTitik, tautanGoogleMaps } from '@/lib/peta';
 import { cn } from '@/lib/utils';
 import type { Destinasi } from '@/types/potensi';
 import { FotoCms, KreditFoto } from './foto';
-import { Lembar } from './lembar';
 
 /* ------------------------------------------------------------------ */
 /* Tombol Google Maps                                                  */
@@ -42,357 +42,220 @@ export function TombolGoogleMaps({
     );
 }
 
-/** Satu baris fakta singkat: ikon dan teks. Tidak dirender bila isinya kosong. */
-function Fakta({
+/* ------------------------------------------------------------------ */
+/* Panduan kunjungan: hanya bagian yang datanya sudah diisi            */
+/* ------------------------------------------------------------------ */
+
+function Butir({
     ikon: Ikon,
+    judul,
     children,
-    className,
 }: {
     ikon: typeof MapPin;
+    judul: string;
     children: ReactNode;
-    className?: string;
 }) {
     return (
-        <li className={cn('flex items-start gap-2.5', className)}>
-            <Ikon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>{children}</span>
-        </li>
+        <div className="flex flex-col gap-2.5">
+            <dt className="flex items-center gap-2.5 text-[0.8125rem] font-semibold tracking-[0.1em] text-steel uppercase">
+                <Ikon className="size-4" aria-hidden="true" />
+                {judul}
+            </dt>
+            <dd className="text-[1rem] leading-[1.65] text-ink">{children}</dd>
+        </div>
     );
 }
 
-/* ------------------------------------------------------------------ */
-/* Kartu destinasi (latar gelap, dipakai di penjelajah)                */
-/* ------------------------------------------------------------------ */
-
-export function KartuDestinasi({
-    destinasi,
-    nomor,
-    aktif,
-    onPilih,
-    onBuka,
-}: {
-    destinasi: Destinasi;
-    /** Nomor penanda di peta. Null bila destinasi belum punya titik. */
-    nomor: number | null;
-    aktif: boolean;
-    onPilih: (id: number) => void;
-    onBuka: (destinasi: Destinasi) => void;
-}) {
-    const titik = adaTitik(destinasi);
-    const fakta = [
-        destinasi.address && { ikon: MapPin, teks: destinasi.address },
-        destinasi.hours && { ikon: Clock, teks: destinasi.hours },
-        destinasi.ticket && { ikon: Ticket, teks: destinasi.ticket },
-    ].filter(Boolean) as { ikon: typeof MapPin; teks: string }[];
-
+function DaftarCentang({ isi }: { isi: string[] }) {
     return (
-        <article
-            id={`destinasi-${destinasi.id}`}
-            onClick={() => titik && onPilih(destinasi.id)}
-            className={cn(
-                'group overflow-hidden rounded-xl bg-navy text-white ring-2 transition-shadow',
-                aktif ? 'ring-sand' : 'ring-white/10 hover:ring-white/30',
-                titik && 'cursor-pointer',
-            )}
-        >
-            <div className="relative">
-                <FotoCms
-                    foto={destinasi}
-                    alt={destinasi.name}
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                    zoom
-                    showTag
-                    tagPosition="bottom-left"
-                    className="aspect-[16/10]"
-                />
-                {nomor !== null && (
-                    <span
+        <ul className="flex flex-col gap-1.5">
+            {isi.map((x) => (
+                <li key={x} className="flex items-start gap-2.5">
+                    <Check
+                        className="mt-[0.3rem] size-4 shrink-0 text-steel"
                         aria-hidden="true"
-                        className="absolute top-3 left-3 flex size-9 items-center justify-center rounded-full border-[3px] border-white bg-navy font-display text-[0.9375rem] font-bold text-white"
-                    >
-                        {nomor}
-                    </span>
-                )}
-            </div>
-
-            <div className="flex flex-col gap-4 p-5 sm:p-6">
-                <div className="flex flex-col gap-2">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <span className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
-                            {destinasi.category}
-                        </span>
-                        {destinasi.isSample && (
-                            <SampleBadge tone="dark">Data Contoh</SampleBadge>
-                        )}
-                    </div>
-                    <h3 className="font-display text-[1.5rem] leading-[1.15] font-bold">
-                        {destinasi.name}
-                    </h3>
-                    <p className="mm-muted-dark text-[1rem] leading-relaxed text-mist-soft">
-                        {destinasi.summary}
-                    </p>
-                </div>
-
-                {fakta.length > 0 && (
-                    <ul className="mm-muted-dark flex flex-col gap-1.5 text-[0.9375rem] text-mist-soft">
-                        {fakta.map((f) => (
-                            <Fakta key={f.teks} ikon={f.ikon}>
-                                {f.teks}
-                            </Fakta>
-                        ))}
-                    </ul>
-                )}
-
-                {destinasi.facilities.length > 0 && (
-                    <ul aria-label="Fasilitas" className="flex flex-wrap gap-2">
-                        {destinasi.facilities.slice(0, 4).map((f) => (
-                            <li
-                                key={f}
-                                className="rounded-full border border-white/30 px-3 py-1.5 text-[0.8125rem] leading-none"
-                            >
-                                {f}
-                            </li>
-                        ))}
-                        {destinasi.facilities.length > 4 && (
-                            <li className="px-1 py-1.5 text-[0.8125rem] leading-none text-mist-soft">
-                                +{destinasi.facilities.length - 4}
-                            </li>
-                        )}
-                    </ul>
-                )}
-
-                <div className="flex flex-wrap items-center gap-3">
-                    <button
-                        type="button"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onBuka(destinasi);
-                        }}
-                        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-cream px-5 text-[0.9375rem] font-semibold text-navy transition-colors hover:bg-white"
-                    >
-                        Lihat detail
-                    </button>
-                    {titik ? (
-                        <button
-                            type="button"
-                            aria-pressed={aktif}
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                onPilih(destinasi.id);
-                            }}
-                            className={cn(
-                                'inline-flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] px-5 text-[0.9375rem] font-semibold transition-colors',
-                                aktif
-                                    ? 'border-sand bg-sand text-navy-deep'
-                                    : 'border-white text-white hover:bg-white hover:text-navy',
-                            )}
-                        >
-                            <MapPin className="size-4" aria-hidden="true" />
-                            {aktif ? 'Di peta' : 'Lihat di peta'}
-                        </button>
-                    ) : (
-                        <TombolGoogleMaps
-                            destinasi={destinasi}
-                            teks="Cari di Google Maps"
-                            className="inline-flex min-h-11 items-center gap-2 rounded-lg border-[1.5px] border-white px-5 text-[0.9375rem] font-semibold text-white no-underline transition-colors hover:bg-white hover:text-navy"
-                        />
-                    )}
-                </div>
-
-                {!titik && (
-                    <p className="mm-muted-dark flex items-center gap-2 text-[0.8125rem] text-mist-soft">
-                        <MapPinOff
-                            className="size-4 shrink-0"
-                            aria-hidden="true"
-                        />
-                        Titik lokasi belum ditandai di peta desa.
-                    </p>
-                )}
-            </div>
-        </article>
+                    />
+                    {x}
+                </li>
+            ))}
+        </ul>
     );
 }
 
-/* ------------------------------------------------------------------ */
-/* Detail destinasi                                                    */
-/* ------------------------------------------------------------------ */
+export function PanduanKunjungan({ destinasi: d }: { destinasi: Destinasi }) {
+    const ada =
+        d.address ||
+        d.hours ||
+        d.ticket ||
+        d.facilities.length > 0 ||
+        d.activities.length > 0 ||
+        d.directions.length > 0;
 
-function DaftarCentang({ judul, isi }: { judul: string; isi: string[] }) {
-    if (isi.length === 0) {
+    if (!ada) {
         return null;
     }
 
     return (
-        <section className="flex flex-col gap-3">
-            <h3 className="font-display text-[1.125rem] font-bold text-navy">
-                {judul}
-            </h3>
-            <ul className="flex flex-col gap-2 text-[1rem] text-ink">
-                {isi.map((x) => (
-                    <li key={x} className="flex items-start gap-2.5">
-                        <Check
-                            className="mt-1 size-4 shrink-0 text-steel"
-                            aria-hidden="true"
-                        />
-                        {x}
-                    </li>
-                ))}
-            </ul>
+        <section
+            aria-labelledby={`panduan-${d.id}`}
+            className="rounded-xl border border-stone bg-white p-6 sm:p-8"
+        >
+            <h4
+                id={`panduan-${d.id}`}
+                className="mb-6 font-display text-[1.25rem] font-bold text-navy"
+            >
+                Panduan kunjungan
+            </h4>
+            <dl className="grid [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))] gap-x-10 gap-y-7">
+                {d.address && (
+                    <Butir ikon={MapPin} judul="Lokasi">
+                        {d.address}
+                    </Butir>
+                )}
+                {d.hours && (
+                    <Butir ikon={Clock} judul="Jam buka">
+                        {d.hours}
+                    </Butir>
+                )}
+                {d.ticket && (
+                    <Butir ikon={Ticket} judul="Tiket masuk">
+                        {d.ticket}
+                    </Butir>
+                )}
+                {d.facilities.length > 0 && (
+                    <Butir ikon={Store} judul="Fasilitas">
+                        <DaftarCentang isi={d.facilities} />
+                    </Butir>
+                )}
+                {d.activities.length > 0 && (
+                    <Butir ikon={Footprints} judul="Aktivitas">
+                        <DaftarCentang isi={d.activities} />
+                    </Butir>
+                )}
+                {d.directions.length > 0 && (
+                    <Butir ikon={Route} judul="Petunjuk arah">
+                        <div className="flex flex-col gap-2">
+                            {d.directions.map((p) => (
+                                <p key={p.slice(0, 40)}>{p}</p>
+                            ))}
+                        </div>
+                    </Butir>
+                )}
+            </dl>
         </section>
     );
 }
 
-export function DetailDestinasi({
-    destinasi,
-    onTutup,
+/* ------------------------------------------------------------------ */
+/* Satu destinasi: foto besar, cerita, lalu panduan kunjungan           */
+/* ------------------------------------------------------------------ */
+
+export function BlokDestinasi({
+    destinasi: d,
+    nomor,
+    balik,
+    onLihatPeta,
 }: {
-    destinasi: Destinasi | null;
-    onTutup: () => void;
+    destinasi: Destinasi;
+    /** Nomor penanda di peta. Null bila destinasi belum punya titik. */
+    nomor: number | null;
+    /** Foto di kanan pada layar lebar, supaya beberapa destinasi bergantian. */
+    balik: boolean;
+    onLihatPeta: (id: number) => void;
 }) {
-    const rute = destinasi ? tautanRute(destinasi) : null;
-    const tanpaInfo =
-        destinasi !== null &&
-        destinasi.facilities.length === 0 &&
-        destinasi.activities.length === 0 &&
-        destinasi.directions.length === 0 &&
-        !destinasi.hours &&
-        !destinasi.ticket &&
-        !destinasi.address;
+    const titik = adaTitik(d);
 
     return (
-        <Lembar
-            open={destinasi !== null}
-            onClose={onTutup}
-            judul={destinasi?.name ?? 'Detail destinasi'}
-            deskripsi="Deskripsi, fasilitas, aktivitas, dan petunjuk arah destinasi wisata."
-            className="sm:w-[min(64rem,calc(100%-3rem))]"
+        <article
+            id={`destinasi-${d.id}`}
+            aria-labelledby={`destinasi-judul-${d.id}`}
+            className="scroll-mt-28"
         >
-            {destinasi && (
-                <div>
-                    <figure>
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+                <figure
+                    className={cn('group lg:col-span-7', balik && 'lg:order-2')}
+                >
+                    <div className="relative">
                         <FotoCms
-                            foto={destinasi}
-                            alt={destinasi.name}
-                            sizes="(min-width: 1024px) 1024px, 100vw"
+                            foto={d}
+                            alt={d.name}
+                            sizes="(min-width: 1024px) 58vw, 100vw"
+                            zoom
                             showTag
-                            className="aspect-[16/9] sm:aspect-[3/1]"
+                            tagPosition="bottom-left"
+                            className="aspect-[4/3] rounded-xl lg:aspect-[3/2]"
                         />
-                        <figcaption className="bg-wash px-6 py-2.5 sm:px-10">
-                            <KreditFoto foto={destinasi} />
-                        </figcaption>
-                    </figure>
-
-                    <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-x-12">
-                        <div className="flex flex-col gap-5 lg:col-span-7">
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <span className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                                    {destinasi.category}
-                                </span>
-                                {destinasi.isSample && <SampleBadge />}
-                            </div>
-                            <h2
+                        {nomor !== null && (
+                            <span
                                 aria-hidden="true"
-                                className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold text-navy"
+                                className="absolute top-4 left-4 flex size-10 items-center justify-center rounded-full border-[3px] border-white bg-navy font-display text-[1rem] font-bold text-white"
                             >
-                                {destinasi.name}
-                            </h2>
-                            <p className="text-[1.1875rem] leading-[1.6] font-medium text-navy">
-                                {destinasi.summary}
-                            </p>
-                            {destinasi.paragraphs.map((p) => (
-                                <p
-                                    key={p.slice(0, 40)}
-                                    className="text-[1.0625rem] leading-[1.75] text-ink"
-                                >
-                                    {p}
-                                </p>
-                            ))}
+                                {nomor}
+                            </span>
+                        )}
+                    </div>
+                    <figcaption className="mt-3">
+                        <KreditFoto foto={d} />
+                    </figcaption>
+                </figure>
 
-                            {destinasi.directions.length > 0 && (
-                                <section className="flex flex-col gap-3 border-t border-stone pt-6">
-                                    <h3 className="font-display text-[1.125rem] font-bold text-navy">
-                                        Petunjuk arah
-                                    </h3>
-                                    {destinasi.directions.map((p) => (
-                                        <p
-                                            key={p.slice(0, 40)}
-                                            className="text-[1.0625rem] leading-[1.7] text-ink"
-                                        >
-                                            {p}
-                                        </p>
-                                    ))}
-                                </section>
-                            )}
-                        </div>
+                <div
+                    className={cn(
+                        'flex flex-col gap-5 lg:col-span-5',
+                        balik && 'lg:order-1',
+                    )}
+                >
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                            {d.category}
+                        </span>
+                        {d.isSample && <SampleBadge />}
+                    </div>
+                    <h3
+                        id={`destinasi-judul-${d.id}`}
+                        className="font-display text-[clamp(1.875rem,3.4vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.015em] text-balance text-navy"
+                    >
+                        {d.name}
+                    </h3>
+                    <p className="text-[1.1875rem] leading-[1.6] font-medium text-navy">
+                        {d.summary}
+                    </p>
+                    {d.paragraphs.map((p) => (
+                        <p
+                            key={p.slice(0, 40)}
+                            className="text-[1.0625rem] leading-[1.75] text-ink"
+                        >
+                            {p}
+                        </p>
+                    ))}
 
-                        <aside className="flex flex-col gap-6 lg:col-span-5">
-                            {(destinasi.address ||
-                                destinasi.hours ||
-                                destinasi.ticket) && (
-                                <ul className="flex flex-col gap-3 rounded-xl border border-stone bg-white p-5 text-[1rem] text-ink">
-                                    {destinasi.address && (
-                                        <Fakta ikon={MapPin}>
-                                            {destinasi.address}
-                                        </Fakta>
-                                    )}
-                                    {destinasi.hours && (
-                                        <Fakta ikon={Clock}>
-                                            {destinasi.hours}
-                                        </Fakta>
-                                    )}
-                                    {destinasi.ticket && (
-                                        <Fakta ikon={Ticket}>
-                                            {destinasi.ticket}
-                                        </Fakta>
-                                    )}
-                                </ul>
-                            )}
-
-                            <DaftarCentang
-                                judul="Fasilitas"
-                                isi={destinasi.facilities}
-                            />
-                            <DaftarCentang
-                                judul="Aktivitas"
-                                isi={destinasi.activities}
-                            />
-
-                            {tanpaInfo && (
-                                <p className="mm-muted rounded-xl border border-dashed border-steel p-5 text-[0.9375rem] leading-relaxed text-ink-muted">
-                                    Fasilitas, jam buka, dan petunjuk arah
-                                    destinasi ini belum diisi. Informasi
-                                    ditambahkan setelah Pemerintah Desa
-                                    mengonfirmasinya.
-                                </p>
-                            )}
-
-                            <div className="flex flex-col gap-3">
-                                <TombolGoogleMaps
-                                    destinasi={destinasi}
-                                    className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-navy px-6 text-[0.9375rem] font-semibold text-white no-underline transition-colors hover:bg-navy-deep"
-                                />
-                                {rute && (
-                                    <a
-                                        href={rute}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border-[1.5px] border-navy px-6 text-[0.9375rem] font-semibold text-navy no-underline transition-colors hover:bg-navy hover:text-white"
-                                    >
-                                        <Navigation
-                                            className="size-4"
-                                            aria-hidden="true"
-                                        />
-                                        Petunjuk rute
-                                        <span className="sr-only">
-                                            (membuka tab baru)
-                                        </span>
-                                    </a>
-                                )}
-                            </div>
-                        </aside>
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                        {titik && (
+                            <button
+                                type="button"
+                                onClick={() => onLihatPeta(d.id)}
+                                className={buttonClass('navy')}
+                            >
+                                <MapPin className="size-4" aria-hidden="true" />
+                                Lihat di peta
+                            </button>
+                        )}
+                        <TombolGoogleMaps
+                            destinasi={d}
+                            teks={
+                                titik
+                                    ? 'Buka di Google Maps'
+                                    : 'Cari di Google Maps'
+                            }
+                            className={buttonClass(titik ? 'outline' : 'navy')}
+                        />
                     </div>
                 </div>
-            )}
-        </Lembar>
+            </div>
+
+            <div className="mt-10">
+                <PanduanKunjungan destinasi={d} />
+            </div>
+        </article>
     );
 }

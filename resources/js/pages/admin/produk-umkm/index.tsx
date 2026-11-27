@@ -32,7 +32,7 @@ export default function ProdukUmkmIndex({ daftar }: { daftar: Baris[] }) {
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Produk UMKM"
-                        description="Produk di etalase UMKM. Produk unggulan tampil paling atas, lalu diurutkan dari angka urutan terkecil."
+                        description="Produk di katalog UMKM Desa. Produk unggulan tampil paling awal dengan label Unggulan, lalu diurutkan dari angka urutan terkecil."
                     />
                     <Button asChild>
                         <Link href="/admin/produk-umkm/create">

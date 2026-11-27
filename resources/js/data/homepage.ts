@@ -90,14 +90,13 @@ export type Statistic = {
     source: string;
 };
 
+/** Satu uraian pendukung di halaman UMKM Desa atau Wisata Desa. Tanpa klaim angka yang belum terverifikasi. */
 export type Potential = {
     id: string;
     title: string;
-    description: string;
-    /** Penjelasan umum untuk halaman Potensi, tanpa klaim angka yang belum terverifikasi. */
     detail: string;
     link: { label: string; href: string } | null;
-    image: ImageKey;
+    image: ImageKey | null;
 };
 
 export type NewsItem = {
@@ -318,7 +317,8 @@ export const pages = {
     beranda: '/',
     profil: '/profil-desa',
     informasi: '/informasi-desa',
-    potensi: '/potensi',
+    umkm: '/umkm',
+    wisata: '/wisata',
     transparansi: '/transparansi',
     galeri: '/galeri',
     kontak: '/kontak',
@@ -408,18 +408,18 @@ export const navItems: NavItem[] = [
         ],
     },
     {
-        label: 'UMKM dan Wisata',
-        href: pages.potensi,
+        label: 'Potensi Desa',
+        href: pages.umkm,
         children: [
             {
-                label: 'Wisata desa',
-                href: `${pages.potensi}#wisata`,
-                description: 'Peta dan destinasi wisata pesisir',
+                label: 'UMKM Desa',
+                href: pages.umkm,
+                description: 'Katalog produk warga, pesan lewat WhatsApp',
             },
             {
-                label: 'Produk UMKM',
-                href: `${pages.potensi}#umkm`,
-                description: 'Etalase produk warga, pesan lewat WhatsApp',
+                label: 'Wisata Desa',
+                href: pages.wisata,
+                description: 'Destinasi pesisir, peta, dan panduan kunjungan',
             },
         ],
     },
@@ -438,7 +438,8 @@ export const footerLinks: NavLink[] = [
     { label: 'Profil Desa', href: pages.profil },
     { label: 'Informasi Desa', href: pages.informasi },
     { label: 'Transparansi', href: pages.transparansi },
-    { label: 'UMKM dan Wisata', href: pages.potensi },
+    { label: 'UMKM Desa', href: pages.umkm },
+    { label: 'Wisata Desa', href: pages.wisata },
     { label: 'Galeri', href: pages.galeri },
     { label: 'Kontak', href: pages.kontak },
 ];
@@ -483,9 +484,9 @@ export const serviceGrid = [
     },
     {
         id: 'umkm',
-        label: 'UMKM dan Wisata',
+        label: 'UMKM Desa',
         description: 'Produk dan usaha warga',
-        href: pages.potensi,
+        href: pages.umkm,
     },
     {
         id: 'galeri',
@@ -568,35 +569,60 @@ export const statistics: Statistic[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Potensi desa                                                        */
+/* Potensi desa: konten pendukung di halaman UMKM Desa dan Wisata Desa   */
 /* ------------------------------------------------------------------ */
 
-export const potentialIntro = {
-    eyebrow: 'Potensi desa',
-    title: 'Dari kelapa dan laut',
+/** Potensi ekonomi lokal, di bawah katalog UMKM. Satu foto, dua uraian singkat. */
+export const potensiEkonomi = {
+    eyebrow: 'Potensi ekonomi lokal',
+    title: 'Dari kelapa dan hasil laut',
     description:
-        'Dua potensi yang mendukung usaha warga dan hasil produk di etalase UMKM.',
-    link: { label: 'Kenali potensi desa', href: pages.potensi },
+        'Bahan yang mudah ditemukan di pesisir menjadi dasar usaha warga. Beberapa olahannya ada di katalog di atas.',
+    image: 'potensiTempurung' as ImageKey,
+    items: [
+        {
+            id: 'kelapa',
+            title: 'Olahan kelapa',
+            detail: 'Batok kelapa yang sering terbuang dapat diolah menjadi tas, mangkuk, dan wadah. Olahan seperti ini memberi nilai tambah dari bahan yang mudah ditemukan di pesisir.',
+            link: null,
+            image: null,
+        },
+        {
+            id: 'hasil-laut',
+            title: 'Hasil laut',
+            detail: 'Hasil tangkapan nelayan menjadi bahan dasar olahan pangan seperti kerupuk ikan. Data jumlah pelaku usaha akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
+            link: {
+                label: 'Lihat kehidupan pesisir',
+                href: `${pages.wisata}#pesisir`,
+            },
+            image: null,
+        },
+    ] as Potential[],
 };
 
-export const potentials: Potential[] = [
-    {
-        id: 'kelapa',
-        title: 'Olahan kelapa',
-        description: 'Batok dan hasil kelapa diolah menjadi kerajinan.',
-        detail: 'Batok kelapa yang sering terbuang dapat diolah menjadi tas, mangkuk, dan wadah. Olahan seperti ini memberi nilai tambah dari bahan yang mudah ditemukan di pesisir. Produk olahannya ada di etalase UMKM di atas.',
-        link: { label: 'Lihat Etalase UMKM', href: '#umkm' },
-        image: 'potensiTempurung',
-    },
-    {
-        id: 'perikanan',
-        title: 'Perikanan',
-        description: 'Perahu nelayan kecil menopang kehidupan pesisir.',
-        detail: 'Perahu nelayan kecil menjadi sumber penghidupan banyak keluarga pesisir. Hasil tangkapan juga menjadi bahan dasar olahan pangan seperti kerupuk ikan. Data jumlah nelayan akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
-        link: { label: 'Lihat Informasi Desa', href: pages.informasi },
-        image: 'potensiPerahu',
-    },
-];
+/** Alam dan kehidupan pesisir, di bawah peta Wisata Desa. */
+export const alamPesisir = {
+    eyebrow: 'Alam dan kehidupan pesisir',
+    title: 'Pesisir yang hidup',
+    description:
+        'Wisata di Marga Mulya berdampingan dengan hutan mangrove dan kehidupan nelayan kecil.',
+    items: [
+        {
+            id: 'mangrove',
+            title: 'Mangrove di pesisir desa',
+            detail: 'Warga dan relawan menanam mangrove di pesisir Marga Mulya. Catatan kegiatannya, lengkap dengan sumber, ada di bagian Jejak Hijau pada Beranda.',
+            link: { label: 'Lihat Jejak Hijau', href: '/#jejak-hijau' },
+            image: 'potensiMangrove' as ImageKey,
+        },
+        {
+            id: 'nelayan',
+            title: 'Kehidupan nelayan',
+            detail: 'Perahu nelayan kecil menjadi sumber penghidupan banyak keluarga pesisir. Data jumlah nelayan akan ditampilkan setelah Pemerintah Desa menyerahkan data resmi.',
+            link: null,
+            image: 'potensiPerahu' as ImageKey,
+        },
+    ] as Potential[],
+};
 
 /* ------------------------------------------------------------------ */
 /* Jejak Hijau                                                         */

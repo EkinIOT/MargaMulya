@@ -18,9 +18,10 @@ use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\GaleriController;
 use App\Http\Controllers\Publik\InformasiDesaController;
 use App\Http\Controllers\Publik\MediaController;
-use App\Http\Controllers\Publik\PotensiController;
 use App\Http\Controllers\Publik\ProfilDesaController;
 use App\Http\Controllers\Publik\TransparansiController;
+use App\Http\Controllers\Publik\UmkmController;
+use App\Http\Controllers\Publik\WisataController;
 use App\Http\Controllers\TanyaDesaController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,7 +30,10 @@ Route::get('/', BerandaController::class)->name('home');
 // Halaman publik. Batas lomba: maksimal 10 halaman publik.
 Route::get('profil-desa', ProfilDesaController::class)->name('desa.profil');
 Route::get('informasi-desa', InformasiDesaController::class)->name('desa.informasi');
-Route::get('potensi', PotensiController::class)->name('desa.potensi');
+// Menu Potensi Desa: UMKM Desa dan Wisata Desa. Alamat lama /potensi dialihkan ke UMKM.
+Route::get('umkm', UmkmController::class)->name('desa.umkm');
+Route::get('wisata', WisataController::class)->name('desa.wisata');
+Route::redirect('potensi', '/umkm', 301);
 // Berita, pengumuman, dan agenda sekarang menjadi bagian Informasi Desa.
 Route::redirect('kegiatan', '/informasi-desa', 301);
 Route::get('transparansi', TransparansiController::class)->name('desa.transparansi');

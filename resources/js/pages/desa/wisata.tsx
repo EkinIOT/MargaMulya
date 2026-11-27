@@ -1,0 +1,335 @@
+import { Head, Link } from '@inertiajs/react';
+import { useMemo, useState } from 'react';
+import { Photo, PhotoCredit } from '@/components/home/photo';
+import {
+    AppLink,
+    Container,
+    Reveal,
+    SampleBadge,
+    buttonClass,
+    textLinkClass,
+} from '@/components/home/primitives';
+import { PetaWisata } from '@/components/potensi/peta-wisata';
+import { BlokDestinasi } from '@/components/potensi/wisata';
+import { alamPesisir, pages } from '@/data/homepage';
+import { adaTitik } from '@/lib/peta';
+import { cn } from '@/lib/utils';
+import type { Destinasi } from '@/types/potensi';
+
+const deskripsi =
+    'Wisata pesisir Desa Marga Mulya: destinasi, panduan kunjungan, dan lokasinya di peta, lengkap dengan alam mangrove dan kehidupan nelayan.';
+
+export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
+    const [terpilih, setTerpilih] = useState<number | null>(null);
+    const [kategori, setKategori] = useState('');
+
+    const kategoriAda = useMemo(
+        () => Array.from(new Set(destinasi.map((d) => d.category))),
+        [destinasi],
+    );
+
+    // Nomor penanda mengikuti urutan di daftar penuh, supaya tidak berubah saat disaring.
+    const nomor = useMemo(() => {
+        const hasil: Record<number, number> = {};
+        let n = 0;
+
+        for (const d of destinasi) {
+            if (adaTitik(d)) {
+                hasil[d.id] = ++n;
+            }
+        }
+
+        return hasil;
+    }, [destinasi]);
+
+    const titik = useMemo(
+        () =>
+            destinasi.filter(adaTitik) as (Destinasi & {
+                lat: number;
+                lng: number;
+            })[],
+        [destinasi],
+    );
+    const adaSampel = destinasi.some((d) => d.isSample);
+    const bisaMenyaring = destinasi.length > 2 && kategoriAda.length > 1;
+    const tampil = destinasi.filter(
+        (d) => kategori === '' || d.category === kategori,
+    );
+
+    // Satu titik saja: langsung terpilih supaya kartu info peta tidak kosong.
+    const dipilih = terpilih ?? (titik.length === 1 ? titik[0].id : null);
+
+    function lihatDiPeta(id: number) {
+        setTerpilih(id);
+        document
+            .getElementById('peta')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    return (
+        <>
+            <Head title="Wisata Desa">
+                <meta name="description" content={deskripsi} />
+            </Head>
+
+            {/* Hero: foto lanskap penuh, panel judul menimpa tepi bawahnya. */}
+            <header>
+                <div className="bg-cream">
+                    <Container>
+                        <nav aria-label="Jejak halaman">
+                            <ol className="flex flex-wrap items-center gap-2 py-1 text-[0.875rem] text-ink-muted">
+                                <li>
+                                    <Link
+                                        href="/"
+                                        className="mm-muted inline-flex min-h-11 items-center underline-offset-4 hover:text-navy hover:underline"
+                                    >
+                                        Beranda
+                                    </Link>
+                                </li>
+                                <li aria-hidden="true">/</li>
+                                <li>Potensi Desa</li>
+                                <li aria-hidden="true">/</li>
+                                <li
+                                    aria-current="page"
+                                    className="font-semibold text-navy"
+                                >
+                                    Wisata Desa
+                                </li>
+                            </ol>
+                        </nav>
+                    </Container>
+                </div>
+
+                <Photo
+                    image="heroMangrove"
+                    sizes="100vw"
+                    priority
+                    showTag
+                    tagPosition="top-right"
+                    className="h-[19rem] sm:h-[27rem] lg:h-[34rem]"
+                />
+
+                <Container className="relative">
+                    <div className="-mt-24 flex flex-col gap-6 sm:-mt-44 lg:flex-row lg:items-end lg:justify-between">
+                        <div className="relative z-10 flex max-w-[38rem] flex-col gap-4 rounded-xl bg-navy p-6 text-white sm:p-10">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                                Wisata Desa
+                            </p>
+                            <h1 className="font-display text-[clamp(2rem,4.2vw,3rem)] leading-[1.05] font-bold tracking-[-0.015em] text-balance">
+                                Wisata pesisir Marga Mulya
+                            </h1>
+                            <p className="mm-muted-dark text-[1.0625rem] leading-[1.65] text-mist-soft sm:text-[1.1875rem]">
+                                Pantai, mangrove, dan kehidupan nelayan di
+                                pesisir Kecamatan Mauk, Kabupaten Tangerang.
+                            </p>
+                            <div className="flex flex-wrap gap-3 pt-2">
+                                <a
+                                    href="#destinasi"
+                                    className="inline-flex min-h-12 items-center justify-center rounded-lg bg-cream px-6 text-[0.9375rem] font-semibold text-navy no-underline transition-colors hover:bg-white"
+                                >
+                                    Lihat destinasi
+                                </a>
+                                {titik.length > 0 && (
+                                    <a
+                                        href="#peta"
+                                        className={buttonClass('outline-light')}
+                                    >
+                                        Lihat peta
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                        <PhotoCredit
+                            image="heroMangrove"
+                            className="lg:max-w-[20rem] lg:pb-1 lg:text-right"
+                        />
+                    </div>
+                </Container>
+            </header>
+
+            <section
+                id="destinasi"
+                aria-labelledby="destinasi-title"
+                className="scroll-mt-20 bg-cream py-16 sm:py-20 lg:py-24"
+            >
+                <Container>
+                    <Reveal className="mb-12 flex flex-col gap-5 lg:mb-14">
+                        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                            <div className="flex flex-col gap-3">
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                                        Destinasi
+                                    </p>
+                                    {adaSampel && <SampleBadge />}
+                                </div>
+                                <h2
+                                    id="destinasi-title"
+                                    className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                                >
+                                    {destinasi.length === 1
+                                        ? 'Destinasi unggulan desa'
+                                        : 'Destinasi wisata desa'}
+                                </h2>
+                            </div>
+
+                            {bisaMenyaring && (
+                                <div
+                                    role="group"
+                                    aria-label="Saring menurut kategori"
+                                    className="flex flex-wrap gap-2"
+                                >
+                                    {['', ...kategoriAda].map((k) => {
+                                        const aktif = kategori === k;
+
+                                        return (
+                                            <button
+                                                key={k || 'semua'}
+                                                type="button"
+                                                aria-pressed={aktif}
+                                                onClick={() => setKategori(k)}
+                                                className={cn(
+                                                    'inline-flex min-h-11 items-center rounded-full border-[1.5px] px-4 text-[0.9375rem] font-semibold transition-colors',
+                                                    aktif
+                                                        ? 'border-navy bg-navy text-white'
+                                                        : 'border-steel bg-white text-navy hover:border-navy',
+                                                )}
+                                            >
+                                                {k === '' ? 'Semua' : k}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            )}
+                        </div>
+                        {adaSampel && (
+                            <p className="mm-muted max-w-[40rem] text-[0.9375rem] leading-relaxed text-ink-muted">
+                                Destinasi berlabel Data Contoh belum
+                                dikonfirmasi Pemerintah Desa. Isinya diperbarui
+                                lewat CMS.
+                            </p>
+                        )}
+                    </Reveal>
+
+                    {destinasi.length === 0 ? (
+                        <p className="rounded-xl border border-dashed border-steel bg-white p-10 text-center text-[1.0625rem] text-ink">
+                            Belum ada destinasi yang ditampilkan. Destinasi
+                            muncul di sini setelah diisi lewat CMS.
+                        </p>
+                    ) : (
+                        <div className="flex flex-col gap-20 lg:gap-28">
+                            {tampil.map((d, i) => (
+                                <Reveal key={d.id}>
+                                    <BlokDestinasi
+                                        destinasi={d}
+                                        nomor={nomor[d.id] ?? null}
+                                        balik={i % 2 === 1}
+                                        onLihatPeta={lihatDiPeta}
+                                    />
+                                </Reveal>
+                            ))}
+                        </div>
+                    )}
+                </Container>
+            </section>
+
+            {titik.length > 0 && (
+                <PetaWisata
+                    titik={titik}
+                    nomor={nomor}
+                    terpilih={dipilih}
+                    onPilih={setTerpilih}
+                />
+            )}
+
+            <section
+                id="pesisir"
+                aria-labelledby="pesisir-title"
+                className="scroll-mt-20 border-t border-stone bg-white py-16 sm:py-20 lg:py-24"
+            >
+                <Container>
+                    <Reveal className="mb-10 flex max-w-[40rem] flex-col gap-3 lg:mb-12">
+                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                            {alamPesisir.eyebrow}
+                        </p>
+                        <h2
+                            id="pesisir-title"
+                            className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                        >
+                            {alamPesisir.title}
+                        </h2>
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            {alamPesisir.description}
+                        </p>
+                    </Reveal>
+
+                    <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+                        {alamPesisir.items.map((item) => (
+                            <Reveal
+                                as="li"
+                                key={item.id}
+                                className="group flex flex-col gap-5"
+                            >
+                                {item.image && (
+                                    <figure>
+                                        <Photo
+                                            image={item.image}
+                                            sizes="(min-width: 768px) 46vw, 100vw"
+                                            zoom
+                                            showTag
+                                            className="aspect-[4/3] rounded-xl"
+                                        />
+                                        <figcaption className="mt-3">
+                                            <PhotoCredit image={item.image} />
+                                        </figcaption>
+                                    </figure>
+                                )}
+                                <div className="flex flex-col gap-2.5">
+                                    <h3 className="font-display text-[1.5rem] leading-snug font-bold text-navy">
+                                        {item.title}
+                                    </h3>
+                                    <p className="max-w-[34rem] text-[1.0625rem] leading-[1.7] text-ink">
+                                        {item.detail}
+                                    </p>
+                                    {item.link && (
+                                        <AppLink
+                                            href={item.link.href}
+                                            className={textLinkClass(
+                                                'self-start',
+                                            )}
+                                        >
+                                            {item.link.label} →
+                                        </AppLink>
+                                    )}
+                                </div>
+                            </Reveal>
+                        ))}
+                    </ul>
+                </Container>
+            </section>
+
+            <section
+                aria-label="Produk warga"
+                className="border-t border-stone bg-cream py-12 sm:py-14"
+            >
+                <Container className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-col gap-1.5">
+                        <p className="font-display text-[1.375rem] leading-snug font-bold text-navy">
+                            Bawa pulang buatan warga
+                        </p>
+                        <p className="mm-muted text-[1rem] text-ink-muted">
+                            Kerajinan dan olahan pangan dari pesisir ada di
+                            katalog UMKM Desa.
+                        </p>
+                    </div>
+                    <AppLink
+                        href={pages.umkm}
+                        className={buttonClass('outline', 'shrink-0')}
+                    >
+                        Lihat UMKM Desa
+                        <span aria-hidden="true">→</span>
+                    </AppLink>
+                </Container>
+            </section>
+        </>
+    );
+}
