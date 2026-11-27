@@ -528,6 +528,13 @@ export const hero = {
     description:
         'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang. Cari pengumuman, jadwal kegiatan, dan sampaikan aspirasi Anda di sini.',
     image: 'heroMangrove' as ImageKey,
+    /** Foto yang bergantian di hero. Foto pertama dimuat lebih dulu. */
+    slides: [
+        'heroMangrove',
+        'kantorDesa',
+        'potensiPerahu',
+        'kabarMangrove',
+    ] as ImageKey[],
     quickLinks: [
         {
             id: 'pengumuman',
