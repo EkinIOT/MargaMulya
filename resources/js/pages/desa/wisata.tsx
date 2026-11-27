@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import {
     AppLink,
@@ -150,9 +151,10 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="destinasi"
                 aria-labelledby="destinasi-title"
-                className="scroll-mt-20 bg-cream py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-20 overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
             >
-                <Container>
+                <CoastOrnament shape={2} corner="top-right" />
+                <Container className="relative">
                     <Reveal className="mb-12 flex flex-col gap-5 lg:mb-14">
                         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
                             <div className="flex flex-col gap-3">
@@ -244,9 +246,10 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="pesisir"
                 aria-labelledby="pesisir-title"
-                className="scroll-mt-20 border-t border-stone bg-white py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-16 sm:py-20 lg:py-24"
             >
-                <Container>
+                <CoastOrnament shape={4} corner="top-left" />
+                <Container className="relative">
                     <Reveal className="mb-10 flex max-w-[40rem] flex-col gap-3 lg:mb-12">
                         <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
                             {alamPesisir.eyebrow}
@@ -309,9 +312,10 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
 
             <section
                 aria-label="Produk warga"
-                className="border-t border-stone bg-cream py-12 sm:py-14"
+                className="relative overflow-hidden border-t border-stone bg-cream py-12 sm:py-14"
             >
-                <Container className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <CoastOrnament shape={6} corner="bottom-right" />
+                <Container className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-1.5">
                         <p className="font-display text-[1.375rem] leading-snug font-bold text-navy">
                             Bawa pulang buatan warga

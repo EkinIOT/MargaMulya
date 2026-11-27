@@ -8,6 +8,7 @@ import {
     SampleBadge,
     buttonClass,
 } from '@/components/home/primitives';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { cn } from '@/lib/utils';
 import type { Produk } from '@/types/potensi';
 import { DetailProduk, KartuProduk } from './produk';
@@ -91,8 +92,9 @@ export function Marketplace({
 
     return (
         <>
-            <header className="border-b border-stone bg-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
-                <Container>
+            <header className="relative overflow-hidden border-b border-stone bg-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
+                <CoastOrnament shape={1} corner="top-right" />
+                <Container className="relative">
                     <nav aria-label="Jejak halaman" className="mb-6">
                         <ol className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-muted">
                             <li>
@@ -166,9 +168,10 @@ export function Marketplace({
             <section
                 id="katalog"
                 aria-label="Katalog produk"
-                className="bg-cream py-10 sm:py-12 lg:py-14"
+                className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14"
             >
-                <Container>
+                <CoastOrnament shape={6} corner="bottom-left" />
+                <Container className="relative">
                     <div className={wadah}>
                         {bisaMenyaring && (
                             <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

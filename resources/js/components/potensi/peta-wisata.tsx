@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { Suspense, lazy, useMemo } from 'react';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { Container, Reveal, buttonClass } from '@/components/home/primitives';
 import { tautanRute } from '@/lib/peta';
 import { cn } from '@/lib/utils';
@@ -36,9 +37,10 @@ export function PetaWisata({
         <section
             id="peta"
             aria-labelledby="peta-title"
-            className="scroll-mt-20 border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
+            className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
         >
-            <Container>
+            <CoastOrnament shape={2} corner="top-right" tone="wash" />
+            <Container className="relative">
                 <Reveal className="mb-8 flex max-w-[40rem] flex-col gap-3 lg:mb-10">
                     <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
                         Peta

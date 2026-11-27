@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import {
     AppLink,
@@ -30,9 +31,10 @@ export default function Umkm({
 
             <section
                 aria-labelledby="potensi-ekonomi"
-                className="border-t border-stone bg-wash py-16 sm:py-20 lg:py-24"
+                className="relative overflow-hidden border-t border-stone bg-wash py-16 sm:py-20 lg:py-24"
             >
-                <Container>
+                <CoastOrnament shape={5} corner="bottom-right" tone="wash" />
+                <Container className="relative">
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-14">
                         <Reveal as="figure" className="lg:col-span-5">
                             <Photo
