@@ -15,12 +15,12 @@ import { cn } from '@/lib/utils';
 export default function Potensi() {
     return (
         <>
-            <Head title="Potensi Desa">
+            <Head title="UMKM dan Wisata">
                 <meta name="description" content={potentialIntro.description} />
             </Head>
 
             <PageHeader
-                eyebrow="Potensi Desa"
+                eyebrow="UMKM dan Wisata"
                 title={potentialIntro.title}
                 description="Tiga potensi yang membentuk keseharian warga pesisir: wisata pantai, olahan kelapa, dan perikanan. Di bawahnya ada etalase produk UMKM."
             />

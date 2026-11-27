@@ -36,7 +36,7 @@ export const searchIndex: SearchEntry[] = [
         keywords: 'statistik penduduk umur pekerjaan pendidikan grafik',
     },
     {
-        title: 'Potensi dan produk UMKM',
+        title: 'UMKM dan Wisata',
         type: 'Halaman',
         href: pages.potensi,
         keywords: 'umkm jualan produk kerupuk batok anyaman mangrove perikanan',

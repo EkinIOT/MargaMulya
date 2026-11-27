@@ -401,19 +401,61 @@ export const navItems: NavItem[] = [
                 href: `${pages.profil}#perangkat`,
                 description: 'Susunan pemerintahan desa',
             },
+            {
+                label: 'Galeri',
+                href: pages.galeri,
+                description: 'Foto kegiatan dan suasana desa',
+            },
         ],
     },
     {
         label: 'Informasi Desa',
         href: pages.informasi,
-        children: informasiTabs.map((tab) => ({
-            label: tab.label,
-            href: informasiHref(tab.id),
-            description: tab.description,
-        })),
+        children: [
+            ...informasiTabs.map((tab) => ({
+                label: tab.label,
+                href: informasiHref(tab.id),
+                description: tab.description,
+            })),
+            {
+                label: 'Transparansi',
+                href: pages.transparansi,
+                description: 'APBDes dan bukti foto kegiatan desa',
+            },
+        ],
     },
-    { label: 'Potensi', href: pages.potensi },
+    {
+        label: 'UMKM dan Wisata',
+        href: pages.potensi,
+        children: [
+            {
+                label: 'Wisata dan potensi alam',
+                href: pages.potensi,
+                description: 'Pantai, mangrove, kelapa, dan perikanan',
+            },
+            {
+                label: 'Produk UMKM',
+                href: `${pages.potensi}#umkm`,
+                description: 'Etalase produk warga, pesan lewat WhatsApp',
+            },
+        ],
+    },
+];
+
+/** Tombol di kanan header. Tidak dimasukkan ke deretan menu supaya navbar tetap lega. */
+export const navCta: NavLink = {
+    label: 'Kontak desa',
+    href: pages.kontak,
+    description: 'Alamat, jam pelayanan, dan kirim aspirasi',
+};
+
+/** Semua halaman publik untuk footer, termasuk yang ada di dalam menu tarik-turun. */
+export const footerLinks: NavLink[] = [
+    { label: 'Beranda', href: pages.beranda },
+    { label: 'Profil Desa', href: pages.profil },
+    { label: 'Informasi Desa', href: pages.informasi },
     { label: 'Transparansi', href: pages.transparansi },
+    { label: 'UMKM dan Wisata', href: pages.potensi },
     { label: 'Galeri', href: pages.galeri },
     { label: 'Kontak', href: pages.kontak },
 ];
@@ -458,7 +500,7 @@ export const serviceGrid = [
     },
     {
         id: 'umkm',
-        label: 'Potensi & UMKM',
+        label: 'UMKM dan Wisata',
         description: 'Produk dan usaha warga',
         href: pages.potensi,
     },

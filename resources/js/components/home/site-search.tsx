@@ -14,8 +14,21 @@ const popular = [
     { label: 'Kirim aspirasi', href: '/kontak' },
 ];
 
-/** Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari. */
-export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+/**
+ * Kotak pencarian situs dengan saran hasil, plus tautan yang sering dicari.
+ * `inline`: daftar hasil ikut mengalir di bawah kotak (dipakai di jendela Cari header).
+ */
+export function SiteSearch({
+    tone = 'light',
+    inputId = 'cari-desa',
+    inline = false,
+    autoFocus = false,
+}: {
+    tone?: 'light' | 'dark';
+    inputId?: string;
+    inline?: boolean;
+    autoFocus?: boolean;
+}) {
     const dark = tone === 'dark';
     const { pengumuman, berita, agenda } = usePage().props;
     const [query, setQuery] = useState('');
@@ -38,9 +51,9 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
             <form
                 role="search"
                 onSubmit={submit}
-                className="relative max-w-[38rem]"
+                className={cn('relative', !inline && 'max-w-[38rem]')}
             >
-                <label htmlFor="cari-desa" className="sr-only">
+                <label htmlFor={inputId} className="sr-only">
                     Cari informasi desa
                 </label>
                 <div
@@ -50,7 +63,8 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                     )}
                 >
                     <input
-                        id="cari-desa"
+                        id={inputId}
+                        autoFocus={autoFocus}
                         type="search"
                         value={query}
                         onChange={(event) => {
@@ -98,7 +112,12 @@ export function SiteSearch({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
                     <ul
                         id={listId}
                         role="listbox"
-                        className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-lg border border-stone bg-white text-ink shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]"
+                        className={cn(
+                            'mt-2 overflow-hidden rounded-lg border border-stone bg-white text-ink',
+                            inline
+                                ? 'relative'
+                                : 'absolute inset-x-0 top-full z-20 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]',
+                        )}
                     >
                         {results.length === 0 && (
                             <li className="px-5 py-4 text-[0.9375rem] text-ink-muted">

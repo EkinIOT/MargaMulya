@@ -1,6 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
-import { images, navItems, site } from '@/data/homepage';
+import { footerLinks, images, site } from '@/data/homepage';
 import { Contour } from './ornaments';
 import { buttonClass, Container } from './primitives';
 import { Wordmark } from './site-navbar';
@@ -90,7 +90,7 @@ export function SiteFooter() {
                             Menu
                         </p>
                         <ul className="mt-5 grid grid-cols-2 gap-x-8">
-                            {navItems.map((item) => (
+                            {footerLinks.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}

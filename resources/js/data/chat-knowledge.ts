@@ -50,7 +50,7 @@ export const chatKnowledge: KnowledgeEntry[] = [
     },
     {
         judul: 'Produk UMKM warga',
-        isi: 'Produk warga seperti olahan ikan, kerajinan batok kelapa, dan anyaman ditampilkan di halaman Potensi & UMKM.',
+        isi: 'Produk warga seperti olahan ikan, kerajinan batok kelapa, dan anyaman ditampilkan di halaman UMKM dan Wisata.',
         tautan: pages.potensi,
         kata: 'umkm produk jualan beli kerupuk batok anyaman usaha',
     },
