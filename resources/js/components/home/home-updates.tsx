@@ -3,7 +3,7 @@ import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { Photo } from './photo';
 import { AppLink, Container, Reveal, SampleBadge } from './primitives';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 
 const short = new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
@@ -54,7 +54,7 @@ export function HomeUpdates() {
             aria-label="Informasi terkini"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <SectionOrnament variant="akar" />
+            <CoastOrnament shape={2} side="left" position="bottom" />
             <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-0">
                 <Reveal as="div" className="lg:col-span-7 lg:pr-8">
                     <ColumnHeader

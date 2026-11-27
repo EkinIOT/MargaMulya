@@ -7,7 +7,7 @@ import type { GalleryCategory, GalleryItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 
 type Filter = 'Semua' | GalleryCategory;
 
@@ -38,7 +38,7 @@ export function GalleryGrid() {
             aria-label="Foto galeri"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <SectionOrnament variant="mangrove" />
+            <CoastOrnament shape={3} />
             <Container className="relative">
                 <div
                     role="group"

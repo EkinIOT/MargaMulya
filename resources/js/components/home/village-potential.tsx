@@ -1,5 +1,5 @@
 import { potentialIntro, potentials } from '@/data/homepage';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 import { Photo, PhotoCredit } from './photo';
 import {
     AppLink,
@@ -16,7 +16,7 @@ export function VillagePotential() {
             aria-labelledby="potensi-title"
             className="relative overflow-hidden pb-16 sm:pb-20 lg:pb-24"
         >
-            <SectionOrnament variant="kelapa" />
+            <CoastOrnament shape={3} position="bottom" />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

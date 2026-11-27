@@ -10,7 +10,7 @@ import {
     SampleBadge,
     SectionHeading,
 } from './primitives';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 
 /**
  * Tombol WhatsApp. Selama nomor pelaku UMKM belum diisi, tombol tidak
@@ -71,7 +71,7 @@ export function MSMEShowcase() {
             aria-labelledby="umkm-title"
             className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
         >
-            <SectionOrnament variant="tambak" />
+            <CoastOrnament shape={4} side="left" />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading

@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { MSMEShowcase } from '@/components/home/msme-showcase';
-import { SectionOrnament } from '@/components/home/ornaments';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import {
     AppLink,
@@ -29,7 +29,7 @@ export default function Potensi() {
                 aria-label="Potensi desa"
                 className="relative overflow-hidden pb-16 sm:pb-20"
             >
-                <SectionOrnament variant="kelapa" />
+                <CoastOrnament shape={6} />
                 <Container className="relative">
                     <ul className="flex flex-col gap-20 lg:gap-28">
                         {potentials.map((item, index) => (

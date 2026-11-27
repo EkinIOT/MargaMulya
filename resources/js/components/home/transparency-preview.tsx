@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { pages, transparency } from '@/data/homepage';
 import { BudgetSummaryCard, budgetGroups } from './budget';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 import {
     AppLink,
     Container,
@@ -17,7 +17,7 @@ export function TransparencyPreview() {
             aria-labelledby="transparansi-title"
             className="relative overflow-hidden border-t border-stone py-16 sm:py-20"
         >
-            <SectionOrnament variant="kontur" corner="bottom-left" />
+            <CoastOrnament shape={5} />
             <Container className="relative">
                 <SectionHeading
                     id="transparansi-title"

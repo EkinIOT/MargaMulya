@@ -12,7 +12,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { serviceGrid } from '@/data/homepage';
 import { AppLink, Container, SectionHeading } from './primitives';
-import { SectionOrnament } from './ornaments';
+import { CoastOrnament } from './ornaments';
 
 const icons: Record<(typeof serviceGrid)[number]['id'], LucideIcon> = {
     profil: Landmark,
@@ -33,7 +33,7 @@ export function ServiceGrid() {
             aria-labelledby="layanan-title"
             className="relative overflow-hidden border-b border-stone bg-wash py-14 sm:py-16"
         >
-            <SectionOrnament variant="kontur" tone="wash" />
+            <CoastOrnament shape={1} tone="wash" />
             <Container className="relative">
                 <SectionHeading
                     id="layanan-title"

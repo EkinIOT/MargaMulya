@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { prefersReducedMotion, useInView } from '@/hooks/use-in-view';
 import { cn } from '@/lib/utils';
-import { Contour, SandRule } from './ornaments';
+import { CoastOrnament, SandRule } from './ornaments';
 
 /* ------------------------------------------------------------------ */
 /* Reveal: muncul perlahan saat masuk layar (motion)                   */
@@ -367,7 +367,7 @@ export function PageHeader({
 }) {
     return (
         <header className="relative mb-12 overflow-hidden border-b border-stone bg-wash pt-8 pb-12 sm:mb-14 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
-            <Contour />
+            <CoastOrnament shape={2} tone="wash" />
             <Container className="relative">
                 <nav aria-label="Jejak halaman" className="mb-8">
                     <ol className="flex items-center gap-2 text-[0.875rem] text-ink-muted">
