@@ -47,7 +47,7 @@ function AkarMangrove({ className }: { className?: string }) {
                 className,
             )}
         >
-            <g fill="none" stroke="#e3c7ad" strokeLinecap="round">
+            <g fill="none" stroke="#b95738" strokeLinecap="round">
                 <path
                     d="M0 205 C 200 196, 360 214, 560 205 C 760 196, 920 214, 1120 205 C 1260 198, 1360 208, 1440 203"
                     strokeWidth="1.25"
@@ -77,7 +77,7 @@ type Batch = { id: string; label: string; value: number };
 function SeedlingMatrix({ batches }: { batches: Batch[] }) {
     const reduce = useReducedMotion();
     const dotValue = DOT_VALUE;
-    const tones = ['bg-eco-light', 'bg-eco-mist'];
+    const tones = ['bg-status-green', 'bg-status-green-ink'];
 
     const container = {
         hidden: {},
@@ -128,13 +128,13 @@ function SeedlingMatrix({ batches }: { batches: Batch[] }) {
                                 />
                             ))}
                         </motion.div>
-                        <p className="mm-muted-dark text-[0.875rem] text-mist">
+                        <p className="mm-muted text-[0.875rem] text-ink-muted">
                             {batch.label} · {formatNumber(batch.value)} bibit
                         </p>
                     </div>
                 ))}
             </div>
-            <p className="mm-muted-dark mt-4 text-[0.8125rem] text-mist">
+            <p className="mm-muted mt-4 text-[0.8125rem] text-ink-muted">
                 1 titik = {dotValue} bibit
             </p>
         </div>
@@ -182,15 +182,14 @@ export function JejakHijau() {
         <section
             id="jejak-hijau"
             aria-labelledby="jejak-title"
-            className="mm-dark mm-hutan relative overflow-hidden bg-navy pt-24 pb-44 text-white sm:pt-32 sm:pb-56 lg:pt-36"
+            className="relative overflow-hidden bg-wash pt-24 pb-44 sm:pt-32 sm:pb-56 lg:pt-36"
         >
-            <CoastOrnament shape={4} tone="forest" />
+            <CoastOrnament shape={4} tone="light" />
             <AkarMangrove />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading
                         id="jejak-title"
-                        tone="dark"
                         eyebrow={jejakHijau.eyebrow}
                         title={
                             <>
@@ -203,40 +202,40 @@ export function JejakHijau() {
                 </Reveal>
 
                 {kegiatan.length === 0 ? (
-                    <p className="mm-muted-dark mt-12 text-[1.0625rem] text-mist">
+                    <p className="mm-muted mt-12 text-[1.0625rem] text-ink-muted">
                         Belum ada kegiatan Jejak Hijau yang dicatat.
                     </p>
                 ) : (
                     <>
                         <div className="mt-14 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-x-8">
                             <Reveal className="lg:col-span-6">
-                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-terra-deep uppercase">
                                     Tercatat di agenda desa
                                 </p>
                                 <p className="mt-3">
                                     <CountUp
                                         value={total}
-                                        className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.9] font-bold tracking-[-0.03em] text-white"
+                                        className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.9] font-bold tracking-[-0.03em] text-terra-deep"
                                     />
                                 </p>
-                                <p className="mt-3 font-display text-[1.375rem] leading-snug font-bold text-white sm:text-[1.75rem]">
+                                <p className="mt-3 font-display text-[1.375rem] leading-snug font-bold text-navy sm:text-[1.75rem]">
                                     bibit mangrove ditanam
                                 </p>
 
-                                <dl className="mt-8 grid max-w-[32rem] grid-cols-2 gap-x-8 border-t border-line-dark pt-6">
+                                <dl className="mt-8 grid max-w-[32rem] grid-cols-2 gap-x-8 border-t border-stone pt-6">
                                     <div>
-                                        <dt className="mm-muted-dark text-[0.8125rem] text-mist">
+                                        <dt className="mm-muted text-[0.8125rem] text-ink-muted">
                                             Aksi penanaman tercatat
                                         </dt>
-                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-white">
+                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-navy">
                                             {berlangsung.length}
                                         </dd>
                                     </div>
                                     <div>
-                                        <dt className="mm-muted-dark text-[0.8125rem] text-mist">
+                                        <dt className="mm-muted text-[0.8125rem] text-ink-muted">
                                             Tahun kegiatan
                                         </dt>
-                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-white">
+                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-navy">
                                             {tahun.length > 1
                                                 ? `${tahun[0]}-${tahun[tahun.length - 1]}`
                                                 : (tahun[0] ?? '-')}
@@ -250,7 +249,7 @@ export function JejakHijau() {
                                     </div>
                                 )}
                                 {sumber && (
-                                    <p className="mm-muted-dark mt-4 text-[0.75rem] text-sand">
+                                    <p className="mm-muted mt-4 text-[0.75rem] text-terra-deep">
                                         Sumber: {sumber}
                                     </p>
                                 )}
@@ -266,11 +265,10 @@ export function JejakHijau() {
                                             image={foto}
                                             sizes="(min-width: 1024px) 40vw, 100vw"
                                             zoom
-                                            className="aspect-[4/5] rounded-lg bg-navy-deep sm:aspect-[5/6]"
+                                            className="aspect-[4/5] rounded-lg bg-tint sm:aspect-[5/6]"
                                         />
                                         <PhotoCredit
                                             image={foto}
-                                            tone="dark"
                                             className="mt-3"
                                         />
                                     </figure>
@@ -279,8 +277,8 @@ export function JejakHijau() {
                         </div>
 
                         {/* Perjalanan penanaman */}
-                        <Reveal className="mt-24 border-t border-line-dark pt-10 sm:mt-28">
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                        <Reveal className="mt-24 border-t border-stone pt-10 sm:mt-28">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-terra-deep uppercase">
                                 Perjalanan penanaman
                             </p>
                             <ol
@@ -300,13 +298,13 @@ export function JejakHijau() {
                                                     className={cn(
                                                         'size-3.5 shrink-0 rounded-full',
                                                         akanDatang
-                                                            ? 'border-2 border-dashed border-sand bg-navy'
-                                                            : 'bg-sand',
+                                                            ? 'border-2 border-dashed border-terra bg-wash'
+                                                            : 'bg-terra',
                                                     )}
                                                 />
                                                 <span
                                                     aria-hidden="true"
-                                                    className="h-px flex-1 bg-line-dark"
+                                                    className="h-px flex-1 bg-stone"
                                                 />
                                             </div>
                                             {entry.image && (
@@ -315,18 +313,17 @@ export function JejakHijau() {
                                                         image={entry.image}
                                                         sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
                                                         zoom
-                                                        className="aspect-[3/2] rounded-lg bg-navy-deep"
+                                                        className="aspect-[3/2] rounded-lg bg-tint"
                                                     />
                                                     <figcaption>
                                                         <PhotoCredit
                                                             image={entry.image}
-                                                            tone="dark"
                                                             className="mt-2"
                                                         />
                                                     </figcaption>
                                                 </figure>
                                             )}
-                                            <p className="mt-4 text-[0.875rem] font-semibold text-sand">
+                                            <p className="mt-4 text-[0.875rem] font-semibold text-terra-deep">
                                                 {tanggal.format(
                                                     new Date(
                                                         `${entry.date}T12:00:00`,
@@ -334,12 +331,12 @@ export function JejakHijau() {
                                                 )}
                                                 {akanDatang && ' · Akan datang'}
                                             </p>
-                                            <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
+                                            <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-navy">
                                                 {entry.title}
                                             </h3>
                                             {(entry.seedlings ||
                                                 entry.result) && (
-                                                <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist">
+                                                <p className="mm-muted mt-2 text-[1rem] leading-relaxed text-ink-muted">
                                                     {entry.seedlings
                                                         ? `${entry.seedlings.toLocaleString('id-ID')} bibit ditanam. `
                                                         : ''}
@@ -347,7 +344,7 @@ export function JejakHijau() {
                                                 </p>
                                             )}
                                             {entry.source && (
-                                                <p className="mm-muted-dark mt-2 text-[0.75rem] text-sand">
+                                                <p className="mm-muted mt-2 text-[0.75rem] text-terra-deep">
                                                     Sumber: {entry.source}
                                                 </p>
                                             )}
@@ -359,20 +356,20 @@ export function JejakHijau() {
                                         <div className="flex items-center gap-3">
                                             <span
                                                 aria-hidden="true"
-                                                className="size-3.5 shrink-0 rounded-full border-2 border-dashed border-sand bg-navy"
+                                                className="size-3.5 shrink-0 rounded-full border-2 border-dashed border-terra bg-wash"
                                             />
                                             <span
                                                 aria-hidden="true"
-                                                className="h-px flex-1 border-t border-dashed border-line-dark"
+                                                className="h-px flex-1 border-t border-dashed border-stone"
                                             />
                                         </div>
-                                        <p className="mt-5 text-[0.875rem] font-semibold text-sand">
+                                        <p className="mt-5 text-[0.875rem] font-semibold text-terra-deep">
                                             Jadwal menyusul
                                         </p>
-                                        <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
+                                        <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-navy">
                                             Aksi berikutnya
                                         </h3>
-                                        <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist">
+                                        <p className="mm-muted mt-2 text-[1rem] leading-relaxed text-ink-muted">
                                             Belum ada jadwal yang diumumkan.
                                         </p>
                                     </li>
@@ -383,7 +380,7 @@ export function JejakHijau() {
                         <Reveal className="mt-12">
                             <AppLink
                                 href="/informasi-desa?tab=agenda"
-                                className="inline-flex min-h-11 items-center gap-2 text-[1rem] font-semibold text-white underline decoration-[1.5px] underline-offset-4 hover:text-mist"
+                                className="inline-flex min-h-11 items-center gap-2 text-[1rem] font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
                             >
                                 Lihat arsip kegiatan dan dokumentasi
                                 <ArrowRight
