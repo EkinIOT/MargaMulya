@@ -64,9 +64,7 @@ function melaut(array $k, array $perahu, array $zona, array $data, int $durasi =
 $angin = fn (float $kn) => S::cuaca(fn ($h, $v) => ['wind_speed_10m' => $kn, 'wind_gusts_10m' => $kn * 1.3] + $v);
 $gel = fn (callable $f) => S::laut($f);
 
-/* ------------------------------------------------------------------ */
-/* 1. Layak melaut: satu skenario per indikator                       */
-/* ------------------------------------------------------------------ */
+// 1. Layak melaut: satu skenario per indikator
 $skenarioMelaut = [
     ['Tenang: angin 6 kn, gelombang 0,4 m', [], Level::LAYAK],
     ['Angin 13 kn (Beaufort 4, di bawah batas BMKG)', ['cuaca' => $angin(13)], Level::HATI_HATI],
@@ -107,10 +105,8 @@ foreach ($skenarioMelaut as [$nama, $data, $harapan]) {
 $r = melaut($kM, $perahu, $zona, ['cuaca' => S::cuaca(fn ($h, $v) => ['wind_speed_10m' => $h >= 6 && $h < 30 ? 20.0 : 6.0] + $v)]);
 $saranOk = ($r['saran']['pulang_sebelum'] ?? null) === Waktu::iso(S::SEKARANG + 6 * 3600) && isset($r['saran']['berangkat_tenang']);
 
-/* ------------------------------------------------------------------ */
-/* 2. Uji monotonik acak: memperburuk satu besaran tidak boleh        */
-/*    membuat keputusan lebih baik.                                   */
-/* ------------------------------------------------------------------ */
+// 2. Uji monotonik acak: memperburuk satu besaran tidak boleh
+// membuat keputusan lebih baik.
 mt_srand(2026);
 $urut = [Level::LAYAK => 0, Level::HATI_HATI => 1, Level::TIDAK_LAYAK => 2, Level::TIDAK_DIKETAHUI => 1];
 $uji = 0;
@@ -133,9 +129,7 @@ for ($i = 0; $i < 300; $i++) {
     $langgar += ($k1 < $k0 ? 1 : 0) + ($k2 < $k0 ? 1 : 0);
 }
 
-/* ------------------------------------------------------------------ */
-/* 3. Banjir rob                                                      */
-/* ------------------------------------------------------------------ */
+// 3. Banjir rob
 $rob = function (array $data) use ($kR) {
     return AnalisisRob::jalankan($kR, $data + [
         'laut' => S::mukaAir(), 'cuaca' => S::cuacaRob(), 'sungai' => null, 'pengamatan' => null,
@@ -145,7 +139,7 @@ $rob = function (array $data) use ($kR) {
 $dasar = S::mukaAir();
 $jp = S::jamPuncakTertinggi($dasar);
 // Anomali di sekitar puncak tertinggi (Gaussian lebar 3 jam), seperti kenaikan karena angin/tekanan.
-$anomali = fn (float $m) => fn (int $h) => $m * exp(-(($h - $jp) ** 2) / 18);
+$anomali = fn (float $m) => fn (int $h) => $m * exp(0 - (($h - $jp) ** 2) / 18);
 $puncakDasar = max(array_column($dasar->rentang(S::SEKARANG, S::SEKARANG + 72 * 3600), 'sea_level_height_msl'));
 
 $skenarioRob = [
@@ -177,9 +171,7 @@ foreach ($skenarioRob as [$nama, $data, $harapan]) {
     $barisRob[] = [$nama, implode(' / ', array_map(fn ($l) => Level::LABEL_ROB[$l], $harapan)), $r['label'], $r['mode'], $ok ? 'lulus' : 'GAGAL'];
 }
 
-/* ------------------------------------------------------------------ */
-/* 4. Astronomi terhadap kejadian yang diketahui                      */
-/* ------------------------------------------------------------------ */
+// 4. Astronomi terhadap kejadian yang diketahui
 $astro = [];
 
 foreach ([
@@ -194,9 +186,7 @@ foreach ([
         $r['super'] ? 'ya' : 'tidak', ($r['syzygy_terdekat']['jenis'] === $jenis && $selisih <= 2) ? 'lulus' : 'GAGAL'];
 }
 
-/* ------------------------------------------------------------------ */
-/* 5. Pemahaman pesan                                                 */
-/* ------------------------------------------------------------------ */
+// 5. Pemahaman pesan
 $zonaCfg = $cfg['melaut']['zona'];
 $pesan = [
     ['besok subuh aman melaut ke pulau laki? perahu 3 GT', ['zona' => 'pulau_laki', 'perahu' => 'perahu']],
@@ -215,7 +205,6 @@ foreach ($pesan as [$teks, $harapan]) {
     $barisPesan[] = [$teks, Waktu::label($p['mulai']), (string) ($p['durasi_jam'] ?? '-'), (string) ($p['perahu'] ?? '-'), (string) ($p['zona'] ?? '-'), $p['topik'], $ok ? 'lulus' : 'GAGAL'];
 }
 
-/* ------------------------------------------------------------------ */
 $tabel = function (array $kepala, array $baris): string {
     $out = '| '.implode(' | ', $kepala)." |\n|".str_repeat('---|', count($kepala))."\n";
 
