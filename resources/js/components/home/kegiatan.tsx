@@ -146,7 +146,7 @@ function FotoBukti({
                 )
             )}
             {sample && (
-                <span className="absolute top-2 left-2 rounded-[4px] bg-ink/75 px-2 py-1 text-[0.6875rem] leading-none font-medium text-white">
+                <span className="absolute top-2 left-2 rounded-none bg-ink/75 px-2 py-1 text-[0.6875rem] leading-none font-medium text-white">
                     Foto contoh
                 </span>
             )}

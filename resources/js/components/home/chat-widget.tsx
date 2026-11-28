@@ -232,7 +232,7 @@ export function ChatWidget() {
                                     key={suggestion}
                                     type="button"
                                     onClick={() => void ask(suggestion)}
-                                    className="min-h-9 rounded-full border border-navy/40 bg-white px-3 text-[0.8125rem] text-navy transition-colors hover:border-navy hover:bg-tint"
+                                    className="min-h-9 rounded-none border border-navy/40 bg-white px-3 text-[0.8125rem] text-navy transition-colors hover:border-navy hover:bg-tint"
                                 >
                                     {suggestion}
                                 </button>

@@ -74,7 +74,7 @@ export function Photo({
             {showTag && asset.illustrative && (
                 <span
                     className={cn(
-                        'absolute z-10 rounded-[4px] bg-ink/75 px-2 py-1 text-[0.6875rem] leading-none font-medium text-white',
+                        'absolute z-10 rounded-none bg-ink/75 px-2 py-1 text-[0.6875rem] leading-none font-medium text-white',
                         tagPosition === 'top-left' && 'top-3 left-3',
                         tagPosition === 'top-right' && 'top-3 right-3',
                         tagPosition === 'bottom-left' && 'bottom-3 left-3',

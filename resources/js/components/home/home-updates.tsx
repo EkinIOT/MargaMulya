@@ -74,7 +74,7 @@ function KartuBerita({
                     zoom
                     className="aspect-[16/10]"
                 />
-                <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-terra px-2 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-white uppercase">
+                <span className="absolute top-2.5 left-2.5 rounded-none bg-terra px-2 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-white uppercase">
                     {item.category}
                 </span>
             </div>
@@ -151,7 +151,7 @@ export function HomeUpdates() {
                                     aria-pressed={nama === dipilih}
                                     onClick={() => setDipilih(nama)}
                                     className={cn(
-                                        'min-h-10 rounded-full border-[1.5px] px-4 text-[0.875rem] transition-colors duration-200',
+                                        'min-h-10 rounded-none border-[1.5px] px-4 text-[0.875rem] transition-colors duration-200',
                                         nama === dipilih
                                             ? 'border-navy bg-navy font-semibold text-white'
                                             : 'border-stone bg-white font-medium text-ink hover:border-navy',
@@ -233,11 +233,11 @@ export function HomeUpdates() {
                                         <div className="flex min-w-0 flex-col gap-1">
                                             <p className="flex flex-wrap items-center gap-2">
                                                 {i === 0 && (
-                                                    <span className="rounded-[4px] bg-terra px-1.5 py-0.5 text-[0.6875rem] font-semibold text-white">
+                                                    <span className="rounded-none bg-terra px-1.5 py-0.5 text-[0.6875rem] font-semibold text-white">
                                                         Berikutnya
                                                     </span>
                                                 )}
-                                                <span className="rounded-[4px] bg-wash px-1.5 py-0.5 text-[0.6875rem] font-semibold text-navy">
+                                                <span className="rounded-none bg-wash px-1.5 py-0.5 text-[0.6875rem] font-semibold text-navy">
                                                     {item.category}
                                                 </span>
                                             </p>

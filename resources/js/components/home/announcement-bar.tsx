@@ -62,7 +62,7 @@ export function AnnouncementBar() {
                 {penting ? (
                     <ImportantBadge inverse />
                 ) : (
-                    <span className="rounded-[4px] bg-navy px-2 py-1 text-[0.75rem] font-semibold text-white">
+                    <span className="rounded-none bg-navy px-2 py-1 text-[0.75rem] font-semibold text-white">
                         Pengumuman
                     </span>
                 )}

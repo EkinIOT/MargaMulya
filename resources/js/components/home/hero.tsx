@@ -61,14 +61,14 @@ export function Hero() {
                             image={key}
                             sizes="(min-width: 1280px) 1216px, 100vw"
                             priority={i === 0}
-                            className="absolute inset-0 rounded-[14px] sm:rounded-[22px]"
+                            className="absolute inset-0 rounded-none sm:rounded-none"
                             imgClassName="object-[50%_55%]"
                         />
                     </div>
                 ))}
                 <div
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-[14px] bg-navy-deep/80 sm:rounded-[22px]"
+                    className="absolute inset-0 -z-10 rounded-none bg-navy-deep/80 sm:rounded-none"
                 />
 
                 <Container className="flex min-h-[32rem] flex-col justify-center gap-6 py-14 sm:min-h-[36rem] lg:min-h-[38rem]">

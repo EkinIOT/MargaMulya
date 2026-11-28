@@ -47,7 +47,7 @@ export function NewsArchive() {
                                 aria-pressed={selected}
                                 onClick={() => setCategory(name)}
                                 className={cn(
-                                    'min-h-11 rounded-full border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
+                                    'min-h-11 rounded-none border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
                                     selected
                                         ? 'border-navy bg-navy font-semibold text-white'
                                         : 'border-stone font-medium text-ink hover:border-navy',
@@ -93,11 +93,11 @@ export function NewsArchive() {
                             </figure>
                             <article className="lg:col-span-5">
                                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                    <span className="rounded-[4px] bg-navy px-2 py-1 text-[0.75rem] font-semibold text-white">
+                                    <span className="rounded-none bg-navy px-2 py-1 text-[0.75rem] font-semibold text-white">
                                         Berita utama
                                     </span>
                                     <Meta item={utama} />
-                                    <span className="rounded-[4px] bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
+                                    <span className="rounded-none bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
                                         {utama.category}
                                     </span>
                                 </p>
@@ -170,7 +170,7 @@ export function NewsArchive() {
                                             <article className="flex flex-col gap-2">
                                                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                                     <Meta item={item} />
-                                                    <span className="rounded-[4px] bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
+                                                    <span className="rounded-none bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
                                                         {item.category}
                                                     </span>
                                                 </p>

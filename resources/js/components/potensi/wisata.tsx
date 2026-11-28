@@ -75,7 +75,7 @@ function Label({ isi }: { isi: string[] }) {
             {isi.map((x) => (
                 <li
                     key={x}
-                    className="rounded-full border border-stone bg-white px-3 py-1 text-[0.875rem] leading-snug text-ink"
+                    className="rounded-none border border-stone bg-white px-3 py-1 text-[0.875rem] leading-snug text-ink"
                 >
                     {x}
                 </li>

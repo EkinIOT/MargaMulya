@@ -130,7 +130,7 @@ export function ProgressBar({
         >
             <div
                 className={cn(
-                    'h-full rounded-full',
+                    'h-full',
                     colored ? statusStyle[statusOf(value)].bar : 'bg-navy',
                 )}
                 style={{ width: `${Math.min(value, 100)}%` }}

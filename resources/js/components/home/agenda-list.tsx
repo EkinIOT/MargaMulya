@@ -18,11 +18,11 @@ const tanggal = (iso: string) => new Date(`${iso}T12:00:00`);
 function Label({ item }: { item: AgendaItem }) {
     return (
         <>
-            <span className="rounded-[4px] bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
+            <span className="rounded-none bg-tint px-2 py-1 text-[0.75rem] font-semibold text-navy">
                 {item.category}
             </span>
             {item.greenTrail && (
-                <span className="rounded-[4px] border border-navy px-2 py-1 text-[0.75rem] font-semibold text-navy">
+                <span className="rounded-none border border-navy px-2 py-1 text-[0.75rem] font-semibold text-navy">
                     Jejak Hijau
                 </span>
             )}

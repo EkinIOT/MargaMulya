@@ -245,7 +245,7 @@ export function SampleBadge({
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-2 rounded-[6px] border-[1.5px] border-dashed px-3 py-1.5 text-[0.75rem] leading-none font-semibold',
+                'inline-flex items-center gap-2 rounded-none border-[1.5px] border-dashed px-3 py-1.5 text-[0.75rem] leading-none font-semibold',
                 tone === 'light'
                     ? 'border-ink-muted bg-white text-ink-muted'
                     : 'border-sand text-sand',
@@ -428,7 +428,7 @@ export function ImportantBadge({
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[0.75rem] font-semibold',
+                'inline-flex items-center gap-1 rounded-none px-2 py-1 text-[0.75rem] font-semibold',
                 inverse ? 'bg-cream text-navy' : 'bg-navy text-white',
                 className,
             )}

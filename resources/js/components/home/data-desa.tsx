@@ -110,11 +110,11 @@ function Grafik({
                                 </span>
                             </div>
                             <div
-                                className="mt-1.5 h-3.5 rounded-[4px] bg-wash"
+                                className="mt-1.5 h-3.5 rounded-none bg-wash"
                                 aria-hidden="true"
                             >
                                 <div
-                                    className="h-full rounded-[4px] transition-[width] duration-500 motion-reduce:transition-none"
+                                    className="h-full rounded-none transition-[width] duration-500 motion-reduce:transition-none"
                                     style={{
                                         width: `${(nilaiBatang(row.value) / maks) * 100}%`,
                                         backgroundColor: warnaBatang(
@@ -262,7 +262,7 @@ export function DataDesa({ kelompok }: { kelompok: DataDesaKelompok[] }) {
                     <div
                         role="group"
                         aria-label="Tampilan angka"
-                        className="inline-flex gap-1 rounded-full border border-sky bg-white p-1"
+                        className="inline-flex gap-1 rounded-none border border-sky bg-white p-1"
                     >
                         {(
                             [

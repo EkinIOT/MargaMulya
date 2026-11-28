@@ -194,7 +194,7 @@ export function KartuProduk({
                     className="aspect-[4/3]"
                 />
                 {produk.featured && (
-                    <span className="absolute top-2 left-2 rounded-[4px] bg-navy px-2 py-1.5 text-[0.6875rem] leading-none font-semibold text-white sm:top-3 sm:left-3 sm:px-2.5 sm:text-[0.75rem]">
+                    <span className="absolute top-2 left-2 rounded-none bg-navy px-2 py-1.5 text-[0.6875rem] leading-none font-semibold text-white sm:top-3 sm:left-3 sm:px-2.5 sm:text-[0.75rem]">
                         Unggulan
                     </span>
                 )}
@@ -303,11 +303,11 @@ export function DetailProduk({
 
                     <div className="flex flex-col gap-5 p-6 sm:p-8">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-[4px] bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
+                            <span className="rounded-none bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
                                 {produk.category}
                             </span>
                             {produk.featured && (
-                                <span className="rounded-[4px] border border-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-navy">
+                                <span className="rounded-none border border-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-navy">
                                     Unggulan
                                 </span>
                             )}
