@@ -3,6 +3,7 @@ import { AnnouncementBar } from '@/components/home/announcement-bar';
 import { Hero } from '@/components/home/hero';
 import { HomeUpdates } from '@/components/home/home-updates';
 import { JejakHijau } from '@/components/home/jejak-hijau';
+import { CoastOrnament } from '@/components/home/ornaments';
 import { OfficeInfo } from '@/components/home/office-info';
 import { srcSet } from '@/components/home/photo';
 import { ServiceGrid } from '@/components/home/service-grid';
@@ -38,12 +39,16 @@ export default function Home({
             </Head>
 
             <AnnouncementBar />
-            <Hero />
+            <div className="relative">
+                <CoastOrnament shape={2} corner="top-left" />
+                <CoastOrnament shape={6} corner="bottom-right" />
+                <Hero />
+            </div>
             <ServiceGrid />
-            <div className="pt-16 sm:pt-20">
+            <div className="bg-wash pt-16 sm:pt-20">
                 <VillageStatistics />
             </div>
-            <div className="border-t border-stone pt-16 sm:pt-20">
+            <div className="border-t border-stone bg-white pt-16 sm:pt-20">
                 <HomeUpdates />
             </div>
             <div className="pt-16 sm:pt-20">
