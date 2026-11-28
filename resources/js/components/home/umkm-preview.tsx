@@ -1,6 +1,8 @@
+import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { DetailProduk, KartuProduk } from '@/components/potensi/produk';
 import { pages } from '@/data/homepage';
+import { cn } from '@/lib/utils';
 import type { Produk } from '@/types/potensi';
 import {
     AppLink,
@@ -9,9 +11,11 @@ import {
     Reveal,
     SampleBadge,
 } from './primitives';
+import { SandRule } from './ornaments';
 
 const HREF = pages.umkm;
 
+/** Katalog UMKM di Beranda: judul dan tombol di satu baris, saringan kategori, lalu petak produk. */
 export function UmkmPreview({
     produk,
     jumlah,
@@ -20,9 +24,15 @@ export function UmkmPreview({
     jumlah: number;
 }) {
     const [dibuka, setDibuka] = useState<Produk | null>(null);
+    const [kategori, setKategori] = useState('Semua');
     const adaSampel = produk.some((p) => p.isSample);
-    // Satu baris tiga petak. Bila produknya kurang, ubin ajakan mengisi petak terakhir.
-    const ubinAjakan = produk.length > 0 && produk.length < 3;
+    const daftarKategori = [
+        'Semua',
+        ...Array.from(new Set(produk.map((p) => p.category))),
+    ];
+    const tampil = produk.filter(
+        (p) => kategori === 'Semua' || p.category === kategori,
+    );
 
     return (
         <section
@@ -30,59 +40,71 @@ export function UmkmPreview({
             aria-labelledby="umkm-preview-title"
             className="relative bg-wash py-12 sm:py-16"
         >
-            <Container>
-                <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-x-8">
-                    <Reveal className="flex flex-col justify-between gap-8 rounded-2xl border border-t-[3px] border-stone border-t-navy bg-white p-6 sm:p-10 lg:col-span-4">
-                        <div className="flex flex-col gap-5">
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                                    Katalog warga
-                                </p>
-                                {adaSampel && <SampleBadge />}
-                            </div>
-                            <h2
-                                id="umkm-preview-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
-                            >
-                                Produk UMKM warga desa
-                            </h2>
-                            <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
-                                Pilih produknya, lalu hubungi pembuatnya
-                                langsung lewat WhatsApp.
-                                {adaSampel &&
-                                    ' Tampilan ini masih contoh; produk dan kontak asli diisi pelaku UMKM lewat CMS.'}
+            <Container className="flex flex-col gap-8">
+                <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+                    <div className="flex max-w-[40rem] flex-col gap-3">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-terra-deep uppercase">
+                                Lapak desa · UMKM warga
                             </p>
+                            {adaSampel && <SampleBadge />}
                         </div>
+                        <h2
+                            id="umkm-preview-title"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-navy"
+                        >
+                            Produk dari tangan warga
+                        </h2>
+                        <SandRule />
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            Pilih produknya, lalu hubungi pembuatnya langsung
+                            lewat WhatsApp.
+                        </p>
+                    </div>
+                    <AppLink href={HREF} className={buttonClass('primary')}>
+                        Lihat semua produk
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                    </AppLink>
+                </Reveal>
 
-                        <div className="flex flex-col gap-4">
-                            {jumlah > 0 && (
-                                <p className="font-display text-[1.125rem] font-semibold text-navy">
-                                    <span className="text-[2.5rem] leading-none tabular-nums">
-                                        {jumlah}
-                                    </span>{' '}
-                                    produk di katalog
-                                </p>
-                            )}
-                            <AppLink
-                                href={HREF}
-                                className={buttonClass(
-                                    'outline',
-                                    'w-full sm:w-auto',
-                                )}
+                {produk.length > 0 ? (
+                    <>
+                        {daftarKategori.length > 2 && (
+                            <div
+                                role="group"
+                                aria-label="Saring produk menurut kategori"
+                                className="flex flex-wrap gap-2"
                             >
-                                Buka katalog UMKM
-                                <span aria-hidden="true">→</span>
-                            </AppLink>
-                        </div>
-                    </Reveal>
+                                {daftarKategori.map((nama) => (
+                                    <button
+                                        key={nama}
+                                        type="button"
+                                        aria-pressed={nama === kategori}
+                                        onClick={() => setKategori(nama)}
+                                        className={cn(
+                                            'min-h-10 rounded-none border-[1.5px] px-4 text-[0.875rem] transition-colors duration-200',
+                                            nama === kategori
+                                                ? 'border-navy bg-navy font-semibold text-white'
+                                                : 'border-stone bg-white font-medium text-ink hover:border-navy',
+                                        )}
+                                    >
+                                        {nama}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
 
-                    {produk.length > 0 ? (
-                        <ul className="grid gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:col-span-8 lg:grid-cols-3">
-                            {produk.map((p, i) => (
+                        <ul
+                            className={cn(
+                                'grid gap-4 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3',
+                                produk.length > 3 && 'xl:grid-cols-4',
+                            )}
+                        >
+                            {tampil.map((p, i) => (
                                 <Reveal
                                     as="li"
                                     key={p.id}
-                                    delay={i * 80}
+                                    delay={i * 60}
                                     className="h-full"
                                 >
                                     <KartuProduk
@@ -91,35 +113,20 @@ export function UmkmPreview({
                                     />
                                 </Reveal>
                             ))}
-                            {ubinAjakan && (
-                                <li className="hidden lg:block">
-                                    <AppLink
-                                        href={HREF}
-                                        className="group relative flex h-full min-h-[16rem] flex-col justify-end gap-2 overflow-hidden rounded-xl border-[1.5px] border-dashed border-steel bg-cream p-6 no-underline transition-colors hover:border-navy"
-                                    >
-                                        <span className="font-display text-[1.375rem] leading-snug font-bold text-navy">
-                                            Lihat semua produk
-                                        </span>
-                                        <span className="mm-muted text-[0.9375rem] text-ink-muted">
-                                            Cari berdasarkan nama atau kategori
-                                            di halaman UMKM Desa.
-                                        </span>
-                                        <span
-                                            aria-hidden="true"
-                                            className="text-[1.5rem] text-navy transition-transform group-hover:translate-x-1"
-                                        >
-                                            →
-                                        </span>
-                                    </AppLink>
-                                </li>
-                            )}
                         </ul>
-                    ) : (
-                        <p className="flex items-center justify-center rounded-xl border border-dashed border-steel p-8 text-center text-[1.0625rem] text-ink lg:col-span-8">
-                            Produk UMKM muncul di sini setelah diisi lewat CMS.
+
+                        <p className="mm-muted text-[0.875rem] text-ink-muted">
+                            {jumlah} produk warga terbit. Pembelian disepakati
+                            langsung antara pembeli dan penjual.
+                            {adaSampel &&
+                                ' Tampilan ini masih contoh; produk dan kontak asli diisi pelaku UMKM lewat CMS.'}
                         </p>
-                    )}
-                </div>
+                    </>
+                ) : (
+                    <p className="flex items-center justify-center rounded-xl border border-dashed border-steel p-8 text-center text-[1.0625rem] text-ink">
+                        Produk UMKM muncul di sini setelah diisi lewat CMS.
+                    </p>
+                )}
             </Container>
 
             <DetailProduk produk={dibuka} onTutup={() => setDibuka(null)} />
