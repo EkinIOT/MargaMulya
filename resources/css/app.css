@@ -216,6 +216,25 @@ html.mm-public body {
     color-scheme: light;
 }
 
+/* Butiran halus (fractal noise SVG) di latar situs publik. Hanya latar bagian
+   (section, header, footer) dan body yang kena; kartu, foto, formulir, dan
+   teks berada di atasnya dan tidak ikut. Ornamen latar tetap terlihat. */
+html.mm-public {
+    --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+}
+
+html.mm-public body,
+html.mm-public :is(section, header, footer)[class*='bg-'] {
+    background-image: var(--grain-light);
+    background-size: 220px 220px;
+}
+
+html.mm-public :is(section, header, footer).mm-dark {
+    background-image: var(--grain-dark);
+    background-size: 220px 220px;
+}
+
 /* Mode Mudah Baca: semua ukuran berbasis rem ikut membesar */
 html.mm-public.mm-easy {
     font-size: 118.75%;
