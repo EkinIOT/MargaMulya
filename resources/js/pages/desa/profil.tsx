@@ -252,6 +252,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             </Head>
 
             <PageHeader
+                ornament={5}
                 eyebrow={profile.eyebrow}
                 title={profile.title}
                 description={profile.description}
@@ -283,7 +284,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sekilas-title"
                 className="relative scroll-mt-24 overflow-hidden pb-12 sm:pb-16"
             >
-                <CoastOrnament shape={3} corner="bottom-left" />
+                <CoastOrnament shape={5} corner="bottom-left" />
                 <Container className="relative">
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-14">
                         <Reveal as="figure" className="group lg:col-span-7">
@@ -410,7 +411,12 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="visi-title"
                 className="mm-dark relative scroll-mt-24 overflow-hidden bg-navy py-16 text-white sm:py-24"
             >
-                <CoastOrnament shape={3} tone="dark" corner="bottom-left" />
+                <CoastOrnament
+                    shape={3}
+                    tone="dark"
+                    corner="bottom-left"
+                    size="lg"
+                />
                 <Container className="relative flex flex-col gap-14">
                     <Reveal className="max-w-[56rem]">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -461,7 +467,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sejarah-title"
                 className="relative scroll-mt-24 overflow-hidden py-12 sm:py-16"
             >
-                <CoastOrnament shape={3} corner="top-left" />
+                <CoastOrnament shape={4} corner="top-left" />
                 <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-14">
                     <Reveal className="flex flex-col gap-5 lg:col-span-5">
                         <h2 id="sejarah-title" className={heading}>

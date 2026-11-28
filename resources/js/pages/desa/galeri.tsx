@@ -11,6 +11,7 @@ export default function Galeri() {
             </Head>
 
             <PageHeader
+                ornament={2}
                 eyebrow={galleryIntro.eyebrow}
                 title={galleryIntro.title}
                 description={galleryIntro.description}

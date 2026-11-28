@@ -126,44 +126,336 @@ export function SandRule({
     );
 }
 
+type Size = 'sm' | 'md' | 'lg';
+
+const SIZE: Record<Size, string> = {
+    sm: 'max-h-[14rem] w-[min(58%,22rem)]',
+    md: 'max-h-[22rem] w-[min(72%,34rem)]',
+    lg: 'max-h-[30rem] w-[min(94%,46rem)]',
+};
+
+/** Ink colours per surface, all taken from the site palette. */
+const INK: Record<OrnamentTone, { main: string; deep: string; k: number }> = {
+    light: { main: '#50766d', deep: '#244638', k: 1 },
+    wash: { main: '#50766d', deep: '#244638', k: 0.9 },
+    dark: { main: '#bdd4c2', deep: '#a7c1b4', k: 1 },
+};
+
 /**
- * An airy, tone-on-tone tidal engraving replaces the solid corner blobs.
- * Keep the artwork behind content, clipped to its section and responsive.
+ * Background ornaments for the village site. Six compositions mix geometric
+ * forms (cropped, outlined and layered circles, partial arcs) with organic
+ * ones (coastal hills, contour lines, flowing curves). Each one hugs a corner
+ * and fades towards the content, so it stays in whitespace and never
+ * competes with text. Abstract brand graphics, not geographic data.
  */
 export function CoastOrnament({
     shape,
     corner = 'bottom-right',
     tone = 'light',
+    size = 'md',
+    anchor = 'corner',
     className,
 }: {
     shape: CoastShape;
     corner?: keyof typeof CORNER;
     tone?: OrnamentTone;
+    /** Overall footprint of the drawing. */
+    size?: Size;
+    /** `middle` centres the drawing on the side edge instead of the corner. */
+    anchor?: 'corner' | 'middle';
     className?: string;
 }) {
-    const dark = tone === 'dark';
+    const uid = useId().replace(/:/g, '');
+    const { main: c, deep: d, k } = INK[tone];
+    const o = (n: number) => +(n * k).toFixed(3);
+    const stroke = {
+        fill: 'none',
+        strokeLinecap: 'round' as const,
+        vectorEffect: 'non-scaling-stroke' as const,
+    };
+
     return (
         <div
             aria-hidden="true"
             className={cn(
-                'pointer-events-none absolute inset-0 select-none',
+                'pointer-events-none absolute inset-0 overflow-hidden select-none',
                 CORNER[corner],
                 className,
             )}
         >
-            <div
+            <svg
+                focusable="false"
+                viewBox="0 0 420 300"
+                preserveAspectRatio="xMaxYMax meet"
                 className={cn(
-                    'absolute right-0 bottom-0 h-[min(100%,26rem)] w-[min(100%,48rem)]',
-                    dark
-                        ? 'bg-[radial-gradient(ellipse_at_bottom_right,#50766d_0%,transparent_72%)] opacity-20'
-                        : 'bg-[radial-gradient(ellipse_at_bottom_right,#d3ddd5_0%,transparent_72%)] opacity-35',
+                    'absolute right-0 h-full opacity-80 sm:opacity-100',
+                    anchor === 'middle'
+                        ? 'top-1/2 -translate-y-1/2'
+                        : 'bottom-0',
+                    SIZE[size],
                 )}
-            />
-            <TidalLines
-                variant={shape}
-                tone={tone}
-                className="absolute right-0 bottom-0 h-full max-h-[26rem] w-[min(100%,48rem)]"
-            />
+            >
+                <defs>
+                    <linearGradient id={uid + 'g'} x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stopColor="white" stopOpacity="0" />
+                        <stop offset=".34" stopColor="white" stopOpacity="1" />
+                    </linearGradient>
+                    <mask
+                        id={uid + 'm'}
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="420"
+                        height="300"
+                    >
+                        <rect
+                            width="420"
+                            height="300"
+                            fill={'url(#' + uid + 'g)'}
+                        />
+                    </mask>
+                </defs>
+
+                <g mask={'url(#' + uid + 'm)'}>
+                    {/* 1 · Coastal landscape: rising sun, layered hills, water lines */}
+                    {shape === 1 && (
+                        <g>
+                            <circle
+                                cx="338"
+                                cy="146"
+                                r="64"
+                                fill={c}
+                                opacity={o(0.09)}
+                            />
+                            <circle
+                                cx="338"
+                                cy="146"
+                                r="64"
+                                stroke={c}
+                                strokeWidth="1"
+                                opacity={o(0.34)}
+                                {...stroke}
+                            />
+                            <path
+                                d="M0 262 Q52 236 98 246 T186 214 Q238 188 280 208 T356 168 Q392 150 420 172 V300 H0Z"
+                                fill={c}
+                                opacity={o(0.1)}
+                            />
+                            <path
+                                d="M60 300 Q118 262 176 272 T282 232 Q346 204 420 222 V300Z"
+                                fill={c}
+                                opacity={o(0.18)}
+                            />
+                            <path
+                                d="M170 300 Q228 280 290 286 T420 262 V300Z"
+                                fill={c}
+                                opacity={o(0.26)}
+                            />
+                            <g stroke={d} strokeWidth="1" opacity={o(0.34)}>
+                                <path
+                                    d="M250 293 q13 -5 26 0 t26 0 t26 0 t26 0 t26 0"
+                                    {...stroke}
+                                />
+                                <path
+                                    d="M318 280 q11 -4 22 0 t22 0 t22 0 t22 0"
+                                    {...stroke}
+                                />
+                            </g>
+                        </g>
+                    )}
+
+                    {/* 2 · Cropped circle, outline, faint outer ring and a small orbit dot */}
+                    {shape === 2 && (
+                        <g>
+                            <circle
+                                cx="420"
+                                cy="285"
+                                r="156"
+                                fill={c}
+                                opacity={o(0.15)}
+                            />
+                            <circle
+                                cx="405"
+                                cy="269"
+                                r="112"
+                                stroke={c}
+                                strokeWidth="1"
+                                opacity={o(0.42)}
+                                {...stroke}
+                            />
+                            <circle
+                                cx="420"
+                                cy="285"
+                                r="204"
+                                stroke={c}
+                                strokeWidth=".8"
+                                opacity={o(0.2)}
+                                {...stroke}
+                            />
+                            <circle
+                                cx="264"
+                                cy="154"
+                                r="4.5"
+                                fill={d}
+                                opacity={o(0.4)}
+                            />
+                            <circle
+                                cx="264"
+                                cy="154"
+                                r="10"
+                                stroke={d}
+                                strokeWidth="1"
+                                opacity={o(0.28)}
+                                {...stroke}
+                            />
+                        </g>
+                    )}
+
+                    {/* 3 · Three layered circles with offset outlines */}
+                    {shape === 3 && (
+                        <g>
+                            <g fill={c}>
+                                <circle
+                                    cx="430"
+                                    cy="325"
+                                    r="140"
+                                    opacity={o(0.11)}
+                                />
+                                <circle
+                                    cx="455"
+                                    cy="350"
+                                    r="107"
+                                    opacity={o(0.13)}
+                                />
+                                <circle
+                                    cx="346"
+                                    cy="322"
+                                    r="84"
+                                    opacity={o(0.1)}
+                                />
+                            </g>
+                            <circle
+                                cx="430"
+                                cy="325"
+                                r="182"
+                                stroke={c}
+                                strokeWidth="1"
+                                opacity={o(0.22)}
+                                {...stroke}
+                            />
+                            <circle
+                                cx="346"
+                                cy="322"
+                                r="116"
+                                stroke={d}
+                                strokeWidth="1"
+                                opacity={o(0.2)}
+                                {...stroke}
+                            />
+                        </g>
+                    )}
+
+                    {/* 4 · Outlined circle with flowing contour lines */}
+                    {shape === 4 && (
+                        <g>
+                            <circle
+                                cx="420"
+                                cy="70"
+                                r="130"
+                                stroke={c}
+                                strokeWidth="1"
+                                opacity={o(0.34)}
+                                {...stroke}
+                            />
+                            <circle
+                                cx="420"
+                                cy="70"
+                                r="176"
+                                stroke={c}
+                                strokeWidth=".8"
+                                strokeDasharray="1 7"
+                                opacity={o(0.4)}
+                                {...stroke}
+                            />
+                            {Array.from({ length: 7 }, (_, i) => (
+                                <path
+                                    key={i}
+                                    d={`M0 ${190 + i * 14} C100 ${142 + i * 14}, 145 ${238 + i * 14}, 228 ${196 + i * 14} S315 ${70 + i * 14}, 420 ${98 + i * 14}`}
+                                    stroke={i % 3 === 0 ? d : c}
+                                    strokeWidth="1"
+                                    opacity={o(0.3 - i * 0.026)}
+                                    {...stroke}
+                                />
+                            ))}
+                        </g>
+                    )}
+
+                    {/* 5 · Organic curve with echoing topographic edges */}
+                    {shape === 5 && (
+                        <g>
+                            <path
+                                d="M420 0 V300 H65 C180 286 197 165 305 132 Q380 112 420 0Z"
+                                fill={c}
+                                opacity={o(0.13)}
+                            />
+                            {[
+                                [-20, -7, 0.36],
+                                [-42, -13, 0.26],
+                                [-66, -19, 0.17],
+                            ].map(([x, y, a]) => (
+                                <path
+                                    key={x}
+                                    d="M-30 306 C20 304 45 302 65 300 C180 286 197 165 305 132 Q380 112 420 0"
+                                    transform={`translate(${x} ${y})`}
+                                    stroke={d}
+                                    strokeWidth="1"
+                                    opacity={o(a)}
+                                    {...stroke}
+                                />
+                            ))}
+                        </g>
+                    )}
+
+                    {/* 6 · Small solid circle, outer ring, dotted halo and a partial arc */}
+                    {shape === 6 && (
+                        <g>
+                            <circle
+                                cx="415"
+                                cy="310"
+                                r="97"
+                                fill={c}
+                                opacity={o(0.1)}
+                            />
+                            <circle
+                                cx="404"
+                                cy="300"
+                                r="125"
+                                stroke={c}
+                                strokeWidth="1"
+                                opacity={o(0.27)}
+                                {...stroke}
+                            />
+                            <circle
+                                cx="404"
+                                cy="300"
+                                r="196"
+                                stroke={c}
+                                strokeWidth=".8"
+                                strokeDasharray="1 8"
+                                opacity={o(0.38)}
+                                {...stroke}
+                            />
+                            <path
+                                d="M246.4 272.2 A160 160 0 0 1 376.2 142.4"
+                                stroke={d}
+                                strokeWidth="1.8"
+                                opacity={o(0.34)}
+                                {...stroke}
+                            />
+                        </g>
+                    )}
+                </g>
+            </svg>
         </div>
     );
 }

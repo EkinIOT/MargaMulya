@@ -42,7 +42,7 @@ export function PetaWisata({
             aria-labelledby="peta-title"
             className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-12 sm:py-16"
         >
-            <CoastOrnament shape={2} corner="top-right" tone="wash" />
+            <CoastOrnament shape={4} corner="top-right" tone="wash" />
             <Container className="relative">
                 <Reveal className="mb-8 flex max-w-[40rem] flex-col gap-3 lg:mb-10">
                     <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">

@@ -39,6 +39,7 @@ export default function Informasi({
             </Head>
 
             <PageHeader
+                ornament={3}
                 eyebrow={informasiIntro.eyebrow}
                 title={informasiIntro.title}
                 description={informasiIntro.description}

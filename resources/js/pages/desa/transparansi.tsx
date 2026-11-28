@@ -27,6 +27,7 @@ export default function Transparansi({
             </Head>
 
             <PageHeader
+                ornament={4}
                 eyebrow={transparency.eyebrow}
                 title={transparency.title}
                 description={transparency.description}

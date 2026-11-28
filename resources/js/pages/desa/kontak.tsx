@@ -113,6 +113,7 @@ export default function Kontak() {
             </Head>
 
             <PageHeader
+                ornament={6}
                 eyebrow={contactIntro.eyebrow}
                 title={contactIntro.title}
                 description={contactIntro.description}

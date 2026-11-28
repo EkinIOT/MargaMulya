@@ -11,7 +11,7 @@ import {
     Reveal,
     SampleBadge,
 } from './primitives';
-import { SandRule } from './ornaments';
+import { CoastOrnament, SandRule } from './ornaments';
 
 const HREF = pages.umkm;
 
@@ -38,9 +38,10 @@ export function UmkmPreview({
         <section
             id="umkm-preview"
             aria-labelledby="umkm-preview-title"
-            className="relative bg-wash py-12 sm:py-16"
+            className="relative overflow-hidden bg-wash py-12 sm:py-16"
         >
-            <Container className="flex flex-col gap-8">
+            <CoastOrnament shape={3} corner="top-right" tone="wash" size="sm" />
+            <Container className="relative flex flex-col gap-8">
                 <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
                     <div className="flex max-w-[40rem] flex-col gap-3">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

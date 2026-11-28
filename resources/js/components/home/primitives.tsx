@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { prefersReducedMotion, useInView } from '@/hooks/use-in-view';
 import { cn } from '@/lib/utils';
-import { CoastOrnament, SandRule } from './ornaments';
+import { CoastOrnament, SandRule, type CoastShape } from './ornaments';
 
 /* ------------------------------------------------------------------ */
 /* Reveal: muncul perlahan saat masuk layar (motion)                   */
@@ -359,17 +359,19 @@ export function PageHeader({
     title,
     description,
     badge,
+    ornament = 5,
     children,
 }: {
     eyebrow: string;
     title: ReactNode;
     description?: string;
     badge?: ReactNode;
+    ornament?: CoastShape;
     children?: ReactNode;
 }) {
     return (
         <header className="relative mb-8 overflow-hidden border-b border-stone bg-wash pt-6 pb-8 sm:mb-10 sm:pt-8 sm:pb-10 lg:pt-8 lg:pb-12">
-            <CoastOrnament shape={1} corner="top-right" tone="wash" />
+            <CoastOrnament shape={ornament} corner="top-right" tone="wash" />
             <Container className="relative">
                 <nav aria-label="Jejak halaman" className="mb-8">
                     <ol className="flex items-center gap-2 text-[0.875rem] text-ink-muted">
