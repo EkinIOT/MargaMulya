@@ -33,7 +33,7 @@ export function ClosingCta() {
                     <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:col-span-5 lg:justify-end">
                         <AppLink
                             href={closing.primaryCta.href}
-                            className={buttonClass('primary')}
+                            className={buttonClass('light')}
                         >
                             {closing.primaryCta.label}
                         </AppLink>

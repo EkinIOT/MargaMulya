@@ -14,11 +14,12 @@
         'Noto Color Emoji';
     --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Marga Mulya: palet Coastal Blue & Terracotta. Biru laut sebagai warna utama,
-       terracotta sebagai aksen, pasir dan krem sebagai latar. Biru tengah (sky) hanya untuk batang, titik, dan garis,
+    /* Marga Mulya: palet Terracotta. Nama token "navy" dipertahankan supaya kelas yang sudah
+       ada tidak perlu diganti, tetapi isinya kini terracotta tua (bata). Terracotta
+       cerah dipakai untuk tombol dan badge, pasir dan krem untuk latar. Biru tengah (sky) hanya untuk batang, titik, dan garis,
        tidak dipakai untuk teks. Hijau (eco) hanya untuk penanda kecil konten lingkungan. */
-    --color-navy: #173d50;
-    --color-navy-deep: #0f2d3c;
+    --color-navy: #7f3520;
+    --color-navy-deep: #5f2614;
     /* Aksen terracotta: tombol utama, badge, garis judul. Teks kecil pakai terra-deep supaya kontrasnya cukup. */
     --color-terra: #b95738;
     --color-terra-deep: #9a4429;
@@ -26,17 +27,17 @@
     --color-cream: #f7f2ea;
     /* Latar bagian yang lebih muda dari pale, untuk ritme antarbagian. */
     --color-wash: #efe6d8;
-    --color-steel: #456880;
-    --color-sky: #8fa9b9;
+    --color-steel: #8c4430;
+    --color-sky: #d98f6c;
     --color-sand: #e3c7ad;
     --color-tint: #f0e2d2;
     --color-stone: #ddd0bd;
-    --color-line-dark: #3c6078;
-    --color-ink: #232d35;
-    --color-ink-muted: #566570;
-    --color-ink-soft: #566570;
-    --color-mist: #cfdce4;
-    --color-mist-soft: #d6e1e8;
+    --color-line-dark: #a8553a;
+    --color-ink: #2d2320;
+    --color-ink-muted: #6a584f;
+    --color-ink-soft: #6a584f;
+    --color-mist: #f0d6c4;
+    --color-mist-soft: #f5e3d6;
     --color-eco-light: #bdd4c2;
     --color-eco-mist: #cfe0d2;
     --color-status-red: #b42318;

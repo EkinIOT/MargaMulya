@@ -37,7 +37,7 @@ export function Contour({
         >
             <g
                 fill="none"
-                stroke={dark ? '#e3c7ad' : '#173d50'}
+                stroke={dark ? '#e3c7ad' : '#7f3520'}
                 strokeWidth="1"
                 opacity={dark ? 0.22 : 0.16}
             >
@@ -52,13 +52,24 @@ export function Contour({
 }
 
 /** Dua garis pendek berwarna pasir di bawah judul bagian. */
-export function SandRule({ className }: { className?: string }) {
+export function SandRule({
+    className,
+    dark = false,
+}: {
+    className?: string;
+    dark?: boolean;
+}) {
     return (
         <span
             aria-hidden="true"
             className={cn('flex items-center gap-1.5', className)}
         >
-            <span className="block h-[3px] w-9 bg-terra" />
+            <span
+                className={cn(
+                    'block h-[3px] w-9',
+                    dark ? 'bg-sand' : 'bg-terra',
+                )}
+            />
             <span className="block h-[3px] w-2.5 bg-sand" />
         </span>
     );
@@ -102,7 +113,7 @@ type OrnamentTone = 'light' | 'wash' | 'dark';
 const COAST_COLOR: Record<OrnamentTone, [outer: string, inner: string]> = {
     light: ['#f1e8da', '#ead9c3'],
     wash: ['#ead9c3', '#e3c7ad'],
-    dark: ['#1e4459', '#244c63'],
+    dark: ['#8a3b25', '#944530'],
 };
 
 const CORNER = {

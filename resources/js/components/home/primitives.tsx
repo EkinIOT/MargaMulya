@@ -212,7 +212,7 @@ export function SectionHeading({
             >
                 {title}
             </h2>
-            <SandRule />
+            <SandRule dark={dark} />
             {description && (
                 <p
                     className={cn(
@@ -291,10 +291,11 @@ export function Container({
 /* Gaya tombol dan tautan                                              */
 /* ------------------------------------------------------------------ */
 
-type ButtonVariant = 'primary' | 'navy' | 'outline' | 'outline-light';
+type ButtonVariant = 'primary' | 'light' | 'navy' | 'outline' | 'outline-light';
 
 const buttonVariants: Record<ButtonVariant, string> = {
     primary: 'bg-terra text-white hover:bg-terra-deep',
+    light: 'bg-sand text-navy-deep hover:bg-white',
     navy: 'bg-navy text-white hover:bg-navy-deep',
     outline:
         'border-[1.5px] border-navy text-navy hover:bg-navy hover:text-white',
