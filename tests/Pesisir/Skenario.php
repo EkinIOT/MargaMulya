@@ -3,6 +3,8 @@
 namespace Tests\Pesisir;
 
 use App\Services\Pesisir\DeretJam;
+use DateTimeImmutable;
+use DateTimeZone;
 
 /**
  * Pembuat data uji berlabel untuk fitur pesisir (dipakai unit test dan tools/validasi_pesisir.php).
@@ -145,7 +147,7 @@ final class Skenario
         }
 
         foreach ($d->baris as $ts => $v) {
-            $data['time'][] = (new \DateTimeImmutable('@'.$ts))->setTimezone(new \DateTimeZone('Asia/Jakarta'))
+            $data['time'][] = (new DateTimeImmutable('@'.$ts))->setTimezone(new DateTimeZone('Asia/Jakarta'))
                 ->format($blok === 'daily' ? 'Y-m-d' : 'Y-m-d\TH:i');
 
             foreach (array_keys($kolom) as $k) {

@@ -14,18 +14,18 @@ Kode: `app/Services/Pesisir/` (logika murni, tanpa Laravel, kecuali `SumberData`
 
 ## 1. Siapa yang sudah mengerjakan masalah serupa
 
-| Pemain | Pendekatan | Yang kami ambil |
-|---|---|---|
-| **BMKG** (Indonesia) | Batas risiko pelayaran per jenis kapal: perahu nelayan angin > 15 knot dan gelombang > 1,25 m; tongkang 16 knot/1,5 m; feri 21 knot/2,5 m; kapal besar 27 knot/4 m. Peringatan dini banjir pesisir dari data *water level* dan prediksi pasang surut, sering dipicu perigee + bulan baru/purnama | Batas BAHAYA melaut; peringatan rob resmi sebagai indikator (diisi admin); prakiraan wilayah Perairan Utara Tangerang (P.I.01) sebagai pendapat kedua |
-| **INCOIS SVAS** (India) | *Boat Safety Index* dari tinggi gelombang, kecuraman, sebaran arah (laut silang), dan perkembangan cepat ombak angin; peringatan dibuat per lebar perahu (< 4, < 6, < 7 m), hingga 10 hari ke depan | Tiga kriteria yang sama: kecuraman, laut silang, laut cepat memburuk; batas per ukuran perahu |
-| **NOAA NWS** (AS) | *Small Craft Advisory* untuk angin berkelanjutan 20-33 knot (ambang bawah berbeda per wilayah) dan/atau laut 4-10 kaki; "exercise caution" 15-20 knot | Pembanding: batas BMKG untuk perahu nelayan (15 knot) lebih ketat daripada NOAA, cocok untuk perahu kecil kayu |
-| **Korea** (Jeong & Im, JMSE 2023) | Larangan berangkat kapal ikan kecil menurut panjang kapal: Hs = √(1 + 0,352·L) − 1. Pedoman ini akan mencegah 22 dari 25 kecelakaan terbalik di bawah Hs 3 m | Batas WASPADA gelombang menurut panjang perahu |
-| **Department of Transport WA** (Australia) | Tabel ukuran perahu vs gelombang (3 m: aman 0,5 m, waspada 1 m, jangan > 2 m); angin > 20 knot tidak aman; hembusan bisa 40% di atas angin rata-rata | Pembanding ambang hembusan |
-| **WMO HIGHWAY** (Danau Victoria) | Prakiraan khusus nelayan dua kali sehari, dirancang bersama nelayan, disebar lewat radio, bendera, dan WhatsApp; kematian akibat cuaca turun 30% (±300 jiwa/tahun) | Jawaban chatbot singkat dalam bahasa nelayan, dengan jam memburuk dan jam berangkat yang lebih tenang |
-| **ECMWF ensemble** | 51 skenario prakiraan; peluang, bukan satu angka | Peluang angin melewati batas BMKG (20% waspada, 50% bahaya) |
-| **NOAA High Tide Flooding** (Sweet dkk. 2018) | Ambang dampak nasional relatif terhadap MHHW: minor ~0,5 m, sedang ~0,8 m, besar ~1,2 m | Cek besaran rob saat desa belum punya ambang terkalibrasi |
-| **USGS / Stockdon dkk. 2006** | Muka air total = pasang surut + surge + wave setup + runup; rumus setup untuk pantai disipatif | Wave setup pada muka air total rob |
-| **Copernicus Marine (Météo-France SMOC/MFWAM), GloFAS** | Model global pasang surut + efek barometer (8 km), gelombang, debit sungai | Sumber data utama (lewat Open-Meteo, tanpa kunci API) |
+| Pemain                                                  | Pendekatan                                                                                                                                                                                                                                                                                       | Yang kami ambil                                                                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **BMKG** (Indonesia)                                    | Batas risiko pelayaran per jenis kapal: perahu nelayan angin > 15 knot dan gelombang > 1,25 m; tongkang 16 knot/1,5 m; feri 21 knot/2,5 m; kapal besar 27 knot/4 m. Peringatan dini banjir pesisir dari data _water level_ dan prediksi pasang surut, sering dipicu perigee + bulan baru/purnama | Batas BAHAYA melaut; peringatan rob resmi sebagai indikator (diisi admin); prakiraan wilayah Perairan Utara Tangerang (P.I.01) sebagai pendapat kedua |
+| **INCOIS SVAS** (India)                                 | _Boat Safety Index_ dari tinggi gelombang, kecuraman, sebaran arah (laut silang), dan perkembangan cepat ombak angin; peringatan dibuat per lebar perahu (< 4, < 6, < 7 m), hingga 10 hari ke depan                                                                                              | Tiga kriteria yang sama: kecuraman, laut silang, laut cepat memburuk; batas per ukuran perahu                                                         |
+| **NOAA NWS** (AS)                                       | _Small Craft Advisory_ untuk angin berkelanjutan 20-33 knot (ambang bawah berbeda per wilayah) dan/atau laut 4-10 kaki; "exercise caution" 15-20 knot                                                                                                                                            | Pembanding: batas BMKG untuk perahu nelayan (15 knot) lebih ketat daripada NOAA, cocok untuk perahu kecil kayu                                        |
+| **Korea** (Jeong & Im, JMSE 2023)                       | Larangan berangkat kapal ikan kecil menurut panjang kapal: Hs = √(1 + 0,352·L) − 1. Pedoman ini akan mencegah 22 dari 25 kecelakaan terbalik di bawah Hs 3 m                                                                                                                                     | Batas WASPADA gelombang menurut panjang perahu                                                                                                        |
+| **Department of Transport WA** (Australia)              | Tabel ukuran perahu vs gelombang (3 m: aman 0,5 m, waspada 1 m, jangan > 2 m); angin > 20 knot tidak aman; hembusan bisa 40% di atas angin rata-rata                                                                                                                                             | Pembanding ambang hembusan                                                                                                                            |
+| **WMO HIGHWAY** (Danau Victoria)                        | Prakiraan khusus nelayan dua kali sehari, dirancang bersama nelayan, disebar lewat radio, bendera, dan WhatsApp; kematian akibat cuaca turun 30% (±300 jiwa/tahun)                                                                                                                               | Jawaban chatbot singkat dalam bahasa nelayan, dengan jam memburuk dan jam berangkat yang lebih tenang                                                 |
+| **ECMWF ensemble**                                      | 51 skenario prakiraan; peluang, bukan satu angka                                                                                                                                                                                                                                                 | Peluang angin melewati batas BMKG (20% waspada, 50% bahaya)                                                                                           |
+| **NOAA High Tide Flooding** (Sweet dkk. 2018)           | Ambang dampak nasional relatif terhadap MHHW: minor ~0,5 m, sedang ~0,8 m, besar ~1,2 m                                                                                                                                                                                                          | Cek besaran rob saat desa belum punya ambang terkalibrasi                                                                                             |
+| **USGS / Stockdon dkk. 2006**                           | Muka air total = pasang surut + surge + wave setup + runup; rumus setup untuk pantai disipatif                                                                                                                                                                                                   | Wave setup pada muka air total rob                                                                                                                    |
+| **Copernicus Marine (Météo-France SMOC/MFWAM), GloFAS** | Model global pasang surut + efek barometer (8 km), gelombang, debit sungai                                                                                                                                                                                                                       | Sumber data utama (lewat Open-Meteo, tanpa kunci API)                                                                                                 |
 
 ## 2. Banjir rob
 
@@ -43,29 +43,29 @@ condong tunggal, Formzahl 2,68, sehingga umumnya 1-2 puncak per hari).
 
 ### 2.2 Indikator
 
-| Indikator | Pertanyaan | Bila menyala | Batasan |
-|---|---|---|---|
-| 1. Ambang terkalibrasi desa | Apakah air melewati muka air saat rob benar-benar masuk desa? | ≥ ambang − 10 cm Waspada; ≥ ambang Siaga; ≥ ambang + 30 cm Awas; perkiraan tinggi genangan | Harus dikalibrasi dari kejadian nyata; digeser oleh penurunan tanah bila lajunya diisi |
-| 2. Persentil 92 hari | Seberapa tinggi puncak ini dibanding 3 bulan terakhir pada model yang sama? | ≥ P85 Waspada; ≥ P98 Siaga | Relatif, bukan genangan. Karena model dibandingkan dengan dirinya sendiri, bias model di pesisir saling menghapus |
-| 3. Ambang dampak NOAA | Apakah muka air total di atas pasang tinggi rata-rata (MHHW) + 0,5 m / + 0,8 m? | Minor: minimal Siaga; sedang: Awas | Diturunkan dari pantai AS; pantai yang turun cepat bisa tergenang di bawah ambang ini; MHHW dari 92 hari, bukan epoch 19 tahun |
-| 4. Peringatan dini BMKG | Apakah BMKG menerbitkan peringatan banjir pesisir Pesisir Utara Tangerang? | Aman → Waspada; selain itu naik satu tingkat | Belum ada API resmi; admin mengisinya dari Info BMKG / BBMKG Wilayah II |
-| 5. Hujan saat pasang | Apakah hujan ≥ 20 mm dalam 6 jam sebelum s.d. 3 jam sesudah puncak? | Naik satu tingkat (air dari darat tertahan) | Hujan model di titik desa |
-| 6. Hujan lebat harian | ≥ 50 mm/hari (kategori lebat BMKG) dan pasang di atas median? | Aman → Waspada | |
-| 7. Debit sungai (GloFAS) | Debit ≥ 2× median 92 hari? | Naik satu tingkat | Resolusi 5 km; sungai kecil (Cimauk/Cidurian) bisa tidak terpilih tepat |
-| 8. Astronomi | Perigee, bulan baru/purnama, deklinasi Bulan (pasang tropik), deklinasi Matahari (titik balik) | Menambah keyakinan; satu-satunya perkiraan bila data model tidak terbaca | Untuk pasang tipe harian, deklinasi lebih berpengaruh daripada fase |
-| 9. Tide gauge IOC (opsional) | Apakah air teramati sekarang lebih tinggi daripada model? | Menambah selisihnya ke prakiraan, meluruh 12 jam | Perlu kode stasiun; beda datum dihapus dengan rata-rata 72 jam |
+| Indikator                    | Pertanyaan                                                                                     | Bila menyala                                                                               | Batasan                                                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Ambang terkalibrasi desa  | Apakah air melewati muka air saat rob benar-benar masuk desa?                                  | ≥ ambang − 10 cm Waspada; ≥ ambang Siaga; ≥ ambang + 30 cm Awas; perkiraan tinggi genangan | Harus dikalibrasi dari kejadian nyata; digeser oleh penurunan tanah bila lajunya diisi                                         |
+| 2. Persentil 92 hari         | Seberapa tinggi puncak ini dibanding 3 bulan terakhir pada model yang sama?                    | ≥ P85 Waspada; ≥ P98 Siaga                                                                 | Relatif, bukan genangan. Karena model dibandingkan dengan dirinya sendiri, bias model di pesisir saling menghapus              |
+| 3. Ambang dampak NOAA        | Apakah muka air total di atas pasang tinggi rata-rata (MHHW) + 0,5 m / + 0,8 m?                | Minor: minimal Siaga; sedang: Awas                                                         | Diturunkan dari pantai AS; pantai yang turun cepat bisa tergenang di bawah ambang ini; MHHW dari 92 hari, bukan epoch 19 tahun |
+| 4. Peringatan dini BMKG      | Apakah BMKG menerbitkan peringatan banjir pesisir Pesisir Utara Tangerang?                     | Aman → Waspada; selain itu naik satu tingkat                                               | Belum ada API resmi; admin mengisinya dari Info BMKG / BBMKG Wilayah II                                                        |
+| 5. Hujan saat pasang         | Apakah hujan ≥ 20 mm dalam 6 jam sebelum s.d. 3 jam sesudah puncak?                            | Naik satu tingkat (air dari darat tertahan)                                                | Hujan model di titik desa                                                                                                      |
+| 6. Hujan lebat harian        | ≥ 50 mm/hari (kategori lebat BMKG) dan pasang di atas median?                                  | Aman → Waspada                                                                             |                                                                                                                                |
+| 7. Debit sungai (GloFAS)     | Debit ≥ 2× median 92 hari?                                                                     | Naik satu tingkat                                                                          | Resolusi 5 km; sungai kecil (Cimauk/Cidurian) bisa tidak terpilih tepat                                                        |
+| 8. Astronomi                 | Perigee, bulan baru/purnama, deklinasi Bulan (pasang tropik), deklinasi Matahari (titik balik) | Menambah keyakinan; satu-satunya perkiraan bila data model tidak terbaca                   | Untuk pasang tipe harian, deklinasi lebih berpengaruh daripada fase                                                            |
+| 9. Tide gauge IOC (opsional) | Apakah air teramati sekarang lebih tinggi daripada model?                                      | Menambah selisihnya ke prakiraan, meluruh 12 jam                                           | Perlu kode stasiun; beda datum dihapus dengan rata-rata 72 jam                                                                 |
 
 Hujan dan debit sungai bersama-sama hanya menaikkan **satu** tingkat. Tanpa ambang apa pun, status "Aman" diganti
 "Tidak diketahui".
 
 ### 2.3 Mode dan keyakinan
 
-| Mode | Kapan | Keyakinan |
-|---|---|---|
-| `terkalibrasi` | Ambang desa sudah diisi | tinggi bila astronomi atau BMKG ikut mendukung, selain itu sedang |
-| `statistik` | Belum dikalibrasi, riwayat model ≥ 30 hari | sedang |
-| `model_tanpa_ambang` | Riwayat model < 30 hari | rendah, "Aman" tidak mungkin |
-| `astronomis` | Data muka air tidak terbaca | rendah, status "Tidak diketahui" |
+| Mode                 | Kapan                                      | Keyakinan                                                         |
+| -------------------- | ------------------------------------------ | ----------------------------------------------------------------- |
+| `terkalibrasi`       | Ambang desa sudah diisi                    | tinggi bila astronomi atau BMKG ikut mendukung, selain itu sedang |
+| `statistik`          | Belum dikalibrasi, riwayat model ≥ 30 hari | sedang                                                            |
+| `model_tanpa_ambang` | Riwayat model < 30 hari                    | rendah, "Aman" tidak mungkin                                      |
+| `astronomis`         | Data muka air tidak terbaca                | rendah, status "Tidak diketahui"                                  |
 
 ### 2.4 Kalibrasi dari kejadian rob nyata
 
@@ -90,25 +90,25 @@ jangkauan prakiraan, membuat hasil paling baik HATI-HATI.
 
 ### 3.2 Indikator
 
-| Indikator | Waspada | Bahaya | Sumber batas |
-|---|---|---|---|
-| Kecepatan angin | ≥ 11 knot (Beaufort 4) | > 15 knot (perahu < 10 GT), > 16 knot (10-30 GT) | BMKG; WMO Beaufort |
-| Hembusan | ≥ 17 knot (Beaufort 5) | ≥ 22 knot (Beaufort 6, awal *Small Craft Advisory* NOAA) | WMO; NOAA |
-| Tinggi gelombang signifikan | > min(Jeong & Im menurut panjang, 80% batas BMKG); perahu 8 m: 0,95 m | > 1,25 m (perahu nelayan), > 1,5 m (10-30 GT) | BMKG; Jeong & Im 2023 |
-| Gelombang tertinggi | info: ±1,86 × Hs (sebaran Rayleigh, ±1000 gelombang) | | |
-| Kecuraman Hs/L (L dari dispersi di kedalaman zona) | ≥ 0,04 dan Hs cukup besar | | JCOMM/MaxWave, INCOIS SVAS |
-| Laut silang | ombak angin dan alun ≥ 0,3 m, beda arah ≥ 60° | | INCOIS SVAS (crossing sea) |
-| Laut cepat memburuk | ombak angin naik ≥ 0,3 m dan ≥ 50% dalam 6 jam | | INCOIS SVAS (rapid development); ambang pilihan kami |
-| Peluang ensembel | ≥ 20% dari 51 skenario ECMWF melewati batas angin | ≥ 50% | Ambang bertingkat seperti Whisp |
-| Kesepakatan model gelombang | beda ≥ 0,5 m atau hanya sebagian model melewati batas | (keputusan memakai yang tertinggi) | Seperti aturan dua peta hutan PasporKebun |
-| Badai petir | CAPE ≥ 1500 J/kg + hujan | kode cuaca WMO 95/96/99 | |
-| Hujan | ≥ 10 mm/jam | | |
-| Jarak pandang | < 1 km | < 200 m | |
-| Arus | ≥ 2 knot, atau ≥ 1 knot melawan angin ≥ 11 knot | | |
-| Air di muara | muka air saat berangkat/pulang di bawah batas (bila diisi) | | Diisi admin |
-| Prakiraan BMKG P.I.01 | gelombang/angin di atas batas waspada, atau ada teks peringatan | di atas batas BMKG | BMKG |
-| Gempa BMKG | info gempa ≤ 300 km | gempa berpotensi tsunami ≤ 600 km, ≤ 3 jam | Seperti SEMPAT |
-| Cahaya | info: berangkat/pulang saat gelap | | |
+| Indikator                                          | Waspada                                                               | Bahaya                                                   | Sumber batas                                         |
+| -------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------- |
+| Kecepatan angin                                    | ≥ 11 knot (Beaufort 4)                                                | > 15 knot (perahu < 10 GT), > 16 knot (10-30 GT)         | BMKG; WMO Beaufort                                   |
+| Hembusan                                           | ≥ 17 knot (Beaufort 5)                                                | ≥ 22 knot (Beaufort 6, awal _Small Craft Advisory_ NOAA) | WMO; NOAA                                            |
+| Tinggi gelombang signifikan                        | > min(Jeong & Im menurut panjang, 80% batas BMKG); perahu 8 m: 0,95 m | > 1,25 m (perahu nelayan), > 1,5 m (10-30 GT)            | BMKG; Jeong & Im 2023                                |
+| Gelombang tertinggi                                | info: ±1,86 × Hs (sebaran Rayleigh, ±1000 gelombang)                  |                                                          |                                                      |
+| Kecuraman Hs/L (L dari dispersi di kedalaman zona) | ≥ 0,04 dan Hs cukup besar                                             |                                                          | JCOMM/MaxWave, INCOIS SVAS                           |
+| Laut silang                                        | ombak angin dan alun ≥ 0,3 m, beda arah ≥ 60°                         |                                                          | INCOIS SVAS (crossing sea)                           |
+| Laut cepat memburuk                                | ombak angin naik ≥ 0,3 m dan ≥ 50% dalam 6 jam                        |                                                          | INCOIS SVAS (rapid development); ambang pilihan kami |
+| Peluang ensembel                                   | ≥ 20% dari 51 skenario ECMWF melewati batas angin                     | ≥ 50%                                                    | Ambang bertingkat seperti Whisp                      |
+| Kesepakatan model gelombang                        | beda ≥ 0,5 m atau hanya sebagian model melewati batas                 | (keputusan memakai yang tertinggi)                       | Seperti aturan dua peta hutan PasporKebun            |
+| Badai petir                                        | CAPE ≥ 1500 J/kg + hujan                                              | kode cuaca WMO 95/96/99                                  |                                                      |
+| Hujan                                              | ≥ 10 mm/jam                                                           |                                                          |                                                      |
+| Jarak pandang                                      | < 1 km                                                                | < 200 m                                                  |                                                      |
+| Arus                                               | ≥ 2 knot, atau ≥ 1 knot melawan angin ≥ 11 knot                       |                                                          |                                                      |
+| Air di muara                                       | muka air saat berangkat/pulang di bawah batas (bila diisi)            |                                                          | Diisi admin                                          |
+| Prakiraan BMKG P.I.01                              | gelombang/angin di atas batas waspada, atau ada teks peringatan       | di atas batas BMKG                                       | BMKG                                                 |
+| Gempa BMKG                                         | info gempa ≤ 300 km                                                   | gempa berpotensi tsunami ≤ 600 km, ≤ 3 jam               | Seperti SEMPAT                                       |
+| Cahaya                                             | info: berangkat/pulang saat gelap                                     |                                                          |                                                      |
 
 ### 3.3 Saran waktu
 
@@ -128,14 +128,14 @@ jangkauan prakiraan, membuat hasil paling baik HATI-HATI.
 
 ## 4. API
 
-| Metode dan alamat | Isi |
-|---|---|
-| `GET /pesisir/rob` | Status rob, puncak pasang 7 hari (komponen, persentil, alasan), ambang, deret per jam, tindakan, sumber |
-| `GET /pesisir/melaut?berangkat=2026-11-30T04:00&durasi=8&perahu=perahu&panjang=8&zona=pulau_laki` | Keputusan, indikator terburuk + jamnya, profil per jam, saran waktu |
-| `GET /pesisir/pilihan` | Daftar daerah tangkap dan jenis perahu untuk formulir |
-| `POST /tanya-laut` `{"pesan": "...", "konteks": {"perahu": "perahu", "zona": "pulau_laki"}}` | `jawaban`, `mode` (templat/ai), `dipahami`, `asumsi`, `keputusan`, hasil lengkap `melaut` |
-| `GET` / `PUT /admin/pesisir` (admin) | `ambang_msl_m`, `ambang_tanggal`, `batas_surut_muara_m`, `peringatan_bmkg: {mulai, selesai, catatan}` |
-| `POST /admin/pesisir/kalibrasi` (admin) | `{"kejadian": [{"waktu": "2026-11-20 07:00", "genangan_m": 0.2}], "simpan": true}` |
+| Metode dan alamat                                                                                 | Isi                                                                                                     |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `GET /pesisir/rob`                                                                                | Status rob, puncak pasang 7 hari (komponen, persentil, alasan), ambang, deret per jam, tindakan, sumber |
+| `GET /pesisir/melaut?berangkat=2026-11-30T04:00&durasi=8&perahu=perahu&panjang=8&zona=pulau_laki` | Keputusan, indikator terburuk + jamnya, profil per jam, saran waktu                                     |
+| `GET /pesisir/pilihan`                                                                            | Daftar daerah tangkap dan jenis perahu untuk formulir                                                   |
+| `POST /tanya-laut` `{"pesan": "...", "konteks": {"perahu": "perahu", "zona": "pulau_laki"}}`      | `jawaban`, `mode` (templat/ai), `dipahami`, `asumsi`, `keputusan`, hasil lengkap `melaut`               |
+| `GET` / `PUT /admin/pesisir` (admin)                                                              | `ambang_msl_m`, `ambang_tanggal`, `batas_surut_muara_m`, `peringatan_bmkg: {mulai, selesai, catatan}`   |
+| `POST /admin/pesisir/kalibrasi` (admin)                                                           | `{"kejadian": [{"waktu": "2026-11-20 07:00", "genangan_m": 0.2}], "simpan": true}`                      |
 
 Semua sumber luar diambil paralel (`Http::pool`), batas waktu 8 detik per sumber, dan disimpan di cache 15 menit
 (BMKG maritim 60 menit, debit sungai 6 jam, gempa 2 menit). Di Vercel cache berupa `array`, jadi tiap permintaan
@@ -143,30 +143,30 @@ mengambil ulang; isi `CACHE_STORE=database` bila ingin cache bertahan.
 
 ## 5. Sumber data
 
-| Sumber | Alamat | Dipakai untuk |
-|---|---|---|
-| Open-Meteo Marine | `marine-api.open-meteo.com/v1/marine` | muka air (`sea_level_height_msl`, sudah termasuk efek barometer), gelombang, alun, arus; pembanding `models=ecmwf_wam,ncep_gfswave016` |
-| Open-Meteo Forecast | `api.open-meteo.com/v1/forecast` | angin, hembusan, hujan, kode cuaca, jarak pandang, CAPE, siang/malam |
-| Open-Meteo Ensemble | `ensemble-api.open-meteo.com/v1/ensemble`, `models=ecmwf_ifs025` | 51 skenario angin |
-| Open-Meteo Flood | `flood-api.open-meteo.com/v1/flood` | debit sungai GloFAS v4 |
-| BMKG Gempa | `data.bmkg.go.id/DataMKG/TEWS/autogempa.json` | gempa dan potensi tsunami |
-| BMKG Maritim | `peta-maritim.bmkg.go.id/public_api/perairan/...` | prakiraan Perairan Utara Tangerang (P.I.01) |
-| IOC SLSMF (opsional) | `ioc-sealevelmonitoring.org/service.php?query=data` | tide gauge real-time |
+| Sumber               | Alamat                                                           | Dipakai untuk                                                                                                                          |
+| -------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Open-Meteo Marine    | `marine-api.open-meteo.com/v1/marine`                            | muka air (`sea_level_height_msl`, sudah termasuk efek barometer), gelombang, alun, arus; pembanding `models=ecmwf_wam,ncep_gfswave016` |
+| Open-Meteo Forecast  | `api.open-meteo.com/v1/forecast`                                 | angin, hembusan, hujan, kode cuaca, jarak pandang, CAPE, siang/malam                                                                   |
+| Open-Meteo Ensemble  | `ensemble-api.open-meteo.com/v1/ensemble`, `models=ecmwf_ifs025` | 51 skenario angin                                                                                                                      |
+| Open-Meteo Flood     | `flood-api.open-meteo.com/v1/flood`                              | debit sungai GloFAS v4                                                                                                                 |
+| BMKG Gempa           | `data.bmkg.go.id/DataMKG/TEWS/autogempa.json`                    | gempa dan potensi tsunami                                                                                                              |
+| BMKG Maritim         | `peta-maritim.bmkg.go.id/public_api/perairan/...`                | prakiraan Perairan Utara Tangerang (P.I.01)                                                                                            |
+| IOC SLSMF (opsional) | `ioc-sealevelmonitoring.org/service.php?query=data`              | tide gauge real-time                                                                                                                   |
 
 Atribusi wajib di tampilan: "Sumber: BMKG" dan "Data cuaca: Open-Meteo (CC BY 4.0)". Open-Meteo gratis untuk penggunaan
 nonkomersial; penggunaan komersial butuh kunci API.
 
 ## 6. Pengaturan penting (`config/pesisir.php` dan `.env`)
 
-| Variabel | Isi |
-|---|---|
-| `PESISIR_DESA_LAT`, `PESISIR_DESA_LON` | Titik desa (sekarang PERKIRAAN, ganti dengan titik kantor desa) |
-| `PESISIR_ROB_LAUT_LAT/LON` | Titik laut ±5 km lepas pantai untuk muka air |
-| `PESISIR_ROB_AMBANG_M` | Ambang rob terkalibrasi (lebih baik lewat perintah kalibrasi) |
-| `PESISIR_ROB_SUBSIDENS` | Laju penurunan tanah cm/tahun (bawaan 0; Kosambi tercatat 8,6 cm/tahun) |
-| `PESISIR_IOC_STASIUN` | Kode stasiun tide gauge IOC terdekat |
-| `PESISIR_BATAS_SURUT_MUARA_M` | Muka air minimum agar perahu bisa keluar-masuk muara |
-| `PESISIR_URL_BMKG_MARITIM` | Alamat JSON prakiraan maritim BMKG (kosongkan untuk mematikan) |
+| Variabel                               | Isi                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------- |
+| `PESISIR_DESA_LAT`, `PESISIR_DESA_LON` | Titik desa (sekarang PERKIRAAN, ganti dengan titik kantor desa)         |
+| `PESISIR_ROB_LAUT_LAT/LON`             | Titik laut ±5 km lepas pantai untuk muka air                            |
+| `PESISIR_ROB_AMBANG_M`                 | Ambang rob terkalibrasi (lebih baik lewat perintah kalibrasi)           |
+| `PESISIR_ROB_SUBSIDENS`                | Laju penurunan tanah cm/tahun (bawaan 0; Kosambi tercatat 8,6 cm/tahun) |
+| `PESISIR_IOC_STASIUN`                  | Kode stasiun tide gauge IOC terdekat                                    |
+| `PESISIR_BATAS_SURUT_MUARA_M`          | Muka air minimum agar perahu bisa keluar-masuk muara                    |
+| `PESISIR_URL_BMKG_MARITIM`             | Alamat JSON prakiraan maritim BMKG (kosongkan untuk mematikan)          |
 
 ## 7. Catatan jujur
 

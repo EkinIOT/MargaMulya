@@ -2,6 +2,9 @@
 
 namespace App\Services\Pesisir;
 
+use DateTimeImmutable;
+use DateTimeZone;
+
 /**
  * Deteksi banjir rob (banjir pesisir) untuk Desa Marga Mulya.
  *
@@ -327,7 +330,7 @@ final class AnalisisRob
 
         // 4. Majemuk: hujan dan debit sungai.
         $hujanJendela = $c['cuaca']?->jumlah($ts - 6 * 3600, $ts + 3 * 3600, 'precipitation');
-        $mulaiHari = (new \DateTimeImmutable('@'.$ts))->setTimezone(new \DateTimeZone($zona))->setTime(0, 0)->getTimestamp();
+        $mulaiHari = (new DateTimeImmutable('@'.$ts))->setTimezone(new DateTimeZone($zona))->setTime(0, 0)->getTimestamp();
         $hujanHarian = $c['cuaca']?->jumlah($mulaiHari, $mulaiHari + 86399, 'precipitation');
         $rasioDebit = null;
 

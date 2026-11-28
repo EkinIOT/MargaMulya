@@ -13,6 +13,7 @@
 use App\Services\Pesisir\AnalisisMelaut;
 use App\Services\Pesisir\AnalisisRob;
 use App\Services\Pesisir\Astronomi;
+use App\Services\Pesisir\DeretJam;
 use App\Services\Pesisir\Level;
 use App\Services\Pesisir\PemahamPesan;
 use App\Services\Pesisir\Waktu;
@@ -159,7 +160,7 @@ $skenarioRob = [
     ['Terkalibrasi: puncak 5 cm di bawah ambang desa', ['ambang_msl_m' => $puncakDasar + 0.05 + 0.03], [Level::WASPADA]],
     ['Terkalibrasi: puncak 10 cm di atas ambang desa', ['ambang_msl_m' => $puncakDasar + 0.03 - 0.10], [Level::SIAGA]],
     ['Terkalibrasi: puncak 40 cm di atas ambang desa', ['ambang_msl_m' => $puncakDasar + 0.03 - 0.40], [Level::AWAS]],
-    ['Tide gauge: air teramati 25 cm di atas model saat pasang perbani', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.15 : 0.0), 'pengamatan' => \App\Services\Pesisir\DeretJam::dariBaris(array_combine(
+    ['Tide gauge: air teramati 25 cm di atas model saat pasang perbani', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.15 : 0.0), 'pengamatan' => DeretJam::dariBaris(array_combine(
         range(S::SEKARANG - 72 * 3600, S::SEKARANG, 3600),
         array_map(fn ($ts) => ['muka_air' => 1.5 + ($dasar->nilai($ts, 'sea_level_height_msl') ?? 0) + ($ts >= S::SEKARANG - 3 * 3600 ? 0.25 : 0.0)], range(S::SEKARANG - 72 * 3600, S::SEKARANG, 3600)),
     ))], [Level::WASPADA, Level::SIAGA]],
@@ -249,7 +250,7 @@ $md = "# Validasi teknis fitur pesisir (rob dan layak melaut)\n\n"
 
 if (in_array('--tulis', $argv, true)) {
     file_put_contents("{$akar}/docs/VALIDASI_PESISIR.md", $md);
-    echo "Ditulis ke docs/VALIDASI_PESISIR.md\n";
+    echo "Ditulis ke docs/VALIDASI_PESISIR.md (rapikan dengan: npx vp check --fix)\n";
 }
 
 echo $md;
