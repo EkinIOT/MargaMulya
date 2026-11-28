@@ -182,9 +182,9 @@ export function JejakHijau() {
         <section
             id="jejak-hijau"
             aria-labelledby="jejak-title"
-            className="mm-dark relative overflow-hidden bg-navy pt-24 pb-44 text-white sm:pt-32 sm:pb-56 lg:pt-36"
+            className="mm-dark mm-hutan relative overflow-hidden bg-navy pt-24 pb-44 text-white sm:pt-32 sm:pb-56 lg:pt-36"
         >
-            <CoastOrnament shape={4} tone="dark" />
+            <CoastOrnament shape={4} tone="forest" />
             <AkarMangrove />
             <Container className="relative">
                 <Reveal>
