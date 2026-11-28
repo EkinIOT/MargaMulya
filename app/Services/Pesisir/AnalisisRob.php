@@ -399,10 +399,12 @@ final class AnalisisRob
             }
         }
 
-        if ($level === Level::AMAN && ($peluang['ambang_desa'] ?? 0) >= $k['peluang_waspada']) {
+        $peluangDesa = $peluang['ambang_desa'] ?? 0.0;
+
+        if ($level === Level::AMAN && $peluangDesa >= $k['peluang_waspada']) {
             $level = Level::WASPADA;
             $alasan[] = sprintf('Peluang air melewati ambang desa %s%% (ketidakpastian ±%s cm).',
-                Satuan::angka($peluang['ambang_desa'] * 100, 0), Satuan::angka($c['sigma'] * 100, 0));
+                Satuan::angka($peluangDesa * 100, 0), Satuan::angka($c['sigma'] * 100, 0));
         }
 
         // 5. Astronomi (pendukung).

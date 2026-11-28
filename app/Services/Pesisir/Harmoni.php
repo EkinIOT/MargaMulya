@@ -66,7 +66,9 @@ final class Harmoni
      */
     private static function basis(array $def, int $unix): array
     {
-        $v = deg2rad(self::argumen($def, $unix));
+        /** @var array<int, float|int> $doodson */
+        $doodson = array_filter($def, 'is_int', ARRAY_FILTER_USE_KEY);
+        $v = deg2rad(self::argumen($doodson, $unix));
         $c = cos($v);
         $sn = sin($v);
 
