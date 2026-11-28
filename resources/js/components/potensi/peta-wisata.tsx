@@ -40,7 +40,7 @@ export function PetaWisata({
         <section
             id="peta"
             aria-labelledby="peta-title"
-            className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20 lg:py-24"
+            className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-12 sm:py-16"
         >
             <CoastOrnament shape={2} corner="top-right" tone="wash" />
             <Container className="relative">
@@ -50,7 +50,7 @@ export function PetaWisata({
                     </p>
                     <h2
                         id="peta-title"
-                        className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                        className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
                     >
                         Lokasi destinasi di peta
                     </h2>

@@ -171,7 +171,7 @@ export function WisataPreview({
         <section
             id="wisata-preview"
             aria-labelledby="wisata-preview-title"
-            className="relative overflow-hidden pb-16 sm:pb-20 lg:pb-24"
+            className="relative overflow-hidden pb-12 sm:pb-16"
         >
             <CoastOrnament shape={1} />
             <Container className="relative">
@@ -182,7 +182,7 @@ export function WisataPreview({
                         </p>
                         <h2
                             id="wisata-preview-title"
-                            className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-navy"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-navy"
                         >
                             Wisata pesisir Marga Mulya
                         </h2>

@@ -162,7 +162,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="destinasi"
                 aria-labelledby="destinasi-title"
-                className="relative scroll-mt-20 overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-20 overflow-hidden bg-cream py-12 sm:py-16"
             >
                 <CoastOrnament shape={2} corner="top-right" />
                 <Container className="relative">
@@ -177,7 +177,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                                 </div>
                                 <h2
                                     id="destinasi-title"
-                                    className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                                    className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
                                 >
                                     {destinasi.length === 1
                                         ? 'Destinasi unggulan desa'
@@ -287,7 +287,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="pesisir"
                 aria-labelledby="pesisir-title"
-                className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-12 sm:py-16"
             >
                 <CoastOrnament shape={3} corner="top-right" />
                 <Container className="relative">
@@ -297,7 +297,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                         </p>
                         <h2
                             id="pesisir-title"
-                            className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
                         >
                             {alamPesisir.title}
                         </h2>

@@ -31,7 +31,7 @@ export function ServiceGrid() {
     return (
         <section
             aria-labelledby="layanan-title"
-            className="relative overflow-hidden border-b border-stone bg-wash py-14 sm:py-16"
+            className="relative overflow-hidden border-b border-stone bg-wash py-10 sm:py-12"
         >
             <CoastOrnament shape={2} corner="top-right" tone="wash" />
             <Container className="relative">

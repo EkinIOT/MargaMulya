@@ -56,7 +56,7 @@ export default function Transparansi({
 
             <KegiatanSection kegiatan={kegiatan} />
 
-            <section aria-label="Rincian APBDes" className="py-16 sm:py-20">
+            <section aria-label="Rincian APBDes" className="py-12 sm:py-16">
                 <Container className="flex flex-col gap-6">
                     {budgetGroups.map((group) => (
                         <BudgetDetail key={group.id} group={group} />

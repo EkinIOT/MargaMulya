@@ -28,7 +28,7 @@ export function UmkmPreview({
         <section
             id="umkm-preview"
             aria-labelledby="umkm-preview-title"
-            className="relative bg-wash py-16 sm:py-20 lg:py-24"
+            className="relative bg-wash py-12 sm:py-16"
         >
             <Container>
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-x-8">
@@ -42,7 +42,7 @@ export function UmkmPreview({
                             </div>
                             <h2
                                 id="umkm-preview-title"
-                                className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
                             >
                                 Produk UMKM warga desa
                             </h2>

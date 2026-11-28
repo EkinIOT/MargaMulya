@@ -64,7 +64,7 @@ export function AnnouncementList() {
 
     if (pengumuman.length === 0) {
         return (
-            <section aria-label="Daftar pengumuman" className="pb-16 sm:pb-20">
+            <section aria-label="Daftar pengumuman" className="pb-12 sm:pb-16">
                 <Container>
                     <p className="mm-muted max-w-[52rem] border-t border-stone pt-8 text-[1.0625rem] text-ink-muted">
                         Belum ada pengumuman. Pengumuman resmi dari Pemerintah
@@ -76,7 +76,7 @@ export function AnnouncementList() {
     }
 
     return (
-        <section aria-label="Daftar pengumuman" className="pb-16 sm:pb-20">
+        <section aria-label="Daftar pengumuman" className="pb-12 sm:pb-16">
             <Container className="flex max-w-[60rem] flex-col gap-12">
                 {penting.length > 0 && (
                     <div>

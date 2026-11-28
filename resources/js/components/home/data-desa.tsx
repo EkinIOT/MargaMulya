@@ -239,7 +239,7 @@ export function DataDesa({ kelompok }: { kelompok: DataDesaKelompok[] }) {
     }
 
     return (
-        <section aria-label="Data desa" className="pb-16 sm:pb-20">
+        <section aria-label="Data desa" className="pb-12 sm:pb-16">
             <Container className="grid gap-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     <div

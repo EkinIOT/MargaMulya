@@ -71,7 +71,7 @@ export function Hero() {
                     className="absolute inset-0 -z-10 rounded-none bg-navy-deep/80 sm:rounded-none"
                 />
 
-                <Container className="flex min-h-[32rem] flex-col justify-center gap-6 py-14 sm:min-h-[36rem] lg:min-h-[38rem]">
+                <Container className="flex min-h-[24rem] flex-col justify-center gap-5 py-10 sm:min-h-[26rem] lg:min-h-[28rem]">
                     <p className="flex items-center gap-3 text-[0.875rem] font-semibold tracking-[0.12em] text-sand uppercase">
                         <span
                             aria-hidden="true"
@@ -82,7 +82,7 @@ export function Hero() {
                     <div className="flex flex-col gap-2">
                         <h1
                             id="hero-title"
-                            className="font-display text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] font-bold tracking-[-0.015em] text-white"
+                            className="font-display text-[clamp(2rem,4.6vw,3rem)] leading-[1.05] font-bold tracking-[-0.015em] text-white"
                         >
                             Desa Marga Mulya
                         </h1>

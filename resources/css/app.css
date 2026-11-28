@@ -205,6 +205,11 @@ html.mm-public {
     --radius-3xl: 0;
 }
 
+/* Judul Lora tampil semi-tebal (600), bukan 700: lebih ringan dan lebih rapat. */
+html.mm-public .font-display {
+    font-weight: 600;
+}
+
 html.mm-public,
 html.mm-public body {
     background-color: var(--color-cream);

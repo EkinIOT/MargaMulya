@@ -205,7 +205,7 @@ export default function Kontak() {
 
             <section
                 aria-label="Formulir aspirasi dan peta"
-                className="py-16 sm:py-24"
+                className="py-12 sm:py-16"
             >
                 <Container className="grid gap-14 lg:grid-cols-12 lg:gap-x-14">
                     <Reveal className="lg:col-span-7">

@@ -125,7 +125,7 @@ export function HomeUpdates() {
     return (
         <section
             aria-label="Informasi terkini"
-            className="relative overflow-hidden pt-4 pb-16 sm:pb-20"
+            className="relative overflow-hidden pt-4 pb-12 sm:pb-16"
         >
             <CoastOrnament shape={6} corner="bottom-left" />
             <Container className="relative grid gap-14 lg:grid-cols-12 lg:gap-x-10">

@@ -182,7 +182,7 @@ export function JejakHijau() {
         <section
             id="jejak-hijau"
             aria-labelledby="jejak-title"
-            className="mm-dark relative overflow-hidden bg-navy pt-24 pb-44 text-white sm:pt-32 sm:pb-56 lg:pt-36"
+            className="mm-dark relative overflow-hidden bg-navy pt-14 pb-28 text-white sm:pt-16 sm:pb-36"
         >
             <CoastOrnament shape={4} tone="dark" />
             <AkarMangrove />
@@ -208,7 +208,7 @@ export function JejakHijau() {
                     </p>
                 ) : (
                     <>
-                        <div className="mt-14 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-x-8">
+                        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-8">
                             <Reveal className="lg:col-span-6">
                                 <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                                     Tercatat di agenda desa
@@ -216,7 +216,7 @@ export function JejakHijau() {
                                 <p className="mt-3">
                                     <CountUp
                                         value={total}
-                                        className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.9] font-bold tracking-[-0.03em] text-white"
+                                        className="font-display text-[clamp(3.5rem,8vw,5.5rem)] leading-[0.9] font-bold tracking-[-0.03em] text-white"
                                     />
                                 </p>
                                 <p className="mt-3 font-display text-[1.375rem] leading-snug font-bold text-white sm:text-[1.75rem]">
@@ -279,7 +279,7 @@ export function JejakHijau() {
                         </div>
 
                         {/* Perjalanan penanaman */}
-                        <Reveal className="mt-24 border-t border-line-dark pt-10 sm:mt-28">
+                        <Reveal className="mt-14 border-t border-line-dark pt-8 sm:mt-16">
                             <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                                 Perjalanan penanaman
                             </p>

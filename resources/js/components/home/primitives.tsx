@@ -206,7 +206,7 @@ export function SectionHeading({
             <h2
                 id={id}
                 className={cn(
-                    'font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance',
+                    'font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance',
                     dark ? 'text-white' : 'text-navy',
                 )}
             >
@@ -368,7 +368,7 @@ export function PageHeader({
     children?: ReactNode;
 }) {
     return (
-        <header className="relative mb-12 overflow-hidden border-b border-stone bg-wash pt-8 pb-12 sm:mb-14 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
+        <header className="relative mb-8 overflow-hidden border-b border-stone bg-wash pt-6 pb-8 sm:mb-10 sm:pt-8 sm:pb-10 lg:pt-8 lg:pb-12">
             <CoastOrnament shape={1} corner="top-right" tone="wash" />
             <Container className="relative">
                 <nav aria-label="Jejak halaman" className="mb-8">
