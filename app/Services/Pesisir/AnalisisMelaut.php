@@ -528,7 +528,7 @@ final class AnalisisMelaut
         $persen = Satuan::angka($maks * 100, 0);
         $status = $maks >= $k['peluang_bahaya'] ? Level::BAHAYA : ($maks >= $k['peluang_waspada'] ? Level::WASPADA : Level::OK);
         $pesan = $maks > 0
-            ? "Peluang angin di atas ".Satuan::angka($batas['angin_bahaya'], 0)." knot atau hembusan di atas ".Satuan::angka($k['hembusan_bahaya_kn'], 0)
+            ? 'Peluang angin di atas '.Satuan::angka($batas['angin_bahaya'], 0).' knot atau hembusan di atas '.Satuan::angka($k['hembusan_bahaya_kn'], 0)
                 ." knot {$persen}% dari {$anggotaTotal} skenario ".count($ringkasModel).' model ('.$rincian.')'
                 .($jamMaks ? ', tertinggi sekitar jam '.Waktu::jam($jamMaks, $tz) : '').'.'
             : "Tidak satu pun dari {$anggotaTotal} skenario ".count($ringkasModel).' model memperkirakan angin di atas batas.';
