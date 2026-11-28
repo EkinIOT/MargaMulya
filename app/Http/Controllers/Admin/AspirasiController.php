@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Aspirasi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -28,7 +29,7 @@ class AspirasiController extends Controller
                 'kategori' => $a->kategori,
                 'pesan' => $a->pesan,
                 'status' => $a->status,
-                'diterima' => $a->created_at?->locale('id')->translatedFormat('j F Y, H.i'),
+                'diterima' => $a->created_at ? Carbon::parse($a->created_at)->locale('id')->translatedFormat('j F Y, H.i') : null,
             ]);
 
         return Inertia::render('admin/aspirasi/index', [

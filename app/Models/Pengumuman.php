@@ -79,7 +79,7 @@ class Pengumuman extends Model
     {
         return [
             'id' => (string) $this->id,
-            'date' => $this->tanggal->locale('id')->translatedFormat('j F Y'),
+            'date' => Carbon::parse($this->tanggal)->locale('id')->translatedFormat('j F Y'),
             'title' => $this->judul,
             'body' => $this->isi,
             'important' => $this->penting,

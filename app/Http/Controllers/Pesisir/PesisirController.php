@@ -57,13 +57,14 @@ class PesisirController extends Controller
     /** GET /pesisir/pilihan — daftar daerah tangkap dan jenis perahu untuk formulir. */
     public function pilihan(): JsonResponse
     {
-        $k = config('pesisir.melaut');
+        /** @var array<string, mixed> $k */
+        $k = (array) config('pesisir.melaut');
 
         return response()->json([
-            'zona' => collect($k['zona'])->map(fn (array $z, string $kunci) => [
+            'zona' => collect((array) $k['zona'])->map(fn (array $z, string $kunci) => [
                 'kunci' => $kunci, 'nama' => $z['nama'], 'lat' => $z['lat'], 'lon' => $z['lon'], 'durasi_bawaan_jam' => $z['durasi_jam'],
             ])->values(),
-            'perahu' => collect($k['perahu'])->map(fn (array $p, string $kunci) => [
+            'perahu' => collect((array) $k['perahu'])->map(fn (array $p, string $kunci) => [
                 'kunci' => $kunci, 'nama' => $p['nama'], 'panjang_bawaan_m' => $p['panjang_m'],
                 'batas_angin_kn' => $p['angin_bahaya_kn'], 'batas_gelombang_m' => $p['gelombang_bahaya_m'],
             ])->values(),

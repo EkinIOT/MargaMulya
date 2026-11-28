@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Media;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
@@ -39,6 +40,8 @@ class ProfilRequest extends FormRequest
 
     /**
      * Setiap baris catatan sejarah, perangkat, dan jam pelayanan harus punya kolom wajibnya.
+     *
+     * @return array<int, Closure>
      */
     public function after(): array
     {

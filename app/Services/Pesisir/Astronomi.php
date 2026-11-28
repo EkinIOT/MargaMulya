@@ -80,6 +80,16 @@ final class Astronomi
         ];
     }
 
+    /** Koreksi eksentrisitas orbit Bumi untuk suku yang memuat anomali Matahari M (Meeus 47.6). */
+    private static function faktorE(int $km, float $e): float
+    {
+        return match (abs($km)) {
+            1 => $e,
+            2 => $e * $e,
+            default => 1.0,
+        };
+    }
+
     /** @return array{bujur: float, lintang: float, jarak_km: float, deklinasi: float} */
     public static function bulan(int $unix): array
     {
@@ -96,7 +106,7 @@ final class Astronomi
 
         foreach (self::SUKU_LR as [$kd, $km, $kmp, $kf, $l, $r]) {
             $arg = deg2rad($kd * $d + $km * $m + $kmp * $mp + $kf * $f);
-            $faktor = abs($km) === 1 ? $e : (abs($km) === 2 ? $e * $e : 1.0);
+            $faktor = self::faktorE($km, $e);
             $sl += $l * $faktor * sin($arg);
             $sr += $r * $faktor * cos($arg);
         }
@@ -105,7 +115,7 @@ final class Astronomi
 
         foreach (self::SUKU_B as [$kd, $km, $kmp, $kf, $b]) {
             $arg = deg2rad($kd * $d + $km * $m + $kmp * $mp + $kf * $f);
-            $faktor = abs($km) === 1 ? $e : (abs($km) === 2 ? $e * $e : 1.0);
+            $faktor = self::faktorE($km, $e);
             $sb += $b * $faktor * sin($arg);
         }
 

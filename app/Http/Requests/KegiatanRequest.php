@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\Kegiatan;
 use App\Support\KontenDesa;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -48,6 +49,8 @@ class KegiatanRequest extends FormRequest
 
     /**
      * Setiap foto harus berisi unggahan atau gambar bawaan.
+     *
+     * @return array<int, Closure>
      */
     public function after(): array
     {

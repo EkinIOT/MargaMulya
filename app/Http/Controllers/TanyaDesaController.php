@@ -39,7 +39,7 @@ TXT;
             return response()->json(['message' => 'Asisten AI belum diaktifkan.'], 503);
         }
 
-        $konteks = collect($data['konteks'] ?? []);
+        $konteks = collect((array) ($data['konteks'] ?? []));
         $teksKonteks = $konteks->isEmpty()
             ? '(tidak ada konteks yang cocok)'
             : $konteks->map(fn (array $item) => "- {$item['judul']}: {$item['isi']}")->implode("\n");

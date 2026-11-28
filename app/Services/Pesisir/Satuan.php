@@ -59,7 +59,7 @@ final class Satuan
     /**
      * Persentil dengan interpolasi linear (metode yang sama dengan numpy default).
      *
-     * @param  list<float>  $nilai
+     * @param  array<int|string, float|null>  $nilai
      */
     public static function persentil(array $nilai, float $p): ?float
     {
@@ -84,7 +84,7 @@ final class Satuan
     /**
      * Peringkat persentil sebuah nilai di dalam sampel (0-100).
      *
-     * @param  list<float>  $nilai
+     * @param  array<int|string, float|null>  $nilai
      */
     public static function peringkatPersentil(array $nilai, float $x): ?float
     {

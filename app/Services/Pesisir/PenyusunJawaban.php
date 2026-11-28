@@ -23,6 +23,7 @@ final class PenyusunJawaban
      * @param  array<string, mixed>  $paham
      * @param  array<string, mixed>|null  $melaut
      * @param  array<string, mixed>|null  $rob
+     * @param  list<string>  $asumsi
      * @return array<string, mixed>
      */
     public static function fakta(array $paham, ?array $melaut, ?array $rob, array $asumsi): array

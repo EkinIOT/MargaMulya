@@ -52,7 +52,10 @@ class LayananPesisir
         ];
     }
 
-    /** @return array{mulai: int, selesai: int, catatan: string|null}|null */
+    /**
+     * @param  array<string, mixed>  $atur
+     * @return array{mulai: int, selesai: int, catatan: string|null}|null
+     */
     private function peringatanAktif(array $atur, int $sekarang): ?array
     {
         $p = $atur['peringatan_bmkg'];
@@ -391,7 +394,7 @@ TXT;
                     'ambang_m' => round($puncak[1] - $e['genangan_m'], 3)];
         }
 
-        $ambang = array_values(array_filter(array_column($hasil, 'ambang_m'), fn ($v) => $v !== null));
+        $ambang = array_values(array_column($hasil, 'ambang_m'));
 
         return [
             'berhasil' => $ambang !== [],

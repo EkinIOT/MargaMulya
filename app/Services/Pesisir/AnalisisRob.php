@@ -93,7 +93,7 @@ final class AnalisisRob
         }
 
         // Ambang terkalibrasi, digeser oleh penurunan muka tanah sejak tanggal kalibrasi.
-        $ambang = isset($data['ambang_msl_m']) && $data['ambang_msl_m'] !== null ? (float) $data['ambang_msl_m'] : null;
+        $ambang = isset($data['ambang_msl_m']) ? (float) $data['ambang_msl_m'] : null;
 
         if ($ambang !== null && ! empty($data['ambang_tanggal']) && $k['penurunan_tanah_cm_per_tahun'] > 0) {
             $tahun = max(0, ($sekarang - (int) $data['ambang_tanggal']) / (365.25 * 86400));
@@ -267,6 +267,7 @@ final class AnalisisRob
     }
 
     /**
+     * @param  array<string, mixed>  $k
      * @param  array<string, mixed>  $titik
      * @param  array<string, mixed>  $c
      * @return array<string, mixed>
@@ -438,6 +439,8 @@ final class AnalisisRob
     /**
      * Data model tidak terbaca: hanya perkiraan astronomis, status tetap "Tidak diketahui".
      *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>|null  $peringatan
      * @return array<string, mixed>
      */
     private static function modeAstronomis(array $k, int $sekarang, string $zona, ?array $peringatan): array

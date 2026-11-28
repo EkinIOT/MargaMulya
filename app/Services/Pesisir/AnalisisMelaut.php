@@ -197,7 +197,11 @@ final class AnalisisMelaut
         ];
     }
 
-    /** @return array<string, float> */
+    /**
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>  $perahu
+     * @return array<string, float>
+     */
     public static function batas(array $k, array $perahu): array
     {
         $gBahaya = (float) $perahu['gelombang_bahaya_m'];
@@ -212,6 +216,9 @@ final class AnalisisMelaut
     /**
      * Status satu jam. Null bila jam itu tidak punya data sama sekali.
      *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, float>  $batas
+     * @param  array<string, mixed>  $zona
      * @return array{status: string, temuan: list<array<string, mixed>>, nilai: array<string, float|null>}|null
      */
     private static function nilaiJam(array $k, array $batas, array $zona, ?DeretJam $cuaca, ?DeretJam $laut, int $ts): ?array
@@ -436,6 +443,8 @@ final class AnalisisMelaut
      * Peluang angin melewati batas dari prakiraan ensembel (ECMWF IFS 51 anggota).
      * Ambang 20% / 50% mengikuti cara Whisp (FAO) memakai ambang bertingkat: 50% = lebih mungkin terjadi daripada tidak.
      *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, float>  $batas
      * @return array<string, mixed>
      */
     private static function peluangEnsembel(array $k, array $batas, DeretJam $ens, int $mulai, int $selesai, string $tz): array
@@ -482,6 +491,8 @@ final class AnalisisMelaut
     }
 
     /**
+     * @param  array<string, mixed>  $k
+     * @param  array<string, float>  $batas
      * @param  array<string, DeretJam>  $perModel
      * @return array<string, mixed>
      */
@@ -518,6 +529,7 @@ final class AnalisisMelaut
      * Laut cepat memburuk: kriteria "rapid development of sea" (MaxWave/JCOMM, dipakai INCOIS SVAS),
      * di sini berupa pertumbuhan tinggi ombak angin dalam 6 jam.
      *
+     * @param  array<string, mixed>  $k
      * @return array<string, mixed>
      */
     private static function perkembanganCepat(array $k, DeretJam $laut, int $mulai, int $selesai, string $tz): array
@@ -559,7 +571,10 @@ final class AnalisisMelaut
         ];
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * @param  array<string, mixed>  $k
+     * @return array<string, mixed>
+     */
     private static function muara(array $k, DeretJam $pesisir, int $mulai, int $selesai, string $tz): array
     {
         $rendah = [];
@@ -581,6 +596,10 @@ final class AnalisisMelaut
     /**
      * Saran waktu: kapan kondisi memburuk, dan jendela aman terdekat dalam 48 jam.
      *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, float>  $batas
+     * @param  array<string, mixed>  $zona
+     * @param  array<int, array<string, mixed>>  $perJam
      * @return array<string, mixed>|null
      */
     private static function saran(array $k, array $batas, array $zona, ?DeretJam $cuaca, ?DeretJam $laut, int $sekarang, int $mulai, int $durasi, array $perJam, string $keputusan, string $tz): ?array
@@ -653,7 +672,11 @@ final class AnalisisMelaut
         return $out ?: null;
     }
 
-    /** @param  list<array<string, mixed>>  $indikator */
+    /**
+     * @param  list<array<string, mixed>>  $indikator
+     * @param  list<string>  $kurang
+     * @param  array<string, mixed>|null  $saran
+     */
     private static function ringkasan(string $keputusan, array $indikator, array $kurang, ?array $saran): string
     {
         $bahaya = array_values(array_filter($indikator, fn ($i) => $i['status'] === Level::BAHAYA));
@@ -681,7 +704,10 @@ final class AnalisisMelaut
         return $teks;
     }
 
-    /** @return list<array<string, string>> */
+    /**
+     * @param  array<string, mixed>  $data
+     * @return list<array<string, string>>
+     */
     private static function sumber(bool $cuaca, bool $laut, array $data): array
     {
         return [
