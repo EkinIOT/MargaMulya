@@ -1,20 +1,101 @@
+import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Ornamen editorial: permukaan terang sengaja bebas ilustrasi generik.
- * API lama dipertahankan agar komponen pemanggil tidak perlu diubah.
- */
 type Tone = 'light' | 'dark';
+type OrnamentTone = Tone | 'wash';
+export type CoastShape = 1 | 2 | 3 | 4 | 5 | 6;
 
-export function Contour(_props: {
+const CORNER = {
+    'bottom-right': '',
+    'bottom-left': '-scale-x-100',
+    'top-right': '-scale-y-100',
+    'top-left': '-scale-x-100 -scale-y-100',
+} as const;
+
+/**
+ * Coastal engraving: fine, flowing parallel curves inspired by tidal
+ * channels. These are abstract brand graphics, not geographic data.
+ * The fade integrates the drawing into the surface rather than creating
+ * a hard-edged decorative panel.
+ */
+function TidalLines({
+    variant,
+    tone,
+    className,
+}: {
+    variant: CoastShape;
+    tone: OrnamentTone;
+    className?: string;
+}) {
+    const id = useId();
+    const dark = tone === 'dark';
+    const bend = [0, 28, -24, 44, -38, 16][variant - 1];
+    const spacing = variant === 3 || variant === 6 ? 19 : 14;
+
+    return (
+        <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 720 420"
+            preserveAspectRatio="xMaxYMax meet"
+            className={cn('pointer-events-none select-none', className)}
+        >
+            <defs>
+                <radialGradient id={id} cx="100%" cy="100%" r="100%">
+                    <stop offset="0%" stopColor="white" />
+                    <stop offset="42%" stopColor="white" stopOpacity=".85" />
+                    <stop offset="100%" stopColor="white" stopOpacity="0" />
+                </radialGradient>
+                <mask id={id + '-fade'} maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="420">
+                    <rect width="720" height="420" fill={'url(#' + id + ')'} />
+                </mask>
+            </defs>
+            <g
+                mask={'url(#' + id + '-fade)'}
+                fill="none"
+                stroke={dark ? '#bdd4c2' : '#50766d'}
+                strokeWidth=".9"
+                opacity={dark ? .29 : tone === 'wash' ? .25 : .23}
+            >
+                {Array.from({ length: 15 }, (_, i) => {
+                    const t = i * spacing;
+                    return (
+                        <path
+                            key={i}
+                            d={`M ${120 + t * .8} 440 C ${190 + t} ${322 + bend}, ${335 + t * .65} ${390 - t * .47}, ${448 + t * .75} ${245 - t * .48} S ${600 + t * .58} ${50 + bend - t * .64}, 760 ${15 - t * .8}`}
+                            vectorEffect="non-scaling-stroke"
+                        />
+                    );
+                })}
+            </g>
+        </svg>
+    );
+}
+
+/** Footer uses the same engraving language, not a separate motif. */
+export function Contour({
+    tone = 'light',
+    anchor = 'top',
+    className,
+}: {
     tone?: Tone;
     anchor?: 'top' | 'bottom';
     className?: string;
 }) {
-    return null;
+    return (
+        <TidalLines
+            variant={4}
+            tone={tone}
+            className={cn(
+                'absolute right-0 w-[min(36rem,85%)]',
+                anchor === 'top' ? 'top-0 -scale-y-100' : 'bottom-0',
+                className,
+            )}
+        />
+    );
 }
 
-/** Garis editorial tunggal, tidak menyerupai ornamen slide. */
+/** A refined editorial rule with a restrained two-tone detail. */
 export function SandRule({
     className,
     dark = false,
@@ -23,48 +104,45 @@ export function SandRule({
     dark?: boolean;
 }) {
     return (
-        <span
-            aria-hidden="true"
-            className={cn(
-                'block h-px w-10',
-                dark ? 'bg-sand/60' : 'bg-steel/60',
-                className,
-            )}
-        />
+        <span aria-hidden="true" className={cn('flex h-px w-16 items-center', className)}>
+            <span className={cn('h-[2px] w-5', dark ? 'bg-sand' : 'bg-navy')} />
+            <span className={cn('h-px flex-1', dark ? 'bg-sand/40' : 'bg-steel/40')} />
+        </span>
     );
 }
 
-type OrnamentTone = 'light' | 'wash' | 'dark';
-
-export type CoastShape = 1 | 2 | 3 | 4 | 5 | 6;
-
 /**
- * Tidak lagi menggambar gelombang besar di sudut section.
- * Warna permukaan, fotografi, dan konten menjadi pembeda utama.
- * Tekstur khusus hanya diterapkan pada section gelap.
+ * An airy, tone-on-tone tidal engraving replaces the solid corner blobs.
+ * Keep the artwork behind content, clipped to its section and responsive.
  */
 export function CoastOrnament({
+    shape,
+    corner = 'bottom-right',
     tone = 'light',
     className,
 }: {
     shape: CoastShape;
-    corner?: 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
+    corner?: keyof typeof CORNER;
     tone?: OrnamentTone;
     className?: string;
 }) {
-    if (tone !== 'dark') return null;
-
+    const dark = tone === 'dark';
     return (
         <div
             aria-hidden="true"
-            className={cn(
-                'pointer-events-none absolute inset-0 select-none opacity-[0.035]',
-                className,
-            )}
-            style={{
-                backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%270 0 160 160%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")',
-                backgroundSize: '160px 160px',
-            }}
-        />
+            className={cn('pointer-events-none absolute inset-0 select-none', CORNER[corner], className)}
+        >
+            <div
+                className={cn(
+                    'absolute right-0 bottom-0 h-[min(100%,26rem)] w-[min(100%,48rem)]',
+                    dark ? 'bg-[radial-gradient(ellipse_at_bottom_right,#50766d_0%,transparent_72%)] opacity-20' : 'bg-[radial-gradient(ellipse_at_bottom_right,#d3ddd5_0%,transparent_72%)] opacity-35',
+                )}
+            />
+            <TidalLines
+                variant={shape}
+                tone={tone}
+                className="absolute right-0 bottom-0 h-full max-h-[26rem] w-[min(100%,48rem)]"
+            />
+        </div>
     );
 }
