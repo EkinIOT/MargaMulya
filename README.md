@@ -85,3 +85,18 @@ GEMINI_MODEL=gemini-3.8-flash
 ```
 
 Tanpa kunci, server membalas 503 dan widget memakai jawaban cadangan dari isi situs, jadi fitur tetap berjalan saat demo.
+
+## Fitur pesisir: banjir rob dan layak melaut (backend)
+
+Dua backend JSON untuk warga dan nelayan, metode lengkap di `docs/PESISIR.md`, hasil validasi di `docs/VALIDASI_PESISIR.md`.
+
+- `GET /pesisir/rob`: status rob (Aman, Waspada, Siaga, Awas, atau Tidak diketahui) untuk puncak pasang 7 hari ke depan,
+  dari muka air model + wave setup + wind setup, dibanding ambang desa terkalibrasi atau pasang 92 hari terakhir,
+  ambang dampak NOAA, peringatan BMKG, hujan, debit sungai, dan astronomi.
+- `GET /pesisir/melaut`: layak melaut per jenis perahu dan daerah tangkap, dari 15 indikator (angin, hembusan, gelombang,
+  kecuraman, laut silang, laut cepat memburuk, ensembel ECMWF, kesepakatan model, petir, hujan, jarak pandang, arus,
+  muara, prakiraan BMKG, gempa/tsunami).
+- `POST /tanya-laut`: chatbot nelayan. Keputusan dibuat aturan pasti; Gemini (opsional) hanya merapikan bahasa.
+- Admin: `GET/PUT /admin/pesisir`, `POST /admin/pesisir/kalibrasi`, dan `php artisan pesisir:kalibrasi-rob`.
+
+Uji: `php artisan test --filter=Pesisir` dan `php tools/validasi_pesisir.php` (tanpa internet).

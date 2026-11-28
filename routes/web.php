@@ -11,9 +11,12 @@ use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KontakController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\PengumumanController;
+use App\Http\Controllers\Admin\PesisirController as AdminPesisirController;
 use App\Http\Controllers\Admin\ProdukUmkmController;
 use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\AspirasiController;
+use App\Http\Controllers\Pesisir\PesisirController;
+use App\Http\Controllers\Pesisir\TanyaLautController;
 use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\GaleriController;
 use App\Http\Controllers\Publik\InformasiDesaController;
@@ -48,6 +51,16 @@ Route::post('tanya-desa', TanyaDesaController::class)
     ->middleware('throttle:10,1')
     ->name('tanya-desa');
 
+// Fitur pesisir (JSON): deteksi banjir rob dan penilaian layak melaut untuk nelayan.
+Route::prefix('pesisir')->name('pesisir.')->middleware('throttle:30,1')->group(function () {
+    Route::get('rob', [PesisirController::class, 'rob'])->name('rob');
+    Route::get('melaut', [PesisirController::class, 'melaut'])->name('melaut');
+    Route::get('pilihan', [PesisirController::class, 'pilihan'])->name('pilihan');
+});
+Route::post('tanya-laut', TanyaLautController::class)
+    ->middleware('throttle:10,1')
+    ->name('tanya-laut');
+
 // CMS desa. Hanya untuk akun admin (dibuat lewat `php artisan admin:buat`).
 // Nama `dashboard` dipertahankan karena dipakai tata letak dan halaman pengaturan.
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
@@ -69,6 +82,9 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::put('kontak', [KontakController::class, 'update'])->name('kontak.update');
         Route::get('aspirasi', [AdminAspirasiController::class, 'index'])->name('aspirasi.index');
         Route::patch('aspirasi/{aspirasi}', [AdminAspirasiController::class, 'update'])->name('aspirasi.update');
+        Route::get('pesisir', [AdminPesisirController::class, 'show'])->name('pesisir.show');
+        Route::put('pesisir', [AdminPesisirController::class, 'update'])->name('pesisir.update');
+        Route::post('pesisir/kalibrasi', [AdminPesisirController::class, 'kalibrasi'])->middleware('throttle:10,1')->name('pesisir.kalibrasi');
     });
 });
 
