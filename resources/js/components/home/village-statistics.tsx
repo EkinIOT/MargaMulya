@@ -6,7 +6,7 @@ export function VillageStatistics() {
     return (
         <section
             aria-label="Angka desa"
-            className="relative overflow-hidden pb-12 sm:pb-16"
+            className="relative overflow-hidden pb-10 sm:pb-14"
         >
             <Container className="relative">
                 <Reveal className="grid divide-y divide-stone border-y border-stone sm:grid-cols-3 sm:divide-x sm:divide-y-0">

@@ -385,7 +385,7 @@ export function KegiatanSection({ kegiatan }: { kegiatan: KegiatanDesa[] }) {
         <section
             id="kegiatan"
             aria-labelledby="kegiatan-title"
-            className="scroll-mt-24 border-y border-stone bg-wash py-12 sm:py-16"
+            className="scroll-mt-24 border-y border-stone bg-wash py-10 sm:py-14"
         >
             <Container className="flex flex-col gap-8">
                 <div className="flex flex-col gap-3">

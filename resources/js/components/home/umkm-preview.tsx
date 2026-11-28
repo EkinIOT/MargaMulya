@@ -38,7 +38,7 @@ export function UmkmPreview({
         <section
             id="umkm-preview"
             aria-labelledby="umkm-preview-title"
-            className="relative overflow-hidden bg-wash py-12 sm:py-16"
+            className="relative overflow-hidden bg-wash py-10 sm:py-14"
         >
             <CoastOrnament shape={3} corner="top-right" tone="wash" size="sm" />
             <Container className="relative flex flex-col gap-8">

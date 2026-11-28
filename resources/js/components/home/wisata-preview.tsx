@@ -171,7 +171,7 @@ export function WisataPreview({
         <section
             id="wisata-preview"
             aria-labelledby="wisata-preview-title"
-            className="relative overflow-hidden pb-12 sm:pb-16"
+            className="relative overflow-hidden pb-10 sm:pb-14"
         >
             <CoastOrnament shape={1} />
             <Container className="relative">

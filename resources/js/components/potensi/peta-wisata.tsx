@@ -40,7 +40,7 @@ export function PetaWisata({
         <section
             id="peta"
             aria-labelledby="peta-title"
-            className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-12 sm:py-16"
+            className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
         >
             <CoastOrnament shape={4} corner="top-right" tone="wash" />
             <Container className="relative">

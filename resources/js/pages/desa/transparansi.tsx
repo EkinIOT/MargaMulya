@@ -36,7 +36,7 @@ export default function Transparansi({
 
             <section
                 aria-label="Ringkasan APBDes"
-                className="relative overflow-hidden pb-12"
+                className="relative overflow-hidden pb-10"
             >
                 <CoastOrnament shape={1} corner="bottom-left" />
                 <Container className="relative flex flex-col gap-6">
@@ -57,7 +57,7 @@ export default function Transparansi({
 
             <KegiatanSection kegiatan={kegiatan} />
 
-            <section aria-label="Rincian APBDes" className="py-12 sm:py-16">
+            <section aria-label="Rincian APBDes" className="py-10 sm:py-14">
                 <Container className="flex flex-col gap-6">
                     {budgetGroups.map((group) => (
                         <BudgetDetail key={group.id} group={group} />

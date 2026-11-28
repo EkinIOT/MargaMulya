@@ -159,7 +159,7 @@ export function LatestNews() {
         <section
             id="kegiatan"
             aria-labelledby="kegiatan-title"
-            className="py-12 sm:py-16"
+            className="py-10 sm:py-14"
         >
             <Container>
                 <Reveal>

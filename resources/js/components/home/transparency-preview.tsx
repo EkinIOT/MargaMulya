@@ -15,7 +15,7 @@ export function TransparencyPreview() {
     return (
         <section
             aria-labelledby="transparansi-title"
-            className="relative overflow-hidden border-t border-stone py-12 sm:py-16"
+            className="relative overflow-hidden border-t border-stone py-10 sm:py-14"
         >
             <CoastOrnament shape={3} corner="top-right" />
             <Container className="relative">

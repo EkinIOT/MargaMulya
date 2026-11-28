@@ -121,7 +121,7 @@ export default function Kontak() {
 
             <section
                 aria-label="Kantor, jam pelayanan, dan saluran komunikasi"
-                className="relative overflow-hidden border-y border-sky bg-wash py-12 sm:py-16"
+                className="relative overflow-hidden border-y border-sky bg-wash py-10 sm:py-14"
             >
                 <CoastOrnament shape={2} tone="wash" corner="bottom-right" />
                 <Container className="relative">
@@ -206,7 +206,7 @@ export default function Kontak() {
 
             <section
                 aria-label="Formulir aspirasi dan peta"
-                className="py-12 sm:py-16"
+                className="py-10 sm:py-14"
             >
                 <Container className="grid gap-14 lg:grid-cols-12 lg:gap-x-14">
                     <Reveal className="lg:col-span-7">

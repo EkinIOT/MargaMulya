@@ -282,7 +282,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sekilas"
                 aria-labelledby="sekilas-title"
-                className="relative scroll-mt-24 overflow-hidden pb-12 sm:pb-16"
+                className="relative scroll-mt-24 overflow-hidden pb-10 sm:pb-14"
             >
                 <CoastOrnament shape={5} corner="bottom-left" />
                 <Container className="relative">
@@ -335,7 +335,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sambutan"
                 aria-labelledby="sambutan-title"
-                className="relative scroll-mt-24 overflow-hidden border-y border-sky bg-wash py-12 sm:py-16"
+                className="relative scroll-mt-24 overflow-hidden border-y border-sky bg-wash py-10 sm:py-14"
             >
                 <CoastOrnament shape={2} tone="wash" corner="top-right" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14">
@@ -465,7 +465,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sejarah"
                 aria-labelledby="sejarah-title"
-                className="relative scroll-mt-24 overflow-hidden py-12 sm:py-16"
+                className="relative scroll-mt-24 overflow-hidden py-10 sm:py-14"
             >
                 <CoastOrnament shape={4} corner="top-left" />
                 <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-14">
@@ -519,7 +519,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="wilayah"
                 aria-labelledby="angka-title"
-                className="relative scroll-mt-24 overflow-hidden border-t border-stone bg-wash py-12 sm:py-16"
+                className="relative scroll-mt-24 overflow-hidden border-t border-stone bg-wash py-10 sm:py-14"
             >
                 <span id="peta" className="absolute top-0 scroll-mt-24" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-12">
@@ -599,7 +599,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="perangkat"
                 aria-labelledby="struktur-title"
-                className="scroll-mt-24 py-12 sm:py-16"
+                className="scroll-mt-24 py-10 sm:py-14"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">

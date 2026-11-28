@@ -31,7 +31,7 @@ export default function Umkm({
 
             <section
                 aria-labelledby="potensi-ekonomi"
-                className="relative overflow-hidden border-t border-stone bg-wash py-12 sm:py-16"
+                className="relative overflow-hidden border-t border-stone bg-wash py-10 sm:py-14"
             >
                 <CoastOrnament shape={5} corner="bottom-right" tone="wash" />
                 <Container className="relative">

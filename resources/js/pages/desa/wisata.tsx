@@ -162,7 +162,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="destinasi"
                 aria-labelledby="destinasi-title"
-                className="relative scroll-mt-20 overflow-hidden bg-cream py-12 sm:py-16"
+                className="relative scroll-mt-20 overflow-hidden bg-cream py-10 sm:py-14"
             >
                 <CoastOrnament shape={6} corner="top-right" />
                 <Container className="relative">
@@ -287,7 +287,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
             <section
                 id="pesisir"
                 aria-labelledby="pesisir-title"
-                className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-12 sm:py-16"
+                className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-10 sm:py-14"
             >
                 <CoastOrnament shape={5} corner="top-right" />
                 <Container className="relative">
@@ -353,7 +353,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
 
             <section
                 aria-label="Produk warga"
-                className="relative overflow-hidden border-t border-stone bg-cream py-12 sm:py-14"
+                className="relative overflow-hidden border-t border-stone bg-cream py-10 sm:py-12"
             >
                 <CoastOrnament shape={2} corner="bottom-right" size="sm" />
                 <Container className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

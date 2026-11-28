@@ -213,7 +213,7 @@ export function AgendaList() {
     );
 
     return (
-        <section aria-label="Daftar agenda" className="pb-12 sm:pb-16">
+        <section aria-label="Daftar agenda" className="pb-10 sm:pb-14">
             <Container className="flex max-w-[60rem] flex-col gap-14">
                 <div>
                     <h2 className="mb-5 font-display text-[1.5rem] font-bold text-navy">

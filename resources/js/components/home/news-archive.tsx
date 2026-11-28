@@ -30,7 +30,7 @@ export function NewsArchive() {
     };
 
     return (
-        <section aria-label="Daftar berita" className="pb-12 sm:pb-16">
+        <section aria-label="Daftar berita" className="pb-10 sm:pb-14">
             <Container>
                 <div
                     role="group"

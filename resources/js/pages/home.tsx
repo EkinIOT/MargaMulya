@@ -40,11 +40,11 @@ export default function Home({
             <AnnouncementBar />
             <Hero />
             <ServiceGrid />
-            <div className="border-t border-stone pt-16 sm:pt-20">
+            <div className="border-t border-stone pt-10 sm:pt-12">
                 <HomeUpdates />
             </div>
             <UmkmPreview produk={produk} jumlah={jumlahProduk} />
-            <div className="pt-12 sm:pt-16">
+            <div className="pt-8 sm:pt-12">
                 <WisataPreview destinasi={destinasi} jumlah={jumlahDestinasi} />
             </div>
             <VillageStatistics />

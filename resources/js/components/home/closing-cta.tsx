@@ -12,7 +12,7 @@ import { useKontak } from '@/hooks/use-kontak';
 export function ClosingCta() {
     const kontak = useKontak();
     return (
-        <section aria-labelledby="penutup-title" className="pb-12 sm:pb-16">
+        <section aria-labelledby="penutup-title" className="pb-10 sm:pb-14">
             <Container>
                 <Reveal className="grid gap-8 rounded-lg bg-navy p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-x-10">
                     <div className="flex flex-col gap-3 lg:col-span-7">

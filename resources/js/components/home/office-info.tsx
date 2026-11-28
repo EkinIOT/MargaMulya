@@ -21,7 +21,7 @@ export function OfficeInfo() {
     return (
         <section
             aria-labelledby="kantor-title"
-            className="relative overflow-hidden border-t border-stone bg-wash py-12 sm:py-16"
+            className="relative overflow-hidden border-t border-stone bg-wash py-10 sm:py-14"
         >
             <CoastOrnament shape={2} corner="bottom-left" tone="wash" />
             <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
