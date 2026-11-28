@@ -10,6 +10,8 @@ import {
     SampleBadge,
 } from './primitives';
 
+import { CoastOrnament } from './ornaments';
+
 const HREF = pages.umkm;
 
 export function UmkmPreview({
@@ -28,9 +30,10 @@ export function UmkmPreview({
         <section
             id="umkm-preview"
             aria-labelledby="umkm-preview-title"
-            className="relative bg-wash py-16 sm:py-20 lg:py-24"
+            className="relative overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
         >
-            <Container>
+            <CoastOrnament shape={5} />
+            <Container className="relative">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-x-8">
                     <Reveal className="flex flex-col justify-between gap-8 rounded-2xl border border-t-[3px] border-stone border-t-navy bg-white p-6 sm:p-10 lg:col-span-4">
                         <div className="flex flex-col gap-5">
