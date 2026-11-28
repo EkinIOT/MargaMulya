@@ -46,11 +46,11 @@ export default function Home({
             <div className="border-t border-stone pt-16 sm:pt-20">
                 <HomeUpdates />
             </div>
-            <div className="pt-16 sm:pt-20">
+            <UmkmPreview produk={produk} jumlah={jumlahProduk} />
+            <div className="pt-12 sm:pt-16">
                 <WisataPreview destinasi={destinasi} jumlah={jumlahDestinasi} />
             </div>
             <JejakHijau />
-            <UmkmPreview produk={produk} jumlah={jumlahProduk} />
             <TransparencyPreview />
             <OfficeInfo />
         </>

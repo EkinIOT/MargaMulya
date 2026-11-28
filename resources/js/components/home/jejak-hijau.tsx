@@ -209,7 +209,7 @@ export function JejakHijau() {
                 ) : (
                     <>
                         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-8">
-                            <Reveal className="lg:col-span-6">
+                            <Reveal className="border border-white/15 bg-white/[0.08] p-6 sm:p-8 lg:col-span-6">
                                 <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                                     Tercatat di agenda desa
                                 </p>
@@ -293,7 +293,10 @@ export function JejakHijau() {
                                     const akanDatang = entry.date >= today;
 
                                     return (
-                                        <li key={entry.id} className="group">
+                                        <li
+                                            key={entry.id}
+                                            className="group border border-white/15 bg-white/[0.08] p-5"
+                                        >
                                             <div className="flex items-center gap-3">
                                                 <span
                                                     aria-hidden="true"
@@ -355,7 +358,7 @@ export function JejakHijau() {
                                     );
                                 })}
                                 {berikutnya.length === 0 && (
-                                    <li>
+                                    <li className="border border-white/15 bg-white/[0.08] p-5">
                                         <div className="flex items-center gap-3">
                                             <span
                                                 aria-hidden="true"
