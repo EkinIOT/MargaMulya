@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import { galleryCategories, images } from '@/data/homepage';
 import type { GalleryCategory, GalleryItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
-import { Photo, src, srcSet } from './photo';
+import { Photo, PhotoCredit, src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
 import { CoastOrnament } from './ornaments';
 
@@ -23,6 +23,9 @@ export function GalleryGrid() {
     const items = gallery.filter(
         (item) => filter === 'Semua' || item.category === filter,
     );
+    // Dari tiga foto, foto pertama jadi foto pilihan yang besar.
+    const unggulan = items.length >= 3 ? items[0] : null;
+    const lainnya = unggulan ? items.slice(1) : items;
     const current = index === null ? null : items[index];
     const asset = current ? images[current.image] : null;
 
@@ -38,7 +41,7 @@ export function GalleryGrid() {
             aria-label="Foto galeri"
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
-            <CoastOrnament shape={6} />
+            <CoastOrnament shape={6} className="opacity-70" />
             <Container className="relative">
                 <div
                     role="group"
@@ -58,7 +61,7 @@ export function GalleryGrid() {
                                     setIndex(null);
                                 }}
                                 className={cn(
-                                    'min-h-11 rounded-lg border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
+                                    'min-h-11 rounded-full border-[1.5px] px-4 text-[0.9375rem] transition-colors duration-200',
                                     selected
                                         ? 'border-navy bg-navy font-semibold text-white'
                                         : 'border-stone font-medium text-ink hover:border-navy',
@@ -83,44 +86,110 @@ export function GalleryGrid() {
                     </p>
                 )}
 
-                <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-                    {items.map((item, i) => {
-                        const meta = images[item.image];
-
-                        return (
-                            <Reveal as="li" key={item.id} className="group">
+                {items.length > 0 && (
+                    <>
+                        {unggulan && (
+                            <Reveal
+                                as="div"
+                                className="group mt-8 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10"
+                            >
                                 <button
                                     type="button"
                                     onClick={(event) => {
                                         triggerRef.current =
                                             event.currentTarget;
-                                        setIndex(i);
+                                        setIndex(0);
                                     }}
                                     aria-haspopup="dialog"
-                                    className="block w-full text-left"
+                                    aria-label={`Perbesar foto: ${unggulan.caption}`}
+                                    className="block w-full text-left lg:col-span-8"
                                 >
                                     <Photo
-                                        image={item.image}
-                                        sizes="(min-width: 1024px) 30vw, 50vw"
+                                        image={unggulan.image}
+                                        sizes="(min-width: 1024px) 66vw, 100vw"
                                         zoom
                                         showTag
-                                        className="aspect-[4/3] rounded-lg"
+                                        className="aspect-[4/3] rounded-lg sm:aspect-[3/2]"
                                     />
-                                    <span className="mt-2.5 block text-[0.9375rem] font-medium text-ink">
-                                        {item.caption}
-                                    </span>
-                                    <span className="mm-muted block text-[0.75rem] text-ink-muted">
-                                        {meta.illustrative
-                                            ? 'Foto ilustrasi'
-                                            : 'Foto Desa Marga Mulya'}
-                                        {' · '}
-                                        {item.category}
-                                    </span>
                                 </button>
+                                <div className="flex flex-col gap-3 lg:col-span-4 lg:pb-2">
+                                    <span className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                                        Foto pilihan · {unggulan.category}
+                                    </span>
+                                    <p className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug font-bold text-navy">
+                                        {unggulan.caption}
+                                    </p>
+                                    <PhotoCredit image={unggulan.image} />
+                                </div>
                             </Reveal>
-                        );
-                    })}
-                </ul>
+                        )}
+
+                        {lainnya.length > 0 && (
+                            <ul
+                                className={cn(
+                                    'gap-x-4 sm:gap-x-6',
+                                    unggulan ? 'mt-12' : 'mt-8',
+                                    lainnya.length === 1
+                                        ? 'max-w-[34rem]'
+                                        : 'columns-2 lg:columns-3',
+                                )}
+                            >
+                                {lainnya.map((item, i) => {
+                                    const meta = images[item.image];
+                                    const rasio = Math.min(
+                                        1.8,
+                                        Math.max(0.8, meta.ratio),
+                                    );
+
+                                    return (
+                                        <Reveal
+                                            as="li"
+                                            key={item.id}
+                                            className="group mb-6 break-inside-avoid sm:mb-8"
+                                        >
+                                            <button
+                                                type="button"
+                                                onClick={(event) => {
+                                                    triggerRef.current =
+                                                        event.currentTarget;
+                                                    setIndex(
+                                                        i + (unggulan ? 1 : 0),
+                                                    );
+                                                }}
+                                                aria-haspopup="dialog"
+                                                className="block w-full text-left"
+                                            >
+                                                <div
+                                                    style={{
+                                                        aspectRatio: rasio,
+                                                    }}
+                                                >
+                                                    <Photo
+                                                        image={item.image}
+                                                        sizes="(min-width: 1024px) 30vw, 50vw"
+                                                        zoom
+                                                        showTag
+                                                        className="h-full rounded-lg"
+                                                    />
+                                                </div>
+                                                <span className="mt-2.5 block text-[0.9375rem] leading-snug font-semibold text-navy">
+                                                    {item.caption}
+                                                </span>
+                                                <span className="mm-muted block text-[0.75rem] text-ink-muted">
+                                                    {item.category}
+                                                </span>
+                                            </button>
+                                            <PhotoCredit
+                                                image={item.image}
+                                                className="mt-0.5"
+                                            />
+                                        </Reveal>
+                                    );
+                                })}
+                            </ul>
+                        )}
+                    </>
+                )}
             </Container>
 
             <DialogPrimitive.Root

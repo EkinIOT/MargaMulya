@@ -17,6 +17,58 @@ import { CoastOrnament } from './ornaments';
 
 const tanggal = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
 
+/**
+ * Akar mangrove dan garis air, digambar dengan garis tipis. Hanya hiasan:
+ * akar tunjang melengkung dari lumpur dan akar napas yang mencuat tegak.
+ */
+function AkarMangrove({ className }: { className?: string }) {
+    const tunjang = [
+        'M60 220 C 50 150, 90 110, 150 70',
+        'M60 220 C 90 160, 120 140, 150 70',
+        'M330 220 C 310 140, 360 100, 420 56',
+        'M330 220 C 370 150, 410 130, 420 56',
+        'M640 220 C 620 160, 660 120, 720 84',
+        'M640 220 C 680 170, 710 140, 720 84',
+        'M980 220 C 960 140, 1010 100, 1080 60',
+        'M980 220 C 1020 160, 1060 130, 1080 60',
+        'M1280 220 C 1270 160, 1310 120, 1370 80',
+        'M1280 220 C 1310 170, 1350 140, 1370 80',
+    ];
+    const napas = [180, 235, 500, 560, 800, 860, 1170, 1215, 1400];
+
+    return (
+        <svg
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 1440 220"
+            preserveAspectRatio="xMidYMax slice"
+            className={cn(
+                'pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full select-none sm:h-52',
+                className,
+            )}
+        >
+            <g fill="none" stroke="#c8b89e" strokeLinecap="round">
+                <path
+                    d="M0 205 C 200 196, 360 214, 560 205 C 760 196, 920 214, 1120 205 C 1260 198, 1360 208, 1440 203"
+                    strokeWidth="1.25"
+                    opacity="0.35"
+                />
+                {tunjang.map((d) => (
+                    <path key={d} d={d} strokeWidth="1.5" opacity="0.22" />
+                ))}
+                {napas.map((x, i) => (
+                    <path
+                        key={x}
+                        d={`M${x} 214 L${x} ${176 - (i % 3) * 14}`}
+                        strokeWidth="2"
+                        opacity="0.2"
+                    />
+                ))}
+            </g>
+        </svg>
+    );
+}
+
 /* Matriks titik: 1 titik = 100 bibit, satu baris per aksi tanam */
 const DOT_VALUE = 100;
 
@@ -120,13 +172,20 @@ export function JejakHijau() {
         jejakHijau.fallbackImage;
     const berikutnya = kegiatan.filter((item) => item.date >= today);
 
+    const tahun = [...new Set(berlangsung.map((i) => i.date.slice(0, 4)))];
+    const jumlahKolom =
+        kegiatan.length + (berikutnya.length === 0 ? 1 : 0) >= 3
+            ? 'md:grid-cols-2 lg:grid-cols-3'
+            : 'md:grid-cols-2';
+
     return (
         <section
             id="jejak-hijau"
             aria-labelledby="jejak-title"
-            className="mm-dark relative overflow-hidden bg-navy py-24 text-white sm:py-32 lg:py-36"
+            className="mm-dark relative overflow-hidden bg-navy pt-24 pb-44 text-white sm:pt-32 sm:pb-56 lg:pt-36"
         >
             <CoastOrnament shape={4} tone="dark" />
+            <AkarMangrove />
             <Container className="relative">
                 <Reveal>
                     <SectionHeading
@@ -149,18 +208,42 @@ export function JejakHijau() {
                     </p>
                 ) : (
                     <>
-                        {/* Angka mangrove dan foto */}
-                        <div className="mt-12 grid gap-14 lg:mt-14 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+                        <div className="mt-14 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-x-8">
                             <Reveal className="lg:col-span-6">
-                                <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                                <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                                    Tercatat di agenda desa
+                                </p>
+                                <p className="mt-3">
                                     <CountUp
                                         value={total}
-                                        className="font-display text-[clamp(3rem,6vw,4.5rem)] leading-none font-bold tracking-[-0.01em] text-white"
+                                        className="font-display text-[clamp(4.5rem,11vw,8.5rem)] leading-[0.9] font-bold tracking-[-0.03em] text-white"
                                     />
-                                    <span className="text-[1.125rem] font-semibold text-white sm:text-[1.25rem]">
-                                        bibit mangrove ditanam
-                                    </span>
                                 </p>
+                                <p className="mt-3 font-display text-[1.375rem] leading-snug font-bold text-white sm:text-[1.75rem]">
+                                    bibit mangrove ditanam
+                                </p>
+
+                                <dl className="mt-8 grid max-w-[32rem] grid-cols-2 gap-x-8 border-t border-line-dark pt-6">
+                                    <div>
+                                        <dt className="mm-muted-dark text-[0.8125rem] text-mist">
+                                            Aksi penanaman tercatat
+                                        </dt>
+                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-white">
+                                            {berlangsung.length}
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="mm-muted-dark text-[0.8125rem] text-mist">
+                                            Tahun kegiatan
+                                        </dt>
+                                        <dd className="mt-1 font-display text-[2rem] leading-none font-bold text-white">
+                                            {tahun.length > 1
+                                                ? `${tahun[0]}-${tahun[tahun.length - 1]}`
+                                                : (tahun[0] ?? '-')}
+                                        </dd>
+                                    </div>
+                                </dl>
+
                                 {batches.length > 0 && (
                                     <div className="mt-8">
                                         <SeedlingMatrix batches={batches} />
@@ -174,84 +257,116 @@ export function JejakHijau() {
                             </Reveal>
 
                             <Reveal
-                                as="figure"
                                 delay={120}
-                                className="group lg:col-span-5 lg:col-start-8"
+                                className="lg:col-span-6 lg:pl-8"
                             >
-                                <Photo
-                                    image={foto}
-                                    sizes="(min-width: 1024px) 42vw, 100vw"
-                                    zoom
-                                    className="aspect-[4/3] rounded-lg bg-navy-deep lg:aspect-[5/4]"
-                                />
-                                <PhotoCredit
-                                    image={foto}
-                                    tone="dark"
-                                    className="mt-3"
-                                />
+                                <div className="relative">
+                                    <figure className="group">
+                                        <Photo
+                                            image={foto}
+                                            sizes="(min-width: 1024px) 40vw, 100vw"
+                                            zoom
+                                            className="aspect-[4/5] rounded-lg bg-navy-deep sm:aspect-[5/6]"
+                                        />
+                                        <PhotoCredit
+                                            image={foto}
+                                            tone="dark"
+                                            className="mt-3"
+                                        />
+                                    </figure>
+                                </div>
                             </Reveal>
                         </div>
 
                         {/* Perjalanan penanaman */}
-                        <Reveal className="mt-14 border-t border-line-dark pt-10 sm:mt-16">
+                        <Reveal className="mt-24 border-t border-line-dark pt-10 sm:mt-28">
                             <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
                                 Perjalanan penanaman
                             </p>
-                            <ol className="relative mt-10 grid gap-10 md:grid-cols-3 md:gap-12">
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute top-[0.4375rem] right-0 left-0 hidden h-px bg-line-dark md:block"
-                                />
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute top-0 bottom-0 left-[0.4375rem] w-px bg-line-dark md:hidden"
-                                />
-                                {kegiatan.map((entry) => (
-                                    <li
-                                        key={entry.id}
-                                        className="relative pl-9 md:pt-9 md:pl-0"
-                                    >
-                                        <span
-                                            aria-hidden="true"
-                                            className={cn(
-                                                'absolute top-1 left-0 size-3.5 rounded-full md:top-0',
-                                                entry.date >= today
-                                                    ? 'border-2 border-dashed border-sand bg-navy'
-                                                    : 'bg-sand',
+                            <ol
+                                className={cn(
+                                    'mt-8 grid gap-x-8 gap-y-12',
+                                    jumlahKolom,
+                                )}
+                            >
+                                {kegiatan.map((entry) => {
+                                    const akanDatang = entry.date >= today;
+
+                                    return (
+                                        <li key={entry.id} className="group">
+                                            <div className="flex items-center gap-3">
+                                                <span
+                                                    aria-hidden="true"
+                                                    className={cn(
+                                                        'size-3.5 shrink-0 rounded-full',
+                                                        akanDatang
+                                                            ? 'border-2 border-dashed border-sand bg-navy'
+                                                            : 'bg-sand',
+                                                    )}
+                                                />
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="h-px flex-1 bg-line-dark"
+                                                />
+                                            </div>
+                                            {entry.image && (
+                                                <figure className="mt-5">
+                                                    <Photo
+                                                        image={entry.image}
+                                                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+                                                        zoom
+                                                        className="aspect-[3/2] rounded-lg bg-navy-deep"
+                                                    />
+                                                    <figcaption>
+                                                        <PhotoCredit
+                                                            image={entry.image}
+                                                            tone="dark"
+                                                            className="mt-2"
+                                                        />
+                                                    </figcaption>
+                                                </figure>
                                             )}
-                                        />
-                                        <p className="text-[0.875rem] font-semibold text-sand">
-                                            {tanggal.format(
-                                                new Date(
-                                                    `${entry.date}T12:00:00`,
-                                                ),
+                                            <p className="mt-4 text-[0.875rem] font-semibold text-sand">
+                                                {tanggal.format(
+                                                    new Date(
+                                                        `${entry.date}T12:00:00`,
+                                                    ),
+                                                )}
+                                                {akanDatang && ' · Akan datang'}
+                                            </p>
+                                            <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
+                                                {entry.title}
+                                            </h3>
+                                            {(entry.seedlings ||
+                                                entry.result) && (
+                                                <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist">
+                                                    {entry.seedlings
+                                                        ? `${entry.seedlings.toLocaleString('id-ID')} bibit ditanam. `
+                                                        : ''}
+                                                    {entry.result}
+                                                </p>
                                             )}
-                                        </p>
-                                        <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
-                                            {entry.title}
-                                        </h3>
-                                        {(entry.seedlings || entry.result) && (
-                                            <p className="mm-muted-dark mt-2 text-[1rem] leading-relaxed text-mist">
-                                                {entry.seedlings
-                                                    ? `${entry.seedlings.toLocaleString('id-ID')} bibit ditanam. `
-                                                    : ''}
-                                                {entry.result}
-                                            </p>
-                                        )}
-                                        {entry.source && (
-                                            <p className="mm-muted-dark mt-2 text-[0.75rem] text-sand">
-                                                Sumber: {entry.source}
-                                            </p>
-                                        )}
-                                    </li>
-                                ))}
+                                            {entry.source && (
+                                                <p className="mm-muted-dark mt-2 text-[0.75rem] text-sand">
+                                                    Sumber: {entry.source}
+                                                </p>
+                                            )}
+                                        </li>
+                                    );
+                                })}
                                 {berikutnya.length === 0 && (
-                                    <li className="relative pl-9 md:pt-9 md:pl-0">
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute top-1 left-0 size-3.5 rounded-full border-2 border-dashed border-sand bg-navy md:top-0"
-                                        />
-                                        <p className="text-[0.875rem] font-semibold text-sand">
+                                    <li>
+                                        <div className="flex items-center gap-3">
+                                            <span
+                                                aria-hidden="true"
+                                                className="size-3.5 shrink-0 rounded-full border-2 border-dashed border-sand bg-navy"
+                                            />
+                                            <span
+                                                aria-hidden="true"
+                                                className="h-px flex-1 border-t border-dashed border-line-dark"
+                                            />
+                                        </div>
+                                        <p className="mt-5 text-[0.875rem] font-semibold text-sand">
                                             Jadwal menyusul
                                         </p>
                                         <h3 className="mt-2 font-display text-[1.375rem] leading-snug font-bold text-white">
@@ -265,7 +380,7 @@ export function JejakHijau() {
                             </ol>
                         </Reveal>
 
-                        <Reveal className="mt-10">
+                        <Reveal className="mt-12">
                             <AppLink
                                 href="/informasi-desa?tab=agenda"
                                 className="inline-flex min-h-11 items-center gap-2 text-[1rem] font-semibold text-white underline decoration-[1.5px] underline-offset-4 hover:text-mist"

@@ -862,6 +862,7 @@ export const transparency = {
                     label: 'Pengeluaran: penyertaan modal BUMDes',
                     anggaran: 30_000_000,
                     realisasi: 0,
+                    sign: -1,
                 },
             ],
         },

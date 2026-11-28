@@ -46,6 +46,131 @@ type ProfilDesa = {
     }[];
 };
 
+type Perangkat = ProfilDesa['perangkat'];
+
+function KartuJabatan({
+    jabatan,
+    nama,
+    utama,
+}: {
+    jabatan: string;
+    nama: string | null;
+    utama?: boolean;
+}) {
+    return (
+        <div
+            className={
+                utama
+                    ? 'mx-auto w-full max-w-[19rem] rounded-lg bg-navy px-5 py-4 text-center text-white'
+                    : 'mx-auto w-full max-w-[19rem] rounded-lg border-2 border-navy bg-white px-5 py-3.5 text-center'
+            }
+        >
+            <p
+                className={
+                    utama
+                        ? 'font-display text-[1.125rem] font-bold'
+                        : 'font-display text-[1.0625rem] font-bold text-navy'
+                }
+            >
+                {jabatan}
+            </p>
+            <p
+                className={
+                    utama
+                        ? 'mt-0.5 text-[0.875rem] text-sky'
+                        : 'mm-muted mt-0.5 text-[0.875rem] text-ink-muted'
+                }
+            >
+                {nama ?? 'Nama menyusul'}
+            </p>
+        </div>
+    );
+}
+
+/**
+ * Bagan mengikuti hierarki pemerintahan desa: kelompok pertama (pimpinan) di puncak,
+ * jabatan di dalamnya bertingkat ke bawah, lalu kelompok lain sejajar di bawahnya.
+ */
+function BaganPemerintahan({ perangkat }: { perangkat: Perangkat }) {
+    const [puncak, ...bawah] = perangkat;
+
+    if (!puncak) {
+        return null;
+    }
+
+    const garis = (
+        <div aria-hidden="true" className="mx-auto h-7 w-0.5 bg-navy" />
+    );
+
+    return (
+        <div className="mt-12">
+            <div className="flex flex-col">
+                {puncak.roles.map((role, i) => (
+                    <Reveal key={role.jabatan} delay={i * 80}>
+                        {i > 0 && garis}
+                        <KartuJabatan
+                            jabatan={role.jabatan}
+                            nama={role.nama}
+                            utama={i === 0}
+                        />
+                    </Reveal>
+                ))}
+            </div>
+
+            {bawah.length > 0 && (
+                <>
+                    <div className="hidden lg:block">{garis}</div>
+                    <div className="relative mt-10 lg:mt-0">
+                        <div
+                            aria-hidden="true"
+                            className="absolute top-0 hidden h-0.5 bg-navy lg:block"
+                            style={{
+                                left: `${50 / bawah.length}%`,
+                                right: `${50 / bawah.length}%`,
+                            }}
+                        />
+                        <ul
+                            className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:[grid-template-columns:repeat(var(--kolom),minmax(0,1fr))]"
+                            style={
+                                {
+                                    '--kolom': bawah.length,
+                                } as React.CSSProperties
+                            }
+                        >
+                            {bawah.map((group, index) => (
+                                <Reveal
+                                    as="li"
+                                    key={group.id}
+                                    delay={index * 80}
+                                    className="flex flex-col"
+                                >
+                                    <div
+                                        aria-hidden="true"
+                                        className="mx-auto hidden h-7 w-0.5 bg-navy lg:block"
+                                    />
+                                    <h3 className="mb-3 text-center text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                                        {group.title}
+                                    </h3>
+                                    <ul className="flex flex-col gap-3">
+                                        {group.roles.map((role) => (
+                                            <li key={role.jabatan}>
+                                                <KartuJabatan
+                                                    jabatan={role.jabatan}
+                                                    nama={role.nama}
+                                                />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </Reveal>
+                            ))}
+                        </ul>
+                    </div>
+                </>
+            )}
+        </div>
+    );
+}
+
 export default function Profil({ profil }: { profil: ProfilDesa }) {
     const kontak = useKontak();
     const penduduk = statistics.find((item) => item.id === 'penduduk');
@@ -111,11 +236,11 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             >
                 <CoastOrnament shape={3} corner="bottom-left" />
                 <Container className="relative">
-                    <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-x-10">
-                        <Reveal as="figure" className="group lg:col-span-6">
+                    <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-14">
+                        <Reveal as="figure" className="group lg:col-span-7">
                             <Photo
                                 image={profile.image}
-                                sizes="(min-width: 1024px) 50vw, 100vw"
+                                sizes="(min-width: 1024px) 58vw, 100vw"
                                 zoom
                                 className="aspect-[4/3] rounded-lg"
                             />
@@ -124,18 +249,23 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                             </figcaption>
                         </Reveal>
 
-                        <Reveal className="lg:col-span-6">
+                        <Reveal className="lg:col-span-5">
                             <h2
                                 id="sekilas-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
+                                className="font-display text-[clamp(1.75rem,3vw,2.375rem)] leading-[1.12] font-bold tracking-[-0.01em] text-navy"
                             >
                                 Sekilas desa
                             </h2>
+                            <p className="mt-4 text-[1.1875rem] leading-[1.6] text-ink">
+                                {site.village} adalah desa pesisir di Kecamatan{' '}
+                                {site.district}, Kabupaten {site.regency},{' '}
+                                {site.province}.
+                            </p>
                             <dl className="mt-8 divide-y divide-stone border-y border-stone">
                                 {facts.map((fact) => (
                                     <div
                                         key={fact.label}
-                                        className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                                        className="grid gap-1 py-3.5 sm:grid-cols-[8rem_1fr] sm:gap-5"
                                     >
                                         <dt className="mm-muted text-[0.9375rem] text-ink-muted">
                                             {fact.label}
@@ -155,10 +285,17 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sambutan"
                 aria-labelledby="sambutan-title"
-                className="relative scroll-mt-24 overflow-hidden border-t border-sky py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden border-y border-sky bg-wash py-16 sm:py-24"
             >
-                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                <CoastOrnament shape={2} tone="wash" corner="top-right" />
+                <Container className="relative grid gap-8 lg:grid-cols-12 lg:gap-x-12">
+                    <Reveal className="flex flex-col gap-4 lg:col-span-4">
+                        <span
+                            aria-hidden="true"
+                            className="font-display text-[6rem] leading-[0.7] font-bold text-sand"
+                        >
+                            &ldquo;
+                        </span>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <h2 id="sambutan-title" className={heading}>
                                 Sambutan Kepala Desa
@@ -172,26 +309,41 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                             </p>
                         )}
                     </Reveal>
-                    <Reveal delay={100} className="lg:col-span-7">
+                    <Reveal delay={100} className="lg:col-span-8">
                         {profil.sambutan.naskah ? (
-                            <figure className="border-l-2 border-navy pl-6 sm:pl-8">
-                                <div className="flex flex-col gap-4 text-[1.0625rem] leading-[1.7] text-ink">
+                            <figure>
+                                <div className="flex flex-col gap-5 text-[1.0625rem] leading-[1.75] text-ink">
                                     {profil.sambutan.naskah
                                         .split(/\n{2,}/)
-                                        .map((paragraf) => (
-                                            <p key={paragraf}>{paragraf}</p>
+                                        .map((paragraf, i) => (
+                                            <p
+                                                key={paragraf}
+                                                className={
+                                                    i === 0
+                                                        ? 'font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.5] font-medium text-navy'
+                                                        : undefined
+                                                }
+                                            >
+                                                {paragraf}
+                                            </p>
                                         ))}
                                 </div>
-                                <figcaption className="mt-6">
-                                    <p className="font-display text-[1.0625rem] font-bold text-navy">
-                                        {profil.sambutan.nama ??
-                                            'Kepala Desa Marga Mulya'}
-                                    </p>
-                                    {profil.sambutan.nama && (
-                                        <p className="mm-muted text-[0.9375rem] text-ink-muted">
-                                            Kepala Desa Marga Mulya
-                                        </p>
-                                    )}
+                                <figcaption className="mt-8 flex items-center gap-4">
+                                    <span
+                                        aria-hidden="true"
+                                        className="h-px w-12 bg-navy"
+                                    />
+                                    <span>
+                                        <span className="block font-display text-[1.0625rem] font-bold text-navy">
+                                            {profil.sambutan.nama ??
+                                                'Kepala Desa Marga Mulya'}
+                                        </span>
+                                        {profil.sambutan.nama && (
+                                            <span className="mm-muted block text-[0.9375rem] text-ink-muted">
+                                                Kepala Desa Marga Mulya
+                                            </span>
+                                        )}
+                                    </span>
                                 </figcaption>
                             </figure>
                         ) : (
@@ -208,53 +360,50 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="visi-misi"
                 aria-labelledby="visi-title"
-                className="relative scroll-mt-24 overflow-hidden border-y border-stone bg-wash py-16 sm:py-20"
+                className="mm-dark relative scroll-mt-24 overflow-hidden bg-navy py-16 text-white sm:py-24"
             >
-                <CoastOrnament shape={2} tone="wash" />
-                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                <CoastOrnament shape={3} tone="dark" corner="bottom-left" />
+                <Container className="relative flex flex-col gap-14">
+                    <Reveal className="max-w-[56rem]">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                            <h2 id="visi-title" className={heading}>
-                                Visi dan misi
+                            <h2
+                                id="visi-title"
+                                className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase"
+                            >
+                                Visi
                             </h2>
                             {profil.visiDataContoh && <SampleBadge />}
                         </div>
-                        <p className="mm-muted text-[0.9375rem] text-ink-muted">
-                            Contoh isi. Visi dan misi resmi diisi Pemerintah
-                            Desa lewat CMS.
+                        <p className="mt-5 font-display text-[clamp(1.625rem,3.4vw,2.75rem)] leading-[1.2] font-bold tracking-[-0.01em]">
+                            {profil.visi}
                         </p>
+                        {profil.visiDataContoh && (
+                            <p className="mt-4 text-[0.9375rem] text-sky">
+                                Contoh isi. Visi dan misi resmi diisi Pemerintah
+                                Desa lewat CMS.
+                            </p>
+                        )}
                     </Reveal>
-                    <Reveal
-                        delay={100}
-                        className="flex flex-col gap-8 lg:col-span-7"
-                    >
-                        <div className="rounded-lg border border-stone bg-white p-6 sm:p-8">
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                                Visi
-                            </p>
-                            <p className="mt-3 font-display text-[1.25rem] leading-snug font-semibold text-navy sm:text-[1.375rem]">
-                                {profil.visi}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                                Misi
-                            </p>
-                            <ol className="mt-3 flex flex-col">
-                                {profil.misi.map((mission, index) => (
-                                    <li
-                                        key={mission}
-                                        className="flex gap-4 border-b border-stone py-3 text-[1.0625rem] text-ink last:border-b-0"
-                                    >
-                                        <span className="w-6 shrink-0 font-display font-bold text-steel tabular-nums">
-                                            {index + 1}.
-                                        </span>
-                                        {mission}
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </Reveal>
+                    <div>
+                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                            Misi
+                        </p>
+                        <ol className="mt-6 grid gap-x-12 border-t border-white/25 sm:grid-cols-2">
+                            {profil.misi.map((mission, index) => (
+                                <Reveal
+                                    as="li"
+                                    key={mission}
+                                    delay={(index % 2) * 80}
+                                    className="flex gap-5 border-b border-white/25 py-5 text-[1.0625rem] leading-snug"
+                                >
+                                    <span className="w-10 shrink-0 font-display text-[1.75rem] leading-none font-bold text-sand tabular-nums">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    {mission}
+                                </Reveal>
+                            ))}
+                        </ol>
+                    </div>
                 </Container>
             </section>
 
@@ -262,15 +411,15 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="sejarah"
                 aria-labelledby="sejarah-title"
-                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
+                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-24"
             >
-                <CoastOrnament shape={4} corner="top-left" />
-                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-10">
-                    <Reveal className="flex flex-col gap-4 lg:col-span-5">
+                <CoastOrnament shape={3} corner="top-left" />
+                <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-14">
+                    <Reveal className="flex flex-col gap-5 lg:col-span-5">
                         <h2 id="sejarah-title" className={heading}>
                             Sejarah terbentuknya desa
                         </h2>
-                        <div className="mm-muted flex flex-col gap-4 text-[1.0625rem] leading-[1.65] text-ink-muted">
+                        <div className="mm-muted flex flex-col gap-4 text-[1.0625rem] leading-[1.7] text-ink-muted">
                             {(profil.sejarahNaskah ?? history.pendingNote)
                                 .split(/\n{2,}/)
                                 .map((paragraf) => (
@@ -279,27 +428,32 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                         </div>
                     </Reveal>
                     <Reveal delay={100} className="lg:col-span-7">
-                        <ol className="relative flex flex-col gap-6 border-l-2 border-stone pl-6">
+                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                            Garis waktu
+                        </p>
+                        <ol className="relative mt-6 flex flex-col border-l-2 border-sand">
                             {profil.sejarahTimeline.map((entry) => (
                                 <li
                                     key={`${entry.date}-${entry.title}`}
-                                    className="relative"
+                                    className="relative grid gap-1 pb-9 pl-8 last:pb-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
                                 >
                                     <span
                                         aria-hidden="true"
-                                        className="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-white bg-navy"
+                                        className="absolute top-2 -left-[0.5625rem] size-4 rounded-full border-[3px] border-cream bg-navy"
                                     />
-                                    <p className="text-[0.875rem] font-semibold text-steel">
+                                    <p className="font-display text-[1.25rem] leading-tight font-bold text-navy">
                                         {entry.date}
                                     </p>
-                                    <p className="mt-1 text-[1.0625rem] font-medium text-ink">
-                                        {entry.title}
-                                    </p>
-                                    {entry.source && (
-                                        <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
-                                            Sumber: {entry.source}
+                                    <div>
+                                        <p className="text-[1.0625rem] font-medium text-ink">
+                                            {entry.title}
                                         </p>
-                                    )}
+                                        {entry.source && (
+                                            <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
+                                                Sumber: {entry.source}
+                                            </p>
+                                        )}
+                                    </div>
                                 </li>
                             ))}
                         </ol>
@@ -307,97 +461,83 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 </Container>
             </section>
 
-            {/* Wilayah dan kependudukan */}
+            {/* Wilayah, kependudukan, dan peta */}
             <section
                 id="wilayah"
                 aria-labelledby="angka-title"
-                className="relative scroll-mt-24 overflow-hidden border-t border-stone py-16 sm:py-20 lg:py-24"
+                className="relative scroll-mt-24 overflow-hidden border-t border-stone bg-wash py-16 sm:py-24"
             >
-                <CoastOrnament shape={6} corner="top-right" />
-                <Container className="relative">
-                    <Reveal className="max-w-[40rem]">
-                        <h2
-                            id="angka-title"
-                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
+                <span id="peta" className="absolute top-0 scroll-mt-24" />
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-12">
+                    <Reveal className="flex flex-col gap-8 lg:col-span-4">
+                        <div>
+                            <h2 id="angka-title" className={heading}>
+                                Wilayah dan kependudukan
+                            </h2>
+                            <p className="mm-muted mt-4 text-[1rem] leading-[1.65] text-ink-muted">
+                                Angka dari BPS Kabupaten Tangerang. Rincian per
+                                kelompok umur, pekerjaan, dan pendidikan ada di
+                                halaman Informasi Desa.
+                            </p>
+                        </div>
+                        <dl className="divide-y divide-sand/70 border-y-2 border-navy">
+                            {[
+                                penduduk && {
+                                    id: 'p',
+                                    nilai: formatNumber(penduduk.value),
+                                    unit: penduduk.unit,
+                                    label: penduduk.label,
+                                    ket: penduduk.source,
+                                },
+                                luas && {
+                                    id: 'l',
+                                    nilai: formatNumber(
+                                        luas.value,
+                                        luas.decimals,
+                                    ),
+                                    unit: luas.unit,
+                                    label: luas.label,
+                                    ket: luas.source,
+                                },
+                                {
+                                    id: 'k',
+                                    nilai: formatNumber(profile.density),
+                                    unit: 'jiwa/km²',
+                                    label: 'Kepadatan penduduk',
+                                    ket: 'Dihitung dari dua angka BPS di atas',
+                                },
+                            ]
+                                .filter((x) => !!x)
+                                .map((item) => (
+                                    <div
+                                        key={item.id}
+                                        className="flex flex-col gap-1.5 py-5"
+                                    >
+                                        <dd className="order-1 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
+                                            {item.nilai}{' '}
+                                            <span className="text-[1.125rem] font-bold">
+                                                {item.unit}
+                                            </span>
+                                        </dd>
+                                        <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
+                                            {item.label}
+                                        </dt>
+                                        <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
+                                            {item.ket}
+                                        </dd>
+                                    </div>
+                                ))}
+                        </dl>
+                    </Reveal>
+                    <Reveal delay={100} className="lg:col-span-8">
+                        <h3
+                            id="peta-title"
+                            className="mb-4 font-display text-[1.25rem] font-bold text-navy"
                         >
-                            Wilayah dan kependudukan
-                        </h2>
-                        <p className="mm-muted mt-4 text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            Angka berikut bersumber dari BPS Kabupaten
-                            Tangerang. Rincian per kelompok umur, pekerjaan, dan
-                            pendidikan ada di halaman Informasi Desa.
-                        </p>
-                    </Reveal>
-
-                    <dl className="mt-12 grid divide-y divide-stone *:py-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:divide-sky sm:*:px-8 sm:*:py-0 sm:*:first:pl-0 sm:*:last:pr-0">
-                        {penduduk && (
-                            <Reveal className="flex flex-col gap-2">
-                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
-                                    {formatNumber(penduduk.value)}{' '}
-                                    <span className="text-[1.25rem] font-bold">
-                                        {penduduk.unit}
-                                    </span>
-                                </dd>
-                                <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
-                                    {penduduk.label}
-                                </dt>
-                                <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
-                                    {penduduk.source}
-                                </dd>
-                            </Reveal>
-                        )}
-                        {luas && (
-                            <Reveal delay={90} className="flex flex-col gap-2">
-                                <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
-                                    {formatNumber(luas.value, luas.decimals)}{' '}
-                                    <span className="text-[1.25rem] font-bold">
-                                        {luas.unit}
-                                    </span>
-                                </dd>
-                                <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
-                                    {luas.label}
-                                </dt>
-                                <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
-                                    {luas.source}
-                                </dd>
-                            </Reveal>
-                        )}
-                        <Reveal delay={180} className="flex flex-col gap-2">
-                            <dd className="order-1 font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-bold tracking-[-0.01em] text-navy tabular-nums">
-                                {formatNumber(profile.density)}{' '}
-                                <span className="text-[1.25rem] font-bold">
-                                    jiwa/km²
-                                </span>
-                            </dd>
-                            <dt className="order-2 text-[1.0625rem] font-semibold text-ink">
-                                Kepadatan penduduk
-                            </dt>
-                            <dd className="mm-muted order-3 text-[0.8125rem] text-ink-muted">
-                                Dihitung dari dua angka BPS di samping
-                            </dd>
-                        </Reveal>
-                    </dl>
-                </Container>
-            </section>
-
-            {/* Peta desa */}
-            <section
-                id="peta"
-                aria-labelledby="peta-title"
-                className="relative scroll-mt-24 overflow-hidden py-16 sm:py-20"
-            >
-                <CoastOrnament shape={5} corner="bottom-left" />
-                <Container className="relative flex flex-col gap-6">
-                    <Reveal className="max-w-[40rem]">
-                        <h2 id="peta-title" className={heading}>
                             Peta desa
-                        </h2>
-                        <p className="mm-muted mt-3 text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            Wilayah Desa Marga Mulya di pesisir utara Kecamatan
-                            Mauk. Luas wilayah 6,14 km² (BPS).
-                        </p>
+                        </h3>
+                        <VillageMap />
                     </Reveal>
-                    <VillageMap />
                 </Container>
             </section>
 
@@ -405,15 +545,12 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
             <section
                 id="perangkat"
                 aria-labelledby="struktur-title"
-                className="scroll-mt-24 border-t border-stone py-16 sm:py-20 lg:py-24"
+                className="scroll-mt-24 py-16 sm:py-24"
             >
                 <Container>
                     <Reveal className="flex max-w-[40rem] flex-col gap-4">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                            <h2
-                                id="struktur-title"
-                                className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.15] font-bold tracking-[-0.01em] text-navy"
-                            >
+                            <h2 id="struktur-title" className={heading}>
                                 {profile.structureTitle}
                             </h2>
                             {profil.perangkat.some((group) =>
@@ -425,35 +562,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                         </p>
                     </Reveal>
 
-                    <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                        {profil.perangkat.map((group, index) => (
-                            <Reveal
-                                as="li"
-                                key={group.id}
-                                delay={index * 80}
-                                className="border-t-2 border-navy pt-5"
-                            >
-                                <h3 className="font-display text-[1.125rem] font-bold text-navy">
-                                    {group.title}
-                                </h3>
-                                <ul className="mt-4 flex flex-col">
-                                    {group.roles.map((role) => (
-                                        <li
-                                            key={role.jabatan}
-                                            className="border-b border-stone py-3"
-                                        >
-                                            <p className="text-[1rem] font-semibold text-ink">
-                                                {role.jabatan}
-                                            </p>
-                                            <p className="mm-muted text-[0.875rem] text-ink-muted">
-                                                {role.nama ?? 'Nama menyusul'}
-                                            </p>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </Reveal>
-                        ))}
-                    </ul>
+                    <BaganPemerintahan perangkat={profil.perangkat} />
                 </Container>
             </section>
 
