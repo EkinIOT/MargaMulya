@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 type Tone = 'light' | 'dark';
@@ -12,67 +11,28 @@ const CORNER = {
     'top-left': '-scale-x-100 -scale-y-100',
 } as const;
 
-/**
- * Coastal engraving: fine, flowing parallel curves inspired by tidal
- * channels. These are abstract brand graphics, not geographic data.
- * The fade integrates the drawing into the surface rather than creating
- * a hard-edged decorative panel.
- */
-function TidalLines({
-    variant,
-    tone,
-    className,
-}: {
-    variant: CoastShape;
-    tone: OrnamentTone;
-    className?: string;
-}) {
-    const id = useId();
-    const dark = tone === 'dark';
-    const bend = [0, 28, -24, 44, -38, 16][variant - 1];
-    const spacing = variant === 3 || variant === 6 ? 19 : 14;
-
+/** Abstract tidal contours; decorative, not map data. */
+function Tides({ dark = false }: { dark?: boolean }) {
     return (
-        <svg
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 720 420"
-            preserveAspectRatio="xMaxYMax meet"
-            className={cn('pointer-events-none select-none', className)}
-        >
-            <defs>
-                <radialGradient id={id} cx="100%" cy="100%" r="100%">
-                    <stop offset="0%" stopColor="white" />
-                    <stop offset="42%" stopColor="white" stopOpacity=".85" />
-                    <stop offset="100%" stopColor="white" stopOpacity="0" />
-                </radialGradient>
-                <mask id={id + '-fade'} maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="420">
-                    <rect width="720" height="420" fill={'url(#' + id + ')'} />
-                </mask>
-            </defs>
-            <g
-                mask={'url(#' + id + '-fade)'}
-                fill="none"
-                stroke={dark ? '#bdd4c2' : '#50766d'}
-                strokeWidth=".9"
-                opacity={dark ? .29 : tone === 'wash' ? .25 : .23}
-            >
-                {Array.from({ length: 15 }, (_, i) => {
-                    const t = i * spacing;
-                    return (
-                        <path
-                            key={i}
-                            d={`M ${120 + t * .8} 440 C ${190 + t} ${322 + bend}, ${335 + t * .65} ${390 - t * .47}, ${448 + t * .75} ${245 - t * .48} S ${600 + t * .58} ${50 + bend - t * .64}, 760 ${15 - t * .8}`}
-                            vectorEffect="non-scaling-stroke"
-                        />
-                    );
-                })}
-            </g>
-        </svg>
+        <g fill="none" stroke={dark ? '#bdd4c2' : '#50766d'} strokeWidth="1" opacity={dark ? 0.26 : 0.24}>
+            {Array.from({ length: 6 }, (_, i) => (
+                <path key={i} d={`M 0 ${190 + i * 14} C 100 ${142 + i * 14}, 145 ${238 + i * 14}, 228 ${196 + i * 14} S 315 ${70 + i * 14}, 420 ${98 + i * 14}`} vectorEffect="non-scaling-stroke" />
+            ))}
+        </g>
     );
 }
 
-/** Footer uses the same engraving language, not a separate motif. */
+/** A stylised coastal landscape, not a depiction of an actual location. */
+function Landscape() {
+    return (
+        <g>
+            <path d="M0 280 Q60 246 105 258 T190 220 Q240 190 277 214 T350 165 Q390 145 420 170 V300 H0Z" fill="#50766d" opacity=".12" />
+            <path d="M80 300 Q142 268 190 280 T290 237 Q350 209 420 222 V300Z" fill="#50766d" opacity=".24" />
+            <path d="M0 297 Q150 283 250 290 T420 272" fill="none" stroke="#50766d" opacity=".25" />
+        </g>
+    );
+}
+
 export function Contour({
     tone = 'light',
     anchor = 'top',
@@ -83,19 +43,13 @@ export function Contour({
     className?: string;
 }) {
     return (
-        <TidalLines
-            variant={4}
-            tone={tone}
-            className={cn(
-                'absolute right-0 w-[min(36rem,85%)]',
-                anchor === 'top' ? 'top-0 -scale-y-100' : 'bottom-0',
-                className,
-            )}
-        />
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 420 300" preserveAspectRatio="xMaxYMax meet"
+            className={cn('pointer-events-none absolute right-0 w-[min(28rem,80%)] select-none', anchor === 'top' ? 'top-0 -scale-y-100' : 'bottom-0', className)}>
+            <Tides dark={tone === 'dark'} />
+        </svg>
     );
 }
 
-/** A refined editorial rule with a restrained two-tone detail. */
 export function SandRule({
     className,
     dark = false,
@@ -104,17 +58,15 @@ export function SandRule({
     dark?: boolean;
 }) {
     return (
-        <span aria-hidden="true" className={cn('flex h-px w-16 items-center', className)}>
-            <span className={cn('h-[2px] w-5', dark ? 'bg-sand' : 'bg-navy')} />
-            <span className={cn('h-px flex-1', dark ? 'bg-sand/40' : 'bg-steel/40')} />
+        <span aria-hidden="true" className={cn('flex items-center gap-1.5', className)}>
+            <span className={cn('h-[2px] w-9', dark ? 'bg-sand' : 'bg-navy')} />
+            <span className={cn('h-px w-3', dark ? 'bg-sand/50' : 'bg-steel/50')} />
         </span>
     );
 }
 
-/**
- * An airy, tone-on-tone tidal engraving replaces the solid corner blobs.
- * Keep the artwork behind content, clipped to its section and responsive.
- */
+/** Six complementary compositions: cropped discs, arcs, coastal forms and
+ * fine contour lines. Keep artwork at the edges and beneath readable content. */
 export function CoastOrnament({
     shape,
     corner = 'bottom-right',
@@ -127,22 +79,38 @@ export function CoastOrnament({
     className?: string;
 }) {
     const dark = tone === 'dark';
+    const color = dark ? '#bdd4c2' : '#50766d';
     return (
-        <div
-            aria-hidden="true"
-            className={cn('pointer-events-none absolute inset-0 select-none', CORNER[corner], className)}
-        >
-            <div
-                className={cn(
-                    'absolute right-0 bottom-0 h-[min(100%,26rem)] w-[min(100%,48rem)]',
-                    dark ? 'bg-[radial-gradient(ellipse_at_bottom_right,#50766d_0%,transparent_72%)] opacity-20' : 'bg-[radial-gradient(ellipse_at_bottom_right,#d3ddd5_0%,transparent_72%)] opacity-35',
+        <div aria-hidden="true" className={cn('pointer-events-none absolute inset-0 overflow-hidden select-none', CORNER[corner], className)}>
+            <svg focusable="false" viewBox="0 0 420 300" preserveAspectRatio="xMaxYMax meet"
+                className="absolute right-0 bottom-0 h-full max-h-[22rem] w-[min(72%,34rem)] opacity-75 sm:opacity-100">
+                {shape === 1 && <Landscape />}
+                {shape === 2 && (
+                    <g>
+                        <circle cx="420" cy="285" r="156" fill={color} opacity=".15" />
+                        <circle cx="405" cy="269" r="112" fill="none" stroke={color} strokeWidth="1" opacity=".4" />
+                    </g>
                 )}
-            />
-            <TidalLines
-                variant={shape}
-                tone={tone}
-                className="absolute right-0 bottom-0 h-full max-h-[26rem] w-[min(100%,48rem)]"
-            />
+                {shape === 3 && (
+                    <g fill={color}>
+                        <circle cx="430" cy="325" r="140" opacity=".11" />
+                        <circle cx="455" cy="350" r="107" opacity=".13" />
+                    </g>
+                )}
+                {shape === 4 && (
+                    <>
+                        <circle cx="420" cy="70" r="130" fill="none" stroke={color} strokeWidth="1" opacity=".34" />
+                        <Tides dark={dark} />
+                    </>
+                )}
+                {shape === 5 && <path d="M420 0 V300 H65 C180 286 197 165 305 132 Q380 112 420 0Z" fill={color} opacity=".13" />}
+                {shape === 6 && (
+                    <g>
+                        <circle cx="415" cy="310" r="97" fill={color} opacity=".10" />
+                        <circle cx="404" cy="300" r="125" fill="none" stroke={color} strokeWidth="1" opacity=".27" />
+                    </g>
+                )}
+            </svg>
         </div>
     );
 }
