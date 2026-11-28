@@ -11,7 +11,11 @@ import {
     textLinkClass,
 } from '@/components/home/primitives';
 import { PetaWisata } from '@/components/potensi/peta-wisata';
-import { BlokDestinasi } from '@/components/potensi/wisata';
+import {
+    BlokDestinasi,
+    DetailDestinasi,
+    KartuDestinasi,
+} from '@/components/potensi/wisata';
 import { alamPesisir, pages } from '@/data/homepage';
 import { adaTitik } from '@/lib/peta';
 import { cn } from '@/lib/utils';
@@ -23,6 +27,7 @@ const deskripsi =
 export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
     const [terpilih, setTerpilih] = useState<number | null>(null);
     const [kategori, setKategori] = useState('');
+    const [dibuka, setDibuka] = useState<Destinasi | null>(null);
 
     const kategoriAda = useMemo(
         () => Array.from(new Set(destinasi.map((d) => d.category))),
@@ -43,24 +48,30 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
         return hasil;
     }, [destinasi]);
 
-    const titik = useMemo(
-        () =>
-            destinasi.filter(adaTitik) as (Destinasi & {
-                lat: number;
-                lng: number;
-            })[],
-        [destinasi],
-    );
     const adaSampel = destinasi.some((d) => d.isSample);
     const bisaMenyaring = destinasi.length > 2 && kategoriAda.length > 1;
     const tampil = destinasi.filter(
         (d) => kategori === '' || d.category === kategori,
     );
 
+    // Peta mengikuti hasil penyaringan, supaya kartu dan penanda selalu sama.
+    const titik = useMemo(
+        () =>
+            tampil.filter(adaTitik) as (Destinasi & {
+                lat: number;
+                lng: number;
+            })[],
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [destinasi, kategori],
+    );
+
     // Satu titik saja: langsung terpilih supaya kartu info peta tidak kosong.
-    const dipilih = terpilih ?? (titik.length === 1 ? titik[0].id : null);
+    const dipilih =
+        titik.find((t) => t.id === terpilih)?.id ??
+        (titik.length === 1 ? titik[0].id : null);
 
     function lihatDiPeta(id: number) {
+        setDibuka(null);
         setTerpilih(id);
         document
             .getElementById('peta')
@@ -205,9 +216,9 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                         </div>
                         {adaSampel && (
                             <p className="mm-muted max-w-[40rem] text-[0.9375rem] leading-relaxed text-ink-muted">
-                                Destinasi berlabel Data Contoh belum
-                                dikonfirmasi Pemerintah Desa. Isinya diperbarui
-                                lewat CMS.
+                                Destinasi berlabel Data Contoh hanya gambaran
+                                tampilan. Nama, jam buka, tiket, dan lokasinya
+                                belum dikonfirmasi Pemerintah Desa.
                             </p>
                         )}
                     </Reveal>
@@ -217,19 +228,39 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                             Belum ada destinasi yang ditampilkan. Destinasi
                             muncul di sini setelah diisi lewat CMS.
                         </p>
+                    ) : destinasi.length === 1 ? (
+                        <Reveal>
+                            <BlokDestinasi
+                                destinasi={destinasi[0]}
+                                nomor={nomor[destinasi[0].id] ?? null}
+                                onLihatPeta={lihatDiPeta}
+                            />
+                        </Reveal>
                     ) : (
-                        <div className="flex flex-col gap-20 lg:gap-28">
+                        <ul
+                            className={cn(
+                                'grid gap-5 sm:gap-6',
+                                destinasi.length === 2
+                                    ? 'mx-auto max-w-[60rem] md:grid-cols-2'
+                                    : 'sm:grid-cols-2 lg:grid-cols-3',
+                            )}
+                        >
                             {tampil.map((d, i) => (
-                                <Reveal key={d.id}>
-                                    <BlokDestinasi
+                                <Reveal
+                                    as="li"
+                                    key={d.id}
+                                    delay={Math.min(i, 5) * 60}
+                                    className="h-full"
+                                >
+                                    <KartuDestinasi
                                         destinasi={d}
                                         nomor={nomor[d.id] ?? null}
-                                        balik={i % 2 === 1}
+                                        onBuka={setDibuka}
                                         onLihatPeta={lihatDiPeta}
                                     />
                                 </Reveal>
                             ))}
-                        </div>
+                        </ul>
                     )}
                 </Container>
             </section>
@@ -240,15 +271,25 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                     nomor={nomor}
                     terpilih={dipilih}
                     onPilih={setTerpilih}
+                    onDetail={(id) =>
+                        setDibuka(destinasi.find((d) => d.id === id) ?? null)
+                    }
                 />
             )}
+
+            <DetailDestinasi
+                destinasi={dibuka}
+                nomor={dibuka ? (nomor[dibuka.id] ?? null) : null}
+                onTutup={() => setDibuka(null)}
+                onLihatPeta={lihatDiPeta}
+            />
 
             <section
                 id="pesisir"
                 aria-labelledby="pesisir-title"
                 className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-16 sm:py-20 lg:py-24"
             >
-                <CoastOrnament shape={4} corner="top-left" />
+                <CoastOrnament shape={3} corner="top-right" />
                 <Container className="relative">
                     <Reveal className="mb-10 flex max-w-[40rem] flex-col gap-3 lg:mb-12">
                         <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">

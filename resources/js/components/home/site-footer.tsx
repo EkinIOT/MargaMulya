@@ -24,7 +24,7 @@ export function SiteFooter() {
                 tone="dark"
                 className="h-52 w-[min(22rem,55%)] opacity-60"
             />
-            <Container className="relative pt-20 pb-10 sm:pt-24">
+            <Container className="relative pt-20 pb-24 sm:pt-24 sm:pb-10">
                 <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-6">
                     <div className="flex flex-col gap-5 lg:col-span-5">
                         <h2 id="footer-title" className="sr-only">

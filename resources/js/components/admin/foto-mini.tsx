@@ -12,7 +12,11 @@ export function FotoMini({
     const alamat = foto ?? (gambar ? src(gambar as ImageKey) : null);
 
     if (!alamat) {
-        return <span className="text-sm text-muted-foreground">-</span>;
+        return (
+            <span className="flex aspect-[4/3] w-20 items-center justify-center rounded-md border border-dashed bg-muted px-1 text-center text-xs text-muted-foreground">
+                Belum ada foto
+            </span>
+        );
     }
 
     return (

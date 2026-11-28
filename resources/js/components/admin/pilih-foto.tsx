@@ -1,5 +1,5 @@
 import { ImagePlus } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { src as srcBawaan } from '@/components/home/photo';
 import { Button } from '@/components/ui/button';
 import { images } from '@/data/homepage';
@@ -16,9 +16,12 @@ const selectClass =
 export function PilihFoto({
     mediaIdAwal,
     gambarAwal,
+    onUbah,
 }: {
     mediaIdAwal: number | null;
     gambarAwal: string | null;
+    /** Dipanggil saat foto berubah, untuk pratinjau di halaman formulir. */
+    onUbah?: (foto: { src: string | null; imageKey: ImageKey | null }) => void;
 }) {
     const [mediaId, setMediaId] = useState<number | null>(mediaIdAwal);
     const [gambar, setGambar] = useState<string>(
@@ -33,6 +36,15 @@ export function PilihFoto({
         : gambar
           ? srcBawaan(gambar as ImageKey)
           : null;
+
+    useEffect(() => {
+        onUbah?.({
+            src: mediaId ? `/media/${mediaId}` : null,
+            imageKey: !mediaId && gambar ? (gambar as ImageKey) : null,
+        });
+        // Hanya saat pilihan foto berubah.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [mediaId, gambar]);
 
     async function unggah(daftar: FileList | null) {
         const satu = daftar?.[0];
@@ -128,9 +140,9 @@ export function PilihFoto({
                 </p>
             )}
             <p className="text-sm text-muted-foreground">
-                Foto yang diunggah dikecilkan otomatis. Gunakan foto milik
-                sendiri atau yang izin pakainya jelas. Foto bawaan bertanda
-                &quot;Foto ilustrasi&quot; di situs publik.
+                Foto JPG, PNG, atau WebP. Ukurannya dikecilkan otomatis. Pakai
+                foto milik sendiri atau yang sudah ada izinnya. Foto bawaan
+                tampil dengan tanda &quot;Foto ilustrasi&quot;.
             </p>
         </div>
     );

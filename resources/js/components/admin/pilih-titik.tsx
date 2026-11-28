@@ -56,6 +56,7 @@ export function PilihTitik({
 
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
+            referrerPolicy: 'strict-origin-when-cross-origin',
             attribution:
                 '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
         }).addTo(instans);
@@ -67,7 +68,11 @@ export function PilihTitik({
 
         peta.current = instans;
 
+        const pengamat = new ResizeObserver(() => instans.invalidateSize());
+        pengamat.observe(wadah.current);
+
         return () => {
+            pengamat.disconnect();
             instans.remove();
             peta.current = null;
             penanda.current = null;
@@ -119,7 +124,12 @@ export function PilihTitik({
     return (
         <div className="grid gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
-                <Kolom id="lintang" label="Lintang" error={galat.lintang}>
+                <Kolom
+                    id="lintang"
+                    label="Lintang"
+                    wajib={false}
+                    error={galat.lintang}
+                >
                     <Input
                         id="lintang"
                         name="lintang"
@@ -138,7 +148,12 @@ export function PilihTitik({
                         }}
                     />
                 </Kolom>
-                <Kolom id="bujur" label="Bujur" error={galat.bujur}>
+                <Kolom
+                    id="bujur"
+                    label="Bujur"
+                    wajib={false}
+                    error={galat.bujur}
+                >
                     <Input
                         id="bujur"
                         name="bujur"
@@ -156,10 +171,11 @@ export function PilihTitik({
                 aria-label="Peta untuk menandai titik"
             />
             <p className="text-sm text-muted-foreground">
-                Klik peta untuk menandai titik, atau tempel koordinat dari
-                Google Maps (klik kanan pada lokasi, lalu klik angka
-                koordinatnya) ke kolom Lintang. Zoom ke lokasi sebenarnya dulu
-                sebelum mengklik. Kosongkan kedua kolom bila titik belum pasti.
+                Cara 1: perbesar peta sampai lokasinya terlihat, lalu klik
+                tempatnya. Cara 2: di Google Maps, klik kanan lokasi, klik angka
+                koordinat, lalu tempel ke kolom Lintang. Bila belum pasti,
+                kosongkan kedua kolom. Destinasi tanpa titik tidak muncul di
+                peta.
             </p>
         </div>
     );

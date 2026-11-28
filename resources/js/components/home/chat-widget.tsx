@@ -3,6 +3,7 @@ import { usePage } from '@inertiajs/react';
 import { Bot, MessageCircle, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { useGulirRingkas } from '@/hooks/use-gulir-ringkas';
 import { findKnowledge } from '@/data/chat-knowledge';
 import type { KnowledgeEntry } from '@/data/chat-knowledge';
 import { cn } from '@/lib/utils';
@@ -91,6 +92,7 @@ export function ChatWidget() {
     const listRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
+    const ringkas = useGulirRingkas();
     const nextId = useRef(1);
 
     useEffect(() => {
@@ -284,10 +286,10 @@ export function ChatWidget() {
                 aria-expanded={open}
                 aria-controls="tanya-desa"
                 className={cn(
-                    'fixed right-4 bottom-4 z-50 items-center gap-2 rounded-full bg-navy px-4 text-white shadow-[0_10px_28px_-10px_rgba(25,59,80,0.6)] ring-2 ring-white transition-colors hover:bg-navy-deep sm:right-5 sm:bottom-5',
+                    'fixed right-3 bottom-3 z-50 items-center justify-center gap-2 rounded-full bg-navy px-3 text-white shadow-[0_10px_28px_-10px_rgba(25,59,80,0.6)] ring-2 ring-white transition-colors hover:bg-navy-deep sm:right-5 sm:bottom-5 sm:px-4',
                     open
                         ? 'hidden sm:inline-flex sm:min-h-14'
-                        : 'inline-flex min-h-14',
+                        : 'inline-flex min-h-14 min-w-14',
                 )}
             >
                 {open ? (
@@ -295,7 +297,12 @@ export function ChatWidget() {
                 ) : (
                     <MessageCircle className="size-5" aria-hidden="true" />
                 )}
-                <span className="font-semibold">
+                <span
+                    className={cn(
+                        'font-semibold',
+                        ringkas && !open && 'sr-only',
+                    )}
+                >
                     {open ? 'Tutup' : 'Tanya Desa'}
                 </span>
             </button>

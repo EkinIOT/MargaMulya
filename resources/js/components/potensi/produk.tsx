@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { ChevronRight, MessageCircle } from 'lucide-react';
 import {
     SampleBadge,
     buttonClass,
@@ -157,9 +157,11 @@ export function Harga({
 /* ------------------------------------------------------------------ */
 
 /**
- * Kartu katalog: foto persegi sebagai fokus, lalu nama, penjual, harga, dan
- * pemesanan. Seluruh kartu bisa diklik untuk membuka detail.
- * `mendatar`: foto di kiri, dipakai bila katalog baru berisi satu produk.
+ * Kartu katalog: foto 4:3 sebagai fokus, lalu kategori, nama, penjual (bila
+ * ada), dan harga. Seluruh kartu bisa diklik untuk membuka detail. Di layar
+ * kecil kartu dibuat ringkas (dua kolom): deskripsi dan tombol pesan ada di
+ * jendela detail. `mendatar`: foto di kiri, dipakai bila katalog baru berisi
+ * satu produk.
  */
 export function KartuProduk({
     produk,
@@ -184,30 +186,31 @@ export function KartuProduk({
                     sizes={
                         mendatar
                             ? '(min-width: 640px) 440px, 100vw'
-                            : '(min-width: 1280px) 290px, (min-width: 640px) 33vw, 100vw'
+                            : '(min-width: 1280px) 290px, (min-width: 768px) 33vw, 50vw'
                     }
                     zoom
                     showTag
                     tagPosition="bottom-left"
-                    className={
-                        mendatar
-                            ? 'aspect-[4/3]'
-                            : 'aspect-[4/3] sm:aspect-square'
-                    }
+                    className="aspect-[4/3]"
                 />
                 {produk.featured && (
-                    <span className="absolute top-3 left-3 rounded-[4px] bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
+                    <span className="absolute top-2 left-2 rounded-[4px] bg-navy px-2 py-1.5 text-[0.6875rem] leading-none font-semibold text-white sm:top-3 sm:left-3 sm:px-2.5 sm:text-[0.75rem]">
                         Unggulan
                     </span>
                 )}
             </div>
 
-            <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+            <div
+                className={cn(
+                    'flex flex-1 flex-col gap-2 p-3 sm:gap-3 sm:p-4',
+                    mendatar && 'sm:justify-center sm:p-8',
+                )}
+            >
                 <div className="flex flex-col gap-1">
-                    <p className="text-[0.75rem] font-semibold tracking-[0.1em] text-steel uppercase">
+                    <p className="text-[0.6875rem] font-semibold tracking-[0.1em] text-steel uppercase sm:text-[0.75rem]">
                         {produk.category}
                     </p>
-                    <h3 className="font-display text-[1.1875rem] leading-snug font-bold text-navy">
+                    <h3 className="font-display text-[1rem] leading-snug font-bold text-navy sm:text-[1.1875rem]">
                         <button
                             type="button"
                             onClick={() => onBuka(produk)}
@@ -217,32 +220,47 @@ export function KartuProduk({
                             {produk.name}
                         </button>
                     </h3>
-                    <p className="mm-muted text-[0.875rem] text-ink-muted">
-                        {produk.maker ?? 'Pelaku UMKM Desa Marga Mulya'}
-                    </p>
+                    {produk.maker && (
+                        <p className="mm-muted text-[0.8125rem] text-ink-muted sm:text-[0.875rem]">
+                            {produk.maker}
+                        </p>
+                    )}
                 </div>
 
                 <Harga produk={produk} />
 
-                <p className="mm-muted line-clamp-2 text-[0.9375rem] leading-relaxed text-ink-muted">
-                    {produk.description}
-                </p>
+                <div className="hidden sm:block">
+                    <p
+                        className={cn(
+                            'mm-muted text-[0.9375rem] leading-relaxed text-ink-muted',
+                            mendatar ? 'line-clamp-4' : 'line-clamp-2',
+                        )}
+                    >
+                        {produk.description}
+                    </p>
+                </div>
 
-                <div className="relative z-10 mt-auto pt-1">
-                    {produk.whatsapp ? (
-                        <TombolWhatsapp
-                            produk={produk}
-                            varian="garis"
-                            teks="Pesan WhatsApp"
-                        />
-                    ) : (
-                        <p className="mm-muted flex items-center gap-2 text-[0.8125rem] text-ink-muted">
+                <div className="relative z-10 mt-auto flex items-center justify-between gap-3 pt-1">
+                    <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1 text-[0.8125rem] font-semibold text-navy sm:text-[0.875rem]"
+                    >
+                        Lihat detail
+                        <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
+                    {produk.whatsapp && (
+                        <a
+                            href={`https://wa.me/${produk.whatsapp}?text=${encodeURIComponent(pesanWhatsapp(produk))}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Pesan ${produk.name} lewat WhatsApp (membuka tab baru)`}
+                            className="hidden size-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-navy text-navy transition-colors hover:bg-navy hover:text-white sm:inline-flex"
+                        >
                             <MessageCircle
-                                className="size-4 shrink-0"
+                                className="size-5"
                                 aria-hidden="true"
                             />
-                            Nomor WhatsApp penjual menyusul
-                        </p>
+                        </a>
                     )}
                 </div>
             </div>
@@ -303,9 +321,11 @@ export function DetailProduk({
                             >
                                 {produk.name}
                             </h2>
-                            <p className="mm-muted text-[1rem] text-ink-muted">
-                                {produk.maker ?? 'Pelaku UMKM Desa Marga Mulya'}
-                            </p>
+                            {produk.maker && (
+                                <p className="mm-muted text-[1rem] text-ink-muted">
+                                    Dibuat oleh {produk.maker}
+                                </p>
+                            )}
                         </div>
 
                         <Harga produk={produk} besar />

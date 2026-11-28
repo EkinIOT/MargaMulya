@@ -14,17 +14,33 @@ export function Kolom({
     label,
     hint,
     error,
+    wajib,
     children,
 }: {
     id: string;
     label: string;
     hint?: string;
     error?: string;
+    /** true: tandai Wajib. false: tandai Opsional. Tanpa nilai: tanpa tanda. */
+    wajib?: boolean;
     children: ReactNode;
 }) {
     return (
-        <div className="grid gap-2">
-            <Label htmlFor={id}>{label}</Label>
+        <div className="grid content-start gap-2">
+            <Label htmlFor={id} className="flex flex-wrap items-center gap-2">
+                {label}
+                {wajib !== undefined && (
+                    <span
+                        className={
+                            wajib
+                                ? 'rounded border border-navy px-1.5 text-xs font-semibold text-navy'
+                                : 'rounded border border-border px-1.5 text-xs font-normal text-muted-foreground'
+                        }
+                    >
+                        {wajib ? 'Wajib' : 'Opsional'}
+                    </span>
+                )}
+            </Label>
             {children}
             {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
             <InputError message={error} />
@@ -140,5 +156,48 @@ export function PilihGambar({
                 dengan urutan pilihan.
             </p>
         </div>
+    );
+}
+
+/** Satu bagian formulir bernomor, dengan judul dan penjelasan singkat. */
+export function Bagian({
+    nomor,
+    judul,
+    penjelasan,
+    children,
+}: {
+    nomor: number;
+    judul: string;
+    penjelasan?: string;
+    children: ReactNode;
+}) {
+    return (
+        <section
+            aria-labelledby={`bagian-${nomor}`}
+            className="grid gap-5 rounded-xl border bg-card p-4 sm:p-6"
+        >
+            <div className="flex items-start gap-3">
+                <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white"
+                >
+                    {nomor}
+                </span>
+                <div className="grid gap-0.5">
+                    <h2
+                        id={`bagian-${nomor}`}
+                        className="text-lg leading-snug font-semibold text-navy"
+                    >
+                        {judul}
+                    </h2>
+                    {penjelasan && (
+                        <p className="text-sm text-muted-foreground">
+                            {penjelasan}
+                        </p>
+                    )}
+                </div>
+            </div>
+            {children}
+        </section>
     );
 }

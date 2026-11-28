@@ -28,18 +28,23 @@ export default function PetaLeaflet({
     nomor,
     terpilih,
     onPilih,
+    onGagalMuat,
 }: {
     titik: Titik[];
     /** Nomor penanda mengikuti urutan di daftar destinasi, bukan urutan titik. */
     nomor: Record<number, number>;
     terpilih: number | null;
     onPilih: (id: number) => void;
+    /** Dipanggil bila ubin peta dasar tidak bisa dimuat (offline atau diblokir). */
+    onGagalMuat?: (gagal: boolean) => void;
 }) {
     const wadah = useRef<HTMLDivElement>(null);
     const peta = useRef<L.Map | null>(null);
     const penanda = useRef<Map<number, L.Marker>>(new Map());
     const onPilihRef = useRef(onPilih);
     onPilihRef.current = onPilih;
+    const gagalRef = useRef(onGagalMuat);
+    gagalRef.current = onGagalMuat;
 
     // Buat peta sekali, bersihkan saat dilepas.
     useEffect(() => {
@@ -53,11 +58,31 @@ export default function PetaLeaflet({
             attributionControl: true,
         });
 
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-        }).addTo(instans);
+        // OpenStreetMap meminta Referer yang jelas. Tanpa itu, ubin bisa ditolak.
+        const ubin = L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19,
+                referrerPolicy: 'strict-origin-when-cross-origin',
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+            },
+        ).addTo(instans);
+
+        let galat = 0;
+        ubin.on('tileerror', () => {
+            galat += 1;
+
+            if (galat >= 3) {
+                gagalRef.current?.(true);
+            }
+        });
+        ubin.on('tileload', () => {
+            if (galat > 0) {
+                galat = 0;
+                gagalRef.current?.(false);
+            }
+        });
 
         peta.current = instans;
         const daftarPenanda = penanda.current;

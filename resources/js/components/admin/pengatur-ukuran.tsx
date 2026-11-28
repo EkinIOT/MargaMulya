@@ -8,12 +8,12 @@ import {
 } from '@/lib/ukuran-admin';
 
 const LABEL: Record<UkuranAdmin, { nama: string; kelas: string }> = {
-    sedang: { nama: 'Sedang', kelas: 'text-sm' },
-    besar: { nama: 'Besar', kelas: 'text-lg' },
-    terbesar: { nama: 'Sangat besar', kelas: 'text-2xl' },
+    sedang: { nama: 'Teks sedang', kelas: 'text-[0.8125rem]' },
+    besar: { nama: 'Teks besar', kelas: 'text-[1rem]' },
+    terbesar: { nama: 'Teks sangat besar', kelas: 'text-[1.25rem]' },
 };
 
-/** Pilihan ukuran teks halaman admin. Tersimpan per browser. */
+/** Pilihan ukuran teks halaman admin, di pojok kanan header. Tersimpan per browser. */
 export function PengaturUkuran() {
     const [ukuran, setUkuran] = useState<UkuranAdmin>(bacaUkuran);
 
@@ -26,10 +26,12 @@ export function PengaturUkuran() {
         <div
             role="group"
             aria-label="Ukuran teks"
-            className="px-2 pb-1 group-data-[collapsible=icon]:hidden"
+            className="flex shrink-0 items-center gap-2"
         >
-            <p className="mb-1.5 text-xs text-muted-foreground">Ukuran teks</p>
-            <div className="grid grid-cols-3 gap-1.5">
+            <span className="hidden text-xs text-muted-foreground lg:inline">
+                Ukuran teks
+            </span>
+            <div className="flex overflow-hidden rounded-md border border-input">
                 {UKURAN_ADMIN.map((u) => (
                     <button
                         key={u}
@@ -37,12 +39,13 @@ export function PengaturUkuran() {
                         onClick={() => pilih(u)}
                         aria-pressed={ukuran === u}
                         aria-label={LABEL[u].nama}
+                        title={LABEL[u].nama}
                         className={cn(
-                            'flex h-11 items-center justify-center rounded-md border font-semibold transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+                            'flex h-10 w-10 items-center justify-center font-semibold transition-colors focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
                             LABEL[u].kelas,
                             ukuran === u
-                                ? 'border-navy bg-navy text-white'
-                                : 'border-input bg-background hover:bg-accent',
+                                ? 'bg-navy text-white'
+                                : 'bg-background hover:bg-accent',
                         )}
                     >
                         A

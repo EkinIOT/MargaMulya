@@ -9,28 +9,43 @@ import {
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import type { NavItem } from '@/types';
 
-export function NavMain({ items }: { items: NavItem[] }) {
+export type KelompokNav = {
+    /** Tanpa label untuk kelompok pertama (Dashboard). */
+    label?: string;
+    items: NavItem[];
+};
+
+export function NavMain({ kelompok }: { kelompok: KelompokNav[] }) {
     const { isCurrentUrl } = useCurrentUrl();
 
     return (
-        <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel>Kelola situs</SidebarGroupLabel>
-            <SidebarMenu>
-                {items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton
-                            asChild
-                            isActive={isCurrentUrl(item.href)}
-                            tooltip={{ children: item.title }}
-                        >
-                            <Link href={item.href} prefetch>
-                                {item.icon && <item.icon />}
-                                <span>{item.title}</span>
-                            </Link>
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
-                ))}
-            </SidebarMenu>
-        </SidebarGroup>
+        <>
+            {kelompok.map((k) => (
+                <SidebarGroup key={k.label ?? 'utama'} className="px-2 py-1">
+                    {k.label && (
+                        <SidebarGroupLabel className="text-[0.6875rem] font-semibold tracking-[0.08em] uppercase">
+                            {k.label}
+                        </SidebarGroupLabel>
+                    )}
+                    <SidebarMenu>
+                        {k.items.map((item) => (
+                            <SidebarMenuItem key={item.title}>
+                                <SidebarMenuButton
+                                    asChild
+                                    isActive={isCurrentUrl(item.href)}
+                                    tooltip={{ children: item.title }}
+                                    className="data-[active=true]:bg-navy data-[active=true]:text-white data-[active=true]:hover:bg-navy-deep data-[active=true]:hover:text-white"
+                                >
+                                    <Link href={item.href} prefetch>
+                                        {item.icon && <item.icon />}
+                                        <span>{item.title}</span>
+                                    </Link>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        ))}
+                    </SidebarMenu>
+                </SidebarGroup>
+            ))}
+        </>
     );
 }

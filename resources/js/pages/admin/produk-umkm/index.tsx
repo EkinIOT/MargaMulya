@@ -1,9 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
-import { FotoMini } from '@/components/admin/foto-mini';
-import { StatusLencana, TabelAdmin } from '@/components/admin/tabel-admin';
+import { DaftarAdmin, Lencana } from '@/components/admin/daftar-admin';
 import Heading from '@/components/heading';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 type Baris = {
@@ -30,10 +28,12 @@ export default function ProdukUmkmIndex({ daftar }: { daftar: Baris[] }) {
             <Head title="Produk UMKM" />
             <div className="p-4 md:p-6">
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Produk UMKM"
-                        description="Produk di katalog UMKM Desa. Produk unggulan tampil paling awal dengan label Unggulan, lalu diurutkan dari angka urutan terkecil."
-                    />
+                    <div className="min-w-0 flex-1 basis-80">
+                        <Heading
+                            title="Produk UMKM"
+                            description="Produk di katalog UMKM Desa. Produk unggulan tampil paling awal dengan label Unggulan, lalu diurutkan dari angka urutan terkecil."
+                        />
+                    </div>
                     <Button asChild>
                         <Link href="/admin/produk-umkm/create">
                             <Plus />
@@ -41,62 +41,40 @@ export default function ProdukUmkmIndex({ daftar }: { daftar: Baris[] }) {
                         </Link>
                     </Button>
                 </div>
-                <TabelAdmin
-                    baris={daftar}
+                <DaftarAdmin
+                    daftar={daftar}
                     dasarUrl="/admin/produk-umkm"
-                    namaBaris={(p) => p.nama}
+                    jenis="produk"
                     kosong="Belum ada produk. Pilih Produk baru untuk menambah yang pertama."
-                    kolom={[
-                        {
-                            judul: 'Foto',
-                            sel: (p) => (
-                                <FotoMini foto={p.foto} gambar={p.gambar} />
-                            ),
-                        },
-                        {
-                            judul: 'Produk',
-                            sel: (p) => (
-                                <div className="flex flex-col gap-0.5">
-                                    <span className="font-medium">
-                                        {p.nama}
-                                    </span>
-                                    <span className="text-sm text-muted-foreground">
-                                        {p.usaha ?? 'Nama usaha belum diisi'}
-                                    </span>
-                                </div>
-                            ),
-                        },
-                        { judul: 'Kategori', sel: (p) => p.kategori },
-                        {
-                            judul: 'Harga',
-                            sel: (p) =>
-                                p.harga !== null
+                    urlPublik="/umkm"
+                    foto={(p) => ({ foto: p.foto, gambar: p.gambar })}
+                    judul={(p) => p.nama}
+                    kategori={(p) => p.kategori}
+                    teksCari={(p) => `${p.nama} ${p.usaha ?? ''} ${p.kategori}`}
+                    perluDilengkapi={(p) =>
+                        p.adaWhatsapp
+                            ? null
+                            : 'Nomor WhatsApp belum diisi, tombol pesan belum aktif.'
+                    }
+                    lencanaTambahan={(p) =>
+                        p.unggulan ? (
+                            <Lencana nada="navy">Unggulan</Lencana>
+                        ) : null
+                    }
+                    info={(p) => (
+                        <>
+                            <p>
+                                {p.kategori}
+                                {' · '}
+                                {p.usaha ?? 'Nama usaha belum diisi'}
+                            </p>
+                            <p className="font-medium text-foreground">
+                                {p.harga !== null
                                     ? `${rupiah(p.harga)}${p.satuanHarga ? ` ${p.satuanHarga}` : ''}`
-                                    : '-',
-                        },
-                        {
-                            judul: 'WhatsApp',
-                            sel: (p) =>
-                                p.adaWhatsapp ? 'Terisi' : 'Belum diisi',
-                        },
-                        { judul: 'Urutan', sel: (p) => p.urutan },
-                        {
-                            judul: 'Status',
-                            sel: (p) => (
-                                <div className="flex flex-wrap gap-1.5">
-                                    <StatusLencana
-                                        diterbitkan={p.diterbitkan}
-                                        dataContoh={p.dataContoh}
-                                    />
-                                    {p.unggulan && (
-                                        <Badge variant="secondary">
-                                            Unggulan
-                                        </Badge>
-                                    )}
-                                </div>
-                            ),
-                        },
-                    ]}
+                                    : 'Harga ditanyakan ke penjual'}
+                            </p>
+                        </>
+                    )}
                 />
             </div>
         </>

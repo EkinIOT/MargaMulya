@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { PackageSearch, Search, X } from 'lucide-react';
+import { ChevronDown, PackageSearch, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
     Container,
@@ -29,10 +29,50 @@ function cocok(produk: Produk, kata: string): boolean {
         .includes(kata);
 }
 
+type Urutan = 'unggulan' | 'termurah' | 'termahal' | 'nama';
+
+const pilihanUrutan: { nilai: Urutan; label: string }[] = [
+    { nilai: 'unggulan', label: 'Unggulan dulu' },
+    { nilai: 'termurah', label: 'Harga terendah' },
+    { nilai: 'termahal', label: 'Harga tertinggi' },
+    { nilai: 'nama', label: 'Nama A-Z' },
+];
+
+/** Produk tanpa harga selalu di urutan akhir saat diurutkan menurut harga. */
+function urutkan(daftar: Produk[], urutan: Urutan): Produk[] {
+    if (urutan === 'unggulan') {
+        return daftar;
+    }
+
+    const salinan = [...daftar];
+
+    if (urutan === 'nama') {
+        return salinan.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+    }
+
+    const arah = urutan === 'termurah' ? 1 : -1;
+
+    return salinan.sort((a, b) => {
+        if (a.price === null && b.price === null) {
+            return 0;
+        }
+
+        if (a.price === null) {
+            return 1;
+        }
+
+        if (b.price === null) {
+            return -1;
+        }
+
+        return (a.price - b.price) * arah;
+    });
+}
+
 /**
  * Lebar dan jumlah kolom mengikuti jumlah produk di katalog, bukan hasil
  * penyaringan, supaya tata letak tidak berpindah saat orang mengetik.
- * Katalog kecil dipusatkan dengan ukuran kartu yang sama seperti katalog penuh.
+ * Katalog kecil dipusatkan; dari tiga produk, HP memakai dua kolom.
  */
 function tataLetak(total: number) {
     if (total <= 2) {
@@ -43,12 +83,12 @@ function tataLetak(total: number) {
     }
 
     if (total === 3) {
-        return { wadah: '', grid: 'sm:grid-cols-2 lg:grid-cols-3' };
+        return { wadah: '', grid: 'grid-cols-2 md:grid-cols-3' };
     }
 
     return {
         wadah: '',
-        grid: 'min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
+        grid: 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4',
     };
 }
 
@@ -61,6 +101,7 @@ export function Marketplace({
 }) {
     const [kueri, setKueri] = useState('');
     const [pilihan, setPilihan] = useState('');
+    const [urutan, setUrutan] = useState<Urutan>('unggulan');
     const [dibuka, setDibuka] = useState<Produk | null>(null);
 
     const kata = kueri.trim().toLowerCase();
@@ -80,20 +121,28 @@ export function Marketplace({
 
     // Hanya kategori yang punya produk yang ditawarkan sebagai penyaring.
     const kategoriAda = kategori.filter((k) => (hitungan.get(k) ?? 0) > 0);
-    const hasil = produk.filter(
-        (p) => (pilihan === '' || p.category === pilihan) && cocok(p, kata),
+    const hasil = urutkan(
+        produk.filter(
+            (p) => (pilihan === '' || p.category === pilihan) && cocok(p, kata),
+        ),
+        urutan,
     );
     const { wadah, grid } = tataLetak(produk.length);
 
     function bersihkan() {
         setKueri('');
         setPilihan('');
+        setUrutan('unggulan');
     }
 
     return (
         <>
             <header className="relative overflow-hidden border-b border-stone bg-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
-                <CoastOrnament shape={1} corner="top-right" />
+                <CoastOrnament
+                    shape={1}
+                    corner="top-right"
+                    className="opacity-70"
+                />
                 <Container className="relative">
                     <nav aria-label="Jejak halaman" className="mb-6">
                         <ol className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-muted">
@@ -117,8 +166,8 @@ export function Marketplace({
                         </ol>
                     </nav>
 
-                    <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-                        <div className="flex flex-col gap-4 lg:col-span-7">
+                    <div className="grid gap-8">
+                        <div className="flex max-w-[44rem] flex-col gap-4">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                                 <Eyebrow>Katalog warga</Eyebrow>
                                 {adaSampel && <SampleBadge />}
@@ -133,34 +182,6 @@ export function Marketplace({
                                     ' Produk berlabel Data Contoh hanya gambaran tampilan sampai pelaku UMKM mengisinya lewat CMS.'}
                             </p>
                         </div>
-
-                        {bisaMenyaring && (
-                            <div className="lg:col-span-5">
-                                <label
-                                    htmlFor="cari-produk"
-                                    className="mb-2 block text-[0.875rem] font-semibold text-navy"
-                                >
-                                    Cari produk
-                                </label>
-                                <div className="relative">
-                                    <Search
-                                        className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-steel"
-                                        aria-hidden="true"
-                                    />
-                                    <input
-                                        id="cari-produk"
-                                        type="search"
-                                        value={kueri}
-                                        onChange={(e) =>
-                                            setKueri(e.target.value)
-                                        }
-                                        placeholder="Nama produk atau usaha"
-                                        autoComplete="off"
-                                        className="min-h-12 w-full rounded-lg border-[1.5px] border-steel bg-white pr-4 pl-12 text-[1rem] text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-                                    />
-                                </div>
-                            </div>
-                        )}
                     </div>
                 </Container>
             </header>
@@ -170,72 +191,132 @@ export function Marketplace({
                 aria-label="Katalog produk"
                 className="relative overflow-hidden bg-cream py-10 sm:py-12 lg:py-14"
             >
-                <CoastOrnament shape={6} corner="bottom-left" />
                 <Container className="relative">
                     <div className={wadah}>
                         {bisaMenyaring && (
-                            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                                {kategoriAda.length > 1 ? (
-                                    <div
-                                        role="group"
-                                        aria-label="Saring menurut kategori"
-                                        className="flex flex-wrap gap-2"
-                                    >
-                                        {['', ...kategoriAda].map((k) => {
-                                            const aktif = pilihan === k;
-
-                                            return (
-                                                <button
-                                                    key={k || 'semua'}
-                                                    type="button"
-                                                    aria-pressed={aktif}
-                                                    onClick={() =>
-                                                        setPilihan(k)
-                                                    }
-                                                    className={cn(
-                                                        'inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-4 text-[0.9375rem] font-semibold transition-colors',
-                                                        aktif
-                                                            ? 'border-navy bg-navy text-white'
-                                                            : 'border-steel bg-white text-navy hover:border-navy',
-                                                    )}
+                            <div className="mb-6 flex flex-col gap-4 rounded-xl border border-stone bg-white p-3 sm:p-4">
+                                <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+                                    <div className="relative">
+                                        <label
+                                            htmlFor="cari-produk"
+                                            className="sr-only"
+                                        >
+                                            Cari produk
+                                        </label>
+                                        <Search
+                                            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-steel"
+                                            aria-hidden="true"
+                                        />
+                                        <input
+                                            id="cari-produk"
+                                            type="search"
+                                            value={kueri}
+                                            onChange={(e) =>
+                                                setKueri(e.target.value)
+                                            }
+                                            placeholder="Cari nama produk atau usaha"
+                                            autoComplete="off"
+                                            className="min-h-12 w-full rounded-lg border-[1.5px] border-steel bg-white pr-4 pl-12 text-[1rem] text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                        />
+                                    </div>
+                                    <div className="relative sm:w-56">
+                                        <label
+                                            htmlFor="urut-produk"
+                                            className="sr-only"
+                                        >
+                                            Urutkan produk
+                                        </label>
+                                        <select
+                                            id="urut-produk"
+                                            value={urutan}
+                                            onChange={(e) =>
+                                                setUrutan(
+                                                    e.target.value as Urutan,
+                                                )
+                                            }
+                                            className="min-h-12 w-full appearance-none rounded-lg border-[1.5px] border-steel bg-white pr-10 pl-4 text-[1rem] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                        >
+                                            {pilihanUrutan.map((o) => (
+                                                <option
+                                                    key={o.nilai}
+                                                    value={o.nilai}
                                                 >
-                                                    {k === '' ? 'Semua' : k}
-                                                    <span
+                                                    {o.label}
+                                                </option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown
+                                            className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-steel"
+                                            aria-hidden="true"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                                    {kategoriAda.length > 1 ? (
+                                        <div
+                                            role="group"
+                                            aria-label="Saring menurut kategori"
+                                            className="flex flex-wrap gap-2"
+                                        >
+                                            {['', ...kategoriAda].map((k) => {
+                                                const aktif = pilihan === k;
+
+                                                return (
+                                                    <button
+                                                        key={k || 'semua'}
+                                                        type="button"
+                                                        aria-pressed={aktif}
+                                                        onClick={() =>
+                                                            setPilihan(k)
+                                                        }
                                                         className={cn(
-                                                            'text-[0.8125rem] font-medium tabular-nums',
+                                                            'inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-4 text-[0.9375rem] font-semibold transition-colors',
                                                             aktif
-                                                                ? 'text-mist'
-                                                                : 'text-ink-muted',
+                                                                ? 'border-navy bg-navy text-white'
+                                                                : 'border-steel bg-white text-navy hover:border-navy',
                                                         )}
                                                     >
-                                                        {k === ''
-                                                            ? produk.length
-                                                            : hitungan.get(k)}
-                                                    </span>
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
-                                ) : (
-                                    <span />
-                                )}
+                                                        {k === '' ? 'Semua' : k}
+                                                        <span
+                                                            className={cn(
+                                                                'text-[0.8125rem] font-medium tabular-nums',
+                                                                aktif
+                                                                    ? 'text-mist'
+                                                                    : 'text-ink-muted',
+                                                            )}
+                                                        >
+                                                            {k === ''
+                                                                ? produk.length
+                                                                : hitungan.get(
+                                                                      k,
+                                                                  )}
+                                                        </span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    ) : (
+                                        <span />
+                                    )}
 
-                                <p
-                                    role="status"
-                                    aria-live="polite"
-                                    className="mm-muted text-[0.9375rem] text-ink-muted"
-                                >
-                                    {menyaring
-                                        ? `${hasil.length} dari ${produk.length} produk`
-                                        : `${produk.length} produk`}
-                                </p>
+                                    <p
+                                        role="status"
+                                        aria-live="polite"
+                                        className="mm-muted text-[0.9375rem] text-ink-muted"
+                                    >
+                                        {menyaring
+                                            ? `${hasil.length} dari ${produk.length} produk`
+                                            : `${produk.length} produk`}
+                                    </p>
+                                </div>
                             </div>
                         )}
 
                         {hasil.length > 0 ? (
                             <ul
                                 className={cn(
-                                    'grid gap-4 sm:gap-5 lg:gap-6',
+                                    'grid gap-3 sm:gap-5 lg:gap-6',
                                     produk.length === 1
                                         ? 'mx-auto max-w-3xl'
                                         : grid,

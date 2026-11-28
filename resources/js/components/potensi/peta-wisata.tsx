@@ -1,5 +1,5 @@
 import { MapPin } from 'lucide-react';
-import { Suspense, lazy, useMemo } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { CoastOrnament } from '@/components/home/ornaments';
 import { Container, Reveal, buttonClass } from '@/components/home/primitives';
 import { tautanRute } from '@/lib/peta';
@@ -20,11 +20,13 @@ export function PetaWisata({
     nomor,
     terpilih,
     onPilih,
+    onDetail,
 }: {
     titik: Titik[];
     nomor: Record<number, number>;
     terpilih: number | null;
     onPilih: (id: number | null) => void;
+    onDetail?: (id: number) => void;
 }) {
     const dipilih = useMemo(
         () => titik.find((t) => t.id === terpilih) ?? null,
@@ -32,6 +34,7 @@ export function PetaWisata({
     );
     const rute = dipilih ? tautanRute(dipilih) : null;
     const banyak = titik.length > 1;
+    const [gagal, setGagal] = useState(false);
 
     return (
         <section
@@ -76,8 +79,20 @@ export function PetaWisata({
                                 nomor={nomor}
                                 terpilih={terpilih}
                                 onPilih={onPilih}
+                                onGagalMuat={setGagal}
                             />
                         </Suspense>
+
+                        {gagal && (
+                            <p
+                                role="status"
+                                className="absolute inset-x-3 top-3 z-[500] rounded-md bg-white px-3 py-2 text-[0.8125rem] leading-snug text-ink shadow-sm sm:right-auto sm:max-w-[26rem]"
+                            >
+                                Gambar peta belum bisa dimuat. Periksa koneksi
+                                internet. Penanda dan tombol Google Maps tetap
+                                bisa dipakai.
+                            </p>
+                        )}
 
                         {dipilih ? (
                             <div className="absolute inset-x-3 bottom-3 z-[500] flex flex-col gap-3 rounded-lg bg-white p-4 text-ink shadow-md sm:inset-x-auto sm:bottom-4 sm:left-4 sm:w-[22rem]">
@@ -107,6 +122,22 @@ export function PetaWisata({
                                             'min-h-11 px-4',
                                         )}
                                     />
+                                    {onDetail && (
+                                        <button
+                                            type="button"
+                                            onClick={() => onDetail(dipilih.id)}
+                                            className={buttonClass(
+                                                'outline',
+                                                'min-h-11 px-4',
+                                            )}
+                                        >
+                                            Detail
+                                            <span className="sr-only">
+                                                {' '}
+                                                {dipilih.name}
+                                            </span>
+                                        </button>
+                                    )}
                                     {rute && (
                                         <a
                                             href={rute}

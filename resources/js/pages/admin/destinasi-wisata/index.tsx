@@ -1,7 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
-import { FotoMini } from '@/components/admin/foto-mini';
-import { StatusLencana, TabelAdmin } from '@/components/admin/tabel-admin';
+import { DaftarAdmin, Lencana } from '@/components/admin/daftar-admin';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 
@@ -24,10 +23,12 @@ export default function DestinasiWisataIndex({ daftar }: { daftar: Baris[] }) {
             <Head title="Destinasi wisata" />
             <div className="p-4 md:p-6">
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Destinasi wisata"
-                        description="Destinasi di halaman Wisata Desa. Peta hanya tampil bila ada destinasi yang titik koordinatnya diisi."
-                    />
+                    <div className="min-w-0 flex-1 basis-80">
+                        <Heading
+                            title="Destinasi wisata"
+                            description="Destinasi di halaman Wisata Desa. Peta hanya tampil bila ada destinasi yang titik koordinatnya diisi."
+                        />
+                    </div>
                     <Button asChild>
                         <Link href="/admin/destinasi-wisata/create">
                             <Plus />
@@ -35,50 +36,32 @@ export default function DestinasiWisataIndex({ daftar }: { daftar: Baris[] }) {
                         </Link>
                     </Button>
                 </div>
-                <TabelAdmin
-                    baris={daftar}
+                <DaftarAdmin
+                    daftar={daftar}
                     dasarUrl="/admin/destinasi-wisata"
-                    namaBaris={(d) => d.nama}
+                    jenis="destinasi"
                     kosong="Belum ada destinasi. Pilih Destinasi baru untuk menambah yang pertama."
-                    kolom={[
-                        {
-                            judul: 'Foto',
-                            sel: (d) => (
-                                <FotoMini foto={d.foto} gambar={d.gambar} />
-                            ),
-                        },
-                        {
-                            judul: 'Destinasi',
-                            sel: (d) => (
-                                <div className="flex flex-col gap-0.5">
-                                    <span className="font-medium">
-                                        {d.nama}
-                                    </span>
-                                    <span className="text-sm text-muted-foreground">
-                                        {d.ringkasan}
-                                    </span>
-                                </div>
-                            ),
-                        },
-                        { judul: 'Kategori', sel: (d) => d.kategori },
-                        {
-                            judul: 'Titik peta',
-                            sel: (d) =>
-                                d.adaTitik
-                                    ? 'Sudah ditandai'
-                                    : 'Belum ditandai',
-                        },
-                        { judul: 'Urutan', sel: (d) => d.urutan },
-                        {
-                            judul: 'Status',
-                            sel: (d) => (
-                                <StatusLencana
-                                    diterbitkan={d.diterbitkan}
-                                    dataContoh={d.dataContoh}
-                                />
-                            ),
-                        },
-                    ]}
+                    urlPublik="/wisata"
+                    foto={(d) => ({ foto: d.foto, gambar: d.gambar })}
+                    judul={(d) => d.nama}
+                    kategori={(d) => d.kategori}
+                    teksCari={(d) => `${d.nama} ${d.kategori} ${d.ringkasan}`}
+                    perluDilengkapi={(d) =>
+                        d.adaTitik
+                            ? null
+                            : 'Titik peta belum ditandai, destinasi belum muncul di peta.'
+                    }
+                    lencanaTambahan={(d) =>
+                        d.adaTitik ? (
+                            <Lencana nada="hijau">Ada di peta</Lencana>
+                        ) : null
+                    }
+                    info={(d) => (
+                        <>
+                            <p>{d.kategori}</p>
+                            <p className="line-clamp-2">{d.ringkasan}</p>
+                        </>
+                    )}
                 />
             </div>
         </>
