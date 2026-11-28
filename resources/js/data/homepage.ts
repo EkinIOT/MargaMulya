@@ -559,12 +559,12 @@ export const statistics: Statistic[] = [
         source: 'BPS Kabupaten Tangerang',
     },
     {
-        id: 'bibit',
-        value: 2000,
+        id: 'kepadatan',
+        value: Math.round(8449 / 6.14),
         decimals: 0,
-        unit: 'bibit',
-        label: 'Mangrove ditanam',
-        source: 'Publikasi kegiatan TFI dan TFISC, 2025 dan 2026',
+        unit: 'jiwa/km²',
+        label: 'Kepadatan penduduk',
+        source: 'Dihitung dari dua angka BPS di atas',
     },
 ];
 

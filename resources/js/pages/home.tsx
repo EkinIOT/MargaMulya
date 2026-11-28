@@ -40,9 +40,6 @@ export default function Home({
             <AnnouncementBar />
             <Hero />
             <ServiceGrid />
-            <div className="pt-16 sm:pt-20">
-                <VillageStatistics />
-            </div>
             <div className="border-t border-stone pt-16 sm:pt-20">
                 <HomeUpdates />
             </div>
@@ -50,6 +47,7 @@ export default function Home({
             <div className="pt-12 sm:pt-16">
                 <WisataPreview destinasi={destinasi} jumlah={jumlahDestinasi} />
             </div>
+            <VillageStatistics />
             <JejakHijau />
             <TransparencyPreview />
             <OfficeInfo />
