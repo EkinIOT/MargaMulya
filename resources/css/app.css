@@ -225,6 +225,7 @@ html.mm-public {
 }
 
 html.mm-public body,
+html.mm-public .mm-root.min-h-screen,
 html.mm-public :is(section, header, footer)[class*='bg-'] {
     background-image: var(--grain-light);
     background-size: 220px 220px;
