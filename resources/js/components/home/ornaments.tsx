@@ -37,7 +37,7 @@ export function Contour({
         >
             <g
                 fill="none"
-                stroke={dark ? '#e3c7ad' : '#7f3520'}
+                stroke={dark ? '#e3c7ad' : '#1f4a3a'}
                 strokeWidth="1"
                 opacity={dark ? 0.22 : 0.16}
             >
@@ -108,13 +108,12 @@ const COAST: [outer: string, inner: string][] = [
     ],
 ];
 
-type OrnamentTone = 'light' | 'wash' | 'dark' | 'forest';
+type OrnamentTone = 'light' | 'wash' | 'dark';
 
 const COAST_COLOR: Record<OrnamentTone, [outer: string, inner: string]> = {
     light: ['#f1e8da', '#ead9c3'],
     wash: ['#ead9c3', '#e3c7ad'],
-    dark: ['#8a3b25', '#944530'],
-    forest: ['#27594a', '#2e6554'],
+    dark: ['#27594a', '#2e6554'],
 };
 
 const CORNER = {
