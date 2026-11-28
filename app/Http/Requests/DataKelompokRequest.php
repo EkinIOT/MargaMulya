@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\DataKelompok;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
@@ -37,6 +38,8 @@ class DataKelompokRequest extends FormRequest
 
     /**
      * Tolak data agama (aturan lomba: tanpa konten SARA).
+     *
+     * @return array<int, Closure>
      */
     public function after(): array
     {

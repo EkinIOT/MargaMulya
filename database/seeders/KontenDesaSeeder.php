@@ -391,7 +391,7 @@ class KontenDesaSeeder extends Seeder
 
         $catatan = Pengaturan::ambil('sejarah_timeline', []);
 
-        if (! collect($catatan)->contains(fn (array $c) => str_starts_with($c['date'], '28 September 1983'))) {
+        if (! collect((array) $catatan)->contains(fn (array $c) => str_starts_with($c['date'], '28 September 1983'))) {
             Pengaturan::simpan('sejarah_timeline', [self::TONGGAK_PEMEKARAN, ...$catatan]);
         }
     }

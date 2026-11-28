@@ -35,7 +35,9 @@ class Pengaturan extends Model
 
     public static function ambil(string $kunci, mixed $bawaan = null): mixed
     {
-        return static::find($kunci)?->nilai ?? $bawaan;
+        $baris = static::query()->whereKey($kunci)->first();
+
+        return $baris->nilai ?? $bawaan;
     }
 
     public static function simpan(string $kunci, mixed $nilai): void

@@ -15,7 +15,7 @@ class ProfilDesaController extends Controller
      */
     public function __invoke(): Response
     {
-        $perangkat = collect(Pengaturan::ambil('perangkat', []))
+        $perangkat = collect((array) Pengaturan::ambil('perangkat', []))
             ->groupBy('kelompok')
             ->map(fn ($roles, $kelompok) => [
                 'id' => (string) str($kelompok)->slug(),
