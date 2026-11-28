@@ -10,7 +10,7 @@ final class PenyusunJawaban
 {
     private const URUTAN_TOPIK = [
         'angin' => ['angin', 'hembusan', 'ensembel'],
-        'gelombang' => ['gelombang', 'kecuraman', 'silang'],
+        'gelombang' => ['gelombang', 'kecuraman', 'silang', 'ombak_lebar', 'buritan'],
         'petir' => ['petir', 'hujan', 'jarak_pandang'],
         'arus' => ['arus'],
         'pasang' => ['muara'],

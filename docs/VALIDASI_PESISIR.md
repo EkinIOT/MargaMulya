@@ -5,34 +5,38 @@ Data uji: deret per jam **sintetis berlabel** dengan bentuk yang sama seperti re
 aturan bekerja sesuai rancangan; ketepatan di lapangan perlu diukur dengan kejadian nyata (laporan rob warga, catatan
 kecelakaan perahu, tide gauge).
 
-## 1. Layak melaut: satu skenario per indikator (22/22 lulus)
+## 1. Layak melaut: satu skenario per indikator (26/26 lulus)
 
 Perahu motor tempel < 5 GT (8 m), perairan dekat pantai, berangkat 04.00 WIB selama 8 jam.
 
-| Skenario                                                     | Harapan            | Hasil              | Indikator pemicu                                                   | Status |
-| ------------------------------------------------------------ | ------------------ | ------------------ | ------------------------------------------------------------------ | ------ |
-| Tenang: angin 6 kn, gelombang 0,4 m                          | LAYAK MELAUT       | LAYAK MELAUT       | -                                                                  | lulus  |
-| Angin 13 kn (Beaufort 4, di bawah batas BMKG)                | HATI-HATI          | HATI-HATI          | Kecepatan angin                                                    | lulus  |
-| Angin 18 kn (> 15 kn batas BMKG perahu nelayan)              | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Kecepatan angin, Hembusan angin                                    | lulus  |
-| Hembusan 24 kn walau angin rata-rata 10 kn                   | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Hembusan angin                                                     | lulus  |
-| Gelombang 1,0 m (di atas batas panjang kapal 8 m Jeong & Im) | HATI-HATI          | HATI-HATI          | Tinggi gelombang                                                   | lulus  |
-| Gelombang 1,5 m (> 1,25 m batas BMKG)                        | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Tinggi gelombang                                                   | lulus  |
-| Ombak pendek curam 0,7 m periode 3 s                         | HATI-HATI          | HATI-HATI          | Kecuraman gelombang                                                | lulus  |
-| Gelombang silang (beda arah 120 derajat)                     | HATI-HATI          | HATI-HATI          | Gelombang silang                                                   | lulus  |
-| Arus 2,5 knot                                                | HATI-HATI          | HATI-HATI          | Arus laut                                                          | lulus  |
-| Badai petir jam ke-5 (kode WMO 95)                           | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Badai petir                                                        | lulus  |
-| Udara labil CAPE 2000 J/kg + hujan                           | HATI-HATI          | HATI-HATI          | Badai petir                                                        | lulus  |
-| Jarak pandang 150 m (kabut/hujan deras)                      | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Jarak pandang                                                      | lulus  |
-| Ensembel: 30% skenario angin > batas                         | HATI-HATI          | HATI-HATI          | Peluang angin kencang (ensembel)                                   | lulus  |
-| Ensembel: 60% skenario angin > batas                         | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Peluang angin kencang (ensembel)                                   | lulus  |
-| Dua model gelombang tidak sepakat (0,4 vs 1,0 m)             | HATI-HATI          | HATI-HATI          | Tinggi gelombang, Kesepakatan model gelombang                      | lulus  |
-| Model pembanding 1,4 m (dipakai yang tertinggi)              | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Tinggi gelombang, Kecuraman gelombang, Kesepakatan model gelombang | lulus  |
-| Laut cepat memburuk: ombak angin 0,3 -> 0,9 m dalam 6 jam    | HATI-HATI          | HATI-HATI          | Laut cepat memburuk                                                | lulus  |
-| BMKG: gelombang sedang 1,25-2,5 m                            | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Prakiraan resmi BMKG                                               | lulus  |
-| Gempa berpotensi tsunami 200 km dari desa                    | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Gempa dan tsunami (BMKG)                                           | lulus  |
-| Data gelombang tidak terbaca, angin tenang                   | HATI-HATI          | HATI-HATI          | -                                                                  | lulus  |
-| Semua data tidak terbaca                                     | BELUM BISA DINILAI | BELUM BISA DINILAI | -                                                                  | lulus  |
-| Tenang saat berangkat, angin 20 kn mulai jam ke-6            | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Kecepatan angin                                                    | lulus  |
+| Skenario                                                                 | Harapan            | Hasil              | Indikator pemicu                                                                                                                       | Status |
+| ------------------------------------------------------------------------ | ------------------ | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Tenang: angin 6 kn, gelombang 0,4 m                                      | LAYAK MELAUT       | LAYAK MELAUT       | -                                                                                                                                      | lulus  |
+| Angin 13 kn (Beaufort 4, di bawah batas BMKG)                            | HATI-HATI          | HATI-HATI          | Kecepatan angin                                                                                                                        | lulus  |
+| Angin 18 kn (> 15 kn batas BMKG perahu nelayan)                          | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Kecepatan angin, Hembusan angin                                                                                                        | lulus  |
+| Hembusan 24 kn walau angin rata-rata 10 kn                               | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Hembusan angin                                                                                                                         | lulus  |
+| Gelombang 1,0 m (di atas batas panjang kapal 8 m Jeong & Im)             | HATI-HATI          | HATI-HATI          | Tinggi gelombang, Ombak dari belakang saat pulang                                                                                      | lulus  |
+| Gelombang 1,5 m (> 1,25 m batas BMKG)                                    | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Tinggi gelombang, Ombak dari belakang saat pulang                                                                                      | lulus  |
+| Ombak pendek curam 0,7 m periode 3 s                                     | HATI-HATI          | HATI-HATI          | Kecuraman gelombang                                                                                                                    | lulus  |
+| Gelombang silang (beda arah 120 derajat)                                 | HATI-HATI          | HATI-HATI          | Gelombang silang                                                                                                                       | lulus  |
+| Arus 2,5 knot                                                            | HATI-HATI          | HATI-HATI          | Arus laut                                                                                                                              | lulus  |
+| Badai petir jam ke-5 (kode WMO 95)                                       | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Badai petir                                                                                                                            | lulus  |
+| Udara labil CAPE 2000 J/kg + hujan                                       | HATI-HATI          | HATI-HATI          | Badai petir                                                                                                                            | lulus  |
+| Jarak pandang 150 m (kabut/hujan deras)                                  | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Jarak pandang                                                                                                                          | lulus  |
+| Ensembel: 30% skenario angin > batas                                     | HATI-HATI          | HATI-HATI          | Peluang angin kencang (ensembel multi-model)                                                                                           | lulus  |
+| Ensembel: 60% skenario angin > batas                                     | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Peluang angin kencang (ensembel multi-model)                                                                                           | lulus  |
+| Ensembel multi-model: ECMWF 60%, WeatherNext 0%, GEFS 0% (rata-rata 20%) | HATI-HATI          | HATI-HATI          | Peluang angin kencang (ensembel multi-model)                                                                                           | lulus  |
+| Ensembel multi-model: ketiga model 60%                                   | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Peluang angin kencang (ensembel multi-model)                                                                                           | lulus  |
+| Ombak 0,9 m periode 3,5 s: ombak > lebar perahu 1,6 m saat laut curam    | HATI-HATI          | HATI-HATI          | Kecuraman gelombang, Ombak pecah setinggi lebar perahu                                                                                 | lulus  |
+| Pulang membelakangi ombak 1,0 m dari utara (IMO MSC.1/Circ.1228)         | HATI-HATI          | HATI-HATI          | Tinggi gelombang, Ombak dari belakang saat pulang                                                                                      | lulus  |
+| Dua model gelombang tidak sepakat (0,4 vs 1,0 m)                         | HATI-HATI          | HATI-HATI          | Tinggi gelombang, Ombak dari belakang saat pulang, Kesepakatan model gelombang                                                         | lulus  |
+| Model pembanding 1,4 m (dipakai yang tertinggi)                          | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Tinggi gelombang, Kecuraman gelombang, Ombak pecah setinggi lebar perahu, Ombak dari belakang saat pulang, Kesepakatan model gelombang | lulus  |
+| Laut cepat memburuk: ombak angin 0,3 -> 0,9 m dalam 6 jam                | HATI-HATI          | HATI-HATI          | Laut cepat memburuk                                                                                                                    | lulus  |
+| BMKG: gelombang sedang 1,25-2,5 m                                        | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Prakiraan resmi BMKG                                                                                                                   | lulus  |
+| Gempa berpotensi tsunami 200 km dari desa                                | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Gempa dan tsunami (BMKG)                                                                                                               | lulus  |
+| Data gelombang tidak terbaca, angin tenang                               | HATI-HATI          | HATI-HATI          | -                                                                                                                                      | lulus  |
+| Semua data tidak terbaca                                                 | BELUM BISA DINILAI | BELUM BISA DINILAI | -                                                                                                                                      | lulus  |
+| Tenang saat berangkat, angin 20 kn mulai jam ke-6                        | TIDAK LAYAK MELAUT | TIDAK LAYAK MELAUT | Kecepatan angin                                                                                                                        | lulus  |
 
 Saran waktu (kondisi memburuk jam ke-6 dan jam berangkat yang lebih tenang): lulus.
 
@@ -45,21 +49,21 @@ dinaikkan sedikit; keputusan tidak boleh menjadi lebih aman. Pelanggaran: **0 da
 
 Muka air sintetis 92 hari + 7 hari, pasang campuran condong tunggal (K1, O1 dominan; M2 kecil).
 
-| Skenario                                                         | Harapan         | Hasil           | Mode         | Status |
-| ---------------------------------------------------------------- | --------------- | --------------- | ------------ | ------ |
-| Pasang perbani: 7 hari ke depan 15 cm lebih rendah               | Aman            | Aman            | statistik    | lulus  |
-| Pasang tertinggi 3 bulan (K1, O1, M2 sejajar), tanpa anomali     | Siaga           | Siaga           | statistik    | lulus  |
-| Anomali +0,25 m di puncak pasang                                 | Siaga           | Siaga           | statistik    | lulus  |
-| Hujan lebat 60 mm/hari saat pasang perbani di atas median        | Waspada         | Waspada         | statistik    | lulus  |
-| Anomali +0,25 m + hujan 30 mm saat pasang                        | Awas            | Awas            | statistik    | lulus  |
-| Anomali +0,9 m (> MHHW + 0,8 m, ambang sedang NOAA)              | Awas            | Awas            | statistik    | lulus  |
-| Peringatan BMKG aktif saat pasang perbani                        | Waspada         | Waspada         | statistik    | lulus  |
-| Peringatan BMKG aktif + pasang tertinggi 3 bulan                 | Awas            | Awas            | statistik    | lulus  |
-| Terkalibrasi: puncak 5 cm di bawah ambang desa                   | Waspada         | Waspada         | terkalibrasi | lulus  |
-| Terkalibrasi: puncak 10 cm di atas ambang desa                   | Siaga           | Siaga           | terkalibrasi | lulus  |
-| Terkalibrasi: puncak 40 cm di atas ambang desa                   | Awas            | Awas            | terkalibrasi | lulus  |
-| Tide gauge: air teramati 25 cm di atas model saat pasang perbani | Waspada / Siaga | Siaga           | statistik    | lulus  |
-| Data muka air tidak terbaca                                      | Tidak diketahui | Tidak diketahui | astronomis   | lulus  |
+| Skenario                                                                                      | Harapan         | Hasil           | Mode         | Status |
+| --------------------------------------------------------------------------------------------- | --------------- | --------------- | ------------ | ------ |
+| Pasang perbani: 7 hari ke depan 15 cm lebih rendah                                            | Aman            | Aman            | statistik    | lulus  |
+| Pasang biasa tanpa anomali (di bawah P85)                                                     | Aman            | Aman            | statistik    | lulus  |
+| Anomali +0,25 m di puncak pasang                                                              | Siaga           | Siaga           | statistik    | lulus  |
+| Hujan lebat 60 mm/hari saat pasang di atas median                                             | Waspada         | Waspada         | statistik    | lulus  |
+| Anomali +0,25 m + hujan 30 mm saat pasang                                                     | Awas            | Awas            | statistik    | lulus  |
+| Anomali +0,9 m (> MHHW + 0,8 m, ambang sedang NOAA)                                           | Awas            | Awas            | statistik    | lulus  |
+| Peringatan BMKG aktif saat pasang perbani                                                     | Waspada         | Waspada         | statistik    | lulus  |
+| Peringatan BMKG aktif + anomali +0,25 m                                                       | Awas            | Awas            | statistik    | lulus  |
+| Terkalibrasi: puncak 5 cm di bawah ambang desa                                                | Waspada         | Waspada         | terkalibrasi | lulus  |
+| Terkalibrasi: puncak 10 cm di atas ambang desa                                                | Siaga           | Siaga           | terkalibrasi | lulus  |
+| Terkalibrasi: puncak 40 cm di atas ambang desa                                                | Awas            | Awas            | terkalibrasi | lulus  |
+| Tide gauge: air teramati 25 cm di atas model (koreksi meluruh 12 jam, puncak berikut +24 jam) | Aman / Waspada  | Aman            | statistik    | lulus  |
+| Data muka air tidak terbaca                                                                   | Tidak diketahui | Tidak diketahui | astronomis   | lulus  |
 
 ## 4. Astronomi terhadap kejadian yang diketahui
 

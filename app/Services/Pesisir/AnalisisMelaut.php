@@ -101,8 +101,19 @@ final class AnalisisMelaut
             $data['gempa'] ?? null, $desa['lat'], $desa['lon'], (int) $data['sekarang'],
             $k['radius_tsunami_km'], $k['radius_info_gempa_km'], $k['umur_gempa_jam']);
 
-        if (($data['ensembel'] ?? null) instanceof DeretJam) {
-            $indikator[] = self::peluangEnsembel($k, $batas, $data['ensembel'], $mulai, $selesai, $tz);
+        $ensembel = $data['ensembel'] ?? null;
+
+        if ($ensembel instanceof DeretJam) {
+            $ensembel = ['ensembel' => $ensembel];
+        }
+
+        if (is_array($ensembel) && array_filter($ensembel) !== []) {
+            $indikator[] = self::peluangEnsembel($k, $batas, array_filter($ensembel), $mulai, $selesai, $tz);
+        }
+
+        if ($laut !== null && $adaLaut) {
+            $indikator[] = self::ombakLebarPerahu($k, $perahu, $zona, $cuaca, $laut, $mulai, $selesai);
+            $indikator[] = self::ombakBuritan($k, $batas, $perahu, $zona, $laut, $data['desa'], $mulai, $selesai, $tz);
         }
 
         if (count($perModel) >= 2) {
@@ -440,54 +451,209 @@ final class AnalisisMelaut
     }
 
     /**
-     * Peluang angin melewati batas dari prakiraan ensembel (ECMWF IFS 51 anggota).
+     * Peluang angin dan hembusan melewati batas dari ensembel multi-model.
      * Ambang 20% / 50% mengikuti cara Whisp (FAO) memakai ambang bertingkat: 50% = lebih mungkin terjadi daripada tidak.
+     * Peluang gabungan = rata-rata peluang tiap model (bobot model sama).
      *
      * @param  array<string, mixed>  $k
      * @param  array<string, float>  $batas
+     * @param  array<string, DeretJam>  $perModel
      * @return array<string, mixed>
      */
-    private static function peluangEnsembel(array $k, array $batas, DeretJam $ens, int $mulai, int $selesai, string $tz): array
+    private static function peluangEnsembel(array $k, array $batas, array $perModel, int $mulai, int $selesai, string $tz): array
     {
+        $nama = 'Peluang angin kencang (ensembel multi-model)';
+        $perJam = [];
+        $ringkasModel = [];
+        $anggotaTotal = 0;
+
+        foreach ($perModel as $model => $ens) {
+            $maksModel = 0.0;
+            $anggotaModel = 0;
+
+            foreach ($ens->rentang($mulai, $selesai) as $ts => $v) {
+                $angin = [];
+                $hembusan = [];
+
+                foreach ($v as $kunci => $x) {
+                    if ($x === null) {
+                        continue;
+                    }
+
+                    if (preg_match('/^wind_speed_10m(_member\d+)?$/', $kunci)) {
+                        $angin[] = $x;
+                    } elseif (preg_match('/^wind_gusts_10m(_member\d+)?$/', $kunci)) {
+                        $hembusan[] = $x;
+                    }
+                }
+
+                if (count($angin) < 5) {
+                    continue;
+                }
+
+                $anggotaModel = max($anggotaModel, count($angin));
+                $p = count(array_filter($angin, fn ($x) => $x > $batas['angin_bahaya'])) / count($angin);
+
+                if (count($hembusan) >= 5) {
+                    $p = max($p, count(array_filter($hembusan, fn ($x) => $x >= $k['hembusan_bahaya_kn'])) / count($hembusan));
+                }
+
+                $perJam[$ts][$model] = $p;
+                $maksModel = max($maksModel, $p);
+            }
+
+            if ($anggotaModel > 0) {
+                $anggotaTotal += $anggotaModel;
+                $ringkasModel[$model] = ['anggota' => $anggotaModel, 'peluang_maks' => round($maksModel, 2)];
+            }
+        }
+
+        if ($ringkasModel === []) {
+            return ['kunci' => 'ensembel', 'nama' => $nama, 'status' => Level::INFO, 'pesan' => 'Prakiraan ensembel tidak terbaca.'];
+        }
+
         $maks = 0.0;
         $jamMaks = null;
-        $anggota = 0;
 
-        foreach ($ens->rentang($mulai, $selesai) as $ts => $v) {
-            $nilai = [];
-
-            foreach ($v as $kunci => $x) {
-                if ($x !== null && preg_match('/^wind_speed_10m(_member\d+)?$/', $kunci)) {
-                    $nilai[] = $x;
-                }
-            }
-
-            if (count($nilai) < 5) {
-                continue;
-            }
-
-            $anggota = max($anggota, count($nilai));
-            $p = count(array_filter($nilai, fn ($x) => $x > $batas['angin_bahaya'])) / count($nilai);
+        foreach ($perJam as $ts => $pm) {
+            $p = array_sum($pm) / count($pm);
 
             if ($p > $maks) {
                 [$maks, $jamMaks] = [$p, $ts];
             }
         }
 
-        $nama = 'Peluang angin kencang (ensembel)';
-
-        if ($anggota === 0) {
-            return ['kunci' => 'ensembel', 'nama' => $nama, 'status' => Level::INFO, 'pesan' => 'Prakiraan ensembel tidak terbaca.'];
-        }
-
+        $label = ['ecmwf_ifs025' => 'ECMWF', 'google_weathernext2_ensemble' => 'Google WeatherNext 2', 'gfs025' => 'NOAA GEFS'];
+        $rincian = implode(', ', array_map(fn ($m, $r) => ($label[$m] ?? $m).' '.Satuan::angka($r['peluang_maks'] * 100, 0).'%', array_keys($ringkasModel), $ringkasModel));
         $persen = Satuan::angka($maks * 100, 0);
         $status = $maks >= $k['peluang_bahaya'] ? Level::BAHAYA : ($maks >= $k['peluang_waspada'] ? Level::WASPADA : Level::OK);
         $pesan = $maks > 0
-            ? "{$persen}% dari {$anggota} skenario model memperkirakan angin di atas ".Satuan::angka($batas['angin_bahaya'], 0).' knot'.($jamMaks ? ' sekitar jam '.Waktu::jam($jamMaks, $tz) : '').'.'
-            : "Tidak satu pun dari {$anggota} skenario model memperkirakan angin di atas batas.";
+            ? "Peluang angin di atas ".Satuan::angka($batas['angin_bahaya'], 0)." knot atau hembusan di atas ".Satuan::angka($k['hembusan_bahaya_kn'], 0)
+                ." knot {$persen}% dari {$anggotaTotal} skenario ".count($ringkasModel).' model ('.$rincian.')'
+                .($jamMaks ? ', tertinggi sekitar jam '.Waktu::jam($jamMaks, $tz) : '').'.'
+            : "Tidak satu pun dari {$anggotaTotal} skenario ".count($ringkasModel).' model memperkirakan angin di atas batas.';
 
-        return ['kunci' => 'ensembel', 'nama' => $nama, 'status' => $status, 'nilai' => round($maks, 2), 'satuan' => 'peluang', 'pesan' => $pesan]
+        return ['kunci' => 'ensembel', 'nama' => $nama, 'status' => $status, 'nilai' => round($maks, 2), 'satuan' => 'peluang',
+            'pesan' => $pesan, 'model' => $ringkasModel]
             + ($jamMaks ? ['jam' => Waktu::jam($jamMaks, $tz), 'waktu' => Waktu::iso($jamMaks, $tz)] : []);
+    }
+
+    /**
+     * Ombak lebih tinggi dari lebar perahu. Pedoman stabilitas kapal kecil MCA (Inggris): monohull di bawah
+     * ±24 m bisa terbalik oleh ombak pecah yang tingginya melebihi lebar kapal. Jumlah ombak seperti itu
+     * diperkirakan dengan sebaran Rayleigh: tiap ombak melewati tinggi H dengan peluang exp(−2(H/Hs)²),
+     * dan jumlah ombak per jam = 3600 / periode. Hanya jam dengan laut curam atau berbuih (ombak cenderung
+     * pecah) yang dihitung.
+     *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>  $perahu
+     * @param  array<string, mixed>  $zona
+     * @return array<string, mixed>
+     */
+    private static function ombakLebarPerahu(array $k, array $perahu, array $zona, ?DeretJam $cuaca, DeretJam $laut, int $mulai, int $selesai): array
+    {
+        $lebar = (float) ($perahu['lebar_m'] ?? 0);
+        $nama = 'Ombak pecah setinggi lebar perahu';
+
+        if ($lebar <= 0) {
+            return ['kunci' => 'ombak_lebar', 'nama' => $nama, 'status' => Level::INFO, 'pesan' => 'Lebar perahu belum diisi.'];
+        }
+
+        $jumlah = 0.0;
+        $jumlahSemua = 0.0;
+
+        for ($ts = $mulai; $ts < $selesai; $ts += 3600) {
+            $hs = $laut->nilai($ts, 'wave_height', 3 * 3600);
+            $t = $laut->nilai($ts, 'wave_period', 3 * 3600);
+
+            if ($hs === null || $t === null || $hs <= 0 || $t <= 0) {
+                continue;
+            }
+
+            $n = 3600 / $t * exp(-2 * ($lebar / $hs) ** 2);
+            $jumlahSemua += $n;
+            $kec = Fisika::kecuraman($hs, $t, (float) $zona['kedalaman_m']);
+            $angin = $cuaca?->nilai($ts, 'wind_speed_10m') ?? 0;
+
+            if (($kec !== null && $kec >= $k['kecuraman_waspada']) || $angin >= $k['hembusan_waspada_kn']) {
+                $jumlah += $n;
+            }
+        }
+
+        $status = $jumlah >= $k['ombak_lebar_waspada_jumlah'] ? Level::WASPADA : Level::OK;
+
+        return [
+            'kunci' => 'ombak_lebar', 'nama' => $nama, 'status' => $status, 'nilai' => round($jumlah, 1), 'satuan' => 'ombak',
+            'pesan' => $status === Level::WASPADA
+                ? sprintf('Diperkirakan sekitar %s ombak lebih tinggi dari lebar perahu (%s m) saat laut curam/berbuih. Ombak pecah setinggi itu bisa membalikkan perahu bila menghantam lambung: hadapkan haluan ke ombak.',
+                    Satuan::angka($jumlah, 0), Satuan::angka($lebar, 1))
+                : sprintf('Ombak yang lebih tinggi dari lebar perahu (%s m) sangat jarang selama melaut (perkiraan %s).',
+                    Satuan::angka($lebar, 1), Satuan::angka($jumlahSemua, 1)),
+        ];
+    }
+
+    /**
+     * Ombak dari belakang saat pulang (IMO MSC.1/Circ.1228): perahu bisa "berselancar" di muka ombak lalu
+     * berbelok mendadak (broaching) dan terbalik. IMO menyarankan kecepatan di bawah 1,8·√L/cos(180°−α) knot,
+     * L panjang kapal (m) dan α sudut antara haluan dan arah datang ombak (0° = ombak dari depan).
+     * Pantai Marga Mulya menghadap utara, jadi perjalanan pulang hampir selalu membelakangi ombak: saran
+     * kecepatan selalu diberikan (info), dan menjadi Waspada bila ombak sudah di atas batas waspada perahu.
+     *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, float>  $batas
+     * @param  array<string, mixed>  $perahu
+     * @param  array<string, mixed>  $zona
+     * @param  array<string, mixed>  $desa
+     * @return array<string, mixed>
+     */
+    private static function ombakBuritan(array $k, array $batas, array $perahu, array $zona, DeretJam $laut, array $desa, int $mulai, int $selesai, string $tz): array
+    {
+        $nama = 'Ombak dari belakang saat pulang';
+        $panjang = (float) $perahu['panjang_m'];
+        $kecepatan = (float) ($perahu['kecepatan_kn'] ?? 0);
+        $jarakKm = Satuan::haversineKm((float) $zona['lat'], (float) $zona['lon'], (float) $desa['lat'], (float) $desa['lon']);
+        // Perairan dekat pantai: arah pulang = menuju darat (berlawanan dengan arah hadap pantai).
+        $haluan = $jarakKm < 8
+            ? fmod((float) ($desa['arah_hadap_pantai'] ?? 0) + 180, 360)
+            : Satuan::arahKe((float) $zona['lat'], (float) $zona['lon'], (float) $desa['lat'], (float) $desa['lon']);
+        $jamPulang = $kecepatan > 0 ? max(1, (int) ceil($jarakKm / 1.852 / $kecepatan)) : 1;
+        $terburuk = null;
+
+        for ($ts = max($mulai, $selesai - $jamPulang * 3600); $ts <= $selesai; $ts += 3600) {
+            $hs = $laut->nilai($ts, 'wave_height', 3 * 3600);
+            $dari = $laut->nilai($ts, 'wave_direction', 3 * 3600);
+            $t = $laut->nilai($ts, 'wave_period', 3 * 3600);
+
+            if ($hs === null || $dari === null || $t === null || $t <= 0) {
+                continue;
+            }
+
+            $alfa = Satuan::bedaArah($haluan, $dari);
+            $lambda = Fisika::panjangGelombang($t, (float) $zona['kedalaman_m']);
+
+            if ($alfa < $k['buritan_sudut_min'] || $hs < $k['buritan_hs_min_m'] || $lambda < $k['buritan_panjang_gelombang_min_rasio'] * $panjang) {
+                continue;
+            }
+
+            $kritis = 1.8 * sqrt($panjang) / max(0.5, abs(cos(deg2rad(180 - $alfa))));
+
+            if ($terburuk === null || $kritis < $terburuk['kritis']) {
+                $terburuk = ['ts' => $ts, 'kritis' => $kritis, 'hs' => $hs, 'alfa' => $alfa];
+            }
+        }
+
+        if ($terburuk === null) {
+            return ['kunci' => 'buritan', 'nama' => $nama, 'status' => Level::OK, 'pesan' => 'Tidak ada ombak berarti dari belakang pada perjalanan pulang.'];
+        }
+
+        $status = $kecepatan >= $terburuk['kritis'] && $terburuk['hs'] > $batas['gelombang_waspada'] ? Level::WASPADA : Level::INFO;
+
+        return [
+            'kunci' => 'buritan', 'nama' => $nama, 'status' => $status, 'nilai' => round($terburuk['kritis'], 1), 'satuan' => 'knot',
+            'pesan' => sprintf('Saat pulang ombak %s m datang dari belakang perahu. Jaga kecepatan di bawah %s knot agar perahu tidak terseret muka ombak lalu berbelok mendadak (pedoman IMO MSC.1/Circ.1228).',
+                Satuan::angka($terburuk['hs'], 1), Satuan::angka($terburuk['kritis'], 1)),
+            'jam' => Waktu::jam($terburuk['ts'], $tz), 'waktu' => Waktu::iso($terburuk['ts'], $tz),
+        ];
     }
 
     /**
@@ -714,7 +880,7 @@ final class AnalisisMelaut
             ['nama' => 'Open-Meteo Forecast (angin, hembusan, hujan, petir, jarak pandang)', 'status' => $cuaca ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'Open-Meteo Marine (gelombang, alun, arus)', 'status' => $laut ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'Model gelombang pembanding (ECMWF WAM, NOAA GFS-Wave)', 'status' => ! empty($data['laut_model_lain']) && ! $data['laut_model_lain']->kosong() ? 'terbaca' : 'tidak terbaca'],
-            ['nama' => 'Open-Meteo Ensemble (ECMWF IFS 51 anggota, peluang angin)', 'status' => ! empty($data['ensembel']) && ! $data['ensembel']->kosong() ? 'terbaca' : 'tidak terbaca'],
+            ['nama' => 'Open-Meteo Ensemble (ECMWF IFS 51, Google WeatherNext 2 64, NOAA GEFS 31 anggota)', 'status' => self::adaEnsembel($data['ensembel'] ?? null) ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'BMKG Prakiraan Perairan Utara Tangerang', 'status' => ! empty($data['bmkg_maritim']) ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'BMKG Gempa Terkini', 'status' => ! empty($data['gempa']) ? 'terbaca' : 'tidak terbaca'],
         ];
@@ -728,6 +894,15 @@ final class AnalisisMelaut
             'Wajib bawa pelampung untuk setiap awak, radio atau HP dalam kantong kedap air, dan beri tahu keluarga rencana pulang.',
             'Model cuaca laut tidak menangkap badai lokal yang tumbuh cepat: bila awan hitam mendekat, segera menepi.',
         ];
+    }
+
+    private static function adaEnsembel(mixed $e): bool
+    {
+        if ($e instanceof DeretJam) {
+            return ! $e->kosong();
+        }
+
+        return is_array($e) && array_filter($e, fn ($d) => $d instanceof DeretJam && ! $d->kosong()) !== [];
     }
 
     private static function bulat(mixed $v, int $d): ?float

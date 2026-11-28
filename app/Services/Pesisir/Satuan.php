@@ -56,6 +56,18 @@ final class Satuan
         return 2 * $r * asin(min(1.0, sqrt($a)));
     }
 
+    /** Arah awal lintasan lingkaran besar dari titik 1 ke titik 2 (derajat dari utara). */
+    public static function arahKe(float $lat1, float $lon1, float $lat2, float $lon2): float
+    {
+        $p1 = deg2rad($lat1);
+        $p2 = deg2rad($lat2);
+        $dl = deg2rad($lon2 - $lon1);
+        $y = sin($dl) * cos($p2);
+        $x = cos($p1) * sin($p2) - sin($p1) * cos($p2) * cos($dl);
+
+        return fmod(rad2deg(atan2($y, $x)) + 360, 360);
+    }
+
     /**
      * Persentil dengan interpolasi linear (metode yang sama dengan numpy default).
      *
