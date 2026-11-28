@@ -37,7 +37,7 @@ class Pengaturan extends Model
     {
         $baris = static::query()->whereKey($kunci)->first();
 
-        return $baris?->nilai ?? $bawaan;
+        return $baris->nilai ?? $bawaan;
     }
 
     public static function simpan(string $kunci, mixed $nilai): void

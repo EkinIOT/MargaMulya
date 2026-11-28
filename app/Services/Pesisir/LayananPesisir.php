@@ -394,7 +394,7 @@ TXT;
                     'ambang_m' => round($puncak[1] - $e['genangan_m'], 3)];
         }
 
-        $ambang = array_values(array_column($hasil, 'ambang_m'));
+        $ambang = array_column($hasil, 'ambang_m');
 
         return [
             'berhasil' => $ambang !== [],

@@ -65,7 +65,7 @@ class Berita extends Model
             'id' => (string) $this->id,
             'slug' => $this->slug,
             'category' => $this->kategori,
-            'date' => Carbon::parse($this->tanggal)->locale('id')->translatedFormat('j F Y'),
+            'date' => Carbon::parse($this->tanggal)->settings(['locale' => 'id'])->translatedFormat('j F Y'),
             'title' => $this->judul,
             'excerpt' => $this->ringkasan,
             'body' => KontenDesa::paragraf($this->isi),
