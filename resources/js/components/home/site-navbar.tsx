@@ -84,7 +84,7 @@ function ScrollProgress() {
         <motion.span
             aria-hidden="true"
             style={{ scaleX, opacity }}
-            className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-navy"
+            className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-terra"
         />
     );
 }
@@ -341,7 +341,7 @@ export function SiteNavbar() {
                             aria-current={
                                 active === navCta.href ? 'page' : undefined
                             }
-                            className="inline-flex min-h-11 items-center rounded-lg bg-navy px-5 text-[0.875rem] font-semibold text-white no-underline transition-colors hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                            className="inline-flex min-h-11 items-center rounded-lg bg-terra px-5 text-[0.875rem] font-semibold text-white no-underline transition-colors hover:bg-terra-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
                         >
                             {navCta.label}
                         </Link>
@@ -514,7 +514,7 @@ export function SiteNavbar() {
                         <Link
                             href={navCta.href}
                             onClick={() => setOpen(false)}
-                            className="mt-5 flex min-h-12 items-center justify-center rounded-lg bg-navy px-5 text-[1rem] font-semibold text-white no-underline"
+                            className="mt-5 flex min-h-12 items-center justify-center rounded-lg bg-terra px-5 text-[1rem] font-semibold text-white no-underline"
                         >
                             {navCta.label}
                         </Link>

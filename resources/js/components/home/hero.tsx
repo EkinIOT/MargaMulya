@@ -72,7 +72,11 @@ export function Hero() {
                 />
 
                 <Container className="flex min-h-[32rem] flex-col justify-center gap-6 py-14 sm:min-h-[36rem] lg:min-h-[38rem]">
-                    <p className="text-[0.875rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                    <p className="flex items-center gap-3 text-[0.875rem] font-semibold tracking-[0.12em] text-sand uppercase">
+                        <span
+                            aria-hidden="true"
+                            className="block h-[3px] w-10 bg-terra"
+                        />
                         Selamat datang di
                     </p>
                     <div className="flex flex-col gap-2">

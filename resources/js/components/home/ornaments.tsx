@@ -37,7 +37,7 @@ export function Contour({
         >
             <g
                 fill="none"
-                stroke={dark ? '#c8b89e' : '#193b50'}
+                stroke={dark ? '#e3c7ad' : '#173d50'}
                 strokeWidth="1"
                 opacity={dark ? 0.22 : 0.16}
             >
@@ -58,8 +58,8 @@ export function SandRule({ className }: { className?: string }) {
             aria-hidden="true"
             className={cn('flex items-center gap-1.5', className)}
         >
-            <span className="block h-0.5 w-9 bg-sand" />
-            <span className="block h-0.5 w-2.5 bg-sand" />
+            <span className="block h-[3px] w-9 bg-terra" />
+            <span className="block h-[3px] w-2.5 bg-sand" />
         </span>
     );
 }
@@ -100,8 +100,8 @@ const COAST: [outer: string, inner: string][] = [
 type OrnamentTone = 'light' | 'wash' | 'dark';
 
 const COAST_COLOR: Record<OrnamentTone, [outer: string, inner: string]> = {
-    light: ['#eef2f5', '#e3eaef'],
-    wash: ['#dfe8ed', '#d4dfe6'],
+    light: ['#f1e8da', '#ead9c3'],
+    wash: ['#ead9c3', '#e3c7ad'],
     dark: ['#1e4459', '#244c63'],
 };
 

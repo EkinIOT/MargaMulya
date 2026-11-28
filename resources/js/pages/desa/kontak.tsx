@@ -169,7 +169,7 @@ export default function Kontak() {
                                 <a
                                     href={`https://wa.me/${kontak.whatsapp}`}
                                     className={buttonClass(
-                                        'navy',
+                                        'primary',
                                         'self-start',
                                     )}
                                 >

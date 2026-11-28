@@ -118,7 +118,7 @@ export function PetaWisata({
                                         destinasi={dipilih}
                                         teks="Google Maps"
                                         className={buttonClass(
-                                            'navy',
+                                            'primary',
                                             'min-h-11 px-4',
                                         )}
                                     />

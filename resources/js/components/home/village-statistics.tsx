@@ -19,7 +19,7 @@ export function VillageStatistics() {
                                 <CountUp
                                     value={item.value}
                                     decimals={item.decimals}
-                                    className="font-display text-[clamp(2.75rem,5vw,4rem)] leading-none font-bold tracking-[-0.02em] text-navy"
+                                    className="font-display text-[clamp(2.75rem,5vw,4rem)] leading-none font-bold tracking-[-0.02em] text-terra-deep"
                                 />
                                 <span className="font-display text-[1.25rem] font-semibold text-navy">
                                     {item.unit}

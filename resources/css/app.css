@@ -14,19 +14,23 @@
         'Noto Color Emoji';
     --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Marga Mulya: palet Coastal Navy. Biru laut sebagai warna utama, pasir
-       sebagai aksen. Biru tengah (sky) hanya untuk batang, titik, dan garis,
+    /* Marga Mulya: palet Coastal Blue & Terracotta. Biru laut sebagai warna utama,
+       terracotta sebagai aksen, pasir dan krem sebagai latar. Biru tengah (sky) hanya untuk batang, titik, dan garis,
        tidak dipakai untuk teks. Hijau (eco) hanya untuk penanda kecil konten lingkungan. */
-    --color-navy: #193b50;
-    --color-navy-deep: #112c3c;
-    --color-cream: #fafaf8;
+    --color-navy: #173d50;
+    --color-navy-deep: #0f2d3c;
+    /* Aksen terracotta: tombol utama, badge, garis judul. Teks kecil pakai terra-deep supaya kontrasnya cukup. */
+    --color-terra: #b95738;
+    --color-terra-deep: #9a4429;
+    --color-terra-soft: #f4ddd0;
+    --color-cream: #f7f2ea;
     /* Latar bagian yang lebih muda dari pale, untuk ritme antarbagian. */
-    --color-wash: #e9eff2;
+    --color-wash: #efe6d8;
     --color-steel: #456880;
     --color-sky: #8fa9b9;
-    --color-sand: #c8b89e;
-    --color-tint: #e6ebee;
-    --color-stone: #d5dfe5;
+    --color-sand: #e3c7ad;
+    --color-tint: #f0e2d2;
+    --color-stone: #ddd0bd;
     --color-line-dark: #3c6078;
     --color-ink: #232d35;
     --color-ink-muted: #566570;

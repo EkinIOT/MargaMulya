@@ -101,7 +101,7 @@ export function SiteSearch({
                     />
                     <button
                         type="submit"
-                        className="inline-flex min-h-14 items-center gap-2 bg-navy px-5 font-semibold text-white transition-colors hover:bg-navy-deep sm:px-6"
+                        className="inline-flex min-h-14 items-center gap-2 bg-terra px-5 font-semibold text-white transition-colors hover:bg-terra-deep sm:px-6"
                     >
                         <Search className="size-5" aria-hidden="true" />
                         <span className="hidden sm:inline">Cari</span>

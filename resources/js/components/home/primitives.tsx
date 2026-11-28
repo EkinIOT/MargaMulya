@@ -165,7 +165,7 @@ export function Eyebrow({
         <p
             className={cn(
                 'text-[0.8125rem] font-semibold tracking-[0.12em] uppercase',
-                tone === 'light' ? 'text-steel' : 'text-sand',
+                tone === 'light' ? 'text-terra-deep' : 'text-sand',
                 className,
             )}
         >
@@ -291,9 +291,10 @@ export function Container({
 /* Gaya tombol dan tautan                                              */
 /* ------------------------------------------------------------------ */
 
-type ButtonVariant = 'navy' | 'outline' | 'outline-light';
+type ButtonVariant = 'primary' | 'navy' | 'outline' | 'outline-light';
 
 const buttonVariants: Record<ButtonVariant, string> = {
+    primary: 'bg-terra text-white hover:bg-terra-deep',
     navy: 'bg-navy text-white hover:bg-navy-deep',
     outline:
         'border-[1.5px] border-navy text-navy hover:bg-navy hover:text-white',
@@ -302,7 +303,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
 };
 
 export function buttonClass(
-    variant: ButtonVariant = 'navy',
+    variant: ButtonVariant = 'primary',
     className?: string,
 ) {
     return cn(

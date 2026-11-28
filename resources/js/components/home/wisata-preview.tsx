@@ -194,7 +194,10 @@ export function WisataPreview({
                     <div className="lg:col-span-4 lg:justify-self-end">
                         <AppLink
                             href={HREF}
-                            className={buttonClass('navy', 'w-full lg:w-auto')}
+                            className={buttonClass(
+                                'primary',
+                                'w-full lg:w-auto',
+                            )}
                         >
                             Jelajahi wisata desa
                             <span aria-hidden="true">→</span>

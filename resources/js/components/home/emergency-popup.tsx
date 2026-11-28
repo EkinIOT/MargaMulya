@@ -105,7 +105,7 @@ export function EmergencyPopup() {
                 <div className="flex flex-col gap-3 px-6 pt-4 pb-6">
                     <AppLink
                         href="/kontak"
-                        className={buttonClass('navy', 'w-full')}
+                        className={buttonClass('primary', 'w-full')}
                     >
                         <MessageSquareWarning
                             className="size-5"

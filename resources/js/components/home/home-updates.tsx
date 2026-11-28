@@ -41,7 +41,7 @@ function Judul({
                 id={id}
                 className="flex items-center gap-3 font-display text-[1.5rem] font-bold text-navy"
             >
-                <span className="grid size-9 place-items-center rounded-md bg-tint text-navy">
+                <span className="grid size-9 place-items-center rounded-md bg-terra-soft text-terra-deep">
                     <Icon className="size-5" aria-hidden="true" />
                 </span>
                 {title}
@@ -74,7 +74,7 @@ function KartuBerita({
                     zoom
                     className="aspect-[16/10]"
                 />
-                <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-navy px-2 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-white uppercase">
+                <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-terra px-2 py-1 text-[0.6875rem] font-semibold tracking-[0.08em] text-white uppercase">
                     {item.category}
                 </span>
             </div>
@@ -212,7 +212,7 @@ export function HomeUpdates() {
                                             className={cn(
                                                 'flex w-14 shrink-0 flex-col items-center justify-center self-start rounded-md py-2 text-center',
                                                 i === 0
-                                                    ? 'bg-navy text-white'
+                                                    ? 'bg-terra text-white'
                                                     : 'bg-tint text-navy',
                                             )}
                                         >
@@ -223,7 +223,7 @@ export function HomeUpdates() {
                                                 className={cn(
                                                     'mt-1 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase',
                                                     i === 0
-                                                        ? 'text-sand'
+                                                        ? 'text-white/90'
                                                         : 'text-steel',
                                                 )}
                                             >
@@ -233,7 +233,7 @@ export function HomeUpdates() {
                                         <div className="flex min-w-0 flex-col gap-1">
                                             <p className="flex flex-wrap items-center gap-2">
                                                 {i === 0 && (
-                                                    <span className="rounded-[4px] bg-navy px-1.5 py-0.5 text-[0.6875rem] font-semibold text-white">
+                                                    <span className="rounded-[4px] bg-terra px-1.5 py-0.5 text-[0.6875rem] font-semibold text-white">
                                                         Berikutnya
                                                     </span>
                                                 )}

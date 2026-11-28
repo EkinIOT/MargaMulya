@@ -47,7 +47,7 @@ function AkarMangrove({ className }: { className?: string }) {
                 className,
             )}
         >
-            <g fill="none" stroke="#c8b89e" strokeLinecap="round">
+            <g fill="none" stroke="#e3c7ad" strokeLinecap="round">
                 <path
                     d="M0 205 C 200 196, 360 214, 560 205 C 760 196, 920 214, 1120 205 C 1260 198, 1360 208, 1440 203"
                     strokeWidth="1.25"

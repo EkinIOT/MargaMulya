@@ -256,7 +256,7 @@ export function BlokDestinasi({
                             <button
                                 type="button"
                                 onClick={() => onLihatPeta(d.id)}
-                                className={buttonClass('navy')}
+                                className={buttonClass('primary')}
                             >
                                 <MapPin className="size-4" aria-hidden="true" />
                                 Lihat di peta
@@ -468,7 +468,7 @@ export function DetailDestinasi({
                                     <button
                                         type="button"
                                         onClick={() => onLihatPeta(d.id)}
-                                        className={buttonClass('navy')}
+                                        className={buttonClass('primary')}
                                     >
                                         <MapPin
                                             className="size-4"
@@ -485,7 +485,7 @@ export function DetailDestinasi({
                                             : 'Cari di Google Maps'
                                     }
                                     className={buttonClass(
-                                        titik ? 'outline' : 'navy',
+                                        titik ? 'outline' : 'primary',
                                     )}
                                 />
                             </div>
