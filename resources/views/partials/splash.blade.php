@@ -11,7 +11,7 @@
         gap: 1rem;
         background: #ffffff;
         color: #244638;
-        font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         opacity: 0;
         visibility: hidden;
         transition: opacity 0.25s ease, visibility 0s linear 0.25s;
