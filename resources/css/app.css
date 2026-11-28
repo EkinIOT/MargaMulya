@@ -14,29 +14,30 @@
         'Noto Color Emoji';
     --font-display: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* Marga Mulya: palet hijau mangrove. Hijau hutan sebagai warna utama (token
-       "navy" dipertahankan namanya supaya kelas yang ada tidak perlu diganti),
-       terracotta untuk tombol dan aksen, pasir dan krem untuk latar. */
-    --color-navy: #1f4a3a;
-    --color-navy-deep: #153629;
+    /* Marga Mulya: palet Forest & Broken White. Hijau hutan (#244638) sebagai warna
+       utama, sage (#50766D) sebagai pendamping, putih tulang untuk latar, teks
+       #26332D. Nama token "navy" dan "terra" dipertahankan supaya kelas yang ada
+       tidak perlu diganti; keduanya kini menunjuk ke hijau hutan. */
+    --color-navy: #244638;
+    --color-navy-deep: #1a3329;
     /* Aksen terracotta: tombol utama, badge, garis judul. Teks kecil pakai terra-deep supaya kontrasnya cukup. */
-    --color-terra: #b95738;
-    --color-terra-deep: #9a4429;
-    --color-terra-soft: #f4ddd0;
-    --color-cream: #f7f2ea;
+    --color-terra: #244638;
+    --color-terra-deep: #1a3329;
+    --color-terra-soft: #e8ede7;
+    --color-cream: #f8f8f4;
     /* Latar bagian yang lebih muda dari pale, untuk ritme antarbagian. */
-    --color-wash: #efe6d8;
-    --color-steel: #2f6a50;
-    --color-sky: #8fc0a6;
-    --color-sand: #e3c7ad;
-    --color-tint: #f0e2d2;
-    --color-stone: #ddd0bd;
-    --color-line-dark: #4f8068;
-    --color-ink: #1f2a26;
-    --color-ink-muted: #55625c;
-    --color-ink-soft: #55625c;
-    --color-mist: #d3e4d9;
-    --color-mist-soft: #e0eee5;
+    --color-wash: #e8ede7;
+    --color-steel: #50766d;
+    --color-sky: #9db8ae;
+    --color-sand: #a7c1b4;
+    --color-tint: #dfe7e0;
+    --color-stone: #d3ddd5;
+    --color-line-dark: #50766d;
+    --color-ink: #26332d;
+    --color-ink-muted: #51605a;
+    --color-ink-soft: #51605a;
+    --color-mist: #d2dfd8;
+    --color-mist-soft: #e0e9e3;
     --color-eco-light: #bdd4c2;
     --color-eco-mist: #cfe0d2;
     --color-status-red: #b42318;

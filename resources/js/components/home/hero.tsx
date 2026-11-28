@@ -75,7 +75,7 @@ export function Hero() {
                     <p className="flex items-center gap-3 text-[0.875rem] font-semibold tracking-[0.12em] text-sand uppercase">
                         <span
                             aria-hidden="true"
-                            className="block h-[3px] w-10 bg-terra"
+                            className="block h-[3px] w-10 bg-sand"
                         />
                         Selamat datang di
                     </p>

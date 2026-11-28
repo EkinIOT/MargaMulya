@@ -10,7 +10,7 @@
         justify-content: center;
         gap: 1rem;
         background: #ffffff;
-        color: #1f4a3a;
+        color: #244638;
         font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         opacity: 0;
         visibility: hidden;
@@ -36,7 +36,7 @@
         inset: 0;
         border-radius: 9999px;
         border: 3px solid #e6ebee;
-        border-top-color: #1f4a3a;
+        border-top-color: #244638;
         animation: mm-splash-spin 0.9s linear infinite;
     }
 
