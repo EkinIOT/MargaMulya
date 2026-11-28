@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Models\Media;
 use App\Models\Pengaturan;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -22,6 +23,7 @@ class ProfilDesaController extends Controller
                 'roles' => $roles->map(fn (array $r) => [
                     'jabatan' => $r['jabatan'],
                     'nama' => $r['nama'] ?? null,
+                    'foto' => filled($r['foto'] ?? null) ? Media::url((int) $r['foto']) : null,
                 ])->values()->all(),
             ])
             ->values()
@@ -32,6 +34,7 @@ class ProfilDesaController extends Controller
                 'sambutan' => [
                     'naskah' => Pengaturan::ambil('sambutan_naskah'),
                     'nama' => Pengaturan::ambil('sambutan_nama'),
+                    'foto' => filled(Pengaturan::ambil('sambutan_media_id')) ? Media::url((int) Pengaturan::ambil('sambutan_media_id')) : null,
                     'dataContoh' => (bool) Pengaturan::ambil('sambutan_data_contoh', true),
                 ],
                 'visi' => Pengaturan::ambil('visi', ''),

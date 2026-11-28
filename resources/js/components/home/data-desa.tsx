@@ -63,311 +63,74 @@ function unduhCsv(kelompok: DataDesaKelompok, total: number) {
     URL.revokeObjectURL(url);
 }
 
-type Bentuk = 'donat' | 'kolom' | 'batang';
-
-/** Bentuk grafik mengikuti isi data, bukan pilihan admin: komposisi kecil jadi donat, usia jadi kolom, sisanya batang. */
-function pilihBentuk(kelompok: DataDesaKelompok): Bentuk {
-    if (kelompok.rows.length >= 3 && /umur|usia/i.test(kelompok.title)) {
-        return 'kolom';
-    }
-
-    if (kelompok.rows.length <= 4) {
-        return 'donat';
-    }
-
-    return 'batang';
-}
-
-const LEBAR_DASAR: Record<Bentuk, number> = { donat: 5, kolom: 7, batang: 6 };
-
-const KELAS_LEBAR: Record<number, string> = {
-    5: 'lg:col-span-5',
-    6: 'lg:col-span-6',
-    7: 'lg:col-span-7',
-    12: 'lg:col-span-12',
-};
-
-/** Susun kartu per baris 12 kolom. Sisa kolom diberikan ke kartu terakhir supaya tidak ada ruang kosong. */
-function susunLebar(bentuk: Bentuk[]): number[] {
-    const hasil: number[] = [];
-    let baris: number[] = [];
-    let jumlah = 0;
-
-    const tutup = () => {
-        if (baris.length === 0) {
-            return;
-        }
-
-        const sisa = 12 - jumlah;
-        baris.forEach((w, i) =>
-            hasil.push(
-                baris.length === 1 ? 12 : i === baris.length - 1 ? w + sisa : w,
-            ),
-        );
-        baris = [];
-        jumlah = 0;
-    };
-
-    bentuk.forEach((b) => {
-        const w = LEBAR_DASAR[b];
-
-        if (jumlah + w > 12) {
-            tutup();
-        }
-
-        baris.push(w);
-        jumlah += w;
-    });
-    tutup();
-
-    return hasil;
-}
-
-const WARNA_IRISAN = ['#193b50', '#5b8aa3', '#c8b89e', '#9db8c7'];
-
-function Donat({
-    kelompok,
-    total,
-    mode,
-}: {
-    kelompok: DataDesaKelompok;
-    total: number;
-    mode: Mode;
-}) {
-    const keliling = 2 * Math.PI * 44;
-    const celah = kelompok.rows.length > 1 ? 2.5 : 0;
-    let mulai = 0;
-    const irisan = kelompok.rows.map((row, i) => {
-        const panjang = (persen(row.value, total) / 100) * keliling;
-        const bagian = {
-            row,
-            warna: WARNA_IRISAN[i % WARNA_IRISAN.length],
-            panjang: Math.max(panjang - celah, 0),
-            geser: -mulai,
-        };
-        mulai += panjang;
-
-        return bagian;
-    });
-
-    return (
-        <div className="mt-6 flex flex-1 flex-wrap items-center gap-x-8 gap-y-6">
-            <div className="relative size-44 shrink-0 sm:size-48">
-                <svg
-                    viewBox="0 0 120 120"
-                    className="size-full -rotate-90"
-                    role="img"
-                    aria-label={`Diagram donat: ${kelompok.title}`}
-                >
-                    <circle
-                        cx="60"
-                        cy="60"
-                        r="44"
-                        fill="none"
-                        stroke="#e9eff2"
-                        strokeWidth="18"
-                    />
-                    {irisan.map(({ row, warna, panjang, geser }) => (
-                        <circle
-                            key={row.label}
-                            cx="60"
-                            cy="60"
-                            r="44"
-                            fill="none"
-                            stroke={warna}
-                            strokeWidth="18"
-                            strokeDasharray={`${panjang} ${keliling}`}
-                            strokeDashoffset={geser}
-                        >
-                            <title>{`${row.label}: ${formatAngka(row.value)} ${kelompok.unit} (${formatPersen(persen(row.value, total))})`}</title>
-                        </circle>
-                    ))}
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="font-display text-[1.5rem] leading-none font-bold text-navy tabular-nums">
-                        {formatAngka(total)}
-                    </span>
-                    <span className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
-                        {kelompok.unit}
-                    </span>
-                </div>
-            </div>
-            <ul className="grid min-w-[12rem] flex-1 gap-3.5">
-                {irisan.map(({ row, warna }) => (
-                    <li key={row.label} className="flex items-start gap-3">
-                        <span
-                            className="mt-1.5 size-3.5 shrink-0 rounded-[3px]"
-                            style={{ backgroundColor: warna }}
-                            aria-hidden="true"
-                        />
-                        <span className="min-w-0 flex-1">
-                            <span className="block text-[0.9375rem] text-ink">
-                                {row.label}
-                            </span>
-                            <span className="block font-display text-[1.375rem] leading-tight font-bold text-navy tabular-nums">
-                                {mode === 'persen'
-                                    ? formatPersen(persen(row.value, total))
-                                    : formatAngka(row.value)}
-                            </span>
-                            <span className="mm-muted block text-[0.8125rem] text-ink-muted tabular-nums">
-                                {mode === 'persen'
-                                    ? `${formatAngka(row.value)} ${kelompok.unit}`
-                                    : formatPersen(persen(row.value, total))}
-                            </span>
-                        </span>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
-}
-
-function Kolom({
-    kelompok,
-    total,
-    mode,
-}: {
-    kelompok: DataDesaKelompok;
-    total: number;
-    mode: Mode;
-}) {
-    const nilai = (value: number) =>
-        mode === 'persen' ? persen(value, total) : value;
-    const maks = Math.max(...kelompok.rows.map((r) => nilai(r.value)), 1);
-    const terbesar = Math.max(...kelompok.rows.map((r) => r.value));
-
-    return (
-        <ul
-            className="mt-8 flex min-h-64 flex-1 items-stretch gap-2 sm:gap-4"
-            aria-label={kelompok.title}
-        >
-            {kelompok.rows.map((row, i) => (
-                <li
-                    key={`${row.label}-${i}`}
-                    title={`${row.label}: ${formatAngka(row.value)} ${kelompok.unit} (${formatPersen(persen(row.value, total))})`}
-                    className="flex h-full min-w-0 flex-1 flex-col justify-end"
-                >
-                    <span className="mb-1.5 text-center text-[0.875rem] font-semibold text-navy tabular-nums">
-                        {mode === 'persen'
-                            ? formatPersen(nilai(row.value))
-                            : formatAngka(row.value)}
-                    </span>
-                    <div
-                        className="flex flex-1 items-end"
-                        style={{ minHeight: 0 }}
-                    >
-                        <div
-                            className="w-full rounded-t-[4px] transition-[height] duration-500 motion-reduce:transition-none"
-                            style={{
-                                height: `${(nilai(row.value) / maks) * 100}%`,
-                                backgroundColor:
-                                    row.value === terbesar
-                                        ? '#193b50'
-                                        : '#7ba3ba',
-                            }}
-                        />
-                    </div>
-                    <span className="mt-2 border-t border-sky pt-2 text-center text-[0.8125rem] text-ink sm:text-[0.875rem]">
-                        {row.label}
-                    </span>
-                </li>
-            ))}
-        </ul>
-    );
-}
-
-function Batang({
-    kelompok,
-    total,
-    mode,
-}: {
-    kelompok: DataDesaKelompok;
-    total: number;
-    mode: Mode;
-}) {
-    const nilaiBatang = (value: number) =>
-        mode === 'persen' ? persen(value, total) : value;
-    const maks = Math.max(...kelompok.rows.map((r) => nilaiBatang(r.value)), 1);
-
-    return (
-        <ul className="mt-6 grid gap-4">
-            {kelompok.rows.map((row, i) => {
-                const bagian = persen(row.value, total);
-
-                return (
-                    <li
-                        key={`${row.label}-${i}`}
-                        title={`${row.label}: ${formatAngka(row.value)} ${kelompok.unit} (${formatPersen(bagian)})`}
-                    >
-                        <div className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
-                            <span className="text-ink">{row.label}</span>
-                            <span className="font-semibold text-navy tabular-nums">
-                                {mode === 'persen'
-                                    ? formatPersen(bagian)
-                                    : formatAngka(row.value)}
-                            </span>
-                        </div>
-                        <div
-                            className="mt-1.5 h-3.5 rounded-[4px] bg-wash"
-                            aria-hidden="true"
-                        >
-                            <div
-                                className="h-full rounded-[4px] transition-[width] duration-500 motion-reduce:transition-none"
-                                style={{
-                                    width: `${(nilaiBatang(row.value) / maks) * 100}%`,
-                                    backgroundColor: warnaBatang(
-                                        i,
-                                        kelompok.rows.length,
-                                    ),
-                                }}
-                            />
-                        </div>
-                    </li>
-                );
-            })}
-        </ul>
-    );
-}
-
 function Grafik({
     kelompok,
     mode,
-    lebar,
 }: {
     kelompok: DataDesaKelompok;
     mode: Mode;
-    lebar: number;
 }) {
     const total = kelompok.rows.reduce((jumlah, r) => jumlah + r.value, 0);
     const terbesar = kelompok.rows.reduce((a, b) =>
         b.value > a.value ? b : a,
     );
-    const bentuk = pilihBentuk(kelompok);
-    const Isi = { donat: Donat, kolom: Kolom, batang: Batang }[bentuk];
+    const nilaiBatang = (value: number) =>
+        mode === 'persen' ? persen(value, total) : value;
+    const maks = Math.max(...kelompok.rows.map((r) => nilaiBatang(r.value)), 1);
 
     return (
-        <article
-            className={cn(
-                'flex flex-col rounded-lg border border-sky bg-white p-5 sm:p-7',
-                KELAS_LEBAR[lebar],
-            )}
-        >
+        <article className="rounded-lg border border-sky bg-white p-5 sm:p-7">
             <header className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h3 className="font-display text-[1.25rem] leading-snug font-bold text-navy">
                         {kelompok.title}
                     </h3>
-                    <p className="mm-muted mt-1 text-[0.9375rem] text-ink-muted">
+                    <p className="mt-1 text-[0.9375rem] text-ink-muted">
                         Total {formatAngka(total)} {kelompok.unit}
                     </p>
                 </div>
                 {kelompok.isSample && <SampleBadge />}
             </header>
 
-            <Isi kelompok={kelompok} total={total} mode={mode} />
+            <ul className="mt-6 grid gap-4">
+                {kelompok.rows.map((row, i) => {
+                    const bagian = persen(row.value, total);
 
-            <p className="mt-6 rounded-md bg-wash px-4 py-3 text-[0.9375rem] text-ink">
-                Terbanyak: <strong>{terbesar.label}</strong>, sekitar{' '}
+                    return (
+                        <li
+                            key={`${row.label}-${i}`}
+                            title={`${row.label}: ${formatAngka(row.value)} ${kelompok.unit} (${formatPersen(bagian)})`}
+                        >
+                            <div className="flex items-baseline justify-between gap-4 text-[0.9375rem]">
+                                <span className="text-ink">{row.label}</span>
+                                <span className="font-semibold text-navy tabular-nums">
+                                    {mode === 'persen'
+                                        ? formatPersen(bagian)
+                                        : formatAngka(row.value)}
+                                </span>
+                            </div>
+                            <div
+                                className="mt-1.5 h-3.5 rounded-[4px] bg-wash"
+                                aria-hidden="true"
+                            >
+                                <div
+                                    className="h-full rounded-[4px] transition-[width] duration-500 motion-reduce:transition-none"
+                                    style={{
+                                        width: `${(nilaiBatang(row.value) / maks) * 100}%`,
+                                        backgroundColor: warnaBatang(
+                                            i,
+                                            kelompok.rows.length,
+                                        ),
+                                    }}
+                                />
+                            </div>
+                        </li>
+                    );
+                })}
+            </ul>
+
+            <p className="mt-6 text-[0.9375rem] text-ink">
+                Terbesar: <strong>{terbesar.label}</strong>, sekitar{' '}
                 {formatPersen(persen(terbesar.value, total))} dari total.
             </p>
 
@@ -464,9 +227,6 @@ export function DataDesa({ kelompok }: { kelompok: DataDesaKelompok[] }) {
     const [mode, setMode] = useState<Mode>('jumlah');
     const aktif = kategori.includes(dipilih) ? dipilih : (kategori[0] ?? '');
 
-    const tampil = kelompok.filter((k) => k.category === aktif);
-    const lebar = susunLebar(tampil.map(pilihBentuk));
-
     if (kelompok.length === 0) {
         return (
             <Container className="pb-16">
@@ -528,15 +288,12 @@ export function DataDesa({ kelompok }: { kelompok: DataDesaKelompok[] }) {
                     </div>
                 </div>
 
-                <div className="grid items-stretch gap-6 lg:grid-cols-12">
-                    {tampil.map((k, i) => (
-                        <Grafik
-                            key={k.id}
-                            kelompok={k}
-                            mode={mode}
-                            lebar={lebar[i]}
-                        />
-                    ))}
+                <div className="grid items-start gap-6 lg:grid-cols-2">
+                    {kelompok
+                        .filter((k) => k.category === aktif)
+                        .map((k) => (
+                            <Grafik key={k.id} kelompok={k} mode={mode} />
+                        ))}
                 </div>
             </Container>
         </section>

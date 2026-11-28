@@ -14,7 +14,8 @@ class ProfilController extends Controller
 {
     public const TIMELINE = ['date', 'title', 'source'];
 
-    public const PERANGKAT = ['kelompok', 'jabatan', 'nama'];
+    /** Kolom keempat berisi id foto (tabel media), boleh kosong. */
+    public const PERANGKAT = ['kelompok', 'jabatan', 'nama', 'foto'];
 
     public const JAM = ['day', 'time'];
 
@@ -25,6 +26,7 @@ class ProfilController extends Controller
                 'sambutan_naskah' => Pengaturan::ambil('sambutan_naskah', ''),
                 'sambutan_nama' => Pengaturan::ambil('sambutan_nama', ''),
                 'sambutan_data_contoh' => (bool) Pengaturan::ambil('sambutan_data_contoh', true),
+                'sambutan_media_id' => Pengaturan::ambil('sambutan_media_id'),
                 'visi' => Pengaturan::ambil('visi', ''),
                 'visi_data_contoh' => (bool) Pengaturan::ambil('visi_data_contoh', true),
                 'misi' => implode("\n", Pengaturan::ambil('misi', [])),
@@ -43,6 +45,7 @@ class ProfilController extends Controller
         Pengaturan::simpan('sambutan_naskah', filled($data['sambutan_naskah'] ?? null) ? trim($data['sambutan_naskah']) : null);
         Pengaturan::simpan('sambutan_nama', filled($data['sambutan_nama'] ?? null) ? trim($data['sambutan_nama']) : null);
         Pengaturan::simpan('sambutan_data_contoh', (bool) ($data['sambutan_data_contoh'] ?? false));
+        Pengaturan::simpan('sambutan_media_id', filled($data['sambutan_media_id'] ?? null) ? (int) $data['sambutan_media_id'] : null);
         Pengaturan::simpan('visi', trim($data['visi']));
         Pengaturan::simpan('visi_data_contoh', (bool) ($data['visi_data_contoh'] ?? false));
         Pengaturan::simpan('misi', array_column(KontenDesa::barisKeDaftar($data['misi'], ['misi']), 'misi'));

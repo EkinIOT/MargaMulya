@@ -1,6 +1,9 @@
 import { Form, Head } from '@inertiajs/react';
+import { useState } from 'react';
+import { EditorPerangkat } from '@/components/admin/editor-perangkat';
 import { FormAksi } from '@/components/admin/form-aksi';
 import { Kolom, Pilihan } from '@/components/admin/form-fields';
+import { UnggahPotret } from '@/components/admin/unggah-potret';
 import Heading from '@/components/heading';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -9,6 +12,7 @@ type Profil = {
     sambutan_naskah: string;
     sambutan_nama: string;
     sambutan_data_contoh: boolean;
+    sambutan_media_id: number | null;
     visi: string;
     visi_data_contoh: boolean;
     misi: string;
@@ -19,6 +23,10 @@ type Profil = {
 };
 
 export default function ProfilAdmin({ profil }: { profil: Profil }) {
+    const [fotoKades, setFotoKades] = useState<number | null>(
+        profil.sambutan_media_id,
+    );
+
     return (
         <>
             <Head title="Profil desa" />
@@ -38,6 +46,24 @@ export default function ProfilAdmin({ profil }: { profil: Profil }) {
                                 <h3 className="font-medium">
                                     Sambutan Kepala Desa
                                 </h3>
+                                <Kolom
+                                    id="sambutan_foto"
+                                    label="Foto Kepala Desa"
+                                    hint="Boleh dikosongkan. Situs menampilkan siluet dan catatan foto menyusul. Foto dikecilkan otomatis sebelum diunggah."
+                                    error={errors.sambutan_media_id}
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="sambutan_media_id"
+                                        value={fotoKades ?? ''}
+                                    />
+                                    <UnggahPotret
+                                        mediaId={fotoKades}
+                                        onUbah={setFotoKades}
+                                        label="Foto Kepala Desa"
+                                        ukuran="size-24"
+                                    />
+                                </Kolom>
                                 <Kolom
                                     id="sambutan_naskah"
                                     label="Naskah sambutan"
@@ -156,17 +182,10 @@ export default function ProfilAdmin({ profil }: { profil: Profil }) {
                                 <Kolom
                                     id="perangkat"
                                     label="Susunan perangkat"
-                                    hint="Satu jabatan per baris, format: kelompok | jabatan | nama. Nama boleh dikosongkan, situs menampilkan Nama menyusul. Jabatan dengan kelompok yang sama tampil dalam satu kolom."
+                                    hint="Isi per jabatan, lengkap dengan foto bila ada. Nama dan foto boleh dikosongkan. Jabatan dengan kelompok yang sama tampil dalam satu kolom. Kelompok pertama (misalnya Pimpinan) tampil di puncak bagan, jabatan pertamanya Kepala Desa."
                                     error={errors.perangkat}
                                 >
-                                    <Textarea
-                                        id="perangkat"
-                                        name="perangkat"
-                                        rows={10}
-                                        maxLength={4000}
-                                        defaultValue={profil.perangkat}
-                                        className="font-mono"
-                                    />
+                                    <EditorPerangkat awal={profil.perangkat} />
                                 </Kolom>
                             </section>
 

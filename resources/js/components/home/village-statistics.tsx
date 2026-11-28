@@ -9,7 +9,7 @@ export function VillageStatistics() {
             className="relative overflow-hidden pb-16 sm:pb-20"
         >
             <Container className="relative">
-                <Reveal className="grid divide-y divide-sand/70 border-y-2 border-navy sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <Reveal className="grid divide-y divide-stone border-y border-stone sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                     {statistics.map((item) => (
                         <div
                             key={item.id}

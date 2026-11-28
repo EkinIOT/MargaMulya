@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, UserRound } from 'lucide-react';
 import { useEffect } from 'react';
 import { Photo, PhotoCredit } from '@/components/home/photo';
 import { CoastOrnament } from '@/components/home/ornaments';
@@ -23,11 +23,13 @@ import {
     statistics,
 } from '@/data/homepage';
 import { useKontak } from '@/hooks/use-kontak';
+import { cn } from '@/lib/utils';
 
 type ProfilDesa = {
     sambutan: {
         naskah: string | null;
         nama: string | null;
+        foto: string | null;
         dataContoh: boolean;
     };
     visi: string;
@@ -42,29 +44,74 @@ type ProfilDesa = {
     perangkat: {
         id: string;
         title: string;
-        roles: { jabatan: string; nama: string | null }[];
+        roles: { jabatan: string; nama: string | null; foto: string | null }[];
     }[];
 };
 
 type Perangkat = ProfilDesa['perangkat'];
 
+/** Foto orang. Bila belum ada foto dari CMS, tampil siluet netral, bukan foto karangan. */
+function Potret({
+    src,
+    alt,
+    className,
+    ikon = 'size-1/3',
+}: {
+    src: string | null;
+    alt: string;
+    className?: string;
+    ikon?: string;
+}) {
+    return (
+        <div
+            className={cn(
+                'relative flex shrink-0 items-center justify-center overflow-hidden bg-tint text-steel',
+                className,
+            )}
+        >
+            {src ? (
+                <img
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    className="absolute inset-0 size-full object-cover"
+                />
+            ) : (
+                <UserRound className={ikon} aria-hidden="true" />
+            )}
+        </div>
+    );
+}
+
 function KartuJabatan({
     jabatan,
     nama,
+    foto,
     utama,
 }: {
     jabatan: string;
     nama: string | null;
+    foto: string | null;
     utama?: boolean;
 }) {
     return (
         <div
             className={
                 utama
-                    ? 'mx-auto w-full max-w-[19rem] rounded-lg bg-navy px-5 py-4 text-center text-white'
-                    : 'mx-auto w-full max-w-[19rem] rounded-lg border-2 border-navy bg-white px-5 py-3.5 text-center'
+                    ? 'mx-auto flex w-full max-w-[19rem] flex-col items-center rounded-lg bg-navy px-5 py-5 text-center text-white'
+                    : 'mx-auto flex w-full max-w-[19rem] flex-col items-center rounded-lg border-2 border-navy bg-white px-5 py-4 text-center'
             }
         >
+            <Potret
+                src={foto}
+                alt={nama ? `Foto ${nama}, ${jabatan}` : `Foto ${jabatan}`}
+                className={cn(
+                    'mb-3 rounded-full',
+                    utama
+                        ? 'size-24 ring-4 ring-sand'
+                        : 'size-16 ring-2 ring-sky',
+                )}
+            />
             <p
                 className={
                     utama
@@ -111,6 +158,7 @@ function BaganPemerintahan({ perangkat }: { perangkat: Perangkat }) {
                         <KartuJabatan
                             jabatan={role.jabatan}
                             nama={role.nama}
+                            foto={role.foto}
                             utama={i === 0}
                         />
                     </Reveal>
@@ -157,6 +205,7 @@ function BaganPemerintahan({ perangkat }: { perangkat: Perangkat }) {
                                                 <KartuJabatan
                                                     jabatan={role.jabatan}
                                                     nama={role.nama}
+                                                    foto={role.foto}
                                                 />
                                             </li>
                                         ))}
@@ -288,14 +337,34 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 className="relative scroll-mt-24 overflow-hidden border-y border-sky bg-wash py-16 sm:py-24"
             >
                 <CoastOrnament shape={2} tone="wash" corner="top-right" />
-                <Container className="relative grid gap-8 lg:grid-cols-12 lg:gap-x-12">
-                    <Reveal className="flex flex-col gap-4 lg:col-span-4">
-                        <span
-                            aria-hidden="true"
-                            className="font-display text-[6rem] leading-[0.7] font-bold text-sand"
-                        >
-                            &ldquo;
-                        </span>
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14">
+                    <Reveal className="lg:col-span-4">
+                        <figure className="mx-auto max-w-[22rem] lg:mx-0">
+                            <Potret
+                                src={profil.sambutan.foto}
+                                alt={`Foto ${profil.sambutan.nama ?? 'Kepala Desa Marga Mulya'}, Kepala Desa`}
+                                ikon="size-1/4"
+                                className="aspect-[4/5] w-full rounded-lg"
+                            />
+                            <figcaption className="mt-4">
+                                <p className="font-display text-[1.125rem] font-bold text-navy">
+                                    {profil.sambutan.nama ??
+                                        'Kepala Desa Marga Mulya'}
+                                </p>
+                                {profil.sambutan.nama && (
+                                    <p className="mm-muted text-[0.9375rem] text-ink-muted">
+                                        Kepala Desa Marga Mulya
+                                    </p>
+                                )}
+                                {!profil.sambutan.foto && (
+                                    <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
+                                        Foto menyusul dari Pemerintah Desa
+                                    </p>
+                                )}
+                            </figcaption>
+                        </figure>
+                    </Reveal>
+                    <Reveal delay={100} className="lg:col-span-8">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                             <h2 id="sambutan-title" className={heading}>
                                 Sambutan Kepala Desa
@@ -303,51 +372,30 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                             {profil.sambutan.dataContoh && <SampleBadge />}
                         </div>
                         {profil.sambutan.dataContoh && (
-                            <p className="mm-muted text-[0.9375rem] text-ink-muted">
+                            <p className="mm-muted mt-2 text-[0.9375rem] text-ink-muted">
                                 Contoh isi. Sambutan resmi diisi Pemerintah Desa
                                 lewat CMS.
                             </p>
                         )}
-                    </Reveal>
-                    <Reveal delay={100} className="lg:col-span-8">
                         {profil.sambutan.naskah ? (
-                            <figure>
-                                <div className="flex flex-col gap-5 text-[1.0625rem] leading-[1.75] text-ink">
-                                    {profil.sambutan.naskah
-                                        .split(/\n{2,}/)
-                                        .map((paragraf, i) => (
-                                            <p
-                                                key={paragraf}
-                                                className={
-                                                    i === 0
-                                                        ? 'font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.5] font-medium text-navy'
-                                                        : undefined
-                                                }
-                                            >
-                                                {paragraf}
-                                            </p>
-                                        ))}
-                                </div>
-                                <figcaption className="mt-8 flex items-center gap-4">
-                                    <span
-                                        aria-hidden="true"
-                                        className="h-px w-12 bg-navy"
-                                    />
-                                    <span>
-                                        <span className="block font-display text-[1.0625rem] font-bold text-navy">
-                                            {profil.sambutan.nama ??
-                                                'Kepala Desa Marga Mulya'}
-                                        </span>
-                                        {profil.sambutan.nama && (
-                                            <span className="mm-muted block text-[0.9375rem] text-ink-muted">
-                                                Kepala Desa Marga Mulya
-                                            </span>
-                                        )}
-                                    </span>
-                                </figcaption>
-                            </figure>
+                            <div className="mt-8 flex flex-col gap-5 border-l-2 border-sand pl-6 text-[1.0625rem] leading-[1.75] text-ink sm:pl-8">
+                                {profil.sambutan.naskah
+                                    .split(/\n{2,}/)
+                                    .map((paragraf, i) => (
+                                        <p
+                                            key={paragraf}
+                                            className={
+                                                i === 0
+                                                    ? 'font-display text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.5] font-medium text-navy'
+                                                    : undefined
+                                            }
+                                        >
+                                            {paragraf}
+                                        </p>
+                                    ))}
+                            </div>
                         ) : (
-                            <p className="mm-muted text-[1.0625rem] text-ink-muted">
+                            <p className="mm-muted mt-8 text-[1.0625rem] text-ink-muted">
                                 Sambutan Kepala Desa akan dimuat setelah
                                 diterima dari Pemerintah Desa.
                             </p>
