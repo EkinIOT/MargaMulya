@@ -183,6 +183,16 @@
    --------------------------------------------------------------- */
 
 /* Di luar @layer agar mengalahkan gaya bawaan di app.blade.php */
+/* Bagian Jejak Hijau (mangrove): token warna gelap dialihkan ke hijau hutan,
+   jadi seluruh kelas navy dan garis di dalamnya otomatis ikut. */
+.mm-hutan {
+    --color-navy: #1f4a3a;
+    --color-navy-deep: #153629;
+    --color-line-dark: #4f8068;
+    --color-mist: #d3e4d9;
+    --color-mist-soft: #e0eee5;
+}
+
 html.mm-public,
 html.mm-public body {
     background-color: var(--color-cream);
