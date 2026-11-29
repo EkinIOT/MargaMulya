@@ -173,8 +173,8 @@ export function WisataPreview({
             aria-labelledby="wisata-preview-title"
             className="relative overflow-hidden pb-10 sm:pb-14"
         >
-            <CoastOrnament shape={1} size="lg" />
-            <ArusTengah variant={3} posisi="atas" />
+            <CoastOrnament shape={1} size="lg" className="opacity-65" />
+            <ArusTengah variant={3} posisi="atas" className="opacity-65" />
             <Container className="relative">
                 <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
                     <div className="flex flex-col gap-4 lg:col-span-8">

@@ -139,8 +139,12 @@ export function Marketplace({
     return (
         <>
             <header className="relative overflow-hidden border-b border-stone bg-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
-                <CoastOrnament shape={4} corner="top-right" />
-                <ArusTengah variant={2} posisi="bawah" />
+                <CoastOrnament
+                    shape={4}
+                    corner="top-right"
+                    className="opacity-65"
+                />
+                <ArusTengah variant={2} posisi="bawah" className="opacity-65" />
                 <Container className="relative">
                     <nav aria-label="Jejak halaman" className="mb-6">
                         <ol className="flex flex-wrap items-center gap-2 text-[0.875rem] text-ink-muted">

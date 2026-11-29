@@ -71,10 +71,23 @@ export default function InfoPesisir() {
             />
 
             <section
-                aria-label="Peta prakiraan kondisi laut"
+                aria-label="Status banjir rob"
                 className="relative overflow-hidden pb-10 sm:pb-14"
             >
+                <CoastOrnament shape={2} corner="bottom-left" anchor="middle" />
                 <Container className="relative">
+                    <Reveal>
+                        <RobLengkap />
+                    </Reveal>
+                </Container>
+            </section>
+
+            <section
+                aria-label="Kondisi laut dan layak melaut"
+                className="relative overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
+            >
+                <ArusTengah variant={1} tone="wash" />
+                <Container className="relative flex flex-col gap-6">
                     <Reveal>
                         <PetaLaut
                             pilihan={pilihan}
@@ -82,24 +95,6 @@ export default function InfoPesisir() {
                             onProfil={ubahProfil}
                             onCek={cekPerjalanan}
                         />
-                    </Reveal>
-                </Container>
-            </section>
-
-            <section
-                aria-label="Status rob dan layak melaut"
-                className="relative overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
-            >
-                <CoastOrnament
-                    shape={2}
-                    tone="wash"
-                    corner="bottom-left"
-                    anchor="middle"
-                />
-                <ArusTengah variant={1} tone="wash" />
-                <Container className="relative flex flex-col gap-6">
-                    <Reveal>
-                        <RobLengkap />
                     </Reveal>
                     <Reveal>
                         <MelautLengkap

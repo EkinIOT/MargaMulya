@@ -36,8 +36,18 @@ export default function Umkm({
                 aria-labelledby="potensi-ekonomi"
                 className="relative overflow-hidden border-t border-stone bg-wash py-10 sm:py-14"
             >
-                <CoastOrnament shape={5} corner="bottom-right" tone="wash" />
-                <ArusTengah variant={1} tone="wash" posisi="atas" />
+                <CoastOrnament
+                    shape={5}
+                    corner="bottom-right"
+                    tone="wash"
+                    className="opacity-65"
+                />
+                <ArusTengah
+                    variant={1}
+                    tone="wash"
+                    posisi="atas"
+                    className="opacity-65"
+                />
                 <Container className="relative">
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-14">
                         <Reveal as="figure" className="lg:col-span-5">

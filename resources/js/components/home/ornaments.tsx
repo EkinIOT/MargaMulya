@@ -134,6 +134,9 @@ const SIZE: Record<Size, string> = {
     lg: 'max-h-[36rem] w-[min(100%,56rem)]',
 };
 
+/** Semua ornamen latar dilembutkan sedikit supaya tidak mengganggu bacaan. */
+const REDAM = 0.8;
+
 /** Ink colours per surface, all taken from the site palette. */
 const INK: Record<OrnamentTone, { main: string; deep: string; k: number }> = {
     light: { main: '#50766d', deep: '#244638', k: 1.55 },
@@ -167,7 +170,7 @@ export function CoastOrnament({
 }) {
     const uid = useId().replace(/:/g, '');
     const { main: c, deep: d, k } = INK[tone];
-    const o = (n: number) => +Math.min(0.62, n * k).toFixed(3);
+    const o = (n: number) => +(Math.min(0.62, n * k) * REDAM).toFixed(3);
     const stroke = {
         fill: 'none',
         strokeLinecap: 'round' as const,
@@ -539,7 +542,12 @@ export function ArusTengah({
                                 strokeWidth={i % 4 === 0 ? 1.6 : 1.1}
                                 strokeLinecap="round"
                                 vectorEffect="non-scaling-stroke"
-                                opacity={Math.min(0.5, (0.26 - i * 0.012) * k)}
+                                opacity={
+                                    +(
+                                        Math.min(0.5, (0.26 - i * 0.012) * k) *
+                                        REDAM
+                                    ).toFixed(3)
+                                }
                             />
                         );
                     })}

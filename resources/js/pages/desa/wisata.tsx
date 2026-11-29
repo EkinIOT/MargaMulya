@@ -133,7 +133,11 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                 aria-labelledby="destinasi-title"
                 className="relative scroll-mt-20 overflow-hidden bg-cream py-10 sm:py-14"
             >
-                <CoastOrnament shape={6} corner="bottom-left" />
+                <CoastOrnament
+                    shape={6}
+                    corner="bottom-left"
+                    className="opacity-65"
+                />
                 <Container className="relative">
                     <Reveal className="mb-12 flex flex-col gap-5 lg:mb-14">
                         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -243,8 +247,12 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                 aria-labelledby="pesisir-title"
                 className="relative scroll-mt-20 overflow-hidden border-t border-stone bg-white py-10 sm:py-14"
             >
-                <CoastOrnament shape={5} corner="bottom-right" />
-                <ArusTengah variant={3} posisi="atas" />
+                <CoastOrnament
+                    shape={5}
+                    corner="bottom-right"
+                    className="opacity-65"
+                />
+                <ArusTengah variant={3} posisi="atas" className="opacity-65" />
                 <Container className="relative">
                     <Reveal className="mb-10 flex max-w-[40rem] flex-col gap-3 lg:mb-12">
                         <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
@@ -310,7 +318,12 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                 aria-label="Produk warga"
                 className="relative overflow-hidden border-t border-stone bg-cream py-10 sm:py-12"
             >
-                <CoastOrnament shape={2} corner="bottom-right" size="sm" />
+                <CoastOrnament
+                    shape={2}
+                    corner="bottom-right"
+                    size="sm"
+                    className="opacity-65"
+                />
                 <Container className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-1.5">
                         <p className="font-display text-[1.375rem] leading-snug font-bold text-navy">

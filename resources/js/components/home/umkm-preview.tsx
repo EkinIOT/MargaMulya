@@ -45,8 +45,14 @@ export function UmkmPreview({
                 corner="top-left"
                 tone="wash"
                 anchor="middle"
+                className="opacity-65"
             />
-            <ArusTengah variant={2} tone="wash" posisi="atas" />
+            <ArusTengah
+                variant={2}
+                tone="wash"
+                posisi="atas"
+                className="opacity-65"
+            />
             <Container className="relative flex flex-col gap-8">
                 <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
                     <div className="flex max-w-[40rem] flex-col gap-3">
