@@ -322,6 +322,7 @@ export const pages = {
     transparansi: '/transparansi',
     galeri: '/galeri',
     pesisir: '/info-pesisir',
+    petaDesa: '/peta-desa',
     kontak: '/kontak',
 } as const;
 
@@ -377,8 +378,8 @@ export const navItems: NavItem[] = [
             },
             {
                 label: 'Peta Desa',
-                href: `${pages.profil}#peta`,
-                description: 'Wilayah dan lokasi',
+                href: pages.petaDesa,
+                description: 'Lokasi, fasilitas, dan zona rob',
             },
             {
                 label: 'Perangkat Desa',
@@ -405,6 +406,12 @@ export const navItems: NavItem[] = [
                 label: 'Transparansi',
                 href: pages.transparansi,
                 description: 'APBDes dan bukti foto kegiatan desa',
+            },
+            {
+                label: 'Peta Desa',
+                href: pages.petaDesa,
+                description:
+                    'Lokasi UMKM, fasilitas, titik evakuasi, dan zona rob',
             },
             {
                 label: 'Info Pesisir',
@@ -444,6 +451,7 @@ export const footerLinks: NavLink[] = [
     { label: 'Profil Desa', href: pages.profil },
     { label: 'Informasi Desa', href: pages.informasi },
     { label: 'Transparansi', href: pages.transparansi },
+    { label: 'Peta Desa', href: pages.petaDesa },
     { label: 'Info Pesisir', href: pages.pesisir },
     { label: 'UMKM Desa', href: pages.umkm },
     { label: 'Wisata Desa', href: pages.wisata },
@@ -486,8 +494,8 @@ export const serviceGrid = [
     {
         id: 'peta',
         label: 'Peta Desa',
-        description: 'Wilayah dan lokasi kantor',
-        href: `${pages.profil}#peta`,
+        description: 'Lokasi, fasilitas, dan zona rob',
+        href: pages.petaDesa,
     },
     {
         id: 'pesisir',

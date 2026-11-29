@@ -24,6 +24,13 @@ class PesisirController extends Controller
             ->header('Cache-Control', 'public, max-age=600');
     }
 
+    /** GET /pesisir/zona-rob — status rob per zona (Aman, Hati-hati, Bahaya) pada tiap puncak pasang. */
+    public function zonaRob(): JsonResponse
+    {
+        return response()->json($this->layanan->zonaRob())
+            ->header('Cache-Control', 'public, max-age=600');
+    }
+
     /** GET /pesisir/rob/prospek — prospek pasang tinggi 30 hari (perencanaan, bukan peringatan). */
     public function prospekRob(): JsonResponse
     {

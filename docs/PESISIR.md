@@ -143,6 +143,7 @@ jangkauan prakiraan, membuat hasil paling baik HATI-HATI.
 | Metode dan alamat                                                                                 | Isi                                                                                                                                                                                        |
 | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `GET /pesisir/rob`                                                                                | Status rob, puncak pasang 7 hari (komponen, persentil, alasan), ambang, deret per jam, tindakan, sumber                                                                                    |
+| `GET /pesisir/zona-rob`                                                                           | Status tiap zona rawan rob (aman, hati-hati, bahaya, belum dinilai) pada tiap puncak pasang 7 hari; memakai hitungan dan cache yang sama dengan `/pesisir/rob`                             |
 | `GET /pesisir/rob/prospek`                                                                        | Prospek pasang tinggi 30 hari (harmonik + anomali muka laut), untuk perencanaan                                                                                                            |
 | `GET /pesisir/melaut?berangkat=2026-11-30T04:00&durasi=8&perahu=perahu&panjang=8&zona=pulau_laki` | Keputusan, indikator terburuk + jamnya, profil per jam, saran waktu                                                                                                                        |
 | `GET /pesisir/peta?perahu=perahu&panjang=8&durasi=8`                                              | Peta prakiraan: tiap daerah tangkap x 8 langkah waktu (Sekarang, +1, +2, +3, +6, +12, +24, +48 jam), dinilai dengan algoritma yang sama seperti `melaut`; satu panggilan untuk semua titik |
@@ -155,6 +156,32 @@ Semua sumber luar diambil paralel (`Http::pool`), batas waktu 8 detik per sumber
 (BMKG maritim 60 menit, debit sungai 6 jam, gempa 2 menit). Di Vercel `CACHE_STORE=database` (tabel `cache` harus sudah dimigrasi), jadi cache bertahan antar permintaan. Bila cache
 gagal dibaca atau ditulis, data tetap diambil langsung dan tidak dianggap sumber gagal. Peta memakai satu
 permintaan `/pesisir/peta` per profil perahu; menggeser waktu atau mengganti lapisan tidak memanggil server lagi.
+
+## 4a. Zona rawan rob di Peta Desa
+
+Halaman `/peta-desa` menampilkan titik (UMKM, fasilitas umum, ATM, tambatan, titik evakuasi, wisata) dan zona rawan rob dalam satu peta.
+
+**Data.** Tabel `titik_peta` dan `zona_rob`, diisi lewat `/admin/titik-peta` dan `/admin/zona-rob`. Titik wisata diambil dari Destinasi wisata (jangan diisi dua kali). UMKM diisi sebagai titik kategori UMKM karena produk UMKM tidak punya koordinat.
+
+**Aturan status zona** (`PenilaiZonaRob`), untuk tiap puncak pasang dengan muka air total TWL (meter, datum MSL model Open-Meteo):
+
+| Kondisi                                                                             | Status                                      |
+| ----------------------------------------------------------------------------------- | ------------------------------------------- |
+| Zona tanpa ambang genangan                                                          | Belum dinilai (abu-abu, tidak pernah hijau) |
+| TWL >= ambang zona                                                                  | Bahaya                                      |
+| TWL >= ambang - `pita_waspada_m`, atau peluang melewati ambang >= `peluang_waspada` | Hati-hati                                   |
+| Selain itu                                                                          | Aman                                        |
+| Status Aman, tetapi status desa pada puncak itu bukan Aman                          | dinaikkan jadi Hati-hati                    |
+
+Peluang dihitung dari ketidakpastian `ketidakpastian_sigma_m` (sama dengan penilaian desa). Bila data laut tidak terbaca (mode astronomis atau tanpa puncak), semua zona Belum dinilai dan peta menampilkannya abu-abu dengan keterangan bahwa abu-abu tidak berarti aman.
+
+**Ambang tiap zona harus dari data lapangan.** Model elevasi yang tersedia gratis (DEMNAS ~8 m, Copernicus 30 m) punya galat tegak yang lebih besar dari tinggi rob, jadi status Aman dari elevasi saja tidak aman dipakai. Cara mengisi:
+
+1. Catat kejadian genangan nyata di zona itu: waktu dan tinggi genangan di titik terendah.
+2. Di form zona, bagian "Hitung ambang dari kejadian rob", masukkan kejadian (maksimal 92 hari ke belakang, sesuai data muka air yang tersedia). Alat ini memakai kalibrasi yang sama dengan `POST /admin/pesisir/kalibrasi` dan mengambil median (TWL - genangan).
+3. Pakai angka yang disarankan, lalu isi "Dasar angka ambang" (kejadian apa, kapan, siapa pencatatnya). Kolom ini wajib bila ambang diisi.
+
+`php artisan db:seed --class=PetaContohSeeder` mengisi titik dan zona contoh (ditandai Data Contoh, ambang karangan) untuk peragaan. Seeder ini tidak ikut `DatabaseSeeder`. Hapus atau ganti dengan data asli sebelum dipakai warga.
 
 ## 5. Sumber data
 

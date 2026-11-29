@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { office } from '@/data/homepage';
 import { cn } from '@/lib/utils';
@@ -17,8 +18,15 @@ export function VillageMap({ className }: { className?: string }) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 text-[0.875rem]">
                 <p className="mm-muted text-ink-muted">
-                    Peta dari Google Maps. Titik kantor desa akan ditandai
-                    setelah dicek di lapangan.
+                    Peta dari Google Maps. Lokasi UMKM, fasilitas, titik
+                    evakuasi, dan zona rawan rob ada di{' '}
+                    <Link
+                        href="/peta-desa"
+                        className="font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
+                    >
+                        Peta Desa
+                    </Link>
+                    .
                 </p>
                 <a
                     href={office.mapsUrl}

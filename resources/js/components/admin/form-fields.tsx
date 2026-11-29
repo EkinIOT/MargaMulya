@@ -107,6 +107,34 @@ export function PilihanDaftar({
     );
 }
 
+/** Pilihan dengan nilai tersimpan (kunci) yang berbeda dari teks yang tampil. */
+export function PilihanKunci({
+    id,
+    name,
+    options,
+    defaultValue,
+}: {
+    id: string;
+    name: string;
+    options: { value: string; label: string }[];
+    defaultValue?: string;
+}) {
+    return (
+        <select
+            id={id}
+            name={name}
+            defaultValue={defaultValue ?? options[0]?.value}
+            className={selectClass}
+        >
+            {options.map((opsi) => (
+                <option key={opsi.value} value={opsi.value}>
+                    {opsi.label}
+                </option>
+            ))}
+        </select>
+    );
+}
+
 /**
  * Pilih foto dari koleksi situs, lengkap dengan kredit lisensinya.
  * Unggah foto sendiri belum tersedia karena Vercel tidak menyimpan file yang diunggah.

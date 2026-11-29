@@ -50,6 +50,21 @@ class KontenDesa
     public const KATEGORI_WISATA = ['Pantai', 'Mangrove', 'Kuliner', 'Budaya', 'Lainnya'];
 
     /**
+     * Kategori titik di Peta Desa (kunci => label). Destinasi wisata tidak termasuk:
+     * petanya membaca tabel destinasi_wisata, jadi tidak perlu diisi dua kali.
+     */
+    public const KATEGORI_TITIK_PETA = [
+        'umkm' => 'UMKM dan usaha warga',
+        'fasum' => 'Fasilitas umum',
+        'pendidikan' => 'Pendidikan',
+        'kesehatan' => 'Kesehatan',
+        'keuangan' => 'ATM dan bank',
+        'pasar' => 'Pasar dan toko',
+        'tambatan' => 'Tambatan perahu',
+        'evakuasi' => 'Titik kumpul dan evakuasi',
+    ];
+
+    /**
      * Pecah teks menjadi paragraf berdasarkan baris kosong.
      *
      * @return list<string>

@@ -12,7 +12,7 @@ class PublicPagesTest extends TestCase
 
     public function test_semua_halaman_publik_dapat_dibuka(): void
     {
-        foreach (['home', 'desa.profil', 'desa.informasi', 'desa.umkm', 'desa.wisata', 'desa.transparansi', 'desa.galeri', 'desa.pesisir', 'desa.kontak'] as $name) {
+        foreach (['home', 'desa.profil', 'desa.informasi', 'desa.umkm', 'desa.wisata', 'desa.transparansi', 'desa.galeri', 'desa.pesisir', 'desa.peta', 'desa.kontak'] as $name) {
             $this->get(route($name))->assertOk();
         }
     }

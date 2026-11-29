@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\Admin\PesisirController as AdminPesisirController;
 use App\Http\Controllers\Admin\ProdukUmkmController;
 use App\Http\Controllers\Admin\ProfilController;
+use App\Http\Controllers\Admin\TitikPetaController;
+use App\Http\Controllers\Admin\ZonaRobController;
 use App\Http\Controllers\AspirasiController;
 use App\Http\Controllers\Pesisir\PesisirController;
 use App\Http\Controllers\Pesisir\TanyaLautController;
@@ -21,6 +23,7 @@ use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\GaleriController;
 use App\Http\Controllers\Publik\InformasiDesaController;
 use App\Http\Controllers\Publik\MediaController;
+use App\Http\Controllers\Publik\PetaDesaController;
 use App\Http\Controllers\Publik\ProfilDesaController;
 use App\Http\Controllers\Publik\TransparansiController;
 use App\Http\Controllers\Publik\UmkmController;
@@ -44,6 +47,7 @@ Route::get('transparansi', TransparansiController::class)->name('desa.transparan
 Route::get('media/{media}', [MediaController::class, 'show'])->name('media.show');
 Route::get('galeri', GaleriController::class)->name('desa.galeri');
 Route::inertia('info-pesisir', 'desa/info-pesisir')->name('desa.pesisir');
+Route::get('peta-desa', PetaDesaController::class)->name('desa.peta');
 Route::inertia('kontak', 'desa/kontak')->name('desa.kontak');
 Route::post('kontak', [AspirasiController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -55,6 +59,7 @@ Route::post('tanya-desa', TanyaDesaController::class)
 // Fitur pesisir (JSON): deteksi banjir rob dan penilaian layak melaut untuk nelayan.
 Route::prefix('pesisir')->name('pesisir.')->middleware('throttle:30,1')->group(function () {
     Route::get('rob', [PesisirController::class, 'rob'])->name('rob');
+    Route::get('zona-rob', [PesisirController::class, 'zonaRob'])->name('zona-rob');
     Route::get('peta', [PesisirController::class, 'peta'])->name('peta');
     Route::get('rob/prospek', [PesisirController::class, 'prospekRob'])->name('rob.prospek');
     Route::get('melaut', [PesisirController::class, 'melaut'])->name('melaut');
@@ -78,6 +83,8 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('produk-umkm', ProdukUmkmController::class)->except('show');
         Route::resource('destinasi-wisata', DestinasiWisataController::class)->except('show');
         Route::resource('data-desa', DataDesaController::class)->except('show');
+        Route::resource('titik-peta', TitikPetaController::class)->except('show');
+        Route::resource('zona-rob', ZonaRobController::class)->except('show');
         Route::post('media', [AdminMediaController::class, 'store'])->middleware('throttle:60,1')->name('media.store');
         Route::get('profil', [ProfilController::class, 'edit'])->name('profil.edit');
         Route::put('profil', [ProfilController::class, 'update'])->name('profil.update');

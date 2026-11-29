@@ -9,10 +9,12 @@ import {
     LayoutGrid,
     Landmark,
     MapPin,
+    MapPinned,
     Megaphone,
     Newspaper,
     Phone,
     Store,
+    Waves,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -53,6 +55,21 @@ const kelompokNav: KelompokNav[] = [
                 title: 'Destinasi wisata',
                 href: '/admin/destinasi-wisata',
                 icon: MapPin,
+            },
+        ],
+    },
+    {
+        label: 'Peta Desa',
+        items: [
+            {
+                title: 'Titik di peta',
+                href: '/admin/titik-peta',
+                icon: MapPinned,
+            },
+            {
+                title: 'Zona rawan rob',
+                href: '/admin/zona-rob',
+                icon: Waves,
             },
         ],
     },

@@ -44,3 +44,7 @@ Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN
 ## Catatan cache
 
 `vercel.json` memakai `CACHE_STORE=database`, jadi tabel `cache` harus ada di database (migrasi bawaan Laravel `create_cache_table`, ikut jalan lewat `php artisan migrate`). Peta di `/info-pesisir` dan data pesisir lain memakai cache ini; bila cache gagal, data tetap diambil langsung.
+
+## Peta Desa dan zona rob
+
+`php artisan migrate` membuat tabel `titik_peta` dan `zona_rob`. Isi lewat `/admin/titik-peta` dan `/admin/zona-rob`. Untuk peragaan, `php artisan db:seed --class=PetaContohSeeder` mengisi data contoh yang berlabel Data Contoh (tidak ikut seeder bawaan). Status zona hanya bermakna bila ambang tiap zona berasal dari kejadian nyata; lihat `docs/PESISIR.md` bagian 4a.

@@ -157,7 +157,8 @@ export function DaftarAdmin<T extends Dasar>({
     /** Kata benda untuk teks, contoh: "produk". */
     jenis: string;
     kosong: string;
-    foto: (item: T) => { foto: string | null; gambar: string | null };
+    /** Tanpa ini, baris tidak memuat kotak foto (untuk data tanpa foto). */
+    foto?: (item: T) => { foto: string | null; gambar: string | null };
     judul: (item: T) => string;
     info: (item: T) => ReactNode;
     kategori: (item: T) => string;
@@ -321,9 +322,11 @@ export function DaftarAdmin<T extends Dasar>({
                                 key={d.id}
                                 className="flex items-start gap-3 p-3 sm:gap-4 sm:p-4"
                             >
-                                <div className="shrink-0 [&_img]:w-24 sm:[&_img]:w-32">
-                                    <FotoMini {...foto(d)} />
-                                </div>
+                                {foto && (
+                                    <div className="shrink-0 [&_img]:w-24 sm:[&_img]:w-32">
+                                        <FotoMini {...foto(d)} />
+                                    </div>
+                                )}
 
                                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                                     <Link
