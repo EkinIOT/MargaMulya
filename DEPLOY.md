@@ -14,7 +14,7 @@ Dari halaman Connect di penyedia database, catat host, port, nama database, peng
 ## 2. Proyek di Vercel
 
 1. Add New, Project, impor repositori GitHub.
-2. Framework Preset: Other. Kosongkan Build Command dan Output Directory.
+2. Framework Preset: Other. Output Directory biarkan `public`. Build Command diisi seperti di bagian 3.
 3. Environment Variables (isi sendiri, jangan dikirim lewat chat):
 
 | Nama           | Isi                                               |
@@ -35,7 +35,9 @@ Variabel lain (APP_ENV, driver sesi, jalur cache sementara, sertifikat TLS) suda
 
 ## 3. Yang terjadi saat build
 
-Skrip `vercel` di `composer.json` menjalankan migrasi, mengisi data awal (aman diulang), lalu membangun aset dengan `npm run build`.
+Skrip `vercel` di `composer.json` menjalankan migrasi, mengisi data awal (aman diulang), dan membuat admin pertama.
+
+Aset frontend **tidak** dibangun di Vercel, karena langkah build Node di Vercel tidak punya PHP sedangkan plugin Wayfinder butuh `php artisan`. Bangun di laptop dengan `npm run build`, lalu commit folder `public/build` (`git add -A`, commit, push). Di Vercel, Build and Output Settings: aktifkan override **Build Command** dan isi `echo "aset sudah dibangun di laptop"`. Setiap kali kode frontend berubah, jalankan `npm run build` lagi sebelum push.
 
 ## 4. Admin pertama
 

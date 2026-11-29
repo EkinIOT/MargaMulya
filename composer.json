@@ -57,9 +57,7 @@
             "@php artisan migrate --force",
             "@php artisan db:seed --class=KontenDesaSeeder --force",
             "@php artisan db:seed --class=PengumumanSeeder --force",
-            "@php artisan admin:dari-env",
-            "npm install",
-            "npm run build"
+            "@php artisan admin:dari-env"
         ],
         "lint": [
             "pint --parallel"
