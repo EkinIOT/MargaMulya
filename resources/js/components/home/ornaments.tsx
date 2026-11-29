@@ -13,10 +13,8 @@ const CORNER = {
 } as const;
 
 /**
- * Coastal engraving: fine, flowing parallel curves inspired by tidal
- * channels. These are abstract brand graphics, not geographic data.
- * The fade integrates the drawing into the surface rather than creating
- * a hard-edged decorative panel.
+ * Pola titik-titik yang menggantikan garis arus: kisi titik halus yang
+ * memudar menuju tengah section. Grafis merek abstrak, bukan data geografis.
  */
 function TidalLines({
     variant,
@@ -27,55 +25,27 @@ function TidalLines({
     tone: OrnamentTone;
     className?: string;
 }) {
-    const id = useId();
     const dark = tone === 'dark';
-    const bend = [0, 28, -24, 44, -38, 16][variant - 1];
-    const spacing = variant === 3 || variant === 6 ? 19 : 14;
+    const warna = dark ? '#bdd4c2' : '#50766d';
+    const jarak = variant === 3 || variant === 6 ? 18 : 14;
+    const pudar =
+        'radial-gradient(circle at 100% 100%, #000 0%, rgba(0,0,0,.85) 42%, transparent 100%)';
 
     return (
-        <svg
+        <div
             aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 720 420"
-            preserveAspectRatio="xMaxYMax meet"
-            className={cn('pointer-events-none select-none', className)}
-        >
-            <defs>
-                <radialGradient id={id} cx="100%" cy="100%" r="100%">
-                    <stop offset="0%" stopColor="white" />
-                    <stop offset="42%" stopColor="white" stopOpacity=".85" />
-                    <stop offset="100%" stopColor="white" stopOpacity="0" />
-                </radialGradient>
-                <mask
-                    id={id + '-fade'}
-                    maskUnits="userSpaceOnUse"
-                    x="0"
-                    y="0"
-                    width="720"
-                    height="420"
-                >
-                    <rect width="720" height="420" fill={'url(#' + id + ')'} />
-                </mask>
-            </defs>
-            <g
-                mask={'url(#' + id + '-fade)'}
-                fill="none"
-                stroke={dark ? '#bdd4c2' : '#50766d'}
-                strokeWidth="1.2"
-                opacity={dark ? 0.36 : tone === 'wash' ? 0.34 : 0.32}
-            >
-                {Array.from({ length: 15 }, (_, i) => {
-                    const t = i * spacing;
-                    return (
-                        <path
-                            key={i}
-                            d={`M ${120 + t * 0.8} 440 C ${190 + t} ${322 + bend}, ${335 + t * 0.65} ${390 - t * 0.47}, ${448 + t * 0.75} ${245 - t * 0.48} S ${600 + t * 0.58} ${50 + bend - t * 0.64}, 760 ${15 - t * 0.8}`}
-                            vectorEffect="non-scaling-stroke"
-                        />
-                    );
-                })}
-            </g>
-        </svg>
+            className={cn(
+                'pointer-events-none aspect-[720/420] select-none',
+                className,
+            )}
+            style={{
+                backgroundImage: `radial-gradient(circle, ${warna} 1.5px, transparent 1.9px)`,
+                backgroundSize: `${jarak}px ${jarak}px`,
+                opacity: dark ? 0.5 : tone === 'wash' ? 0.46 : 0.44,
+                maskImage: pudar,
+                WebkitMaskImage: pudar,
+            }}
+        />
     );
 }
 
@@ -464,9 +434,9 @@ export function CoastOrnament({
 }
 
 /**
- * Pita garis arus yang melintang di tengah section, dari tepi kiri ke kanan. Melengkapi
- * ornamen sudut supaya latar tidak selalu menumpuk di pojok. Garisnya tipis dan memudar
- * di kedua ujung, jadi teks di atasnya tetap terbaca.
+ * Pita titik-titik yang melintang di tengah section, dari tepi kiri ke kanan, mengikuti
+ * lekuk gelombang. Melengkapi ornamen sudut supaya latar tidak selalu menumpuk di pojok.
+ * Titiknya halus dan memudar di kedua ujung, jadi teks di atasnya tetap terbaca.
  */
 export function ArusTengah({
     variant = 1,
@@ -480,15 +450,18 @@ export function ArusTengah({
     posisi?: 'atas' | 'tengah' | 'bawah';
     className?: string;
 }) {
-    const uid = useId().replace(/:/g, '');
-    const { main: c, deep: d, k } = INK[tone];
-    const [amp, fase, jarak] = (
+    const { main: c } = INK[tone];
+    const [amp, fase, tebal] = (
         [
-            [70, 0, 13],
-            [95, 120, 16],
-            [60, 240, 11],
+            [70, 0, 150],
+            [95, 120, 170],
+            [60, 240, 130],
         ] as const
     )[variant - 1];
+    const y = 200;
+    const gelombang = `M-40 ${y} C${220 + fase / 2} ${y - amp}, ${560 + fase / 4} ${y + amp}, 760 ${y} S${1180 - fase / 4} ${y - amp}, 1480 ${y + amp / 3}`;
+    const mask = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1440" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${gelombang}" fill="none" stroke="url(#g)" stroke-width="${tebal}" stroke-linecap="round"/></svg>`;
+    const url = `url("data:image/svg+xml,${encodeURIComponent(mask)}")`;
 
     return (
         <div
@@ -500,59 +473,17 @@ export function ArusTengah({
                 posisi === 'bawah' && 'bottom-0',
                 className,
             )}
-        >
-            <svg
-                focusable="false"
-                viewBox="0 0 1440 400"
-                preserveAspectRatio="none"
-                className="absolute inset-0 size-full"
-            >
-                <defs>
-                    <linearGradient id={uid + 'g'} x1="0" x2="1" y1="0" y2="0">
-                        <stop offset="0" stopColor="white" stopOpacity="0" />
-                        <stop offset=".22" stopColor="white" stopOpacity="1" />
-                        <stop offset=".78" stopColor="white" stopOpacity="1" />
-                        <stop offset="1" stopColor="white" stopOpacity="0" />
-                    </linearGradient>
-                    <mask
-                        id={uid + 'm'}
-                        maskUnits="userSpaceOnUse"
-                        x="0"
-                        y="0"
-                        width="1440"
-                        height="400"
-                    >
-                        <rect
-                            width="1440"
-                            height="400"
-                            fill={'url(#' + uid + 'g)'}
-                        />
-                    </mask>
-                </defs>
-                <g mask={'url(#' + uid + 'm)'} fill="none">
-                    {Array.from({ length: 9 }, (_, i) => {
-                        const y = 140 + i * jarak;
-                        const a = amp - i * 3;
-
-                        return (
-                            <path
-                                key={i}
-                                d={`M-40 ${y} C${220 + fase / 2} ${y - a}, ${560 + fase / 4} ${y + a}, 760 ${y} S${1180 - fase / 4} ${y - a}, 1480 ${y + a / 3}`}
-                                stroke={i % 4 === 0 ? d : c}
-                                strokeWidth={i % 4 === 0 ? 1.6 : 1.1}
-                                strokeLinecap="round"
-                                vectorEffect="non-scaling-stroke"
-                                opacity={
-                                    +(
-                                        Math.min(0.5, (0.26 - i * 0.012) * k) *
-                                        REDAM
-                                    ).toFixed(3)
-                                }
-                            />
-                        );
-                    })}
-                </g>
-            </svg>
-        </div>
+            style={{
+                backgroundImage: `radial-gradient(circle, ${c} 1.5px, transparent 1.9px)`,
+                backgroundSize: '16px 16px',
+                opacity: tone === 'dark' ? 0.5 : 0.42,
+                maskImage: url,
+                WebkitMaskImage: url,
+                maskSize: '100% 100%',
+                WebkitMaskSize: '100% 100%',
+                maskRepeat: 'no-repeat',
+                WebkitMaskRepeat: 'no-repeat',
+            }}
+        />
     );
 }
