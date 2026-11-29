@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { ChatWidget } from '@/components/home/chat-widget';
 import { EasyReadButton } from '@/components/home/easy-read-button';
 import { EmergencyPopup } from '@/components/home/emergency-popup';
+import { Gelembung } from '@/components/home/ornaments';
 import { PageLoader } from '@/components/home/page-loader';
 import { SiteFooter } from '@/components/home/site-footer';
 import { SiteNavbar } from '@/components/home/site-navbar';
@@ -70,7 +71,8 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     }, []);
 
     return (
-        <div className="mm-root min-h-screen overflow-x-clip antialiased">
+        <div className="mm-root relative isolate min-h-screen overflow-x-clip antialiased">
+            <Gelembung />
             {enabled && (
                 <p
                     role="status"

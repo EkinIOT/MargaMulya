@@ -54,7 +54,7 @@ export function ServiceGrid() {
                             <li key={item.id}>
                                 <AppLink
                                     href={item.href}
-                                    className="group flex h-full flex-col gap-3 rounded-lg border border-stone bg-white p-4 no-underline transition-colors duration-200 hover:border-navy sm:p-5"
+                                    className="group flex h-full flex-col gap-3 rounded-lg border border-white/80 bg-white/50 p-4 no-underline backdrop-blur-md transition-colors duration-200 hover:border-navy sm:p-5"
                                 >
                                     <span className="grid size-11 place-items-center rounded-md bg-terra-soft text-terra-deep transition-colors group-hover:bg-terra group-hover:text-white">
                                         <Icon

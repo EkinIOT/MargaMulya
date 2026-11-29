@@ -232,6 +232,14 @@ html.mm-public :is(section, header, footer)[class*='bg-'] {
     background-size: 220px 220px;
 }
 
+/* Section terang dibuat transparan supaya gelembung latar terlihat. */
+html.mm-public
+    .mm-root
+    section:is([class*='bg-wash'], [class*='bg-cream']):not(.mm-dark) {
+    background-color: transparent;
+    background-image: none;
+}
+
 html.mm-public :is(section, header, footer).mm-dark {
     background-image: var(--grain-dark);
     background-size: 220px 220px;
@@ -271,7 +279,7 @@ html.mm-admin.mm-admin-terbesar {
     .mm-root {
         font-family: var(--font-sans);
         color: var(--color-ink);
-        background: var(--color-cream);
+        background: #f1f5f0;
     }
 
     .mm-root

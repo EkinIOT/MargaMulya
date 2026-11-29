@@ -1,6 +1,13 @@
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
+/**
+ * Ornamen garis dan bentuk pantai yang lama dimatikan: latar publik kini hanya
+ * memakai gelembung (lihat `Gelembung`) supaya tidak ada dekorasi yang bertabrakan
+ * dengan teks. Ubah ke `true` untuk menghidupkannya lagi.
+ */
+const ORNAMEN_LAMA = false as boolean;
+
 type Tone = 'light' | 'dark';
 type OrnamentTone = Tone | 'wash';
 export type CoastShape = 1 | 2 | 3 | 4 | 5 | 6;
@@ -59,6 +66,10 @@ export function Contour({
     anchor?: 'top' | 'bottom';
     className?: string;
 }) {
+    if (!ORNAMEN_LAMA) {
+        return null;
+    }
+
     return (
         <TidalLines
             variant={4}
@@ -140,6 +151,11 @@ export function CoastOrnament({
 }) {
     const uid = useId().replace(/:/g, '');
     const { main: c, deep: d, k } = INK[tone];
+
+    if (!ORNAMEN_LAMA) {
+        return null;
+    }
+
     const o = (n: number) => +(Math.min(0.62, n * k) * REDAM).toFixed(3);
     const stroke = {
         fill: 'none',
@@ -454,4 +470,57 @@ export function ArusTengah({
     void posisi;
     void className;
     return null;
+}
+
+/** Letak gelembung: posisi tegak dalam persen tinggi halaman, sisi kiri atau kanan, dan ukuran. */
+const GELEMBUNG: ReadonlyArray<{
+    atas: number;
+    sisi: 'kiri' | 'kanan';
+    geser: number;
+    ukuran: number;
+}> = [
+    { atas: 5, sisi: 'kiri', geser: -6, ukuran: 12 },
+    { atas: 9, sisi: 'kanan', geser: -9, ukuran: 15 },
+    { atas: 16, sisi: 'kiri', geser: -3, ukuran: 6 },
+    { atas: 22, sisi: 'kanan', geser: -5, ukuran: 8 },
+    { atas: 30, sisi: 'kiri', geser: -9, ukuran: 16 },
+    { atas: 39, sisi: 'kanan', geser: -7, ukuran: 10 },
+    { atas: 47, sisi: 'kiri', geser: -4, ukuran: 7 },
+    { atas: 55, sisi: 'kanan', geser: -10, ukuran: 18 },
+    { atas: 64, sisi: 'kiri', geser: -7, ukuran: 12 },
+    { atas: 72, sisi: 'kanan', geser: -4, ukuran: 7 },
+    { atas: 80, sisi: 'kiri', geser: -9, ukuran: 15 },
+    { atas: 88, sisi: 'kanan', geser: -6, ukuran: 10 },
+];
+
+/**
+ * Latar halaman publik: gelembung hijau transparan di tepi kiri dan kanan.
+ * Letaknya di belakang konten dan di pinggir, jadi tidak menutupi teks.
+ * Induknya harus `relative isolate` supaya lapisan ini berada di atas warna
+ * latar tetapi di bawah konten.
+ */
+export function Gelembung() {
+    return (
+        <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden select-none"
+        >
+            {GELEMBUNG.map((g, i) => (
+                <span
+                    key={i}
+                    className="absolute block rounded-full border-[1.5px] border-white/75 opacity-60 sm:opacity-100"
+                    style={{
+                        top: `${g.atas}%`,
+                        [g.sisi === 'kiri' ? 'left' : 'right']: `${g.geser}rem`,
+                        width: `${g.ukuran}rem`,
+                        height: `${g.ukuran}rem`,
+                        background:
+                            'radial-gradient(circle at 30% 28%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 22%, rgba(150,208,180,.30) 55%, rgba(95,165,135,.30) 100%)',
+                        boxShadow:
+                            'inset 0 0 28px rgba(255,255,255,.55), inset -10px -14px 34px rgba(80,150,120,.18), 0 14px 40px rgba(60,120,95,.12)',
+                    }}
+                />
+            ))}
+        </div>
+    );
 }
