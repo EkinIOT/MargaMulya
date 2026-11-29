@@ -166,20 +166,28 @@ class ImporPetaOsm extends Command
      */
     private function overpass(string $kueri): ?array
     {
-        foreach (self::SERVER as $url) {
-            try {
-                $res = Http::asForm()
-                    ->withHeaders(['User-Agent' => 'MargaMulya-PetaDesa/1.0 (situs desa, impor sekali jalan)'])
-                    ->timeout(100)
-                    ->post($url, ['data' => $kueri]);
+        // Server Overpass sering sibuk (502/504/429). Coba tiap server, ulangi sampai 3 putaran.
+        for ($putaran = 1; $putaran <= 3; $putaran++) {
+            foreach (self::SERVER as $url) {
+                try {
+                    $res = Http::asForm()
+                        ->withHeaders(['User-Agent' => 'MargaMulya-PetaDesa/1.0 (situs desa, impor sekali jalan)'])
+                        ->timeout(100)
+                        ->post($url, ['data' => $kueri]);
 
-                if ($res->successful() && is_array($res->json('elements'))) {
-                    return $res->json('elements');
+                    if ($res->successful() && is_array($res->json('elements'))) {
+                        return $res->json('elements');
+                    }
+
+                    $this->warn("Overpass {$url} menjawab {$res->status()}, mencoba server lain...");
+                } catch (Throwable $e) {
+                    $this->warn("Overpass {$url} gagal ({$e->getMessage()}), mencoba server lain...");
                 }
+            }
 
-                $this->warn("Overpass {$url} menjawab {$res->status()}, mencoba server lain...");
-            } catch (Throwable $e) {
-                $this->warn("Overpass {$url} gagal ({$e->getMessage()}), mencoba server lain...");
+            if ($putaran < 3) {
+                $this->line("Semua server sibuk. Menunggu 15 detik lalu mencoba lagi (putaran {$putaran} dari 3)...");
+                sleep(15);
             }
         }
 
