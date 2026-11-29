@@ -90,7 +90,10 @@ export type Pilihan = {
 /* Pengambil data                                                      */
 /* ------------------------------------------------------------------ */
 
-type Keadaan<T> = { status: 'memuat' | 'gagal' | 'siap'; data: T | null };
+export type Keadaan<T> = {
+    status: 'memuat' | 'gagal' | 'siap';
+    data: T | null;
+};
 
 export function useJson<T>(url: string | null): Keadaan<T> {
     const [keadaan, setKeadaan] = useState<Keadaan<T> & { url: string | null }>(

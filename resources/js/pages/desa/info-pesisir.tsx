@@ -1,24 +1,42 @@
 import { Head } from '@inertiajs/react';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { CoastOrnament } from '@/components/home/ornaments';
 import { Container, PageHeader, Reveal } from '@/components/home/primitives';
-import { MelautLengkap } from '@/components/pesisir/melaut-lengkap';
+import {
+    MelautLengkap,
+    type PermintaanCek,
+} from '@/components/pesisir/melaut-lengkap';
+import { PetaLaut } from '@/components/pesisir/peta-laut';
+import type { Profil } from '@/components/pesisir/peta-tipe';
 import { RobLengkap } from '@/components/pesisir/rob-lengkap';
 import { TanyaLaut } from '@/components/pesisir/tanya-laut';
+import { useJson, type Pilihan } from '@/components/pesisir/umum';
 
 const deskripsi =
-    'Status banjir rob, penilaian layak melaut, dan tanya jawab kondisi laut untuk nelayan dan warga pesisir Desa Marga Mulya.';
+    'Peta prakiraan kondisi laut, status banjir rob, penilaian layak melaut, dan tanya jawab untuk nelayan dan warga pesisir Desa Marga Mulya.';
 
-type Pilihan = { perahu: string; zona: string; panjang: number | null };
+type Pilihan3 = { perahu: string; zona: string; panjang: number | null };
 
 export default function InfoPesisir() {
-    const [pilihan, setPilihan] = useState<Pilihan>({
+    const pilihan = useJson<Pilihan>('/pesisir/pilihan');
+    const [profil, setProfil] = useState<Profil>({
+        perahu: '',
+        panjang: '',
+        durasi: '',
+    });
+    const ubahProfil = useCallback(
+        (p: Partial<Profil>) => setProfil((lama) => ({ ...lama, ...p })),
+        [],
+    );
+    const [permintaan, setPermintaan] = useState<PermintaanCek | null>(null);
+    const nomor = useRef(0);
+    const [untukTanya, setUntukTanya] = useState<Pilihan3>({
         perahu: '',
         zona: '',
         panjang: null,
     });
-    const simpan = useCallback((p: Pilihan) => {
-        setPilihan((lama) =>
+    const simpan = useCallback((p: Pilihan3) => {
+        setUntukTanya((lama) =>
             lama.perahu === p.perahu &&
             lama.zona === p.zona &&
             lama.panjang === p.panjang
@@ -26,6 +44,19 @@ export default function InfoPesisir() {
                 : p,
         );
     }, []);
+
+    function cekPerjalanan(zona: string, berangkat: string) {
+        setPermintaan({ id: ++nomor.current, zona, berangkat });
+        window.requestAnimationFrame(() =>
+            document.getElementById('cek-layak-melaut')?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                    .matches
+                    ? 'auto'
+                    : 'smooth',
+                block: 'start',
+            }),
+        );
+    }
 
     return (
         <>
@@ -41,30 +72,49 @@ export default function InfoPesisir() {
             />
 
             <section
-                aria-label="Status rob dan layak melaut"
+                aria-label="Peta prakiraan kondisi laut"
                 className="relative overflow-hidden pb-10 sm:pb-14"
             >
-                <Container className="relative flex flex-col gap-6">
+                <Container className="relative">
                     <Reveal>
-                        <RobLengkap />
-                    </Reveal>
-                    <Reveal>
-                        <MelautLengkap onPilihan={simpan} />
+                        <PetaLaut
+                            pilihan={pilihan}
+                            profil={profil}
+                            onProfil={ubahProfil}
+                            onCek={cekPerjalanan}
+                        />
                     </Reveal>
                 </Container>
             </section>
 
             <section
-                aria-label="Tanya Laut"
+                aria-label="Status rob dan layak melaut"
                 className="relative overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
             >
                 <CoastOrnament shape={2} tone="wash" corner="bottom-right" />
-                <Container className="relative">
+                <Container className="relative flex flex-col gap-6">
+                    <Reveal>
+                        <RobLengkap />
+                    </Reveal>
+                    <Reveal>
+                        <MelautLengkap
+                            pilihan={pilihan}
+                            profil={profil}
+                            onProfil={ubahProfil}
+                            permintaan={permintaan}
+                            onPilihan={simpan}
+                        />
+                    </Reveal>
+                </Container>
+            </section>
+
+            <section aria-label="Tanya Laut" className="py-10 sm:py-14">
+                <Container>
                     <Reveal>
                         <TanyaLaut
-                            perahu={pilihan.perahu}
-                            zona={pilihan.zona}
-                            panjang={pilihan.panjang}
+                            perahu={untukTanya.perahu}
+                            zona={untukTanya.zona}
+                            panjang={untukTanya.panjang}
                         />
                     </Reveal>
                 </Container>
@@ -72,7 +122,7 @@ export default function InfoPesisir() {
 
             <section
                 aria-labelledby="batasan-pesisir"
-                className="py-10 sm:py-14"
+                className="border-t border-stone bg-wash py-10 sm:py-14"
             >
                 <Container className="grid gap-8 lg:grid-cols-2">
                     <Reveal className="flex flex-col gap-3">
@@ -86,6 +136,7 @@ export default function InfoPesisir() {
                             {[
                                 'Ini perkiraan model, bukan peringatan resmi. Utamakan peringatan BMKG, BPBD, dan syahbandar.',
                                 'Keputusan berangkat tetap pada nakhoda. Lihat langit, angin, dan laut sendiri.',
+                                'Peta hanya menampilkan titik daerah tangkap yang terdaftar. Warna satu titik tidak berlaku untuk laut di sekitarnya.',
                                 'Titik prakiraan masih perkiraan lokasi, belum diukur langsung di tiap daerah tangkap.',
                                 'Ambang banjir rob desa diatur admin. Kalau belum diisi, status rob hanya perbandingan dengan pasang 3 bulan terakhir.',
                             ].map((t) => (
@@ -105,10 +156,11 @@ export default function InfoPesisir() {
                         </h2>
                         <p className="mm-muted text-[1rem] leading-[1.65] text-ink-muted">
                             Prakiraan angin, gelombang, dan hujan dari
-                            Open-Meteo (CC BY 4.0) serta data BMKG. Pasang surut
-                            dihitung dari analisis harmonik. Pedoman batas
-                            gelombang menurut panjang perahu memakai BMKG dan
-                            Jeong &amp; Im (2023).
+                            Open-Meteo (CC BY 4.0) serta data BMKG. Peta dasar
+                            dari OpenStreetMap. Pasang surut dihitung dari
+                            analisis harmonik. Pedoman batas gelombang menurut
+                            panjang perahu memakai BMKG dan Jeong &amp; Im
+                            (2023).
                         </p>
                     </Reveal>
                 </Container>

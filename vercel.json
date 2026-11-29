@@ -23,7 +23,7 @@
         "VIEW_COMPILED_PATH": "/tmp/views",
         "LOG_CHANNEL": "stderr",
         "SESSION_DRIVER": "database",
-        "CACHE_STORE": "array",
+        "CACHE_STORE": "database",
         "QUEUE_CONNECTION": "sync",
         "DB_CONNECTION": "mysql",
         "MYSQL_ATTR_SSL_CA": "/etc/pki/tls/certs/ca-bundle.crt"

@@ -422,3 +422,120 @@ html.mm-admin.mm-admin-terbesar {
 .leaflet-container {
     font-family: inherit;
 }
+
+/* Peta kondisi laut (Info Pesisir): penanda titik sampel yang diperbarui di tempat, tanpa membuat ulang peta. */
+.mm-pl-wrap {
+    background: none;
+    border: 0;
+}
+
+.mm-pl {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 156px;
+    cursor: pointer;
+}
+
+.mm-pl-kiri {
+    flex-direction: row-reverse;
+}
+
+.mm-pl-badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border: 3px solid #ffffff;
+    border-radius: 9999px;
+    background: #68716c;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 1px 6px rgb(17 44 36 / 0.45);
+    transition:
+        background-color 450ms ease,
+        color 450ms ease,
+        box-shadow 200ms ease;
+}
+
+.mm-pl-panah {
+    position: absolute;
+    inset: 8px;
+    width: 26px;
+    height: 26px;
+    transition: transform 450ms ease;
+}
+
+.mm-pl-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100px;
+    padding: 2px 7px;
+    background: rgb(255 255 255 / 0.94);
+    border: 1px solid #d3ddd5;
+    color: #26332d;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: left;
+    box-shadow: 0 1px 3px rgb(17 44 36 / 0.2);
+}
+
+.mm-pl-kiri .mm-pl-label {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.mm-pl-label b {
+    font-weight: 700;
+}
+
+.mm-pl-aktif .mm-pl-badge {
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 6px #244638;
+}
+
+.mm-pl:focus-visible .mm-pl-badge,
+.leaflet-marker-icon:focus-visible .mm-pl-badge {
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 6px #26332d;
+}
+
+.mm-pl-desa {
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin: 0 auto;
+    background: #1a3329;
+    border: 3px solid #ffffff;
+    transform: rotate(45deg);
+    box-shadow: 0 1px 4px rgb(17 44 36 / 0.5);
+}
+
+.mm-pl-desa-label {
+    display: block;
+    margin-top: 6px;
+    text-align: center;
+    color: #1a3329;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-shadow:
+        0 0 3px #ffffff,
+        0 0 3px #ffffff,
+        0 0 3px #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mm-pl-badge,
+    .mm-pl-panah {
+        transition: none;
+    }
+}

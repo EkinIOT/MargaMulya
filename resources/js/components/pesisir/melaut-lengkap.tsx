@@ -2,12 +2,14 @@ import { Anchor, Ship, TriangleAlert } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
+import type { Profil } from './peta-tipe';
 import {
     KartuKosong,
     Lencana,
     pilihClass,
     SEL_JAM,
     useJson,
+    type Keadaan,
     type Melaut,
     type Pilihan,
 } from './umum';
@@ -33,23 +35,33 @@ type Query = {
     durasi: string;
 };
 
+/** Permintaan dari peta: isi daerah dan waktu, lalu langsung nilai. `id` berubah pada setiap tekan tombol. */
+export type PermintaanCek = {
+    id: number;
+    zona: string;
+    berangkat: string;
+};
+
 export function MelautLengkap({
+    pilihan,
+    profil,
+    onProfil,
+    permintaan,
     onPilihan,
 }: {
+    pilihan: Keadaan<Pilihan>;
+    /** Profil perahu dipakai bersama peta di atas. */
+    profil: Profil;
+    onProfil: (p: Partial<Profil>) => void;
+    permintaan: PermintaanCek | null;
     onPilihan?: (p: {
         perahu: string;
         zona: string;
         panjang: number | null;
     }) => void;
 }) {
-    const pilihan = useJson<Pilihan>('/pesisir/pilihan');
-    const [form, setForm] = useState<Query>({
-        perahu: '',
-        zona: '',
-        panjang: '',
-        berangkat: '',
-        durasi: '',
-    });
+    const [lokal, setLokal] = useState({ zona: '', berangkat: '' });
+    const form: Query = { ...profil, ...lokal };
     // Query yang sudah dikirim. null = belum menilai; string kosong dipakai untuk "sekarang".
     const [dikirim, setDikirim] = useState<Query | null>(null);
     const [galatForm, setGalatForm] = useState<string | null>(null);
@@ -103,8 +115,31 @@ export function MelautLengkap({
     const hasil = useJson<Melaut>(url);
 
     function ubah<K extends keyof Query>(kunci: K, nilai: Query[K]) {
-        setForm((f) => ({ ...f, [kunci]: nilai }));
+        if (kunci === 'zona' || kunci === 'berangkat') {
+            setLokal((l) => ({ ...l, [kunci]: nilai }));
+        } else {
+            onProfil({ [kunci]: nilai });
+        }
     }
+
+    // Tombol "Cek perjalanan ke lokasi ini" di peta: isi daerah dan waktu, lalu langsung nilai.
+    useEffect(() => {
+        if (!permintaan) {
+            return;
+        }
+
+        setLokal({ zona: permintaan.zona, berangkat: permintaan.berangkat });
+        setGalatForm(null);
+        setDikirim({
+            perahu: profil.perahu || pilihan.data?.bawaan.perahu || '',
+            zona: permintaan.zona,
+            panjang: profil.panjang,
+            berangkat: permintaan.berangkat,
+            durasi: profil.durasi,
+        });
+        // Hanya bereaksi pada permintaan baru, bukan pada perubahan profil sesudahnya.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [permintaan]);
 
     function saatKirim(e: FormEvent) {
         e.preventDefault();
@@ -140,6 +175,7 @@ export function MelautLengkap({
 
     return (
         <article
+            id="cek-layak-melaut"
             aria-labelledby="melaut-lengkap-title"
             className="flex flex-col gap-6 border border-stone bg-white p-5 sm:p-7"
         >
@@ -170,8 +206,10 @@ export function MelautLengkap({
                         <select
                             value={perahu}
                             onChange={(e) => {
-                                ubah('perahu', e.target.value);
-                                ubah('panjang', '');
+                                onProfil({
+                                    perahu: e.target.value,
+                                    panjang: '',
+                                });
                             }}
                             className={pilihClass}
                         >

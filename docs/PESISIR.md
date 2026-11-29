@@ -140,19 +140,21 @@ jangkauan prakiraan, membuat hasil paling baik HATI-HATI.
 
 ## 4. API
 
-| Metode dan alamat                                                                                 | Isi                                                                                                     |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `GET /pesisir/rob`                                                                                | Status rob, puncak pasang 7 hari (komponen, persentil, alasan), ambang, deret per jam, tindakan, sumber |
-| `GET /pesisir/rob/prospek`                                                                        | Prospek pasang tinggi 30 hari (harmonik + anomali muka laut), untuk perencanaan                         |
-| `GET /pesisir/melaut?berangkat=2026-11-30T04:00&durasi=8&perahu=perahu&panjang=8&zona=pulau_laki` | Keputusan, indikator terburuk + jamnya, profil per jam, saran waktu                                     |
-| `GET /pesisir/pilihan`                                                                            | Daftar daerah tangkap dan jenis perahu untuk formulir                                                   |
-| `POST /tanya-laut` `{"pesan": "...", "konteks": {"perahu": "perahu", "zona": "pulau_laki"}}`      | `jawaban`, `mode` (templat/ai), `dipahami`, `asumsi`, `keputusan`, hasil lengkap `melaut`               |
-| `GET` / `PUT /admin/pesisir` (admin)                                                              | `ambang_msl_m`, `ambang_tanggal`, `batas_surut_muara_m`, `peringatan_bmkg: {mulai, selesai, catatan}`   |
-| `POST /admin/pesisir/kalibrasi` (admin)                                                           | `{"kejadian": [{"waktu": "2026-11-20 07:00", "genangan_m": 0.2}], "simpan": true}`                      |
+| Metode dan alamat                                                                                 | Isi                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /pesisir/rob`                                                                                | Status rob, puncak pasang 7 hari (komponen, persentil, alasan), ambang, deret per jam, tindakan, sumber                                                                                    |
+| `GET /pesisir/rob/prospek`                                                                        | Prospek pasang tinggi 30 hari (harmonik + anomali muka laut), untuk perencanaan                                                                                                            |
+| `GET /pesisir/melaut?berangkat=2026-11-30T04:00&durasi=8&perahu=perahu&panjang=8&zona=pulau_laki` | Keputusan, indikator terburuk + jamnya, profil per jam, saran waktu                                                                                                                        |
+| `GET /pesisir/peta?perahu=perahu&panjang=8&durasi=8`                                              | Peta prakiraan: tiap daerah tangkap x 8 langkah waktu (Sekarang, +1, +2, +3, +6, +12, +24, +48 jam), dinilai dengan algoritma yang sama seperti `melaut`; satu panggilan untuk semua titik |
+| `GET /pesisir/pilihan`                                                                            | Daftar daerah tangkap dan jenis perahu untuk formulir                                                                                                                                      |
+| `POST /tanya-laut` `{"pesan": "...", "konteks": {"perahu": "perahu", "zona": "pulau_laki"}}`      | `jawaban`, `mode` (templat/ai), `dipahami`, `asumsi`, `keputusan`, hasil lengkap `melaut`                                                                                                  |
+| `GET` / `PUT /admin/pesisir` (admin)                                                              | `ambang_msl_m`, `ambang_tanggal`, `batas_surut_muara_m`, `peringatan_bmkg: {mulai, selesai, catatan}`                                                                                      |
+| `POST /admin/pesisir/kalibrasi` (admin)                                                           | `{"kejadian": [{"waktu": "2026-11-20 07:00", "genangan_m": 0.2}], "simpan": true}`                                                                                                         |
 
 Semua sumber luar diambil paralel (`Http::pool`), batas waktu 8 detik per sumber, dan disimpan di cache 15 menit
-(BMKG maritim 60 menit, debit sungai 6 jam, gempa 2 menit). Di Vercel cache berupa `array`, jadi tiap permintaan
-mengambil ulang; isi `CACHE_STORE=database` bila ingin cache bertahan.
+(BMKG maritim 60 menit, debit sungai 6 jam, gempa 2 menit). Di Vercel `CACHE_STORE=database` (tabel `cache` harus sudah dimigrasi), jadi cache bertahan antar permintaan. Bila cache
+gagal dibaca atau ditulis, data tetap diambil langsung dan tidak dianggap sumber gagal. Peta memakai satu
+permintaan `/pesisir/peta` per profil perahu; menggeser waktu atau mengganti lapisan tidak memanggil server lagi.
 
 ## 5. Sumber data
 
@@ -183,6 +185,7 @@ nonkomersial; penggunaan komersial butuh kunci API.
 
 ## 7. Catatan jujur
 
+- **Peta prakiraan** hanya menampilkan titik daerah tangkap terdaftar (lingkaran = penanda titik sampel, bukan area aman). Lapisan pasang surut tidak ditampilkan karena datanya satu titik muka laut, bukan data spasial. Lapisan gelombang, angin, arah angin, dan hujan memakai nilai dari model di titik yang sama.
 - **Belum diuji dengan internet sungguhan.** Server pengembangan tidak bisa menjangkau Open-Meteo dan BMKG, jadi logika
   diuji dengan data sintetis berbentuk sama (`tools/validasi_pesisir.php`) dan HTTP palsu (`tests/Feature/PesisirTest.php`,
   lulus di GitHub Actions). Uji balik dengan kejadian nyata (`tools/uji_balik.php`) harus dijalankan di laptop yang

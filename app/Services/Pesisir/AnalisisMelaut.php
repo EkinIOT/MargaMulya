@@ -199,6 +199,7 @@ final class AnalisisMelaut
                 'angin_kn' => self::bulat($perJam[$ts]['nilai']['angin'] ?? null, 1),
                 'hembusan_kn' => self::bulat($perJam[$ts]['nilai']['hembusan'] ?? null, 1),
                 'arah_angin' => Satuan::namaArah($perJam[$ts]['nilai']['arah_angin'] ?? null),
+                'arah_angin_derajat' => self::bulat($perJam[$ts]['nilai']['arah_angin'] ?? null, 0),
                 'gelombang_m' => self::bulat($perJam[$ts]['nilai']['gelombang'] ?? null, 2),
                 'hujan_mm' => self::bulat($perJam[$ts]['nilai']['hujan'] ?? null, 1),
             ], array_keys($perJam)),

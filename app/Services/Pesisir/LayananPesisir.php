@@ -183,6 +183,93 @@ class LayananPesisir
     }
 
     /**
+     * Permintaan data satu daerah tangkap (cuaca, gelombang, model gelombang lain, ensembel).
+     * Dipakai bersama oleh melaut() dan peta(), supaya peta dan Cek Layak Melaut membaca data yang sama persis.
+     *
+     * @param  array<string, mixed>  $k  config('pesisir.melaut')
+     * @param  array<string, mixed>  $zona  zona beserta kunci
+     * @return array<string, array<string, mixed>>
+     */
+    private function permintaanZona(array $k, array $zona, int $hariMaju, string $awalan = ''): array
+    {
+        $s = config('pesisir.sumber');
+        $pesisir = $k['zona']['pesisir'];
+        $duaTitik = $zona['kunci'] !== 'pesisir';
+        $lat = $duaTitik ? "{$zona['lat']},{$pesisir['lat']}" : $zona['lat'];
+        $lon = $duaTitik ? "{$zona['lon']},{$pesisir['lon']}" : $zona['lon'];
+
+        $permintaan = [
+            "{$awalan}cuaca" => ['url' => $s['open_meteo_cuaca'], 'query' => [
+                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => self::VAR_CUACA_MELAUT,
+                'wind_speed_unit' => 'kn', 'past_days' => 1, 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
+            ]],
+            "{$awalan}laut" => ['url' => $s['open_meteo_marine'], 'query' => [
+                'latitude' => $lat, 'longitude' => $lon, 'hourly' => self::VAR_LAUT_MELAUT,
+                'past_days' => 1, 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
+            ]],
+            "{$awalan}laut_model_lain" => ['url' => $s['open_meteo_marine'], 'query' => [
+                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wave_height',
+                'models' => 'ecmwf_wam,ncep_gfswave016', 'past_days' => 1, 'forecast_days' => $hariMaju,
+                'timezone' => $this->tz(),
+            ]],
+        ];
+
+        // Ensembel multi-model: satu permintaan per model, supaya satu nama model yang ditolak tidak menggagalkan yang lain.
+        foreach ((array) $k['model_ensembel'] as $model) {
+            $permintaan["{$awalan}ensembel:{$model}"] = ['url' => $s['open_meteo_ensembel'], 'query' => [
+                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wind_speed_10m,wind_gusts_10m',
+                'models' => $model, 'wind_speed_unit' => 'kn', 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
+            ]];
+        }
+
+        return $permintaan;
+    }
+
+    /**
+     * Ubah respons mentah satu daerah tangkap menjadi deret jam untuk AnalisisMelaut.
+     *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>  $zona
+     * @param  array<string, array<mixed>|null>  $data
+     * @return array<string, mixed>
+     */
+    private function deretZona(array $k, array $zona, array $data, string $awalan = ''): array
+    {
+        $tz = $this->tz();
+        $duaTitik = $zona['kunci'] !== 'pesisir';
+        $deret = fn (string $nama, int $lokasi = 0) => ! empty($data[$awalan.$nama])
+            ? DeretJam::dariOpenMeteo($data[$awalan.$nama], $tz, $lokasi) : null;
+
+        return [
+            'cuaca' => $deret('cuaca'),
+            'laut' => $deret('laut'),
+            'laut_pesisir' => $deret('laut', $duaTitik ? 1 : 0),
+            'laut_model_lain' => $deret('laut_model_lain'),
+            'ensembel' => array_filter(array_combine((array) $k['model_ensembel'], array_map(
+                fn ($m) => $deret("ensembel:{$m}"),
+                (array) $k['model_ensembel'],
+            ))),
+        ];
+    }
+
+    /**
+     * Sumber yang dipakai bersama semua daerah: prakiraan resmi BMKG dan gempa terkini.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function permintaanBersama(): array
+    {
+        $s = config('pesisir.sumber');
+        $permintaan = ['gempa' => ['url' => $s['bmkg_gempa'], 'menit' => 2]];
+
+        if (! empty($s['bmkg_maritim'])) {
+            $permintaan['bmkg_maritim'] = ['url' => $s['bmkg_maritim'], 'menit' => 60];
+        }
+
+        return $permintaan;
+    }
+
+    /**
      * @param  array{mulai?: int, durasi_jam?: int|null, perahu?: string|null, panjang_m?: float|null, zona?: string|null}  $opsi
      * @return array<string, mixed>
      */
@@ -190,75 +277,99 @@ class LayananPesisir
     {
         $sekarang ??= now()->getTimestamp();
         $k = config('pesisir.melaut');
-        $s = config('pesisir.sumber');
         $desa = config('pesisir.desa');
 
         $kunciZona = isset($opsi['zona'], $k['zona'][$opsi['zona']]) ? $opsi['zona'] : $k['zona_bawaan'];
         $zona = $k['zona'][$kunciZona] + ['kunci' => $kunciZona];
-        $kunciPerahu = isset($opsi['perahu'], $k['perahu'][$opsi['perahu']]) ? $opsi['perahu'] : $k['perahu_bawaan'];
-        $perahu = $k['perahu'][$kunciPerahu] + ['kunci' => $kunciPerahu];
+        $perahu = $this->profilPerahu($k, $opsi['perahu'] ?? null, $opsi['panjang_m'] ?? null);
 
-        if (! empty($opsi['panjang_m'])) {
-            $perahu['panjang_m'] = (float) $opsi['panjang_m'];
-        }
-
-        $pesisir = $k['zona']['pesisir'];
-        $duaTitik = $kunciZona !== 'pesisir';
-        $lat = $duaTitik ? "{$zona['lat']},{$pesisir['lat']}" : $zona['lat'];
-        $lon = $duaTitik ? "{$zona['lon']},{$pesisir['lon']}" : $zona['lon'];
         $mulai = $opsi['mulai'] ?? Waktu::awalJam($sekarang + 1800);
         $durasi = (int) ($opsi['durasi_jam'] ?? $zona['durasi_jam']);
         $hariMaju = max(3, min(7, (int) ceil(($mulai + ($durasi + 48) * 3600 - $sekarang) / 86400) + 1));
 
-        $permintaan = [
-            'cuaca' => ['url' => $s['open_meteo_cuaca'], 'query' => [
-                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => self::VAR_CUACA_MELAUT,
-                'wind_speed_unit' => 'kn', 'past_days' => 1, 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
-            ]],
-            'laut' => ['url' => $s['open_meteo_marine'], 'query' => [
-                'latitude' => $lat, 'longitude' => $lon, 'hourly' => self::VAR_LAUT_MELAUT,
-                'past_days' => 1, 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
-            ]],
-            'laut_model_lain' => ['url' => $s['open_meteo_marine'], 'query' => [
-                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wave_height',
-                'models' => 'ecmwf_wam,ncep_gfswave016', 'past_days' => 1, 'forecast_days' => $hariMaju,
-                'timezone' => $this->tz(),
-            ]],
-            'gempa' => ['url' => $s['bmkg_gempa'], 'menit' => 2],
-        ];
-
-        // Ensembel multi-model: satu permintaan per model, supaya satu nama model yang ditolak tidak menggagalkan yang lain.
-        foreach ((array) $k['model_ensembel'] as $model) {
-            $permintaan["ensembel:{$model}"] = ['url' => $s['open_meteo_ensembel'], 'query' => [
-                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wind_speed_10m,wind_gusts_10m',
-                'models' => $model, 'wind_speed_unit' => 'kn', 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
-            ]];
-        }
-
-        if (! empty($s['bmkg_maritim'])) {
-            $permintaan['bmkg_maritim'] = ['url' => $s['bmkg_maritim'], 'menit' => 60];
-        }
-
-        $data = $this->sumber->ambil($permintaan);
+        $data = $this->sumber->ambil($this->permintaanZona($k, $zona, $hariMaju) + $this->permintaanBersama());
         $atur = $this->pengaturan();
         $tz = $this->tz();
 
-        return AnalisisMelaut::jalankan(['zona_waktu' => $tz, 'batas_surut_muara_m' => $atur['batas_surut_muara_m'] !== null ? (float) $atur['batas_surut_muara_m'] : null] + $k, $perahu, $zona, [
-            'cuaca' => $data['cuaca'] ? DeretJam::dariOpenMeteo($data['cuaca'], $tz) : null,
-            'laut' => $data['laut'] ? DeretJam::dariOpenMeteo($data['laut'], $tz, 0) : null,
-            'laut_pesisir' => $data['laut'] ? DeretJam::dariOpenMeteo($data['laut'], $tz, $duaTitik ? 1 : 0) : null,
-            'laut_model_lain' => $data['laut_model_lain'] ? DeretJam::dariOpenMeteo($data['laut_model_lain'], $tz) : null,
-            'ensembel' => array_filter(array_combine((array) $k['model_ensembel'], array_map(
-                fn ($m) => ! empty($data["ensembel:{$m}"]) ? DeretJam::dariOpenMeteo($data["ensembel:{$m}"], $tz) : null,
-                (array) $k['model_ensembel'],
-            ))),
+        return AnalisisMelaut::jalankan($this->konfigMelaut($k, $atur), $perahu, $zona, $this->deretZona($k, $zona, $data) + [
             'bmkg_maritim' => ! empty($data['bmkg_maritim']) ? BmkgMaritim::urai($data['bmkg_maritim'], $tz) : null,
-            'gempa' => $data['gempa'] ? Gempa::urai($data['gempa']) : null,
+            'gempa' => ! empty($data['gempa']) ? Gempa::urai($data['gempa']) : null,
             'mulai' => $mulai,
             'durasi_jam' => $durasi,
             'sekarang' => $sekarang,
             'desa' => $desa,
         ]);
+    }
+
+    /**
+     * Profil perahu terpilih, dengan panjang yang bisa ditimpa pengguna.
+     *
+     * @param  array<string, mixed>  $k
+     * @return array<string, mixed>
+     */
+    private function profilPerahu(array $k, ?string $kunci, mixed $panjangM): array
+    {
+        $kunci = $kunci !== null && isset($k['perahu'][$kunci]) ? $kunci : $k['perahu_bawaan'];
+        $perahu = $k['perahu'][$kunci] + ['kunci' => $kunci];
+
+        if (! empty($panjangM)) {
+            $perahu['panjang_m'] = (float) $panjangM;
+        }
+
+        return $perahu;
+    }
+
+    /**
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>  $atur
+     * @return array<string, mixed>
+     */
+    private function konfigMelaut(array $k, array $atur): array
+    {
+        return ['zona_waktu' => $this->tz(), 'batas_surut_muara_m' => $atur['batas_surut_muara_m'] !== null ? (float) $atur['batas_surut_muara_m'] : null] + $k;
+    }
+
+    /**
+     * Peta prakiraan kondisi laut: semua daerah tangkap pada beberapa waktu berangkat sekaligus.
+     *
+     * Data luar diambil SEKALI untuk semua titik, lalu setiap titik dan waktu dinilai dengan
+     * AnalisisMelaut yang sama dengan Cek Layak Melaut, jadi keduanya tidak bisa saling bertentangan.
+     *
+     * @param  array{durasi_jam?: int|null, perahu?: string|null, panjang_m?: float|null}  $opsi
+     * @return array<string, mixed>
+     */
+    public function peta(array $opsi, ?int $sekarang = null): array
+    {
+        $sekarang ??= now()->getTimestamp();
+        $k = config('pesisir.melaut');
+        $desa = config('pesisir.desa');
+        $tz = $this->tz();
+        $perahu = $this->profilPerahu($k, $opsi['perahu'] ?? null, $opsi['panjang_m'] ?? null);
+
+        // Satu horizon untuk semua titik: cukup untuk berangkat +48 jam, durasi hingga 48 jam, dan saran 48 jam ke depan.
+        $permintaan = $this->permintaanBersama();
+        $zonaSemua = [];
+
+        foreach ((array) $k['zona'] as $kunci => $z) {
+            $zonaSemua[$kunci] = $z + ['kunci' => $kunci];
+            $permintaan += $this->permintaanZona($k, $zonaSemua[$kunci], 7, "{$kunci}|");
+        }
+
+        $data = $this->sumber->ambil($permintaan);
+        $atur = $this->pengaturan();
+        $bersama = [
+            'bmkg_maritim' => ! empty($data['bmkg_maritim']) ? BmkgMaritim::urai($data['bmkg_maritim'], $tz) : null,
+            'gempa' => ! empty($data['gempa']) ? Gempa::urai($data['gempa']) : null,
+            'desa' => $desa,
+        ];
+
+        $deret = [];
+
+        foreach ($zonaSemua as $kunci => $z) {
+            $deret[$kunci] = $this->deretZona($k, $z, $data, "{$kunci}|");
+        }
+
+        return PetaLaut::susun($this->konfigMelaut($k, $atur), $perahu, $zonaSemua, $deret, $bersama, $sekarang, $opsi['durasi_jam'] ?? null);
     }
 
     /**

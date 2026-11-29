@@ -27,7 +27,7 @@ class SumberData
 
         foreach ($permintaan as $nama => $p) {
             $kunci = $this->kunciCache($p);
-            $simpan = Cache::get($kunci);
+            $simpan = $this->bacaCache($kunci);
 
             if (is_array($simpan)) {
                 $hasil[$nama] = $simpan;
@@ -74,13 +74,35 @@ class SumberData
             }
 
             if ($json !== null) {
-                Cache::put($p['kunci'], $json, now()->addMinutes($p['menit'] ?? (int) config('pesisir.sumber.cache_menit', 15)));
+                $this->tulisCache($p['kunci'], $json, $p['menit'] ?? (int) config('pesisir.sumber.cache_menit', 15));
             }
 
             $hasil[$nama] = $json;
         }
 
         return $hasil;
+    }
+
+    /** Cache yang bermasalah (mis. basis data cache belum siap) hanya berarti tanpa cache, bukan kegagalan. */
+    private function bacaCache(string $kunci): mixed
+    {
+        try {
+            return Cache::get($kunci);
+        } catch (Throwable $e) {
+            Log::warning('Pesisir: cache tidak terbaca', ['pesan' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    /** @param  array<mixed>  $json */
+    private function tulisCache(string $kunci, array $json, int $menit): void
+    {
+        try {
+            Cache::put($kunci, $json, now()->addMinutes($menit));
+        } catch (Throwable $e) {
+            Log::warning('Pesisir: cache tidak tersimpan', ['pesan' => $e->getMessage()]);
+        }
     }
 
     /** @param  array<string, mixed>  $p */

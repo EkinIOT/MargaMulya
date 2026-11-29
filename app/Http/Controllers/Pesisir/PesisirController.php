@@ -61,6 +61,22 @@ class PesisirController extends Controller
         ]))->header('Cache-Control', 'public, max-age=300');
     }
 
+    /** GET /pesisir/peta — kelayakan melaut semua daerah tangkap pada beberapa waktu berangkat (untuk peta). */
+    public function peta(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'durasi' => ['nullable', 'integer', 'min:1', 'max:48'],
+            'perahu' => ['nullable', Rule::in(array_keys(config('pesisir.melaut.perahu')))],
+            'panjang' => ['nullable', 'numeric', 'min:3', 'max:40'],
+        ]);
+
+        return response()->json($this->layanan->peta([
+            'durasi_jam' => $data['durasi'] ?? null,
+            'perahu' => $data['perahu'] ?? null,
+            'panjang_m' => $data['panjang'] ?? null,
+        ]))->header('Cache-Control', 'public, max-age=300');
+    }
+
     /** GET /pesisir/pilihan — daftar daerah tangkap dan jenis perahu untuk formulir. */
     public function pilihan(): JsonResponse
     {

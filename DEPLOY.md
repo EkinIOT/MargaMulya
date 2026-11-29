@@ -40,3 +40,7 @@ Skrip `vercel` di `composer.json` menjalankan migrasi, mengisi data awal (aman d
 ## 4. Admin pertama
 
 Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD`. Kalau akunnya sudah ada, hanya dipastikan menjadi admin. Kata sandi tidak diubah dari sini, jadi mengganti `ADMIN_PASSWORD` di Vercel tidak mengubah kata sandi akun yang sudah ada.
+
+## Catatan cache
+
+`vercel.json` memakai `CACHE_STORE=database`, jadi tabel `cache` harus ada di database (migrasi bawaan Laravel `create_cache_table`, ikut jalan lewat `php artisan migrate`). Peta di `/info-pesisir` dan data pesisir lain memakai cache ini; bila cache gagal, data tetap diambil langsung.

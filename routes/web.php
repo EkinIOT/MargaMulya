@@ -55,6 +55,7 @@ Route::post('tanya-desa', TanyaDesaController::class)
 // Fitur pesisir (JSON): deteksi banjir rob dan penilaian layak melaut untuk nelayan.
 Route::prefix('pesisir')->name('pesisir.')->middleware('throttle:30,1')->group(function () {
     Route::get('rob', [PesisirController::class, 'rob'])->name('rob');
+    Route::get('peta', [PesisirController::class, 'peta'])->name('peta');
     Route::get('rob/prospek', [PesisirController::class, 'prospekRob'])->name('rob.prospek');
     Route::get('melaut', [PesisirController::class, 'melaut'])->name('melaut');
     Route::get('pilihan', [PesisirController::class, 'pilihan'])->name('pilihan');
