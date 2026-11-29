@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { AnnouncementBar } from '@/components/home/announcement-bar';
 import { Hero } from '@/components/home/hero';
 import { HomeUpdates } from '@/components/home/home-updates';
+import { InfoPesisir } from '@/components/home/info-pesisir';
 import { JejakHijau } from '@/components/home/jejak-hijau';
 import { OfficeInfo } from '@/components/home/office-info';
 import { srcSet } from '@/components/home/photo';
@@ -47,6 +48,7 @@ export default function Home({
             <div className="pt-8 sm:pt-12">
                 <WisataPreview destinasi={destinasi} jumlah={jumlahDestinasi} />
             </div>
+            <InfoPesisir />
             <VillageStatistics />
             <JejakHijau />
             <TransparencyPreview />
