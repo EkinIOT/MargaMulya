@@ -18,9 +18,14 @@ import PasskeyVerify from '@/components/passkey-verify';
 type Props = {
     status?: string;
     canResetPassword: boolean;
+    daftarAdminAktif?: boolean;
 };
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({
+    status,
+    canResetPassword,
+    daftarAdminAktif = false,
+}: Props) {
     return (
         <>
             <Head title="Log in" />
@@ -99,6 +104,15 @@ export default function Login({ status, canResetPassword }: Props) {
                     </>
                 )}
             </Form>
+
+            {daftarAdminAktif && (
+                <p className="text-center text-sm text-muted-foreground">
+                    Punya kode undangan?{' '}
+                    <TextLink href="/daftar-admin">
+                        Daftar sebagai admin
+                    </TextLink>
+                </p>
+            )}
 
             {status && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">

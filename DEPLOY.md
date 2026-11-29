@@ -46,3 +46,9 @@ Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN
 ## Catatan cache
 
 `vercel.json` memakai `CACHE_STORE=database`, jadi tabel `cache` harus ada di database (migrasi bawaan Laravel `create_cache_table`, ikut jalan lewat `php artisan migrate`). Peta di `/info-pesisir` dan data pesisir lain memakai cache ini; bila cache gagal, data tetap diambil langsung.
+
+## Pendaftaran admin dengan kode undangan
+
+Isi variabel `KODE_UNDANGAN_ADMIN` di Vercel (Settings, Environment Variables), lalu Redeploy.
+Orang yang memegang kode itu bisa mendaftar sebagai admin di `/daftar-admin`.
+Kosongkan atau hapus variabelnya untuk mematikan halaman itu. Ganti kodenya bila sudah bocor.

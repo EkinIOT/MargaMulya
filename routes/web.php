@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\Admin\PesisirController as AdminPesisirController;
 use App\Http\Controllers\Admin\ProdukUmkmController;
 use App\Http\Controllers\Admin\ProfilController;
+use App\Http\Controllers\Auth\DaftarAdminController;
 use App\Http\Controllers\AspirasiController;
 use App\Http\Controllers\Pesisir\PesisirController;
 use App\Http\Controllers\Pesisir\TanyaLautController;
@@ -69,6 +70,12 @@ Route::prefix('pesisir')->name('pesisir.')->middleware('throttle:30,1')->group(f
 Route::post('tanya-laut', TanyaLautController::class)
     ->middleware('throttle:10,1')
     ->name('tanya-laut');
+
+// Pendaftaran admin dengan kode undangan. Mati bila KODE_UNDANGAN_ADMIN kosong.
+Route::middleware('guest')->group(function () {
+    Route::get('daftar-admin', [DaftarAdminController::class, 'show'])->name('daftar-admin');
+    Route::post('daftar-admin', [DaftarAdminController::class, 'store'])->middleware('throttle:5,1')->name('daftar-admin.store');
+});
 
 // CMS desa. Hanya untuk akun admin (dibuat lewat `php artisan admin:buat`).
 // Nama `dashboard` dipertahankan karena dipakai tata letak dan halaman pengaturan.
