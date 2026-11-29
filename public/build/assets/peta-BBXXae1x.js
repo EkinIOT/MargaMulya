@@ -1,0 +1,1 @@
+function e(e){if(e.lat!==null&&e.lng!==null)return`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lng}`;if(e.mapUrl)return e.mapUrl;let t=`${e.name} ${e.address??`Desa Marga Mulya, Mauk, Tangerang`}`;return`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t)}`}export{e as t};
