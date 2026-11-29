@@ -15,20 +15,24 @@ composer run dev        # atau: php artisan serve + npm run dev
 
 Buka http://localhost:8000.
 
-## Halaman publik (8 dari batas 10)
+## Halaman publik (10 dari batas 10)
 
 | URL               | Halaman                                                             | Berkas                        |
 | ----------------- | ------------------------------------------------------------------- | ----------------------------- |
 | `/`               | Beranda                                                             | `pages/home.tsx`              |
 | `/profil-desa`    | Profil Desa                                                         | `pages/desa/profil.tsx`       |
 | `/informasi-desa` | Informasi Desa: tab Berita, Pengumuman, Agenda, Data Desa (`?tab=`) | `pages/desa/informasi.tsx`    |
-| `/potensi`        | Potensi dan Etalase UMKM                                            | `pages/desa/potensi.tsx`      |
-| `/jejak-hijau`    | Jejak Hijau                                                         | `pages/desa/jejak-hijau.tsx`  |
+| `/umkm`           | UMKM Desa                                                           | `pages/desa/umkm.tsx`         |
+| `/wisata`         | Wisata Desa                                                         | `pages/desa/wisata.tsx`       |
 | `/transparansi`   | Transparansi APBDes (Data Contoh)                                   | `pages/desa/transparansi.tsx` |
 | `/galeri`         | Galeri                                                              | `pages/desa/galeri.tsx`       |
+| `/info-pesisir`   | Info Pesisir: rob dan layak melaut                                  | `pages/desa/info-pesisir.tsx` |
+| `/peta-desa`      | Peta Desa: titik desa dan zona rawan rob                            | `pages/desa/peta-desa.tsx`    |
 | `/kontak`         | Kontak dan formulir aspirasi                                        | `pages/desa/kontak.tsx`       |
 
-Navbar dibuat ringkas dengan menu tarik-turun (Informasi Desa dan Potensi). Alamat lama `/kegiatan` dialihkan ke `/informasi-desa`.
+Alamat lama `/potensi` dialihkan ke `/umkm`, dan `/kegiatan` ke `/informasi-desa` (redirect, bukan halaman).
+
+Navbar dibuat ringkas dengan menu tarik-turun (Profil Desa, Informasi Desa, Potensi Desa).
 
 Semua halaman memakai `PublicLayout` sebagai layout tetap (diatur di `resources/js/app.tsx`), jadi navbar tidak dimuat ulang saat berpindah halaman. Formulir aspirasi memakai `POST /kontak` dan menyimpan ke tabel `aspirasi` (jalankan `php artisan migrate`). Halaman admin untuk membaca aspirasi belum dibuat.
 
