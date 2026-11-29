@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property int $id
+ * @property string|null $osm_id
  * @property string $nama
  * @property string|null $keterangan
  * @property list<array{0: float, 1: float}> $poligon
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $diterbitkan
  * @property bool $data_contoh
  */
-#[Fillable(['nama', 'keterangan', 'poligon', 'ambang_msl_m', 'dasar_ambang', 'urutan', 'diterbitkan', 'data_contoh'])]
+#[Fillable(['osm_id', 'nama', 'keterangan', 'poligon', 'ambang_msl_m', 'dasar_ambang', 'urutan', 'diterbitkan', 'data_contoh'])]
 class ZonaRob extends Model
 {
     protected $table = 'zona_rob';

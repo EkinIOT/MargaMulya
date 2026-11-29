@@ -47,4 +47,4 @@ Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN
 
 ## Peta Desa dan zona rob
 
-`php artisan migrate` membuat tabel `titik_peta` dan `zona_rob`. Isi lewat `/admin/titik-peta` dan `/admin/zona-rob`. Untuk peragaan, `php artisan db:seed --class=PetaContohSeeder` mengisi data contoh yang berlabel Data Contoh (tidak ikut seeder bawaan). Status zona hanya bermakna bila ambang tiap zona berasal dari kejadian nyata; lihat `docs/PESISIR.md` bagian 4a.
+`php artisan migrate` membuat tabel `titik_peta` dan `zona_rob`. Isi lewat `/admin/titik-peta` dan `/admin/zona-rob`. Isi awal dari OpenStreetMap dengan `php artisan peta:impor-osm` (butuh internet; zona hasil impor memakai ambang contoh berlabel Data Contoh), lalu salin `PESISIR_DESA_LAT` dan `PESISIR_DESA_LON` yang dicetaknya ke Environment Variables Vercel. Status zona hanya bermakna bila ambang tiap zona berasal dari kejadian nyata; lihat `docs/PESISIR.md` bagian 4a.

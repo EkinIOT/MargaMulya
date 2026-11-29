@@ -7,6 +7,7 @@ use App\Models\DestinasiWisata;
 use App\Models\TitikPeta;
 use App\Models\ZonaRob;
 use App\Support\KontenDesa;
+use App\Support\PusatPeta;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -80,7 +81,7 @@ class PetaDesaController extends Controller
             'titik' => array_merge($wisata, $titik),
             'zona' => $zona,
             'kategori' => $kategori,
-            'pusat' => [(float) config('pesisir.desa.lat'), (float) config('pesisir.desa.lon')],
+            'pusat' => PusatPeta::hitung(),
         ]);
     }
 }

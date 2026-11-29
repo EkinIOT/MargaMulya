@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ZonaRobRequest;
 use App\Models\ZonaRob;
+use App\Support\PusatPeta;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -78,9 +79,9 @@ class ZonaRobController extends Controller
         return to_route('admin.zona-rob.index')->with('pesan', 'Zona dihapus.');
     }
 
-    /** Titik awal peta gambar: perkiraan pusat desa dari config (bukan data zona). */
+    /** Titik awal peta gambar: rata-rata titik desa yang sudah ada, atau pusat desa di config. */
     private function pusat(): array
     {
-        return [(float) config('pesisir.desa.lat'), (float) config('pesisir.desa.lon')];
+        return PusatPeta::hitung();
     }
 }

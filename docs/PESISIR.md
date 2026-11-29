@@ -181,7 +181,13 @@ Peluang dihitung dari ketidakpastian `ketidakpastian_sigma_m` (sama dengan penil
 2. Di form zona, bagian "Hitung ambang dari kejadian rob", masukkan kejadian (maksimal 92 hari ke belakang, sesuai data muka air yang tersedia). Alat ini memakai kalibrasi yang sama dengan `POST /admin/pesisir/kalibrasi` dan mengambil median (TWL - genangan).
 3. Pakai angka yang disarankan, lalu isi "Dasar angka ambang" (kejadian apa, kapan, siapa pencatatnya). Kolom ini wajib bila ambang diisi.
 
-`php artisan db:seed --class=PetaContohSeeder` mengisi titik dan zona contoh (ditandai Data Contoh, ambang karangan) untuk peragaan. Seeder ini tidak ikut `DatabaseSeeder`. Hapus atau ganti dengan data asli sebelum dipakai warga.
+**Isi awal dari OpenStreetMap.** `php artisan peta:impor-osm` mencari Desa Marga Mulya di OpenStreetMap (batas desa bila ada, kalau tidak titik nama tempat dengan radius 1,5 km), lalu:
+
+- mengambil titik ATM, bank, sekolah, tempat ibadah, klinik, apotek, pasar, toko, SPBU, dermaga, dan titik kumpul sebagai titik peta (bukan Data Contoh, keterangan menyebut sumber OSM);
+- mengambil area permukiman (`landuse=residential`) yang paling dekat garis pantai sebagai zona rob. Bentuk zona asli dari OSM, tetapi ambangnya **angka contoh** (0,25 m untuk zona terdekat pantai, naik 0,15 m per zona), jadi zona ditandai Data Contoh sampai diisi dari kejadian nyata;
+- mencetak `PESISIR_DESA_LAT` dan `PESISIR_DESA_LON` untuk `.env`.
+
+Pilihan: `--coba` (lihat hasil tanpa menyimpan), `--hapus-contoh-lama` (hapus data contoh lama yang bukan dari OSM), `--radius=1500`, `--maks-zona=6`. Perintah bisa dijalankan ulang: data dicocokkan lewat `osm_id`, dan ambang zona yang sudah diisi data lapangan tidak ditimpa. Data Google Maps tidak dipakai karena ketentuan Google melarang menyalinnya ke basis data lain; OSM berlisensi ODbL dan atribusinya tampil di peta.
 
 ## 5. Sumber data
 

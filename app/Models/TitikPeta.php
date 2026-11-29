@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property int $id
+ * @property string|null $osm_id
  * @property string $nama
  * @property string $kategori
  * @property string|null $keterangan
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $diterbitkan
  * @property bool $data_contoh
  */
-#[Fillable(['nama', 'kategori', 'keterangan', 'alamat', 'lintang', 'bujur', 'jam', 'urutan', 'diterbitkan', 'data_contoh'])]
+#[Fillable(['osm_id', 'nama', 'kategori', 'keterangan', 'alamat', 'lintang', 'bujur', 'jam', 'urutan', 'diterbitkan', 'data_contoh'])]
 class TitikPeta extends Model
 {
     protected $table = 'titik_peta';
