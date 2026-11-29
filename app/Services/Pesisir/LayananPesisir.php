@@ -123,6 +123,31 @@ class LayananPesisir
     }
 
     /**
+     * Prospek pasang tinggi 30 hari (harmonik + anomali muka laut), untuk perencanaan desa.
+     *
+     * @return array<string, mixed>
+     */
+    public function prospekRob(?int $sekarang = null): array
+    {
+        $sekarang ??= now()->getTimestamp();
+        $k = config('pesisir.rob');
+        $s = config('pesisir.sumber');
+        // Permintaan sama persis dengan rob(), jadi memakai cache yang sama.
+        $data = $this->sumber->ambil(['laut' => ['url' => $s['open_meteo_marine'], 'query' => [
+            'latitude' => $k['titik_laut']['lat'], 'longitude' => $k['titik_laut']['lon'],
+            'hourly' => 'sea_level_height_msl,wave_height,wave_period,wind_wave_peak_period,swell_wave_peak_period',
+            'past_days' => (int) $k['hari_klimatologi'], 'forecast_days' => 7, 'timezone' => $this->tz(),
+        ]]]);
+        $atur = $this->pengaturan();
+
+        return AnalisisRob::prospek($k + ['zona_waktu' => $this->tz()], [
+            'laut' => $data['laut'] ? DeretJam::dariOpenMeteo($data['laut'], $this->tz()) : null,
+            'ambang_msl_m' => $atur['ambang_msl_m'],
+            'sekarang' => $sekarang,
+        ]);
+    }
+
+    /**
      * Data IOC SLSMF: [{"slevel": 1.23, "stime": "2026-11-28 10:01:00", "sensor": "rad"}, ...] dalam UTC.
      *
      * @param  array<mixed>  $json
@@ -199,12 +224,16 @@ class LayananPesisir
                 'models' => 'ecmwf_wam,ncep_gfswave016', 'past_days' => 1, 'forecast_days' => $hariMaju,
                 'timezone' => $this->tz(),
             ]],
-            'ensembel' => ['url' => $s['open_meteo_ensembel'], 'query' => [
-                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wind_speed_10m',
-                'models' => 'ecmwf_ifs025', 'wind_speed_unit' => 'kn', 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
-            ]],
             'gempa' => ['url' => $s['bmkg_gempa'], 'menit' => 2],
         ];
+
+        // Ensembel multi-model: satu permintaan per model, supaya satu nama model yang ditolak tidak menggagalkan yang lain.
+        foreach ((array) $k['model_ensembel'] as $model) {
+            $permintaan["ensembel:{$model}"] = ['url' => $s['open_meteo_ensembel'], 'query' => [
+                'latitude' => $zona['lat'], 'longitude' => $zona['lon'], 'hourly' => 'wind_speed_10m,wind_gusts_10m',
+                'models' => $model, 'wind_speed_unit' => 'kn', 'forecast_days' => $hariMaju, 'timezone' => $this->tz(),
+            ]];
+        }
 
         if (! empty($s['bmkg_maritim'])) {
             $permintaan['bmkg_maritim'] = ['url' => $s['bmkg_maritim'], 'menit' => 60];
@@ -219,7 +248,10 @@ class LayananPesisir
             'laut' => $data['laut'] ? DeretJam::dariOpenMeteo($data['laut'], $tz, 0) : null,
             'laut_pesisir' => $data['laut'] ? DeretJam::dariOpenMeteo($data['laut'], $tz, $duaTitik ? 1 : 0) : null,
             'laut_model_lain' => $data['laut_model_lain'] ? DeretJam::dariOpenMeteo($data['laut_model_lain'], $tz) : null,
-            'ensembel' => $data['ensembel'] ? DeretJam::dariOpenMeteo($data['ensembel'], $tz) : null,
+            'ensembel' => array_filter(array_combine((array) $k['model_ensembel'], array_map(
+                fn ($m) => ! empty($data["ensembel:{$m}"]) ? DeretJam::dariOpenMeteo($data["ensembel:{$m}"], $tz) : null,
+                (array) $k['model_ensembel'],
+            ))),
             'bmkg_maritim' => ! empty($data['bmkg_maritim']) ? BmkgMaritim::urai($data['bmkg_maritim'], $tz) : null,
             'gempa' => $data['gempa'] ? Gempa::urai($data['gempa']) : null,
             'mulai' => $mulai,

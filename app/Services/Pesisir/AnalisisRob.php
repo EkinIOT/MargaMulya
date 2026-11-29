@@ -111,6 +111,14 @@ final class AnalisisRob
                 Satuan::angka(abs($koreksi) * 100, 0), $koreksi >= 0 ? 'di atas' : 'di bawah');
         }
 
+        // Analisis harmonik (cara NOAA/UKHO/UTide) dari riwayat model: memisahkan pasang astronomis
+        // dari bagian non-pasang, dan dasar prospek 30 hari.
+        $harmoni = Harmoni::analisis(array_map(fn ($v) => $v['sea_level_height_msl'], $laut->rentang(PHP_INT_MIN, $sekarang - 1)));
+
+        // Ketidakpastian muka air (σ). Cara NOAA P-Surge: galat dianggap normal. Bila ada tide gauge,
+        // σ diukur dari sebaran selisih pengamatan - model; bila tidak, nilai bawaan config.
+        $sigma = self::sigmaPengamatan($laut, $data['pengamatan'] ?? null, $sekarang) ?? (float) $k['sigma_muka_air_m'];
+
         // Deret muka air total ke depan (7 hari).
         $deret = [];
         $setupAda = $laut->punya('wave_height');
@@ -180,6 +188,8 @@ final class AnalisisRob
                 'p_waspada' => $pWaspada,
                 'p_siaga' => $pSiaga,
                 'p_median' => $pMedian,
+                'harmoni' => $harmoni,
+                'sigma' => $sigma,
                 'noaa_minor' => $noaaMinor,
                 'noaa_sedang' => $noaaSedang,
                 'maks_harian' => array_values($maksHarian),
@@ -251,7 +261,15 @@ final class AnalisisRob
                 'mllw_m' => $mllw !== null ? round($mllw, 2) : null,
                 'hari_riwayat' => count($maksHarian),
                 'datum' => 'MSL global model Open-Meteo (bukan LAT/peta laut)',
+                'ketidakpastian_sigma_m' => round($sigma, 3),
             ],
+            'harmonik' => $harmoni ? [
+                'formzahl' => $harmoni->formzahl() !== null ? round($harmoni->formzahl(), 2) : null,
+                'tipe' => $harmoni->formzahl() !== null ? Harmoni::tipe($harmoni->formzahl()) : null,
+                'rms_sisa_m' => round($harmoni->rmsSisa, 3),
+                'jumlah_jam' => $harmoni->jumlahData,
+                'konstituen' => array_map(fn ($v) => ['amplitudo_m' => round($v['amplitudo'], 3), 'fase_derajat' => round($v['fase'], 1)], $harmoni->konstanta),
+            ] : null,
             'deret' => array_map(fn ($ts) => [
                 'waktu' => Waktu::iso($ts, $zona),
                 'muka_air_total_m' => round($deret[$ts]['twl'], 3),
@@ -364,6 +382,31 @@ final class AnalisisRob
             $alasan[] = sprintf('Hujan lebat %s mm sehari bersamaan dengan pasang di atas rata-rata: genangan sulit surut.', Satuan::angka($hujanHarian, 0));
         }
 
+        // Pasang astronomis vs non-pasang (harmonik), dan peluang melewati ambang (P-Surge).
+        $astronomis = $c['harmoni']?->ramal($ts);
+        $nonPasang = $astronomis !== null ? $titik['muka_air_model'] - $astronomis : null;
+
+        if ($nonPasang !== null && $nonPasang >= $k['non_pasang_info_m']) {
+            $alasan[] = sprintf('Air %s cm di atas pasang astronomis: dorongan angin, tekanan rendah, atau anomali muka laut.',
+                Satuan::angka($nonPasang * 100, 0));
+        }
+
+        $peluang = [];
+
+        foreach (['ambang_desa' => $c['ambang'], 'siaga_statistik' => $c['p_siaga'], 'noaa_minor' => $c['noaa_minor']] as $nama => $batas) {
+            if ($batas !== null) {
+                $peluang[$nama] = round(Harmoni::peluangLewat($twl, $batas, $c['sigma']), 2);
+            }
+        }
+
+        $peluangDesa = $peluang['ambang_desa'] ?? 0.0;
+
+        if ($level === Level::AMAN && $peluangDesa >= $k['peluang_waspada']) {
+            $level = Level::WASPADA;
+            $alasan[] = sprintf('Peluang air melewati ambang desa %s%% (ketidakpastian ±%s cm).',
+                Satuan::angka($peluangDesa * 100, 0), Satuan::angka($c['sigma'] * 100, 0));
+        }
+
         // 5. Astronomi (pendukung).
         $astro = Astronomi::ringkasan($ts);
         $skor = Astronomi::skor($astro, $k['formzahl']);
@@ -384,8 +427,11 @@ final class AnalisisRob
                 'wave_setup_m' => round($titik['wave_setup'], 2),
                 'wind_setup_m' => round($titik['wind_setup'], 3),
                 'koreksi_tide_gauge_m' => round($titik['koreksi_pengamatan'], 3),
+                'pasang_astronomis_m' => $astronomis !== null ? round($astronomis, 2) : null,
+                'non_pasang_m' => $nonPasang !== null ? round($nonPasang, 2) : null,
             ],
             'persentil_92_hari' => $persentil !== null ? round($persentil, 0) : null,
+            'peluang_lewat' => $peluang,
             'perkiraan_genangan_m' => $kedalaman !== null ? round($kedalaman, 2) : null,
             'hujan_sekitar_puncak_mm' => $hujanJendela !== null ? round($hujanJendela, 1) : null,
             'rasio_debit_sungai' => $rasioDebit !== null ? round($rasioDebit, 2) : null,
@@ -434,6 +480,135 @@ final class AnalisisRob
 
         // Batasi agar data tide gauge yang rusak tidak mengacaukan prakiraan.
         return max(-0.5, min(0.5, $anomali));
+    }
+
+    /**
+     * σ muka air dari tide gauge: simpangan baku (obs - model) 72 jam setelah rata-ratanya dihapus,
+     * ditambah 5 cm untuk galat tide gauge dan wave setup. Null bila pengamatan kurang dari sehari.
+     */
+    public static function sigmaPengamatan(DeretJam $laut, ?DeretJam $obs, int $sekarang): ?float
+    {
+        if ($obs === null || $obs->kosong()) {
+            return null;
+        }
+
+        $selisih = [];
+
+        foreach ($obs->rentang($sekarang - 72 * 3600, $sekarang) as $ts => $v) {
+            $m = $laut->nilai($ts, 'sea_level_height_msl', 1800);
+
+            if (($v['muka_air'] ?? null) !== null && $m !== null) {
+                $selisih[] = $v['muka_air'] - $m;
+            }
+        }
+
+        if (count($selisih) < 24) {
+            return null;
+        }
+
+        $rata = array_sum($selisih) / count($selisih);
+        $var = array_sum(array_map(fn ($x) => ($x - $rata) ** 2, $selisih)) / (count($selisih) - 1);
+
+        return sqrt($var + 0.05 ** 2);
+    }
+
+    /**
+     * Prospek pasang tinggi 30 hari, mengikuti gagasan NOAA High Tide Flooding Outlook:
+     * ramalan pasang astronomis (harmonik) + anomali muka laut rata-rata 30 hari terakhir.
+     * Tidak memuat angin, hujan, atau gelombang, jadi hanya untuk perencanaan, bukan peringatan.
+     *
+     * @param  array<string, mixed>  $k
+     * @param  array<string, mixed>  $data  laut (DeretJam), ambang_msl_m, sekarang
+     * @return array<string, mixed>
+     */
+    public static function prospek(array $k, array $data, int $hari = 30): array
+    {
+        $sekarang = Waktu::awalJam((int) $data['sekarang']);
+        $zona = $k['zona_waktu'] ?? 'Asia/Jakarta';
+        /** @var DeretJam|null $laut */
+        $laut = $data['laut'] ?? null;
+
+        if ($laut === null || ! $laut->punya('sea_level_height_msl')) {
+            return ['tersedia' => false, 'pesan' => 'Data muka air tidak terbaca.', 'hari' => []];
+        }
+
+        $lalu = array_map(fn ($v) => $v['sea_level_height_msl'], $laut->rentang(PHP_INT_MIN, $sekarang - 1));
+        $harmoni = Harmoni::analisis($lalu);
+
+        if ($harmoni === null) {
+            return ['tersedia' => false, 'pesan' => 'Riwayat muka air kurang dari 15 hari untuk analisis harmonik.', 'hari' => []];
+        }
+
+        // Anomali muka laut: rata-rata (model - pasang astronomis) 30 hari terakhir.
+        $sisa = [];
+
+        foreach ($lalu as $ts => $sl) {
+            if ($sl !== null && $ts >= $sekarang - 30 * 86400) {
+                $sisa[] = $sl - $harmoni->ramal($ts);
+            }
+        }
+
+        $anomali = $sisa !== [] ? array_sum($sisa) / count($sisa) : 0.0;
+        $maksHarian = [];
+
+        foreach ($lalu as $ts => $sl) {
+            if ($sl !== null) {
+                $h = Waktu::hari($ts, $zona);
+                $maksHarian[$h] = max($maksHarian[$h] ?? -INF, $sl);
+            }
+        }
+
+        $pWaspada = Satuan::persentil(array_values($maksHarian), $k['persentil_waspada']);
+        $pSiaga = Satuan::persentil(array_values($maksHarian), $k['persentil_siaga']);
+        $ambang = isset($data['ambang_msl_m']) ? (float) $data['ambang_msl_m'] : null;
+        $sigma = (float) $k['sigma_muka_air_m'] + 0.05; // tanpa model cuaca: lebih tidak pasti
+        $out = [];
+
+        for ($d = 0; $d < $hari; $d++) {
+            $awal = (int) (new DateTimeImmutable('@'.($sekarang + $d * 86400)))->setTimezone(new DateTimeZone($zona))->setTime(0, 0)->getTimestamp();
+            $puncak = [$awal, -INF];
+
+            for ($ts = $awal; $ts < $awal + 86400; $ts += 1800) {
+                $h = $harmoni->ramal($ts) + $anomali;
+
+                if ($h > $puncak[1]) {
+                    $puncak = [$ts, $h];
+                }
+            }
+
+            [$ts, $tinggi] = $puncak;
+            $level = match (true) {
+                $ambang !== null && $tinggi >= $ambang => Level::SIAGA,
+                $ambang !== null && Harmoni::peluangLewat($tinggi, $ambang, $sigma) >= $k['peluang_waspada'] => Level::WASPADA,
+                $ambang === null && $pSiaga !== null && $tinggi >= $pSiaga => Level::SIAGA,
+                $ambang === null && $pWaspada !== null && $tinggi >= $pWaspada => Level::WASPADA,
+                default => Level::AMAN,
+            };
+            $astro = Astronomi::skor(Astronomi::ringkasan($ts), $harmoni->formzahl() ?? $k['formzahl']);
+            $out[] = [
+                'tanggal' => Waktu::hari($ts, $zona),
+                'puncak' => Waktu::iso($ts, $zona),
+                'label_waktu' => Waktu::label($ts, $zona),
+                'perkiraan_m' => round($tinggi, 2),
+                'level' => $level,
+                'label' => Level::LABEL_ROB[$level],
+                'peluang_lewat_ambang_desa' => $ambang !== null ? round(Harmoni::peluangLewat($tinggi, $ambang, $sigma), 2) : null,
+                'skor_astronomi' => $astro['skor'],
+            ];
+        }
+
+        return [
+            'tersedia' => true,
+            'metode' => 'Ramalan harmonik 8 konstituen (+P1, K2 inferensi) dari 92 hari model, ditambah anomali muka laut 30 hari.',
+            'anomali_muka_laut_m' => round($anomali, 3),
+            'formzahl' => $harmoni->formzahl() !== null ? round($harmoni->formzahl(), 2) : null,
+            'ambang' => ['desa_m' => $ambang, 'waspada_m' => $pWaspada !== null ? round($pWaspada, 2) : null, 'siaga_m' => $pSiaga !== null ? round($pSiaga, 2) : null],
+            'hari' => $out,
+            'catatan' => [
+                'Prospek hanya memuat pasang astronomis dan anomali muka laut; angin, hujan, dan gelombang dinilai di status 7 hari.',
+                'Siaga di prospek berarti pasang astronomis saja sudah mencapai ambang: rob sangat mungkin bila cuaca memburuk.',
+            ],
+        ];
     }
 
     /**

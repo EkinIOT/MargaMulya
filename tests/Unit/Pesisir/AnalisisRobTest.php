@@ -43,7 +43,7 @@ class AnalisisRobTest extends TestCase
 
     public function test_ambang_terkalibrasi(): void
     {
-        $puncak = max(array_column(S::mukaAir()->rentang(S::SEKARANG, S::SEKARANG + 72 * 3600), 'sea_level_height_msl'));
+        $puncak = S::mukaAir()->nilai(S::SEKARANG + S::jamPuncakTertinggi(S::mukaAir()) * 3600, 'sea_level_height_msl');
 
         $this->assertSame(Level::SIAGA, $this->nilai(['ambang_msl_m' => $puncak - 0.05])['status']);
         $this->assertSame(Level::AWAS, $this->nilai(['ambang_msl_m' => $puncak - 0.40])['status']);
@@ -52,11 +52,37 @@ class AnalisisRobTest extends TestCase
 
     public function test_hujan_saat_pasang_tinggi_menaikkan_tingkat(): void
     {
-        $tanpa = $this->nilai([]);
         $jp = S::jamPuncakTertinggi(S::mukaAir());
-        $dengan = $this->nilai(['cuaca' => S::cuacaRob(fn ($h) => abs($h - $jp) <= 3 ? 5.0 : 0.0)]);
+        $tinggi = S::mukaAir(fn (int $h) => 0.25 * exp(-(($h - $jp) ** 2) / 18));
+        $tanpa = $this->nilai(['laut' => $tinggi]);
+        $dengan = $this->nilai(['laut' => $tinggi, 'cuaca' => S::cuacaRob(fn ($h) => abs($h - $jp) <= 3 ? 5.0 : 0.0)]);
 
-        $this->assertSame(Level::URUTAN_ROB[$tanpa['status']] + 1, Level::URUTAN_ROB[$dengan['status']]);
+        $this->assertSame(Level::SIAGA, $tanpa['status']);
+        $this->assertSame(Level::AWAS, $dengan['status']);
+    }
+
+    public function test_harmonik_memisahkan_pasang_astronomis(): void
+    {
+        $jp = S::jamPuncakTertinggi(S::mukaAir());
+        $r = $this->nilai(['laut' => S::mukaAir(fn (int $h) => 0.25 * exp(-(($h - $jp) ** 2) / 18))]);
+        $puncak = array_values(array_filter($r['puncak'], fn ($p) => $p['unix'] === S::SEKARANG + $jp * 3600))[0];
+
+        // Data uji dibangun dari konstituen K1 0,30 m dan O1 0,20 m: harmonik harus menemukannya kembali.
+        $this->assertEqualsWithDelta(0.30, $r['harmonik']['konstituen']['K1']['amplitudo_m'], 0.01);
+        $this->assertEqualsWithDelta(0.20, $r['harmonik']['konstituen']['O1']['amplitudo_m'], 0.01);
+        $this->assertSame('harian tunggal (diurnal)', $r['harmonik']['tipe']);
+        // Anomali 25 cm terbaca sebagai bagian non-pasang.
+        $this->assertEqualsWithDelta(0.25, $puncak['komponen']['non_pasang_m'], 0.02);
+    }
+
+    public function test_prospek_30_hari(): void
+    {
+        $cfg = S::config();
+        $p = AnalisisRob::prospek($cfg['rob'] + ['zona_waktu' => 'Asia/Jakarta'], ['laut' => S::mukaAir(), 'sekarang' => S::SEKARANG]);
+
+        $this->assertTrue($p['tersedia']);
+        $this->assertCount(30, $p['hari']);
+        $this->assertEqualsWithDelta(0.0, $p['anomali_muka_laut_m'], 0.01);
     }
 
     public function test_tanpa_data_tidak_pernah_aman(): void

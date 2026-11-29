@@ -80,6 +80,10 @@ $skenarioMelaut = [
     ['Jarak pandang 150 m (kabut/hujan deras)', ['cuaca' => S::cuaca(fn ($h, $v) => ['visibility' => 150.0] + $v)], Level::TIDAK_LAYAK],
     ['Ensembel: 30% skenario angin > batas', ['ensembel' => S::ensembel(0.30)], Level::HATI_HATI],
     ['Ensembel: 60% skenario angin > batas', ['ensembel' => S::ensembel(0.60)], Level::TIDAK_LAYAK],
+    ['Ensembel multi-model: ECMWF 60%, WeatherNext 0%, GEFS 0% (rata-rata 20%)', ['ensembel' => ['ecmwf_ifs025' => S::ensembel(0.60), 'google_weathernext2_ensemble' => S::ensembel(0.0), 'gfs025' => S::ensembel(0.0)]], Level::HATI_HATI],
+    ['Ensembel multi-model: ketiga model 60%', ['ensembel' => ['ecmwf_ifs025' => S::ensembel(0.60), 'google_weathernext2_ensemble' => S::ensembel(0.60), 'gfs025' => S::ensembel(0.60)]], Level::TIDAK_LAYAK],
+    ['Ombak 0,9 m periode 3,5 s: ombak > lebar perahu 1,6 m saat laut curam', ['laut' => $gel(fn ($h, $v) => ['wave_height' => 0.9, 'wave_period' => 3.5] + $v)], Level::HATI_HATI],
+    ['Pulang membelakangi ombak 1,0 m dari utara (IMO MSC.1/Circ.1228)', ['laut' => $gel(fn ($h, $v) => ['wave_height' => 1.0, 'wave_period' => 6.0, 'wave_direction' => 0.0] + $v)], Level::HATI_HATI],
     ['Dua model gelombang tidak sepakat (0,4 vs 1,0 m)', ['laut_model_lain' => S::modelLain(['ecmwf_wam' => 1.0])], Level::HATI_HATI],
     ['Model pembanding 1,4 m (dipakai yang tertinggi)', ['laut_model_lain' => S::modelLain(['ncep_gfswave016' => 1.4])], Level::TIDAK_LAYAK],
     ['Laut cepat memburuk: ombak angin 0,3 -> 0,9 m dalam 6 jam', ['laut' => $gel(fn ($h, $v) => ['wind_wave_height' => $h < 3 ? 0.3 : 0.9] + $v)], Level::HATI_HATI],
@@ -140,24 +144,24 @@ $dasar = S::mukaAir();
 $jp = S::jamPuncakTertinggi($dasar);
 // Anomali di sekitar puncak tertinggi (Gaussian lebar 3 jam), seperti kenaikan karena angin/tekanan.
 $anomali = fn (float $m) => fn (int $h) => $m * exp(0 - (($h - $jp) ** 2) / 18);
-$puncakDasar = max(array_column($dasar->rentang(S::SEKARANG, S::SEKARANG + 72 * 3600), 'sea_level_height_msl'));
+$puncakDasar = $dasar->nilai(S::SEKARANG + $jp * 3600, 'sea_level_height_msl');
 
 $skenarioRob = [
     ['Pasang perbani: 7 hari ke depan 15 cm lebih rendah', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.15 : 0.0)], [Level::AMAN]],
-    ['Pasang tertinggi 3 bulan (K1, O1, M2 sejajar), tanpa anomali', [], [Level::SIAGA]],
+    ['Pasang biasa tanpa anomali (di bawah P85)', [], [Level::AMAN]],
     ['Anomali +0,25 m di puncak pasang', ['laut' => S::mukaAir($anomali(0.25))], [Level::SIAGA]],
-    ['Hujan lebat 60 mm/hari saat pasang perbani di atas median', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.05 : 0.0), 'cuaca' => S::cuacaRob(fn ($h) => $h >= 0 && $h < 12 ? 5.0 : 0.0)], [Level::WASPADA]],
+    ['Hujan lebat 60 mm/hari saat pasang di atas median', ['cuaca' => S::cuacaRob(fn ($h) => $h >= $jp - 2 && $h < $jp + 10 ? 5.0 : 0.0)], [Level::WASPADA]],
     ['Anomali +0,25 m + hujan 30 mm saat pasang', ['laut' => S::mukaAir($anomali(0.25)), 'cuaca' => S::cuacaRob(fn ($h) => abs($h - $jp) <= 3 ? 5.0 : 0.0)], [Level::AWAS]],
     ['Anomali +0,9 m (> MHHW + 0,8 m, ambang sedang NOAA)', ['laut' => S::mukaAir($anomali(0.9))], [Level::AWAS]],
     ['Peringatan BMKG aktif saat pasang perbani', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.15 : 0.0), 'peringatan_bmkg' => ['mulai' => S::SEKARANG - 86400, 'selesai' => S::SEKARANG + 5 * 86400, 'catatan' => null]], [Level::WASPADA]],
-    ['Peringatan BMKG aktif + pasang tertinggi 3 bulan', ['peringatan_bmkg' => ['mulai' => S::SEKARANG - 86400, 'selesai' => S::SEKARANG + 5 * 86400, 'catatan' => null]], [Level::AWAS]],
+    ['Peringatan BMKG aktif + anomali +0,25 m', ['laut' => S::mukaAir($anomali(0.25)), 'peringatan_bmkg' => ['mulai' => S::SEKARANG - 86400, 'selesai' => S::SEKARANG + 5 * 86400, 'catatan' => null]], [Level::AWAS]],
     ['Terkalibrasi: puncak 5 cm di bawah ambang desa', ['ambang_msl_m' => $puncakDasar + 0.05 + 0.03], [Level::WASPADA]],
     ['Terkalibrasi: puncak 10 cm di atas ambang desa', ['ambang_msl_m' => $puncakDasar + 0.03 - 0.10], [Level::SIAGA]],
     ['Terkalibrasi: puncak 40 cm di atas ambang desa', ['ambang_msl_m' => $puncakDasar + 0.03 - 0.40], [Level::AWAS]],
-    ['Tide gauge: air teramati 25 cm di atas model saat pasang perbani', ['laut' => S::mukaAir(fn (int $h) => $h >= 0 ? -0.15 : 0.0), 'pengamatan' => DeretJam::dariBaris(array_combine(
+    ['Tide gauge: air teramati 25 cm di atas model (koreksi meluruh 12 jam, puncak berikut +24 jam)', ['pengamatan' => DeretJam::dariBaris(array_combine(
         range(S::SEKARANG - 72 * 3600, S::SEKARANG, 3600),
         array_map(fn ($ts) => ['muka_air' => 1.5 + ($dasar->nilai($ts, 'sea_level_height_msl') ?? 0) + ($ts >= S::SEKARANG - 3 * 3600 ? 0.25 : 0.0)], range(S::SEKARANG - 72 * 3600, S::SEKARANG, 3600)),
-    ))], [Level::WASPADA, Level::SIAGA]],
+    ))], [Level::AMAN, Level::WASPADA]],
     ['Data muka air tidak terbaca', ['laut' => null], [Level::TIDAK_DIKETAHUI]],
 ];
 

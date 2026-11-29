@@ -100,6 +100,34 @@ class AnalisisMelautTest extends TestCase
         $this->assertNotNull($r['saran']['berangkat_tenang'] ?? null);
     }
 
+    public function test_ensembel_multi_model_berbobot_sama(): void
+    {
+        $satu = $this->nilai(['ensembel' => ['ecmwf_ifs025' => S::ensembel(0.6), 'google_weathernext2_ensemble' => S::ensembel(0.0), 'gfs025' => S::ensembel(0.0)]]);
+        $semua = $this->nilai(['ensembel' => ['ecmwf_ifs025' => S::ensembel(0.6), 'google_weathernext2_ensemble' => S::ensembel(0.6), 'gfs025' => S::ensembel(0.6)]]);
+
+        $this->assertSame(Level::HATI_HATI, $satu['keputusan']);
+        $this->assertSame(Level::TIDAK_LAYAK, $semua['keputusan']);
+        $this->assertCount(3, $this->indikator($semua, 'ensembel')['model']);
+    }
+
+    public function test_ombak_lebih_tinggi_dari_lebar_perahu(): void
+    {
+        $r = $this->nilai(['laut' => S::laut(fn ($h, $v) => ['wave_height' => 0.9, 'wave_period' => 3.5] + $v)]);
+
+        $this->assertSame(Level::WASPADA, $this->indikator($r, 'ombak_lebar')['status']);
+        $this->assertSame(Level::OK, $this->indikator($this->nilai([]), 'ombak_lebar')['status']);
+    }
+
+    public function test_ombak_dari_belakang_saat_pulang_imo(): void
+    {
+        $r = $this->nilai(['laut' => S::laut(fn ($h, $v) => ['wave_height' => 1.0, 'wave_period' => 6.0, 'wave_direction' => 0.0] + $v)]);
+        $i = $this->indikator($r, 'buritan');
+
+        // Perahu 8 m: 1,8 x √8 = 5,1 knot; kecepatan jelajah 7 knot melewatinya.
+        $this->assertSame(Level::WASPADA, $i['status']);
+        $this->assertEqualsWithDelta(5.1, $i['nilai'], 0.1);
+    }
+
     public function test_tsunami_tidak_layak(): void
     {
         $r = $this->nilai(['gempa' => ['waktu_unix' => S::SEKARANG - 600, 'magnitudo' => 7.1, 'lat' => -7.5, 'lon' => 106.0,

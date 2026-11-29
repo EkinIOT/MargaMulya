@@ -65,6 +65,26 @@ class PesisirTest extends TestCase
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'marine-api') && str_contains($r->url(), 'past_days=92'));
     }
 
+    public function test_prospek_rob_30_hari(): void
+    {
+        $this->palsukan();
+
+        $this->getJson('/pesisir/rob/prospek')
+            ->assertOk()
+            ->assertJsonPath('tersedia', true)
+            ->assertJsonCount(30, 'hari')
+            ->assertJsonStructure(['hari' => [['tanggal', 'puncak', 'perkiraan_m', 'level', 'skor_astronomi']], 'anomali_muka_laut_m', 'formzahl']);
+    }
+
+    public function test_status_rob_memuat_harmonik_dan_peluang(): void
+    {
+        $this->palsukan();
+
+        $this->getJson('/pesisir/rob')
+            ->assertOk()
+            ->assertJsonStructure(['harmonik' => ['formzahl', 'tipe', 'konstituen' => ['M2', 'K1', 'O1']], 'puncak' => [['peluang_lewat', 'komponen' => ['pasang_astronomis_m', 'non_pasang_m']]]]);
+    }
+
     public function test_rob_tanpa_data_tidak_pernah_aman(): void
     {
         Http::fake(['*' => Http::response('gagal', 500)]);
@@ -94,6 +114,11 @@ class PesisirTest extends TestCase
 
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'models=ecmwf_wam%2Cncep_gfswave016'));
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'ensemble-api') && str_contains($r->url(), 'wind_speed_unit=kn'));
+
+        // Ensembel multi-model: satu permintaan per model.
+        foreach (['ecmwf_ifs025', 'google_weathernext2_ensemble', 'gfs025'] as $model) {
+            Http::assertSent(fn (Request $r) => str_contains($r->url(), 'ensemble-api') && str_contains($r->url(), "models={$model}"));
+        }
         // Dua titik: daerah tangkap dan perairan dekat pantai (untuk air di muara).
         Http::assertSent(fn (Request $r) => str_contains($r->url(), 'marine-api') && str_contains(urldecode($r->url()), '-5.975,-5.985'));
     }

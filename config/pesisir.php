@@ -79,6 +79,15 @@ return [
         'kedalaman_pantai_m' => 5.0,    // kedalaman rata-rata zona dekat pantai untuk wind setup
         'fetch_dekat_pantai_m' => 8000, // hanya bagian lebih kecil dari grid model (~8 km), agar tidak dihitung dua kali
 
+        // Ketidakpastian muka air total (σ, meter) bila tidak ada tide gauge. NOAA P-Surge menganggap galat
+        // berdistribusi normal (MAE = 0,8 σ). 0,15 m adalah ASUMSI untuk model global 8 km di pesisir dangkal;
+        // bila PESISIR_IOC_STASIUN diisi, σ diukur dari tide gauge.
+        'sigma_muka_air_m' => (float) env('PESISIR_ROB_SIGMA', 0.15),
+        // Peluang melewati ambang desa yang sudah menaikkan status ke Waspada.
+        'peluang_waspada' => 0.20,
+        // Bagian non-pasang (model - pasang astronomis) yang dilaporkan sebagai alasan.
+        'non_pasang_info_m' => 0.15,
+
         // Hujan majemuk (kategori harian BMKG: 20-50 sedang, 50-100 lebat, 100-150 sangat lebat, >150 ekstrem).
         'hujan_jendela_mm' => 20.0,     // jumlah hujan 6 jam sebelum s.d. 3 jam sesudah puncak pasang
         'hujan_harian_lebat_mm' => 50.0,
@@ -130,18 +139,25 @@ return [
             'perahu' => [
                 'nama' => 'Perahu motor tempel / di bawah 5 GT',
                 'panjang_m' => 8.0,
+                // Lebar dan kecepatan jelajah PERKIRAAN (perahu 5 GT PPI Cisolok: 7 x 1,5 x 1 m).
+                'lebar_m' => 1.6,
+                'kecepatan_kn' => 7.0,
                 'angin_bahaya_kn' => 15.0,
                 'gelombang_bahaya_m' => 1.25,
             ],
             'kapal_kecil' => [
                 'nama' => 'Kapal ikan 5-10 GT',
                 'panjang_m' => 12.0,
+                'lebar_m' => 3.0,
+                'kecepatan_kn' => 8.0,
                 'angin_bahaya_kn' => 15.0,
                 'gelombang_bahaya_m' => 1.25,
             ],
             'kapal_sedang' => [
                 'nama' => 'Kapal ikan 10-30 GT',
                 'panjang_m' => 16.0,
+                'lebar_m' => 4.0,
+                'kecepatan_kn' => 9.0,
                 // BMKG tidak memberi batas khusus kapal ikan > 10 GT; dipakai batas kapal tongkang
                 // (angin > 16 knot, gelombang > 1,5 m) sebagai PENDEKATAN.
                 'angin_bahaya_kn' => 16.0,
@@ -166,6 +182,16 @@ return [
         // Laut cepat memburuk: ombak angin naik >= 0,3 m DAN >= 50% dalam 6 jam (pilihan kami; INCOIS tidak memublikasikan ambangnya).
         'naik_ombak_6jam_m' => 0.3,
         'naik_ombak_6jam_rasio' => 0.5,
+        // Ensembel multi-model: ECMWF IFS (51 anggota), Google DeepMind WeatherNext 2 (64, AI), NOAA GEFS (31).
+        // Tiap model diberi bobot sama (bukan per anggota) agar model beranggota banyak tidak mendominasi.
+        'model_ensembel' => ['ecmwf_ifs025', 'google_weathernext2_ensemble', 'gfs025'],
+        // Ombak pecah setinggi lebar perahu bisa membalikkan perahu < 24 m (pedoman stabilitas MCA Inggris).
+        // Waspada bila diperkirakan >= 1 ombak seperti itu saat laut berbuih/curam selama melaut.
+        'ombak_lebar_waspada_jumlah' => 1.0,
+        // IMO MSC.1/Circ.1228: ombak dari belakang, kurangi kecepatan di bawah 1,8·√L/cos(180°−α) knot.
+        'buritan_sudut_min' => 135.0,
+        'buritan_hs_min_m' => 0.4,
+        'buritan_panjang_gelombang_min_rasio' => 0.8,
         // Peluang ensembel angin melewati batas BMKG.
         'peluang_waspada' => 0.20,
         'peluang_bahaya' => 0.50,

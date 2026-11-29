@@ -24,6 +24,13 @@ class PesisirController extends Controller
             ->header('Cache-Control', 'public, max-age=600');
     }
 
+    /** GET /pesisir/rob/prospek — prospek pasang tinggi 30 hari (perencanaan, bukan peringatan). */
+    public function prospekRob(): JsonResponse
+    {
+        return response()->json($this->layanan->prospekRob())
+            ->header('Cache-Control', 'public, max-age=3600');
+    }
+
     /** GET /pesisir/melaut — penilaian layak melaut untuk satu rencana. */
     public function melaut(Request $request): JsonResponse
     {

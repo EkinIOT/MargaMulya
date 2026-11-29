@@ -99,17 +99,30 @@ final class Skenario
     }
 
     /**
-     * Muka air 92 hari ke belakang + 7 hari ke depan. Pasang campuran condong tunggal
-     * (K1+O1 dominan, M2 kecil) dengan modulasi 13,66 hari; $tambahan(jamKe) menambah anomali.
+     * Muka air 92 hari ke belakang + 7 hari ke depan. Pasang campuran condong tunggal seperti Teluk Jakarta
+     * (K1, O1, P1 dominan; M2, S2 kecil), dibangun dari argumen astronomis Doodson agar modulasi
+     * purnama-perbani dan deklinasi realistis. $tambahan(jamKe) menambah anomali.
      */
     public static function mukaAir(?callable $tambahan = null, float $hs = 0.5): DeretJam
     {
+        // [amplitudo m, fase derajat, koefisien Doodson T, s, h, p, tambahan derajat]
+        $kons = [
+            [0.30, 120, 1, 0, 1, 0, 90], [0.099, 120, 1, 0, -1, 0, -90], [0.20, 100, 1, -2, 1, 0, -90], [0.04, 80, 1, -3, 1, 1, -90],
+            [0.10, 40, 2, -2, 2, 0, 0], [0.04, 30, 2, 0, 0, 0, 0], [0.011, 30, 2, 0, 2, 0, 0], [0.02, 20, 2, -3, 2, 1, 0],
+        ];
         $baris = [];
 
         for ($h = -92 * 24; $h <= 7 * 24; $h++) {
-            $t = $h;
-            $sl = 0.30 * sin(2 * M_PI * $t / 23.93) + 0.20 * sin(2 * M_PI * $t / 25.82) + 0.10 * sin(2 * M_PI * $t / 12.42);
-            $baris[self::SEKARANG + $h * 3600] = [
+            $ts = self::SEKARANG + $h * 3600;
+            $d = $ts / 86400 - 10957.5;
+            $arg = [15 * fmod($ts / 3600, 24) + 180, 218.3164 + 13.17639648 * $d, 280.4661 + 0.98564736 * $d, 83.3532 + 0.11140353 * $d];
+            $sl = 0.0;
+
+            foreach ($kons as [$a, $g, $kt, $ks, $kh, $kp, $tambah]) {
+                $sl += $a * cos(deg2rad($kt * $arg[0] + $ks * $arg[1] + $kh * $arg[2] + $kp * $arg[3] + $tambah - $g));
+            }
+
+            $baris[$ts] = [
                 'sea_level_height_msl' => $sl + ($tambahan ? $tambahan($h) : 0.0),
                 'wave_height' => $hs, 'wave_period' => 4.5,
             ];
@@ -158,14 +171,23 @@ final class Skenario
         return ['latitude' => -5.98, 'longitude' => 106.52, 'timezone' => 'Asia/Jakarta', $blok => $data];
     }
 
-    /** Jam (relatif SEKARANG) puncak muka air model tertinggi dalam 72 jam ke depan. */
+    /** Jam (relatif SEKARANG) puncak pasang tertinggi (maksimum lokal ±5 jam) dalam 72 jam ke depan. */
     public static function jamPuncakTertinggi(DeretJam $laut): int
     {
         $terbaik = [0, -INF];
 
-        foreach ($laut->rentang(self::SEKARANG, self::SEKARANG + 72 * 3600) as $ts => $v) {
-            if ($v['sea_level_height_msl'] > $terbaik[1]) {
-                $terbaik = [intdiv($ts - self::SEKARANG, 3600), $v['sea_level_height_msl']];
+        for ($h = 1; $h < 72; $h++) {
+            $v = $laut->nilai(self::SEKARANG + $h * 3600, 'sea_level_height_msl');
+            $puncak = true;
+
+            for ($j = $h - 5; $j <= $h + 5; $j++) {
+                if ($j !== $h && $laut->nilai(self::SEKARANG + $j * 3600, 'sea_level_height_msl') > $v) {
+                    $puncak = false;
+                }
+            }
+
+            if ($puncak && $v > $terbaik[1]) {
+                $terbaik = [$h, $v];
             }
         }
 
