@@ -108,8 +108,7 @@ export default function InfoPesisir() {
                             Open-Meteo (CC BY 4.0) serta data BMKG. Pasang surut
                             dihitung dari analisis harmonik. Pedoman batas
                             gelombang menurut panjang perahu memakai BMKG dan
-                            Jeong &amp; Im (2023). Model dikembangkan oleh Brian
-                            Macrio Armando.
+                            Jeong &amp; Im (2023).
                         </p>
                     </Reveal>
                 </Container>
