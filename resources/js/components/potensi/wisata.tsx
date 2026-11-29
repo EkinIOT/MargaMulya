@@ -193,9 +193,12 @@ export function BlokDestinasi({
         >
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-12">
                 <figure
-                    className={cn('group lg:col-span-7', balik && 'lg:order-2')}
+                    className={cn(
+                        'group flex flex-col lg:col-span-7 lg:self-stretch',
+                        balik && 'lg:order-2',
+                    )}
                 >
-                    <div className="relative">
+                    <div className="relative lg:flex-1">
                         <FotoCms
                             foto={d}
                             alt={d.name}
@@ -203,7 +206,7 @@ export function BlokDestinasi({
                             zoom
                             showTag
                             tagPosition="bottom-left"
-                            className="aspect-[4/3] rounded-xl lg:aspect-[3/2]"
+                            className="aspect-[4/3] rounded-xl lg:aspect-auto lg:h-full lg:min-h-[26rem]"
                         />
                         {nomor !== null && (
                             <span

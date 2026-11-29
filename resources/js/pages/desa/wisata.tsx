@@ -164,8 +164,7 @@ export default function Wisata({
                 aria-labelledby="destinasi-title"
                 className="relative scroll-mt-20 overflow-hidden bg-cream py-10 sm:py-14"
             >
-                <CoastOrnament shape={6} corner="top-left" anchor="middle" />
-                <ArusTengah variant={2} />
+                <CoastOrnament shape={6} corner="bottom-left" />
                 <Container className="relative">
                     <Reveal className="mb-12 flex flex-col gap-5 lg:mb-14">
                         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
