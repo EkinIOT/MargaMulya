@@ -96,6 +96,8 @@ class DataDesaController extends Controller
     {
         $data = $request->safe()->except('baris');
         $data['urutan'] = (int) ($data['urutan'] ?? 0);
+        // Nama kategori tanpa awalan huruf ("A. ", "B. ", dst.), supaya tombol di halaman publik bersih.
+        $data['kategori'] = trim((string) preg_replace('/^[A-Za-z]\.\s+/', '', (string) $data['kategori']));
 
         return $data;
     }

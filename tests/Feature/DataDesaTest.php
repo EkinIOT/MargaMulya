@@ -25,7 +25,7 @@ class DataDesaTest extends TestCase
     private function data(array $ganti = []): array
     {
         return array_merge([
-            'kategori' => 'A. Geografis',
+            'kategori' => 'Geografis',
             'judul' => 'Luas wilayah menurut penggunaan lahan',
             'satuan' => 'hektar',
             'urutan' => 5,
@@ -58,7 +58,7 @@ class DataDesaTest extends TestCase
         $this->get('/informasi-desa')->assertInertia(fn (Assert $page) => $page
             ->component('desa/informasi')
             ->has('dataDesa', 3)
-            ->where('dataDesa.0.category', 'C. Kependudukan dan angkatan kerja')
+            ->where('dataDesa.0.category', 'Kependudukan dan angkatan kerja')
             ->has('dataDesa.0.rows', 2));
     }
 
@@ -79,6 +79,15 @@ class DataDesaTest extends TestCase
         $this->actingAs($admin)->delete("/admin/data-desa/{$kelompok->id}")->assertRedirect('/admin/data-desa');
         $this->assertSame(0, DataKelompok::count());
         $this->assertDatabaseCount('data_baris', 0);
+    }
+
+    public function test_awalan_huruf_pada_kategori_dihapus_saat_disimpan(): void
+    {
+        $this->actingAs($this->admin())
+            ->post('/admin/data-desa', $this->data(['kategori' => 'B. Pemerintahan desa']))
+            ->assertRedirect('/admin/data-desa');
+
+        $this->assertSame('Pemerintahan desa', DataKelompok::firstOrFail()->kategori);
     }
 
     public function test_data_agama_ditolak(): void

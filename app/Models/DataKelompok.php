@@ -24,10 +24,10 @@ class DataKelompok extends Model
 
     /** Kategori awal mengikuti struktur data desa; admin bebas menambah kategori lain. */
     public const KATEGORI_USUL = [
-        'A. Geografis',
-        'B. Pemerintahan desa',
-        'C. Kependudukan dan angkatan kerja',
-        'E. Pendidikan',
+        'Geografis',
+        'Pemerintahan desa',
+        'Kependudukan dan angkatan kerja',
+        'Pendidikan',
     ];
 
     /** Data agama tidak ditampilkan karena aturan lomba melarang konten SARA. */

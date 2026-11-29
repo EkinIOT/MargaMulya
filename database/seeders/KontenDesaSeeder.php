@@ -229,16 +229,16 @@ class KontenDesaSeeder extends Seeder
     private function dataDesa(): void
     {
         $daftar = [
-            ['C. Kependudukan dan angkatan kerja', 'Penduduk menurut jenis kelamin', 'jiwa', [
+            ['Kependudukan dan angkatan kerja', 'Penduduk menurut jenis kelamin', 'jiwa', [
                 ['Laki-laki', 4290], ['Perempuan', 4159],
             ]],
-            ['C. Kependudukan dan angkatan kerja', 'Penduduk menurut kelompok umur', 'jiwa', [
+            ['Kependudukan dan angkatan kerja', 'Penduduk menurut kelompok umur', 'jiwa', [
                 ['0–14', 2230], ['15–29', 2150], ['30–44', 1900], ['45–59', 1390], ['60+', 779],
             ]],
-            ['C. Kependudukan dan angkatan kerja', 'Warga bekerja menurut jenis pekerjaan', 'orang', [
+            ['Kependudukan dan angkatan kerja', 'Warga bekerja menurut jenis pekerjaan', 'orang', [
                 ['Nelayan', 1180], ['Petani dan petambak', 940], ['Wiraswasta', 610], ['Pekerja lepas', 520], ['Lainnya', 390],
             ]],
-            ['E. Pendidikan', 'Warga dewasa menurut pendidikan terakhir', 'orang', [
+            ['Pendidikan', 'Warga dewasa menurut pendidikan terakhir', 'orang', [
                 ['Tidak/belum sekolah', 690], ['SD', 2310], ['SMP', 1640], ['SMA/SMK', 1520], ['Diploma/S1', 310],
             ]],
         ];
