@@ -106,25 +106,27 @@ return [
     'melaut' => [
         // Daerah tangkap. Kapal > 5 GT Kab. Tangerang umumnya ke P. Lancang, P. Laki, P. Bokor, P. Pari.
         // Koordinat PERKIRAAN kecuali P. Pari (DPL-BM Pulau Pari, 5°52'10" LS 106°36'43" BT).
+        // radius_km: jari-jari area yang digambar di peta di sekitar titik sampel. Ini perkiraan batas tampilan, bukan batas
+        // resmi daerah tangkap; penilaiannya tetap dihitung di satu titik sampel.
         'zona' => [
             'pesisir' => [
                 'nama' => 'Perairan dekat pantai Marga Mulya (hingga ±4 mil)',
-                'lat' => -5.985, 'lon' => 106.520, 'kedalaman_m' => 8, 'durasi_jam' => 6,
+                'lat' => -5.985, 'lon' => 106.520, 'radius_km' => 3.0, 'kedalaman_m' => 8, 'durasi_jam' => 6,
                 'alias' => ['pesisir', 'dekat pantai', 'pinggir', 'pantai', 'tanjung kait', 'dekat'],
             ],
             'pulau_laki' => [
                 'nama' => 'Sekitar Pulau Laki',
-                'lat' => -5.975, 'lon' => 106.545, 'kedalaman_m' => 15, 'durasi_jam' => 8,
+                'lat' => -5.975, 'lon' => 106.545, 'radius_km' => 3.0, 'kedalaman_m' => 15, 'durasi_jam' => 8,
                 'alias' => ['laki', 'pulau laki'],
             ],
             'pulau_lancang' => [
                 'nama' => 'Sekitar Pulau Lancang',
-                'lat' => -5.930, 'lon' => 106.585, 'kedalaman_m' => 20, 'durasi_jam' => 10,
+                'lat' => -5.930, 'lon' => 106.585, 'radius_km' => 3.0, 'kedalaman_m' => 20, 'durasi_jam' => 10,
                 'alias' => ['lancang', 'pulau lancang', 'bokor', 'pulau bokor'],
             ],
             'pulau_pari' => [
                 'nama' => 'Sekitar Pulau Pari',
-                'lat' => -5.8695, 'lon' => 106.6121, 'kedalaman_m' => 25, 'durasi_jam' => 12,
+                'lat' => -5.8695, 'lon' => 106.6121, 'radius_km' => 3.0, 'kedalaman_m' => 25, 'durasi_jam' => 12,
                 'alias' => ['pari', 'pulau pari', 'seribu', 'kepulauan seribu', 'tengah'],
             ],
         ],

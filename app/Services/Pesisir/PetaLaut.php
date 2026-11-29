@@ -56,6 +56,7 @@ final class PetaLaut
                 'nama' => $zona['nama'],
                 'lat' => (float) $zona['lat'],
                 'lon' => (float) $zona['lon'],
+                'radius_m' => (int) round(1000 * (float) ($zona['radius_km'] ?? 3.0)),
                 'durasi_jam' => $durasi,
                 'langkah' => $perLangkah,
             ];

@@ -19,8 +19,80 @@ const NAMA_PENDEK: Record<string, string> = {
     pulau_pari: 'P. Pari',
 };
 
-/** Jari-jari lingkaran penanda titik sampel (meter). Bukan batas area yang dinilai. */
-const JARI_JARI_M = 2200;
+type XY = [number, number];
+
+/**
+ * Area tampilan tiap daerah tangkap: lingkaran berjari-jari radius_m di sekitar titik sampel,
+ * dipotong garis tengah antar-titik supaya area tetangga tidak saling menimpa.
+ * Ini batas gambar, bukan batas resmi; penilaiannya tetap di titik sampel.
+ */
+export function areaDaerah(
+    titik: Pick<TitikLaut, 'kunci' | 'lat' | 'lon' | 'radius_m'>[],
+): Record<string, L.LatLngTuple[]> {
+    const lat0 = titik.reduce((a, t) => a + t.lat, 0) / titik.length;
+    const lon0 = titik.reduce((a, t) => a + t.lon, 0) / titik.length;
+    const kx = 111320 * Math.cos((lat0 * Math.PI) / 180);
+    const ky = 110574;
+    const keXY = (t: { lat: number; lon: number }): XY => [
+        (t.lon - lon0) * kx,
+        (t.lat - lat0) * ky,
+    ];
+    const hasil: Record<string, L.LatLngTuple[]> = {};
+
+    for (const t of titik) {
+        const [cx, cy] = keXY(t);
+        let poli: XY[] = Array.from({ length: 72 }, (_, i) => {
+            const a = (i / 72) * Math.PI * 2;
+
+            return [
+                cx + t.radius_m * Math.cos(a),
+                cy + t.radius_m * Math.sin(a),
+            ];
+        });
+
+        for (const u of titik) {
+            if (u.kunci === t.kunci || poli.length === 0) {
+                continue;
+            }
+
+            const [ux, uy] = keXY(u);
+            const nx = ux - cx;
+            const ny = uy - cy;
+            const mx = (cx + ux) / 2;
+            const my = (cy + uy) / 2;
+            // Simpan sisi yang lebih dekat ke titik ini (Sutherland-Hodgman terhadap satu garis).
+            const dalam = (p: XY) => (p[0] - mx) * nx + (p[1] - my) * ny <= 0;
+            const baru: XY[] = [];
+
+            for (let i = 0; i < poli.length; i++) {
+                const a = poli[i];
+                const b = poli[(i + 1) % poli.length];
+                const da = dalam(a);
+                const db = dalam(b);
+
+                if (da) {
+                    baru.push(a);
+                }
+
+                if (da !== db) {
+                    const fa = (a[0] - mx) * nx + (a[1] - my) * ny;
+                    const fb = (b[0] - mx) * nx + (b[1] - my) * ny;
+                    const r = fa / (fa - fb);
+                    baru.push([
+                        a[0] + (b[0] - a[0]) * r,
+                        a[1] + (b[1] - a[1]) * r,
+                    ]);
+                }
+            }
+
+            poli = baru;
+        }
+
+        hasil[t.kunci] = poli.map(([x, y]) => [y / ky + lat0, x / kx + lon0]);
+    }
+
+    return hasil;
+}
 
 type Tampil = {
     warna: string;
@@ -169,7 +241,7 @@ const kurangiGerak = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Peta Leaflet kondisi laut. Satu penanda per titik sampel daerah tangkap, tanpa interpolasi.
+ * Peta Leaflet kondisi laut. Satu area dan satu penanda per daerah tangkap, tanpa interpolasi di luar area.
  * Pergantian waktu dan lapis hanya mengubah gaya penanda yang sudah ada (tanpa membuat ulang peta).
  */
 export default function PetaLeafletLaut({
@@ -189,9 +261,10 @@ export default function PetaLeafletLaut({
 }) {
     const wadah = useRef<HTMLDivElement>(null);
     const peta = useRef<L.Map | null>(null);
-    const penanda = useRef<
-        Map<string, { marker: L.Marker; lingkaran: L.Circle }>
-    >(new Map());
+    const penanda = useRef<Map<string, { marker: L.Marker; area: L.Polygon }>>(
+        new Map(),
+    );
+    const rute = useRef<L.Polyline | null>(null);
     const sudahPas = useRef(false);
     const onPilihRef = useRef(onPilih);
     onPilihRef.current = onPilih;
@@ -249,6 +322,7 @@ export default function PetaLeafletLaut({
             instans.remove();
             peta.current = null;
             daftar.clear();
+            rute.current = null;
             sudahPas.current = false;
         };
     }, []);
@@ -290,10 +364,12 @@ export default function PetaLeafletLaut({
         penanda.current.forEach((p, kunci) => {
             if (!ada.has(kunci)) {
                 p.marker.remove();
-                p.lingkaran.remove();
+                p.area.remove();
                 penanda.current.delete(kunci);
             }
         });
+
+        const areaSemua = areaDaerah(data.titik);
 
         for (const t of data.titik) {
             const tampil = tampilDari(t, idx, lapis);
@@ -301,15 +377,20 @@ export default function PetaLeafletLaut({
             let p = penanda.current.get(t.kunci);
 
             if (!p) {
-                const lingkaran = L.circle([t.lat, t.lon], {
-                    radius: JARI_JARI_M,
+                const area = L.polygon(areaSemua[t.kunci], {
                     color: tampil.warna,
-                    weight: 1.5,
-                    dashArray: '4 4',
+                    weight: 2.5,
+                    lineJoin: 'round',
                     fillColor: tampil.warna,
-                    fillOpacity: 0.16,
-                    interactive: false,
+                    fillOpacity: 0.32,
+                    interactive: true,
+                    bubblingMouseEvents: false,
                 }).addTo(instans);
+
+                area.on('click', (e) => {
+                    L.DomEvent.stopPropagation(e);
+                    onPilihRef.current(t.kunci);
+                });
                 // Titik paling barat memasang label di kiri, lainnya di kanan, supaya label tidak saling menutup.
                 const kiri = t.lon <= Math.min(...data.titik.map((x) => x.lon));
                 const marker = L.marker([t.lat, t.lon], {
@@ -328,14 +409,22 @@ export default function PetaLeafletLaut({
                     L.DomEvent.stopPropagation(e);
                     onPilihRef.current(t.kunci);
                 });
-                p = { marker, lingkaran };
+                p = { marker, area };
                 penanda.current.set(t.kunci, p);
             }
 
-            p.lingkaran.setStyle({
+            const aktif = terpilih === t.kunci;
+
+            p.area.setStyle({
                 color: tampil.warna,
                 fillColor: tampil.warna,
+                weight: aktif ? 5 : 2.5,
+                fillOpacity: aktif ? 0.46 : 0.32,
             });
+
+            if (aktif) {
+                p.area.bringToFront();
+            }
             terapkan(
                 p.marker.getElement()?.querySelector<HTMLElement>('.mm-pl') ??
                     undefined,
@@ -343,6 +432,31 @@ export default function PetaLeafletLaut({
                 tampil,
                 terpilih === t.kunci,
             );
+        }
+
+        // Garis rute dari desa ke daerah terpilih, berwarna sesuai penilaiannya.
+        const dipilih = data.titik.find((t) => t.kunci === terpilih);
+
+        if (dipilih) {
+            const warna = tampilDari(dipilih, idx, lapis).warna;
+            const garis: L.LatLngTuple[] = [
+                [data.desa.lat, data.desa.lon],
+                [dipilih.lat, dipilih.lon],
+            ];
+
+            if (rute.current) {
+                rute.current.setLatLngs(garis).setStyle({ color: warna });
+            } else {
+                rute.current = L.polyline(garis, {
+                    color: warna,
+                    weight: 3,
+                    dashArray: '9 7',
+                    interactive: false,
+                }).addTo(instans);
+            }
+        } else if (rute.current) {
+            rute.current.remove();
+            rute.current = null;
         }
 
         if (!sudahPas.current && data.titik.length > 0) {

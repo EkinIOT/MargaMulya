@@ -413,9 +413,17 @@ function Legenda({ lapis }: { lapis: LapisId }) {
                     </li>
                 </ul>
             )}
+            <p className="flex items-center gap-2 text-[0.8125rem] text-ink">
+                <span
+                    aria-hidden="true"
+                    className="inline-block h-4 w-6 border border-dashed border-ink-muted bg-wash"
+                />
+                Di luar area bertanda: laut tidak dinilai (bukan berarti aman)
+            </p>
             <p className="mm-muted text-[0.8125rem] leading-[1.5] text-ink-muted">
-                {info?.keterangan} Lingkaran hanya penanda titik sampel, bukan
-                area yang dijamin aman.
+                {info?.keterangan} Warna hanya berlaku di dalam area bertanda.
+                Batas area adalah perkiraan tampilan di sekitar titik sampel,
+                bukan batas resmi dan bukan jaminan aman.
             </p>
         </div>
     );
@@ -595,7 +603,10 @@ export function PetaLaut({
     const [lapis, setLapis] = useState<LapisId>('kelayakan');
     const [terpilih, setTerpilih] = useState<string | null>(null);
     const [main, setMain] = useState(false);
-    const [panelTerbuka, setPanelTerbuka] = useState(true);
+    // Di HP panel mulai tertutup supaya batas area di peta tidak tertutup; ketuk judulnya untuk membuka.
+    const [panelTerbuka, setPanelTerbuka] = useState(
+        () => typeof window === 'undefined' || window.innerWidth >= 1024,
+    );
     const [ubinGagal, setUbinGagal] = useState(false);
 
     const jumlah = data?.langkah.length ?? 0;
@@ -712,6 +723,12 @@ export function PetaLaut({
 
             {/* Kanvas peta */}
             <div className="relative h-[40rem] overflow-hidden border border-stone bg-wash lg:h-[42rem]">
+                {data && (
+                    <p className="pointer-events-none absolute top-[5.25rem] left-3 z-[500] hidden max-w-[16rem] border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
+                        Warna hanya berlaku di dalam area bertanda. Di luar itu
+                        laut tidak dinilai, bukan berarti aman.
+                    </p>
+                )}
                 {data ? (
                     <Suspense
                         fallback={
@@ -840,7 +857,7 @@ export function PetaLaut({
                                 'absolute inset-x-0 bottom-5 z-[600] flex flex-col border-t border-stone bg-white shadow-[0_-4px_16px_rgb(17_44_36/0.18)]',
                                 'lg:inset-x-auto lg:top-3 lg:right-3 lg:bottom-8 lg:w-[22rem] lg:border lg:shadow-md',
                                 panelTerbuka
-                                    ? 'max-h-[62%] lg:max-h-none'
+                                    ? 'max-h-[46%] lg:max-h-none'
                                     : 'max-h-14 lg:max-h-none',
                             )}
                         >
