@@ -9,10 +9,25 @@
         }
     },
     "routes": [
-        { "src": "^/(index\\.php)?$", "dest": "/api/index.php" },
-        { "handle": "filesystem" },
-        { "src": "/(.*)", "dest": "/api/index.php" }
+        {
+            "src": "^/(index\\.php)?$",
+            "dest": "/api/index.php"
+        },
+        {
+            "handle": "filesystem"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
     ],
+    "build": {
+        "env": {
+            "APP_ENV": "production",
+            "DB_CONNECTION": "mysql",
+            "MYSQL_ATTR_SSL_CA": "/etc/pki/tls/certs/ca-bundle.crt"
+        }
+    },
     "env": {
         "APP_ENV": "production",
         "APP_CONFIG_CACHE": "/tmp/config.php",
