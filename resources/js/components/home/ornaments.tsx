@@ -29,7 +29,7 @@ function TidalLines({
     const warna = dark ? '#bdd4c2' : '#50766d';
     const jarak = variant === 3 || variant === 6 ? 18 : 14;
     const pudar =
-        'radial-gradient(circle at 100% 100%, #000 0%, rgba(0,0,0,.85) 42%, transparent 100%)';
+        'radial-gradient(circle at 100% 100%, #000 0%, rgba(0,0,0,.6) 30%, transparent 68%)';
 
     return (
         <div
@@ -41,7 +41,7 @@ function TidalLines({
             style={{
                 backgroundImage: `radial-gradient(circle, ${warna} 1.5px, transparent 1.9px)`,
                 backgroundSize: `${jarak}px ${jarak}px`,
-                opacity: dark ? 0.5 : tone === 'wash' ? 0.46 : 0.44,
+                opacity: dark ? 0.34 : 0.26,
                 maskImage: pudar,
                 WebkitMaskImage: pudar,
             }}
@@ -434,9 +434,8 @@ export function CoastOrnament({
 }
 
 /**
- * Pita titik-titik yang melintang di tengah section, dari tepi kiri ke kanan, mengikuti
- * lekuk gelombang. Melengkapi ornamen sudut supaya latar tidak selalu menumpuk di pojok.
- * Titiknya halus dan memudar di kedua ujung, jadi teks di atasnya tetap terbaca.
+ * Dulu pita garis di tengah section. Dimatikan supaya tidak ada ornamen di belakang teks
+ * dan bacaan tetap nyaman. Komponennya dipertahankan agar pemakaian di halaman tidak berubah.
  */
 export function ArusTengah({
     variant = 1,
@@ -450,40 +449,9 @@ export function ArusTengah({
     posisi?: 'atas' | 'tengah' | 'bawah';
     className?: string;
 }) {
-    const { main: c } = INK[tone];
-    const [amp, fase, tebal] = (
-        [
-            [70, 0, 150],
-            [95, 120, 170],
-            [60, 240, 130],
-        ] as const
-    )[variant - 1];
-    const y = 200;
-    const gelombang = `M-40 ${y} C${220 + fase / 2} ${y - amp}, ${560 + fase / 4} ${y + amp}, 760 ${y} S${1180 - fase / 4} ${y - amp}, 1480 ${y + amp / 3}`;
-    const mask = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1440" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${gelombang}" fill="none" stroke="url(#g)" stroke-width="${tebal}" stroke-linecap="round"/></svg>`;
-    const url = `url("data:image/svg+xml,${encodeURIComponent(mask)}")`;
-
-    return (
-        <div
-            aria-hidden="true"
-            className={cn(
-                'pointer-events-none absolute inset-x-0 h-[min(26rem,85%)] overflow-hidden select-none',
-                posisi === 'atas' && 'top-0',
-                posisi === 'tengah' && 'top-1/2 -translate-y-1/2',
-                posisi === 'bawah' && 'bottom-0',
-                className,
-            )}
-            style={{
-                backgroundImage: `radial-gradient(circle, ${c} 1.5px, transparent 1.9px)`,
-                backgroundSize: '16px 16px',
-                opacity: tone === 'dark' ? 0.5 : 0.42,
-                maskImage: url,
-                WebkitMaskImage: url,
-                maskSize: '100% 100%',
-                WebkitMaskSize: '100% 100%',
-                maskRepeat: 'no-repeat',
-                WebkitMaskRepeat: 'no-repeat',
-            }}
-        />
-    );
+    void variant;
+    void tone;
+    void posisi;
+    void className;
+    return null;
 }
