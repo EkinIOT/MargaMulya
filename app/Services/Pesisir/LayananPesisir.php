@@ -351,6 +351,10 @@ class LayananPesisir
         $zonaSemua = [];
 
         foreach ((array) $k['zona'] as $kunci => $z) {
+            if (empty($z['peta'])) {
+                continue;
+            }
+
             $zonaSemua[$kunci] = $z + ['kunci' => $kunci];
             $permintaan += $this->permintaanZona($k, $zonaSemua[$kunci], 7, "{$kunci}|");
         }

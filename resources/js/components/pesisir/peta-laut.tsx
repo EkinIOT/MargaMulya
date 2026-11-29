@@ -418,12 +418,12 @@ function Legenda({ lapis }: { lapis: LapisId }) {
                     aria-hidden="true"
                     className="inline-block h-4 w-6 border border-dashed border-ink-muted bg-wash"
                 />
-                Di luar area bertanda: laut tidak dinilai (bukan berarti aman)
+                Di luar petak: laut tidak dinilai (bukan berarti aman)
             </p>
             <p className="mm-muted text-[0.8125rem] leading-[1.5] text-ink-muted">
-                {info?.keterangan} Warna hanya berlaku di dalam area bertanda.
-                Batas area adalah perkiraan tampilan di sekitar titik sampel,
-                bukan batas resmi dan bukan jaminan aman.
+                {info?.keterangan} Warna hanya berlaku di dalam petak. Batas
+                petak adalah perkiraan tampilan di sekitar titik sampel, bukan
+                batas resmi dan bukan jaminan aman.
             </p>
         </div>
     );
@@ -724,9 +724,9 @@ export function PetaLaut({
             {/* Kanvas peta */}
             <div className="relative h-[40rem] overflow-hidden border border-stone bg-wash lg:h-[42rem]">
                 {data && (
-                    <p className="pointer-events-none absolute top-[5.25rem] left-3 z-[500] hidden max-w-[16rem] border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
-                        Warna hanya berlaku di dalam area bertanda. Di luar itu
-                        laut tidak dinilai, bukan berarti aman.
+                    <p className="pointer-events-none absolute bottom-8 left-3 z-[500] hidden max-w-[16rem] border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
+                        Warna hanya berlaku di dalam petak. Di luar itu laut
+                        tidak dinilai, bukan berarti aman.
                     </p>
                 )}
                 {data ? (

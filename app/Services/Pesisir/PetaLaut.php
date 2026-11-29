@@ -54,9 +54,10 @@ final class PetaLaut
             $titik[] = [
                 'kunci' => $kunci,
                 'nama' => $zona['nama'],
+                'singkat' => $zona['singkat'] ?? $zona['nama'],
                 'lat' => (float) $zona['lat'],
                 'lon' => (float) $zona['lon'],
-                'radius_m' => (int) round(1000 * (float) ($zona['radius_km'] ?? 3.0)),
+                'sisi_m' => (int) round(1000 * (float) ($zona['sisi_km'] ?? 5.5)),
                 'durasi_jam' => $durasi,
                 'langkah' => $perLangkah,
             ];

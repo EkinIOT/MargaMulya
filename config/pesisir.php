@@ -106,28 +106,61 @@ return [
     'melaut' => [
         // Daerah tangkap. Kapal > 5 GT Kab. Tangerang umumnya ke P. Lancang, P. Laki, P. Bokor, P. Pari.
         // Koordinat PERKIRAAN kecuali P. Pari (DPL-BM Pulau Pari, 5°52'10" LS 106°36'43" BT).
-        // radius_km: jari-jari area yang digambar di peta di sekitar titik sampel. Ini perkiraan batas tampilan, bukan batas
-        // resmi daerah tangkap; penilaiannya tetap dihitung di satu titik sampel.
+        // sisi_km: sisi petak persegi yang digambar di peta, berpusat di titik sampel. Ini perkiraan batas tampilan, bukan
+        // batas resmi daerah tangkap; penilaiannya tetap dihitung di satu titik sampel (pusat petak).
         'zona' => [
             'pesisir' => [
                 'nama' => 'Perairan dekat pantai Marga Mulya (hingga ±4 mil)',
-                'lat' => -5.985, 'lon' => 106.520, 'radius_km' => 3.0, 'kedalaman_m' => 8, 'durasi_jam' => 6,
+                'lat' => -5.985, 'lon' => 106.520, 'sisi_km' => 5.5, 'kedalaman_m' => 8, 'durasi_jam' => 6,
                 'alias' => ['pesisir', 'dekat pantai', 'pinggir', 'pantai', 'tanjung kait', 'dekat'],
             ],
             'pulau_laki' => [
                 'nama' => 'Sekitar Pulau Laki',
-                'lat' => -5.975, 'lon' => 106.545, 'radius_km' => 3.0, 'kedalaman_m' => 15, 'durasi_jam' => 8,
+                'lat' => -5.975, 'lon' => 106.545, 'sisi_km' => 5.5, 'kedalaman_m' => 15, 'durasi_jam' => 8,
                 'alias' => ['laki', 'pulau laki'],
             ],
             'pulau_lancang' => [
                 'nama' => 'Sekitar Pulau Lancang',
-                'lat' => -5.930, 'lon' => 106.585, 'radius_km' => 3.0, 'kedalaman_m' => 20, 'durasi_jam' => 10,
+                'lat' => -5.930, 'lon' => 106.585, 'sisi_km' => 5.5, 'kedalaman_m' => 20, 'durasi_jam' => 10,
                 'alias' => ['lancang', 'pulau lancang', 'bokor', 'pulau bokor'],
             ],
             'pulau_pari' => [
                 'nama' => 'Sekitar Pulau Pari',
-                'lat' => -5.8695, 'lon' => 106.6121, 'radius_km' => 3.0, 'kedalaman_m' => 25, 'durasi_jam' => 12,
+                'lat' => -5.8695, 'lon' => 106.6121, 'sisi_km' => 5.5, 'kedalaman_m' => 25, 'durasi_jam' => 12,
                 'alias' => ['pari', 'pulau pari', 'seribu', 'kepulauan seribu', 'tengah'],
+            ],
+            // Laut lepas di depan Marga Mulya (tampil di peta prakiraan). Koordinat PERKIRAAN, belum disurvei: titik dipilih
+            // di utara desa dengan jarak ±6, ±12, dan ±17 km, dua lajur (barat dan timur). Geser lat/lon bila di peta
+            // ada area yang menyentuh daratan atau tidak sesuai daerah yang biasa dipakai nelayan.
+            'dekat_barat' => [
+                'nama' => 'Dekat pantai, sisi barat (depan Marga Mulya)', 'singkat' => 'Pantai barat', 'peta' => true,
+                'lat' => -5.972, 'lon' => 106.495, 'sisi_km' => 5.5, 'kedalaman_m' => 8, 'durasi_jam' => 6,
+                'alias' => ['dekat pantai barat', 'pantai barat'],
+            ],
+            'dekat_timur' => [
+                'nama' => 'Dekat pantai, sisi timur (arah Tanjung Kait)', 'singkat' => 'Pantai timur', 'peta' => true,
+                'lat' => -5.972, 'lon' => 106.545, 'sisi_km' => 5.5, 'kedalaman_m' => 8, 'durasi_jam' => 6,
+                'alias' => ['dekat pantai timur', 'pantai timur'],
+            ],
+            'tengah_barat' => [
+                'nama' => 'Perairan tengah, sisi barat', 'singkat' => 'Tengah barat', 'peta' => true,
+                'lat' => -5.922, 'lon' => 106.495, 'sisi_km' => 5.5, 'kedalaman_m' => 12, 'durasi_jam' => 8,
+                'alias' => ['perairan tengah barat', 'tengah barat'],
+            ],
+            'tengah_timur' => [
+                'nama' => 'Perairan tengah, sisi timur', 'singkat' => 'Tengah timur', 'peta' => true,
+                'lat' => -5.922, 'lon' => 106.545, 'sisi_km' => 5.5, 'kedalaman_m' => 12, 'durasi_jam' => 8,
+                'alias' => ['perairan tengah timur', 'tengah timur'],
+            ],
+            'lepas_barat' => [
+                'nama' => 'Laut lepas, sisi barat', 'singkat' => 'Lepas barat', 'peta' => true,
+                'lat' => -5.872, 'lon' => 106.495, 'sisi_km' => 5.5, 'kedalaman_m' => 16, 'durasi_jam' => 10,
+                'alias' => ['laut lepas barat', 'lepas barat'],
+            ],
+            'lepas_timur' => [
+                'nama' => 'Laut lepas, sisi timur', 'singkat' => 'Lepas timur', 'peta' => true,
+                'lat' => -5.872, 'lon' => 106.545, 'sisi_km' => 5.5, 'kedalaman_m' => 16, 'durasi_jam' => 10,
+                'alias' => ['laut lepas timur', 'lepas timur'],
             ],
         ],
         'zona_bawaan' => 'pesisir',

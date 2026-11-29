@@ -185,7 +185,7 @@ nonkomersial; penggunaan komersial butuh kunci API.
 
 ## 7. Catatan jujur
 
-- **Peta prakiraan** hanya menilai titik sampel daerah tangkap terdaftar. Area berwarna adalah perkiraan batas tampilan (`radius_km` di `config/pesisir.php`, dipotong garis tengah antar-titik), bukan batas resmi dan bukan jaminan aman; di luar area laut tidak dinilai. Lapisan pasang surut tidak ditampilkan karena datanya satu titik muka laut, bukan data spasial. Lapisan gelombang, angin, arah angin, dan hujan memakai nilai dari model di titik yang sama.
+- **Peta prakiraan** hanya menilai titik sampel daerah tangkap terdaftar. Petak berwarna adalah perkiraan batas tampilan (`sisi_km` di `config/pesisir.php`, persegi berpusat di titik sampel), bukan batas resmi dan bukan jaminan aman; di luar petak laut tidak dinilai. Lapisan pasang surut tidak ditampilkan karena datanya satu titik muka laut, bukan data spasial. Lapisan gelombang, angin, arah angin, dan hujan memakai nilai dari model di titik yang sama.
 - **Belum diuji dengan internet sungguhan.** Server pengembangan tidak bisa menjangkau Open-Meteo dan BMKG, jadi logika
   diuji dengan data sintetis berbentuk sama (`tools/validasi_pesisir.php`) dan HTTP palsu (`tests/Feature/PesisirTest.php`,
   lulus di GitHub Actions). Uji balik dengan kejadian nyata (`tools/uji_balik.php`) harus dijalankan di laptop yang
