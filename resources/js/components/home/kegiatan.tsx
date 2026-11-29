@@ -95,7 +95,7 @@ function periode(k: KegiatanDesa) {
     return null;
 }
 
-function StatusChip({ status }: { status: KegiatanDesa['status'] }) {
+export function StatusChip({ status }: { status: KegiatanDesa['status'] }) {
     const { label, className, Icon } = STATUS[status];
 
     return (
@@ -184,7 +184,7 @@ function fotoUtama(k: KegiatanDesa) {
     );
 }
 
-function KartuKegiatan({
+export function KartuKegiatan({
     kegiatan,
     onBuka,
 }: {
@@ -369,6 +369,42 @@ function RincianKegiatan({ kegiatan }: { kegiatan: KegiatanDesa }) {
     );
 }
 
+/** Jendela rincian satu kegiatan beserta bukti dokumentasinya. */
+export function DialogKegiatan({
+    dibuka,
+    onTutup,
+}: {
+    dibuka: KegiatanDesa | null;
+    onTutup: () => void;
+}) {
+    return (
+        <Dialog
+            open={dibuka !== null}
+            onOpenChange={(buka) => !buka && onTutup()}
+        >
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
+                {dibuka && (
+                    <>
+                        <DialogHeader className="text-left">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <StatusChip status={dibuka.status} />
+                                {dibuka.isSample && <SampleBadge />}
+                            </div>
+                            <DialogTitle className="text-left font-display text-[1.375rem] leading-snug font-bold text-navy">
+                                {dibuka.title}
+                            </DialogTitle>
+                            <DialogDescription>
+                                Rincian kegiatan dan bukti dokumentasinya.
+                            </DialogDescription>
+                        </DialogHeader>
+                        <RincianKegiatan kegiatan={dibuka} />
+                    </>
+                )}
+            </DialogContent>
+        </Dialog>
+    );
+}
+
 /** Daftar kegiatan desa dengan bukti foto. Kartu dibuka sebagai jendela rincian. */
 export function KegiatanSection({ kegiatan }: { kegiatan: KegiatanDesa[] }) {
     const [filter, setFilter] =
@@ -453,30 +489,7 @@ export function KegiatanSection({ kegiatan }: { kegiatan: KegiatanDesa[] }) {
                 )}
             </Container>
 
-            <Dialog
-                open={dibuka !== null}
-                onOpenChange={(buka) => !buka && setDibuka(null)}
-            >
-                <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
-                    {dibuka && (
-                        <>
-                            <DialogHeader className="text-left">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <StatusChip status={dibuka.status} />
-                                    {dibuka.isSample && <SampleBadge />}
-                                </div>
-                                <DialogTitle className="text-left font-display text-[1.375rem] leading-snug font-bold text-navy">
-                                    {dibuka.title}
-                                </DialogTitle>
-                                <DialogDescription>
-                                    Rincian kegiatan dan bukti dokumentasinya.
-                                </DialogDescription>
-                            </DialogHeader>
-                            <RincianKegiatan kegiatan={dibuka} />
-                        </>
-                    )}
-                </DialogContent>
-            </Dialog>
+            <DialogKegiatan dibuka={dibuka} onTutup={() => setDibuka(null)} />
         </section>
     );
 }

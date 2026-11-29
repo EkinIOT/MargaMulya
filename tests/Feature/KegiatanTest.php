@@ -66,6 +66,22 @@ class KegiatanTest extends TestCase
             ->where('kegiatan.0.title', 'Tampil'));
     }
 
+    public function test_beranda_memuat_pembangunan_berjalan_dan_selesai_tanpa_draf_atau_rencana(): void
+    {
+        Kegiatan::create($this->data(['judul' => 'Jalan', 'status' => 'berjalan', 'selesai' => null]));
+        Kegiatan::create($this->data(['judul' => 'Drainase', 'status' => 'selesai']));
+        Kegiatan::create($this->data(['judul' => 'Rencana', 'status' => 'direncanakan', 'mulai' => null, 'selesai' => null]));
+        Kegiatan::create($this->data(['judul' => 'Draf', 'status' => 'berjalan', 'diterbitkan' => false]));
+
+        $this->get(route('home'))->assertInertia(fn ($page) => $page
+            ->has('pembangunan.berjalan', 1)
+            ->where('pembangunan.berjalan.0.title', 'Jalan')
+            ->has('pembangunan.selesai', 1)
+            ->where('pembangunan.selesai.0.title', 'Drainase')
+            ->where('jumlahPembangunan.berjalan', 1)
+            ->where('jumlahPembangunan.selesai', 1));
+    }
+
     public function test_admin_mengunggah_foto_dan_foto_dapat_dibuka_publik(): void
     {
         $this->actingAs($this->admin());

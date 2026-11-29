@@ -54,7 +54,7 @@ export function UmkmPreview({
                             id="umkm-preview-title"
                             className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-navy"
                         >
-                            Produk dari tangan warga
+                            Produk Buatan Warga
                         </h2>
                         <SandRule />
                         <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">

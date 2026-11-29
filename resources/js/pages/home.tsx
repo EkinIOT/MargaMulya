@@ -7,7 +7,11 @@ import { JejakHijau } from '@/components/home/jejak-hijau';
 import { OfficeInfo } from '@/components/home/office-info';
 import { srcSet } from '@/components/home/photo';
 import { ServiceGrid } from '@/components/home/service-grid';
-import { TransparencyPreview } from '@/components/home/transparency-preview';
+import {
+    TransparencyPreview,
+    type JumlahPembangunan,
+    type PembangunanBeranda,
+} from '@/components/home/transparency-preview';
 import { UmkmPreview } from '@/components/home/umkm-preview';
 import { WisataPreview } from '@/components/home/wisata-preview';
 import { VillageStatistics } from '@/components/home/village-statistics';
@@ -19,11 +23,15 @@ export default function Home({
     jumlahProduk,
     destinasi,
     jumlahDestinasi,
+    pembangunan,
+    jumlahPembangunan,
 }: {
     produk: Produk[];
     jumlahProduk: number;
     destinasi: Destinasi[];
     jumlahDestinasi: number;
+    pembangunan: PembangunanBeranda;
+    jumlahPembangunan: JumlahPembangunan;
 }) {
     return (
         <>
@@ -51,7 +59,10 @@ export default function Home({
             <InfoPesisir />
             <VillageStatistics />
             <JejakHijau />
-            <TransparencyPreview />
+            <TransparencyPreview
+                pembangunan={pembangunan}
+                jumlah={jumlahPembangunan}
+            />
             <OfficeInfo />
         </>
     );
