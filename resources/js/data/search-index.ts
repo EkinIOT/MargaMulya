@@ -43,18 +43,11 @@ export const searchIndex: SearchEntry[] = [
             'umkm produk jualan beli pesan whatsapp harga kerajinan makanan oleh-oleh kerupuk batok anyaman kelapa potensi',
     },
     {
-        title: 'Wisata Desa: destinasi, peta, dan panduan kunjungan',
+        title: 'Wisata Desa: destinasi dan panduan kunjungan',
         type: 'Halaman',
         href: pages.wisata,
         keywords:
-            'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan liburan mangrove nelayan pesisir potensi',
-    },
-    {
-        title: 'Peta wisata: destinasi, ATM, dan fasilitas',
-        type: 'Bagian',
-        href: pages.petaDesa,
-        keywords:
-            'peta desa wisata lokasi umkm fasilitas umum atm bank masjid sekolah klinik pasar tambatan perahu rute google maps',
+            'wisata pantai destinasi rute google maps fasilitas jalan-jalan liburan mangrove nelayan pesisir potensi',
     },
     {
         title: 'Info Pesisir: banjir rob, layak melaut, dan Tanya Laut',

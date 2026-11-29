@@ -10,7 +10,6 @@ const popular = [
     { label: 'Pengumuman', href: '/informasi-desa?tab=pengumuman' },
     { label: 'Agenda desa', href: '/informasi-desa?tab=agenda' },
     { label: 'Jejak Hijau', href: '/#jejak-hijau' },
-    { label: 'Peta wisata', href: '/wisata#peta' },
     { label: 'Info Pesisir', href: '/info-pesisir' },
     { label: 'UMKM Desa', href: '/umkm' },
     { label: 'Wisata Desa', href: '/wisata' },

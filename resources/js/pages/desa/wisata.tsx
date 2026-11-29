@@ -10,33 +10,19 @@ import {
     buttonClass,
     textLinkClass,
 } from '@/components/home/primitives';
-import { PetaDesa } from '@/components/peta/peta-desa';
-import type { KategoriDesa, TitikDesa } from '@/components/peta/peta-desa-tipe';
 import {
     BlokDestinasi,
     DetailDestinasi,
     KartuDestinasi,
 } from '@/components/potensi/wisata';
 import { alamPesisir, pages } from '@/data/homepage';
-import { adaTitik } from '@/lib/peta';
 import { cn } from '@/lib/utils';
 import type { Destinasi } from '@/types/potensi';
 
 const deskripsi =
-    'Wisata pesisir Desa Marga Mulya: destinasi, panduan kunjungan, dan lokasinya di peta, lengkap dengan alam mangrove dan kehidupan nelayan.';
+    'Wisata pesisir Desa Marga Mulya: destinasi dan panduan kunjungan, lengkap dengan alam mangrove dan kehidupan nelayan.';
 
-export default function Wisata({
-    destinasi,
-    titikPeta = [],
-    kategoriPeta = [],
-    pusat,
-}: {
-    destinasi: Destinasi[];
-    titikPeta?: TitikDesa[];
-    kategoriPeta?: KategoriDesa[];
-    pusat: [number, number];
-}) {
-    const [fokus, setFokus] = useState<{ id: string; n: number } | null>(null);
+export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
     const [kategori, setKategori] = useState('');
     const [dibuka, setDibuka] = useState<Destinasi | null>(null);
 
@@ -50,34 +36,6 @@ export default function Wisata({
     const tampil = destinasi.filter(
         (d) => kategori === '' || d.category === kategori,
     );
-
-    // Semua destinasi bertitik ikut di peta, bersama ATM, masjid, sekolah, dan tempat lain.
-    const titik: TitikDesa[] = useMemo(
-        () => [
-            ...destinasi.filter(adaTitik).map((d) => ({
-                id: `wisata-${d.id}`,
-                name: d.name,
-                category: 'wisata',
-                categoryLabel: 'Wisata',
-                note: d.summary,
-                address: d.address,
-                hours: d.hours,
-                lat: d.lat as number,
-                lng: d.lng as number,
-                isSample: d.isSample,
-            })),
-            ...titikPeta,
-        ],
-        [destinasi, titikPeta],
-    );
-
-    function lihatDiPeta(id: number) {
-        setDibuka(null);
-        setFokus((f) => ({ id: `wisata-${id}`, n: (f?.n ?? 0) + 1 }));
-        document
-            .getElementById('peta')
-            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
 
     return (
         <>
@@ -141,14 +99,6 @@ export default function Wisata({
                                 >
                                     Lihat destinasi
                                 </a>
-                                {titik.length > 0 && (
-                                    <a
-                                        href="#peta"
-                                        className={buttonClass('outline-light')}
-                                    >
-                                        Lihat peta
-                                    </a>
-                                )}
                             </div>
                         </div>
                         <PhotoCredit
@@ -233,7 +183,6 @@ export default function Wisata({
                             <BlokDestinasi
                                 destinasi={destinasi[0]}
                                 nomor={null}
-                                onLihatPeta={lihatDiPeta}
                             />
                         </Reveal>
                     ) : (
@@ -256,7 +205,6 @@ export default function Wisata({
                                         destinasi={d}
                                         nomor={null}
                                         onBuka={setDibuka}
-                                        onLihatPeta={lihatDiPeta}
                                     />
                                 </Reveal>
                             ))}
@@ -265,53 +213,10 @@ export default function Wisata({
                 </Container>
             </section>
 
-            <section
-                id="peta"
-                aria-labelledby="peta-title"
-                className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
-            >
-                <CoastOrnament
-                    shape={4}
-                    corner="bottom-left"
-                    tone="wash"
-                    anchor="middle"
-                />
-                <Container className="relative">
-                    <div className="mb-6 flex max-w-[40rem] flex-col gap-3">
-                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                            Peta wisata
-                        </p>
-                        <h2
-                            id="peta-title"
-                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
-                        >
-                            Destinasi dan fasilitas di sekitarnya
-                        </h2>
-                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
-                            Pilih titik untuk melihat keterangan dan rute.
-                        </p>
-                    </div>
-                    <PetaDesa
-                        titik={titik}
-                        kategori={kategoriPeta}
-                        pusat={pusat}
-                        fokus={fokus}
-                        onDetail={(id) =>
-                            setDibuka(
-                                destinasi.find(
-                                    (d) => `wisata-${d.id}` === id,
-                                ) ?? null,
-                            )
-                        }
-                    />
-                </Container>
-            </section>
-
             <DetailDestinasi
                 destinasi={dibuka}
                 nomor={null}
                 onTutup={() => setDibuka(null)}
-                onLihatPeta={lihatDiPeta}
             />
 
             <section

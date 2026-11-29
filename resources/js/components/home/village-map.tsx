@@ -1,4 +1,3 @@
-import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { office } from '@/data/homepage';
 import { cn } from '@/lib/utils';
@@ -18,15 +17,7 @@ export function VillageMap({ className }: { className?: string }) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 text-[0.875rem]">
                 <p className="mm-muted text-ink-muted">
-                    Peta dari Google Maps. Lokasi wisata, ATM, dan fasilitas ada
-                    di{' '}
-                    <Link
-                        href="/wisata#peta"
-                        className="font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
-                    >
-                        peta wisata
-                    </Link>
-                    .
+                    Peta dari Google Maps.
                 </p>
                 <a
                     href={office.mapsUrl}

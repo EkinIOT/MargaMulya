@@ -322,7 +322,6 @@ export const pages = {
     transparansi: '/transparansi',
     galeri: '/galeri',
     pesisir: '/info-pesisir',
-    petaDesa: '/wisata#peta',
     kontak: '/kontak',
 } as const;
 
@@ -416,7 +415,7 @@ export const navItems: NavItem[] = [
             {
                 label: 'Wisata Desa',
                 href: pages.wisata,
-                description: 'Destinasi, peta wisata, ATM, dan fasilitas',
+                description: 'Destinasi pantai dan mangrove, panduan kunjungan',
             },
         ],
     },
@@ -474,12 +473,6 @@ export const serviceGrid = [
         label: 'Transparansi',
         description: 'Anggaran dan realisasi APBDes',
         href: pages.transparansi,
-    },
-    {
-        id: 'peta',
-        label: 'Peta Wisata',
-        description: 'Destinasi, ATM, dan fasilitas',
-        href: pages.petaDesa,
     },
     {
         id: 'pesisir',
@@ -605,7 +598,7 @@ export const potensiEkonomi = {
     ] as Potential[],
 };
 
-/** Alam dan kehidupan pesisir, di bawah peta Wisata Desa. */
+/** Alam dan kehidupan pesisir, di halaman Wisata Desa. */
 export const alamPesisir = {
     eyebrow: 'Alam dan kehidupan pesisir',
     title: 'Pesisir yang hidup',

@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
-import { DaftarAdmin, Lencana } from '@/components/admin/daftar-admin';
+import { DaftarAdmin } from '@/components/admin/daftar-admin';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
 
@@ -26,7 +26,7 @@ export default function DestinasiWisataIndex({ daftar }: { daftar: Baris[] }) {
                     <div className="min-w-0 flex-1 basis-80">
                         <Heading
                             title="Destinasi wisata"
-                            description="Destinasi di halaman Wisata Desa. Peta hanya tampil bila ada destinasi yang titik koordinatnya diisi."
+                            description="Destinasi yang tampil di halaman Wisata Desa."
                         />
                     </div>
                     <Button asChild>
@@ -46,16 +46,7 @@ export default function DestinasiWisataIndex({ daftar }: { daftar: Baris[] }) {
                     judul={(d) => d.nama}
                     kategori={(d) => d.kategori}
                     teksCari={(d) => `${d.nama} ${d.kategori} ${d.ringkasan}`}
-                    perluDilengkapi={(d) =>
-                        d.adaTitik
-                            ? null
-                            : 'Titik peta belum ditandai, destinasi belum muncul di peta.'
-                    }
-                    lencanaTambahan={(d) =>
-                        d.adaTitik ? (
-                            <Lencana nada="hijau">Ada di peta</Lencana>
-                        ) : null
-                    }
+                    perluDilengkapi={() => null}
                     info={(d) => (
                         <>
                             <p>{d.kategori}</p>

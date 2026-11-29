@@ -61,12 +61,6 @@ export const chatKnowledge: KnowledgeEntry[] = [
         kata: 'ajukan daftar produk jual titip katalog umkm usaha saya mendaftarkan dagangan',
     },
     {
-        judul: 'Peta wisata dan fasilitas',
-        isi: 'Peta di halaman Wisata Desa menampilkan destinasi wisata bersama ATM, bank, masjid, sekolah, klinik, pasar, UMKM, dan tambatan perahu. Pilih titik untuk melihat keterangan dan tombol rute di Google Maps.',
-        tautan: pages.petaDesa,
-        kata: 'peta desa wisata lokasi atm bank masjid sekolah klinik pasar fasilitas umkm rute arah jalan',
-    },
-    {
         judul: 'Info pesisir',
         isi: 'Halaman Info Pesisir menampilkan status banjir rob 7 hari ke depan, penilaian layak melaut menurut jenis perahu, daerah tangkap, dan jam berangkat, serta Tanya Laut untuk bertanya kondisi laut. Ini perkiraan model, bukan peringatan resmi BMKG.',
         tautan: pages.pesisir,
@@ -74,9 +68,9 @@ export const chatKnowledge: KnowledgeEntry[] = [
     },
     {
         judul: 'Wisata desa',
-        isi: 'Destinasi wisata desa tampil di halaman Wisata Desa, dengan fasilitas dan panduan kunjungan bila sudah diisi, peta bila titik lokasinya sudah ditandai, dan tombol buka di Google Maps.',
+        isi: 'Destinasi wisata desa tampil di halaman Wisata Desa, dengan fasilitas dan panduan kunjungan bila sudah diisi, dan tombol cari di Google Maps.',
         tautan: pages.wisata,
-        kata: 'wisata pantai peta destinasi rute lokasi jalan-jalan liburan',
+        kata: 'wisata pantai destinasi rute lokasi jalan-jalan liburan',
     },
 ];
 

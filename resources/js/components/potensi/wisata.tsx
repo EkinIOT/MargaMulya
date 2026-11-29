@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { SampleBadge, buttonClass } from '@/components/home/primitives';
-import { adaTitik, tautanGoogleMaps } from '@/lib/peta';
+import { tautanGoogleMaps } from '@/lib/peta';
 import { cn } from '@/lib/utils';
 import type { Destinasi } from '@/types/potensi';
 import { FotoCms, KreditFoto } from './foto';
@@ -174,17 +174,13 @@ export function BlokDestinasi({
     destinasi: d,
     nomor,
     balik = false,
-    onLihatPeta,
 }: {
     destinasi: Destinasi;
     /** Nomor penanda di peta. Null bila destinasi belum punya titik. */
     nomor: number | null;
     /** Foto di kanan pada layar lebar. */
     balik?: boolean;
-    onLihatPeta: (id: number) => void;
 }) {
-    const titik = adaTitik(d);
-
     return (
         <article
             id={`destinasi-${d.id}`}
@@ -255,24 +251,10 @@ export function BlokDestinasi({
                     <PanduanKunjungan destinasi={d} />
 
                     <div className="flex flex-wrap items-center gap-3 pt-1">
-                        {titik && (
-                            <button
-                                type="button"
-                                onClick={() => onLihatPeta(d.id)}
-                                className={buttonClass('primary')}
-                            >
-                                <MapPin className="size-4" aria-hidden="true" />
-                                Lihat di peta
-                            </button>
-                        )}
                         <TombolGoogleMaps
                             destinasi={d}
-                            teks={
-                                titik
-                                    ? 'Buka di Google Maps'
-                                    : 'Cari di Google Maps'
-                            }
-                            className={buttonClass(titik ? 'outline' : 'navy')}
+                            teks="Cari di Google Maps"
+                            className={buttonClass('navy')}
                         />
                     </div>
                 </div>
@@ -289,15 +271,11 @@ export function KartuDestinasi({
     destinasi: d,
     nomor,
     onBuka,
-    onLihatPeta,
 }: {
     destinasi: Destinasi;
     nomor: number | null;
     onBuka: (d: Destinasi) => void;
-    onLihatPeta: (id: number) => void;
 }) {
-    const titik = adaTitik(d);
-
     return (
         <article
             id={`destinasi-${d.id}`}
@@ -375,17 +353,6 @@ export function KartuDestinasi({
                         Lihat detail
                         <ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
-                    {titik && (
-                        <button
-                            type="button"
-                            onClick={() => onLihatPeta(d.id)}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[0.875rem] font-semibold text-navy underline-offset-4 hover:underline"
-                        >
-                            <MapPin className="size-4" aria-hidden="true" />
-                            Lihat di peta
-                            <span className="sr-only">: {d.name}</span>
-                        </button>
-                    )}
                 </div>
             </div>
         </article>
@@ -400,15 +367,11 @@ export function DetailDestinasi({
     destinasi: d,
     nomor,
     onTutup,
-    onLihatPeta,
 }: {
     destinasi: Destinasi | null;
     nomor: number | null;
     onTutup: () => void;
-    onLihatPeta: (id: number) => void;
 }) {
-    const titik = d ? adaTitik(d) : false;
-
     return (
         <Lembar
             open={d !== null}
@@ -467,29 +430,10 @@ export function DetailDestinasi({
                                 </p>
                             ))}
                             <div className="flex flex-wrap items-center gap-3 pt-1">
-                                {titik && (
-                                    <button
-                                        type="button"
-                                        onClick={() => onLihatPeta(d.id)}
-                                        className={buttonClass('primary')}
-                                    >
-                                        <MapPin
-                                            className="size-4"
-                                            aria-hidden="true"
-                                        />
-                                        Lihat di peta
-                                    </button>
-                                )}
                                 <TombolGoogleMaps
                                     destinasi={d}
-                                    teks={
-                                        titik
-                                            ? 'Buka di Google Maps'
-                                            : 'Cari di Google Maps'
-                                    }
-                                    className={buttonClass(
-                                        titik ? 'outline' : 'primary',
-                                    )}
+                                    teks="Cari di Google Maps"
+                                    className={buttonClass('primary')}
                                 />
                             </div>
                         </div>

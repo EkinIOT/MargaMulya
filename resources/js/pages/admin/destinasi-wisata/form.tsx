@@ -378,7 +378,7 @@ export default function DestinasiWisataForm({
                                         id="urutan"
                                         label="Urutan"
                                         wajib
-                                        hint="Angka kecil tampil lebih dulu. Nomor penanda di peta mengikuti urutan ini."
+                                        hint="Angka kecil tampil lebih dulu."
                                         error={errors.urutan}
                                     >
                                         <Input
@@ -415,7 +415,6 @@ export default function DestinasiWisataForm({
                                         destinasi={pratinjau}
                                         nomor={null}
                                         onBuka={() => {}}
-                                        onLihatPeta={() => {}}
                                     />
                                 </div>
                                 <p className="text-sm text-muted-foreground">

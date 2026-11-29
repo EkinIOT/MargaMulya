@@ -9,7 +9,6 @@ import {
     LayoutGrid,
     Landmark,
     MapPin,
-    MapPinned,
     Megaphone,
     Newspaper,
     Phone,
@@ -54,16 +53,6 @@ const kelompokNav: KelompokNav[] = [
                 title: 'Destinasi wisata',
                 href: '/admin/destinasi-wisata',
                 icon: MapPin,
-            },
-        ],
-    },
-    {
-        label: 'Peta Wisata',
-        items: [
-            {
-                title: 'Titik di peta',
-                href: '/admin/titik-peta',
-                icon: MapPinned,
             },
         ],
     },

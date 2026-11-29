@@ -156,14 +156,6 @@ Semua sumber luar diambil paralel (`Http::pool`), batas waktu 8 detik per sumber
 gagal dibaca atau ditulis, data tetap diambil langsung dan tidak dianggap sumber gagal. Peta memakai satu
 permintaan `/pesisir/peta` per profil perahu; menggeser waktu atau mengganti lapisan tidak memanggil server lagi.
 
-## 4a. Peta wisata dan fasilitas
-
-Peta di halaman Wisata (`/wisata#peta`, alamat lama `/peta-desa` dialihkan ke sini) menampilkan destinasi wisata bersama titik dari tabel `titik_peta`: ATM, bank, masjid, sekolah, klinik, pasar, UMKM, dan tambatan perahu. Titik diisi lewat `/admin/titik-peta`; destinasi wisata tetap dari menu Destinasi wisata.
-
-`php artisan peta:impor-osm` mengisi titik awal dari OpenStreetMap (batas desa bila ada, kalau tidak titik nama tempat dengan radius 1,5 km) dan mencetak `PESISIR_DESA_LAT` dan `PESISIR_DESA_LON` untuk `.env`. Pilihan: `--coba` (lihat tanpa menyimpan), `--hapus-contoh-lama`, `--radius=1500`. Data dicocokkan lewat `osm_id`, jadi aman dijalankan ulang. Data Google Maps tidak disalin karena ketentuan Google melarangnya; tiap titik punya tombol rute yang membuka Google Maps.
-
-Peta zona rawan rob sudah dihapus (tabel `zona_rob` dibuang lewat migrasi). Status rob desa tetap ada di halaman Info Pesisir.
-
 ## 5. Sumber data
 
 | Sumber               | Alamat                                                                                                                                 | Dipakai untuk                                                                                                                          |
