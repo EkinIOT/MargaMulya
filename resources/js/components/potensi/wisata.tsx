@@ -191,7 +191,7 @@ export function BlokDestinasi({
             aria-labelledby={`destinasi-judul-${d.id}`}
             className="scroll-mt-28"
         >
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-12">
                 <figure
                     className={cn('group lg:col-span-7', balik && 'lg:order-2')}
                 >

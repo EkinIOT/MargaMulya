@@ -134,8 +134,8 @@ const SIZE: Record<Size, string> = {
     lg: 'max-h-[36rem] w-[min(100%,56rem)]',
 };
 
-/** Batas opasitas semua ornamen latar: garis terkuat hanya 10%. */
-const OPASITAS_MAKS = 0.1;
+/** Batas opasitas semua ornamen latar: garis terkuat hanya 5%. */
+const OPASITAS_MAKS = 0.05;
 const SKALA_OPASITAS = OPASITAS_MAKS / 0.62;
 
 /** Ink colours per surface, all taken from the site palette. */
