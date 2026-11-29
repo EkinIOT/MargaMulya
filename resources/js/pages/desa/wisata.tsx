@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { ExternalLink } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ArusTengah, CoastOrnament } from '@/components/home/ornaments';
 import { Photo, PhotoCredit } from '@/components/home/photo';
@@ -18,6 +19,9 @@ import {
 import { alamPesisir, pages } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import type { Destinasi } from '@/types/potensi';
+
+const tautanWisataGoogle =
+    'https://www.google.com/maps/search/?api=1&query=Wisata+Desa+Marga+Mulya+Mauk+Tangerang';
 
 const deskripsi =
     'Wisata pesisir Desa Marga Mulya: destinasi dan panduan kunjungan, lengkap dengan alam mangrove dan kehidupan nelayan.';
@@ -98,6 +102,21 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                                     className="inline-flex min-h-12 items-center justify-center rounded-lg bg-cream px-6 text-[0.9375rem] font-semibold text-navy no-underline transition-colors hover:bg-white"
                                 >
                                     Lihat destinasi
+                                </a>
+                                <a
+                                    href={tautanWisataGoogle}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={buttonClass('outline-light')}
+                                >
+                                    Lihat di Google Maps
+                                    <ExternalLink
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
+                                    <span className="sr-only">
+                                        (membuka tab baru)
+                                    </span>
                                 </a>
                             </div>
                         </div>
