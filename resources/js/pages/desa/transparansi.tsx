@@ -56,8 +56,6 @@ export default function Transparansi({
                 </Container>
             </section>
 
-            <KegiatanSection kegiatan={kegiatan} />
-
             <section aria-label="Rincian APBDes" className="py-10 sm:py-14">
                 <Container className="flex flex-col gap-6">
                     {budgetGroups.map((group) => (
@@ -69,6 +67,8 @@ export default function Transparansi({
                     </p>
                 </Container>
             </section>
+
+            <KegiatanSection kegiatan={kegiatan} />
         </>
     );
 }
