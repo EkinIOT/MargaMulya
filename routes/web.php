@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AgendaController;
+use App\Http\Controllers\Admin\ApbdesController;
 use App\Http\Controllers\Admin\AspirasiController as AdminAspirasiController;
 use App\Http\Controllers\Admin\BeritaController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -86,6 +87,8 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::post('media', [AdminMediaController::class, 'store'])->middleware('throttle:60,1')->name('media.store');
         Route::get('profil', [ProfilController::class, 'edit'])->name('profil.edit');
         Route::put('profil', [ProfilController::class, 'update'])->name('profil.update');
+        Route::get('apbdes', [ApbdesController::class, 'edit'])->name('apbdes.edit');
+        Route::put('apbdes', [ApbdesController::class, 'update'])->name('apbdes.update');
         Route::get('kontak', [KontakController::class, 'edit'])->name('kontak.edit');
         Route::put('kontak', [KontakController::class, 'update'])->name('kontak.update');
         Route::get('aspirasi', [AdminAspirasiController::class, 'index'])->name('aspirasi.index');

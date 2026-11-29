@@ -12,24 +12,23 @@ type Ringkasan = {
     pengumumanPopup: number;
 };
 
-/** Modul CMS dan keadaannya. Yang belum dibuat masih memakai Data Contoh di situs. */
+/** Modul CMS yang bisa dikelola admin. */
 const MODUL = [
-    { nama: 'Pengumuman', href: '/admin/pengumuman', siap: true },
-    { nama: 'Kotak aspirasi', href: '/admin/aspirasi', siap: true },
-    { nama: 'Berita', href: '/admin/berita', siap: true },
-    { nama: 'Agenda', href: '/admin/agenda', siap: true },
-    { nama: 'Galeri foto', href: '/admin/galeri', siap: true },
-    { nama: 'Profil desa dan perangkat', href: '/admin/profil', siap: true },
-    { nama: 'Kontak desa', href: '/admin/kontak', siap: true },
+    { nama: 'Pengumuman', href: '/admin/pengumuman' },
+    { nama: 'Kotak aspirasi', href: '/admin/aspirasi' },
+    { nama: 'Berita', href: '/admin/berita' },
+    { nama: 'Agenda', href: '/admin/agenda' },
+    { nama: 'Galeri foto', href: '/admin/galeri' },
+    { nama: 'Profil desa dan perangkat', href: '/admin/profil' },
+    { nama: 'Kontak desa', href: '/admin/kontak' },
     {
         nama: 'Kegiatan dan bukti transparansi',
         href: '/admin/kegiatan',
-        siap: true,
     },
-    { nama: 'Data desa (grafik)', href: '/admin/data-desa', siap: true },
-    { nama: 'Ringkasan APBDes', siap: false },
-    { nama: 'Produk UMKM', href: '/admin/produk-umkm', siap: true },
-    { nama: 'Destinasi wisata', href: '/admin/destinasi-wisata', siap: true },
+    { nama: 'Data desa (grafik)', href: '/admin/data-desa' },
+    { nama: 'Ringkasan APBDes', href: '/admin/apbdes' },
+    { nama: 'Produk UMKM', href: '/admin/produk-umkm' },
+    { nama: 'Destinasi wisata', href: '/admin/destinasi-wisata' },
 ] as const;
 
 function Kartu({
@@ -104,28 +103,16 @@ export default function Dashboard({ ringkasan }: { ringkasan: Ringkasan }) {
                                 key={modul.nama}
                                 className="flex items-center justify-between gap-3 rounded-lg border px-4 py-3 text-sm"
                             >
-                                {'href' in modul ? (
-                                    <Link
-                                        href={modul.href}
-                                        className="font-medium underline-offset-4 hover:underline"
-                                    >
-                                        {modul.nama}
-                                    </Link>
-                                ) : (
-                                    <span>{modul.nama}</span>
-                                )}
-                                <Badge
-                                    variant={modul.siap ? 'default' : 'outline'}
+                                <Link
+                                    href={modul.href}
+                                    className="font-medium underline-offset-4 hover:underline"
                                 >
-                                    {modul.siap ? 'Aktif' : 'Belum dibuat'}
-                                </Badge>
+                                    {modul.nama}
+                                </Link>
+                                <Badge>Aktif</Badge>
                             </li>
                         ))}
                     </ul>
-                    <p className="mt-3 text-sm text-muted-foreground">
-                        Modul yang belum dibuat masih memakai Data Contoh di
-                        situs publik.
-                    </p>
                 </section>
             </div>
         </>

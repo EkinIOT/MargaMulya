@@ -13,6 +13,7 @@ import {
     Newspaper,
     Phone,
     Store,
+    Wallet,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -65,6 +66,7 @@ const kelompokNav: KelompokNav[] = [
                 icon: ClipboardCheck,
             },
             { title: 'Data desa', href: '/admin/data-desa', icon: ChartColumn },
+            { title: 'APBDes', href: '/admin/apbdes', icon: Wallet },
         ],
     },
     {

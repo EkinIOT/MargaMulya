@@ -754,113 +754,28 @@ export type BudgetGroup = {
 
 /**
  * Struktur mengikuti APBDes menurut Permendagri 20/2018: pendapatan,
- * belanja per bidang, dan pembiayaan. Semua angka adalah Data Contoh,
- * bukan anggaran Desa Marga Mulya.
+ * belanja per bidang, dan pembiayaan. Angkanya disimpan di database dan
+ * diedit admin lewat /admin/apbdes.
  */
 export const transparency = {
     eyebrow: 'Transparansi',
     title: 'Anggaran Pendapatan dan Belanja Desa',
     description: 'Rencana dan realisasi anggaran desa.',
-    year: 2026,
-    asOf: '31 Oktober 2026',
-    isSample: true,
     /**
      * Batas persentase realisasi untuk warna status. Di bawah `rendah` merah,
      * dari `rendah` sampai di bawah `baik` kuning, `baik` ke atas hijau.
-     * Pemerintah Desa dapat mengubahnya.
      */
     statusScale: { rendah: 50, baik: 80 },
     legalNote:
         'Kepala Desa wajib menginformasikan APBDes dan laporan realisasinya kepada masyarakat (Permendagri 20/2018 tentang Pengelolaan Keuangan Desa).',
-    groups: [
-        {
-            id: 'pendapatan',
-            title: 'Pendapatan',
-            description: 'Uang yang diterima desa',
-            lines: [
-                {
-                    label: 'Pendapatan Asli Desa',
-                    anggaran: 120_000_000,
-                    realisasi: 84_000_000,
-                },
-                {
-                    label: 'Dana Desa',
-                    anggaran: 1_050_000_000,
-                    realisasi: 735_000_000,
-                },
-                {
-                    label: 'Alokasi Dana Desa',
-                    anggaran: 620_000_000,
-                    realisasi: 465_000_000,
-                },
-                {
-                    label: 'Bagi Hasil Pajak dan Retribusi',
-                    anggaran: 60_000_000,
-                    realisasi: 15_000_000,
-                },
-                {
-                    label: 'Bantuan Keuangan Provinsi',
-                    anggaran: 300_000_000,
-                    realisasi: 0,
-                },
-                {
-                    label: 'Bantuan Keuangan Kabupaten',
-                    anggaran: 150_000_000,
-                    realisasi: 100_000_000,
-                },
-            ],
-        },
-        {
-            id: 'belanja',
-            title: 'Belanja',
-            description: 'Uang yang dipakai desa, per bidang',
-            lines: [
-                {
-                    label: 'Penyelenggaraan Pemerintahan Desa',
-                    anggaran: 900_000_000,
-                    realisasi: 765_000_000,
-                },
-                {
-                    label: 'Pelaksanaan Pembangunan Desa',
-                    anggaran: 950_000_000,
-                    realisasi: 420_000_000,
-                },
-                {
-                    label: 'Pembinaan Kemasyarakatan',
-                    anggaran: 180_000_000,
-                    realisasi: 126_000_000,
-                },
-                {
-                    label: 'Pemberdayaan Masyarakat',
-                    anggaran: 220_000_000,
-                    realisasi: 88_000_000,
-                },
-                {
-                    label: 'Penanggulangan Bencana, Darurat, dan Mendesak',
-                    anggaran: 100_000_000,
-                    realisasi: 25_000_000,
-                },
-            ],
-        },
-        {
-            id: 'pembiayaan',
-            title: 'Pembiayaan',
-            description: 'Penerimaan dikurangi pengeluaran pembiayaan',
-            lines: [
-                {
-                    label: 'Penerimaan: sisa anggaran tahun lalu',
-                    anggaran: 80_000_000,
-                    realisasi: 80_000_000,
-                },
-                {
-                    label: 'Pengeluaran: penyertaan modal BUMDes',
-                    anggaran: 30_000_000,
-                    realisasi: 0,
-                    sign: -1,
-                },
-            ],
-        },
-    ] satisfies BudgetGroup[],
+};
+
+/** Isi APBDes yang dikirim server: tahun, posisi per tanggal, dan kelompok angkanya. */
+export type Apbdes = {
+    year: number;
+    asOf: string;
+    isSample: boolean;
+    groups: BudgetGroup[];
 };
 
 /* ------------------------------------------------------------------ */

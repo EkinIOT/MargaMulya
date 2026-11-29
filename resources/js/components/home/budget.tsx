@@ -246,5 +246,3 @@ export function BudgetDetail({ group }: { group: BudgetGroup }) {
         </section>
     );
 }
-
-export const budgetGroups = transparency.groups;
