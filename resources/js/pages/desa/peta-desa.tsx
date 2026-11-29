@@ -7,8 +7,7 @@ import type {
     ZonaDesa,
 } from '@/components/peta/peta-desa-tipe';
 
-const deskripsi =
-    'Peta Desa Marga Mulya: lokasi UMKM, wisata, fasilitas umum, ATM, tambatan perahu, dan titik evakuasi, serta zona rawan banjir rob dengan status Aman, Hati-hati, dan Bahaya.';
+const deskripsi = 'Lokasi penting dan zona rawan rob di Marga Mulya.';
 
 export default function PetaDesaHalaman({
     titik,

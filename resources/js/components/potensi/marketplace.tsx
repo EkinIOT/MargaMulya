@@ -7,6 +7,7 @@ import {
     Reveal,
     SampleBadge,
     buttonClass,
+    textLinkClass,
 } from '@/components/home/primitives';
 import { CoastOrnament } from '@/components/home/ornaments';
 import { cn } from '@/lib/utils';
@@ -29,10 +30,10 @@ function cocok(produk: Produk, kata: string): boolean {
         .includes(kata);
 }
 
-type Urutan = 'unggulan' | 'termurah' | 'termahal' | 'nama';
+type Urutan = 'katalog' | 'termurah' | 'termahal' | 'nama';
 
 const pilihanUrutan: { nilai: Urutan; label: string }[] = [
-    { nilai: 'unggulan', label: 'Unggulan dulu' },
+    { nilai: 'katalog', label: 'Urutan katalog' },
     { nilai: 'termurah', label: 'Harga terendah' },
     { nilai: 'termahal', label: 'Harga tertinggi' },
     { nilai: 'nama', label: 'Nama A-Z' },
@@ -40,7 +41,7 @@ const pilihanUrutan: { nilai: Urutan; label: string }[] = [
 
 /** Produk tanpa harga selalu di urutan akhir saat diurutkan menurut harga. */
 function urutkan(daftar: Produk[], urutan: Urutan): Produk[] {
-    if (urutan === 'unggulan') {
+    if (urutan === 'katalog') {
         return daftar;
     }
 
@@ -101,7 +102,7 @@ export function Marketplace({
 }) {
     const [kueri, setKueri] = useState('');
     const [pilihan, setPilihan] = useState('');
-    const [urutan, setUrutan] = useState<Urutan>('unggulan');
+    const [urutan, setUrutan] = useState<Urutan>('katalog');
     const [dibuka, setDibuka] = useState<Produk | null>(null);
 
     const kata = kueri.trim().toLowerCase();
@@ -132,7 +133,7 @@ export function Marketplace({
     function bersihkan() {
         setKueri('');
         setPilihan('');
-        setUrutan('unggulan');
+        setUrutan('katalog');
     }
 
     return (
@@ -172,11 +173,14 @@ export function Marketplace({
                                 UMKM Desa Marga Mulya
                             </h1>
                             <p className="mm-muted max-w-[38rem] text-[1.0625rem] leading-[1.65] text-ink-muted sm:text-[1.1875rem]">
-                                Produk buatan warga pesisir. Pilih produknya,
-                                lalu pesan langsung ke penjual lewat WhatsApp.
-                                {adaSampel &&
-                                    ' Produk berlabel Data Contoh hanya gambaran tampilan sampai pelaku UMKM mengisinya lewat CMS.'}
+                                Produk warga, pesan langsung lewat WhatsApp.
                             </p>
+                            <a
+                                href="#ajukan-produk"
+                                className={textLinkClass('self-start')}
+                            >
+                                Punya produk? Ajukan ke katalog →
+                            </a>
                         </div>
                     </div>
                 </Container>

@@ -7,6 +7,7 @@ import {
     Reveal,
     textLinkClass,
 } from '@/components/home/primitives';
+import { AjukanProduk } from '@/components/potensi/ajukan-produk';
 import { Marketplace } from '@/components/potensi/marketplace';
 import { potensiEkonomi } from '@/data/homepage';
 import type { Produk } from '@/types/potensi';
@@ -28,6 +29,8 @@ export default function Umkm({
             </Head>
 
             <Marketplace produk={produk} kategori={kategoriProduk} />
+
+            <AjukanProduk kategori={kategoriProduk} />
 
             <section
                 aria-labelledby="potensi-ekonomi"

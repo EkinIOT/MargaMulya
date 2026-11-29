@@ -20,8 +20,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $urutan
  * @property bool $diterbitkan
  * @property bool $data_contoh
+ * @property bool $diajukan_warga
+ * @property string|null $pengaju_nama
  */
-#[Fillable(['nama', 'kategori', 'usaha', 'harga', 'satuan_harga', 'deskripsi', 'media_id', 'gambar', 'whatsapp', 'unggulan', 'urutan', 'diterbitkan', 'data_contoh'])]
+#[Fillable(['nama', 'kategori', 'usaha', 'harga', 'satuan_harga', 'deskripsi', 'media_id', 'gambar', 'whatsapp', 'unggulan', 'urutan', 'diterbitkan', 'data_contoh', 'diajukan_warga', 'pengaju_nama'])]
 class ProdukUmkm extends Model
 {
     protected $table = 'produk_umkm';
@@ -37,6 +39,7 @@ class ProdukUmkm extends Model
             'urutan' => 'integer',
             'diterbitkan' => 'boolean',
             'data_contoh' => 'boolean',
+            'diajukan_warga' => 'boolean',
         ];
     }
 

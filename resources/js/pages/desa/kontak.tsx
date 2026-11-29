@@ -5,7 +5,6 @@ import { CoastOrnament } from '@/components/home/ornaments';
 import {
     buttonClass,
     Container,
-    PageHeader,
     Reveal,
     textLinkClass,
 } from '@/components/home/primitives';
@@ -112,12 +111,7 @@ export default function Kontak() {
                 <meta name="description" content={contactIntro.description} />
             </Head>
 
-            <PageHeader
-                ornament={6}
-                eyebrow={contactIntro.eyebrow}
-                title={contactIntro.title}
-                description={contactIntro.description}
-            />
+            <h1 className="sr-only">Kontak Desa Marga Mulya</h1>
 
             <section
                 aria-label="Kantor, jam pelayanan, dan saluran komunikasi"

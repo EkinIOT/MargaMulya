@@ -15,7 +15,9 @@ class ProdukUmkmController extends Controller
 {
     public function index(): Response
     {
+        // Pengajuan warga yang belum ditinjau tampil paling atas.
         $daftar = ProdukUmkm::query()
+            ->orderByRaw('CASE WHEN diajukan_warga = 1 AND diterbitkan = 0 THEN 0 ELSE 1 END')
             ->orderBy('urutan')
             ->orderBy('id')
             ->get()
@@ -29,8 +31,8 @@ class ProdukUmkmController extends Controller
                 'foto' => $p->media_id ? Media::url($p->media_id) : null,
                 'gambar' => $p->media_id ? null : $p->gambar,
                 'adaWhatsapp' => $p->whatsapp !== null,
-                'unggulan' => $p->unggulan,
                 'urutan' => $p->urutan,
+                'pengajuan' => $p->diajukan_warga ? ($p->pengaju_nama ?? 'warga') : null,
                 'diterbitkan' => $p->diterbitkan,
                 'dataContoh' => $p->data_contoh,
             ]);
@@ -67,12 +69,15 @@ class ProdukUmkmController extends Controller
                 'media_id' => $produk_umkm->media_id,
                 'gambar' => $produk_umkm->gambar,
                 'whatsapp' => $produk_umkm->whatsapp,
-                'unggulan' => $produk_umkm->unggulan,
                 'urutan' => $produk_umkm->urutan,
                 'diterbitkan' => $produk_umkm->diterbitkan,
                 'data_contoh' => $produk_umkm->data_contoh,
             ],
             'kategori' => KontenDesa::KATEGORI_PRODUK,
+            'pengajuan' => $produk_umkm->diajukan_warga ? [
+                'nama' => $produk_umkm->pengaju_nama,
+                'tanggal' => $produk_umkm->created_at?->timezone('Asia/Jakarta')->translatedFormat('j F Y, H.i'),
+            ] : null,
         ]);
     }
 

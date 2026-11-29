@@ -14,8 +14,8 @@ type Baris = {
     foto: string | null;
     gambar: string | null;
     adaWhatsapp: boolean;
-    unggulan: boolean;
     urutan: number;
+    pengajuan: string | null;
     diterbitkan: boolean;
     dataContoh: boolean;
 };
@@ -31,7 +31,7 @@ export default function ProdukUmkmIndex({ daftar }: { daftar: Baris[] }) {
                     <div className="min-w-0 flex-1 basis-80">
                         <Heading
                             title="Produk UMKM"
-                            description="Produk di katalog UMKM Desa. Produk unggulan tampil paling awal dengan label Unggulan, lalu diurutkan dari angka urutan terkecil."
+                            description="Produk di katalog UMKM Desa. Pengajuan warga tampil paling atas dan baru muncul di situs setelah Anda mencentang Tampilkan di situs."
                         />
                     </div>
                     <Button asChild>
@@ -57,9 +57,13 @@ export default function ProdukUmkmIndex({ daftar }: { daftar: Baris[] }) {
                             : 'Nomor WhatsApp belum diisi, tombol pesan belum aktif.'
                     }
                     lencanaTambahan={(p) =>
-                        p.unggulan ? (
-                            <Lencana nada="navy">Unggulan</Lencana>
-                        ) : null
+                        p.pengajuan === null ? null : (
+                            <Lencana nada={p.diterbitkan ? 'hijau' : 'kuning'}>
+                                {p.diterbitkan
+                                    ? 'Dari warga'
+                                    : 'Pengajuan warga, perlu ditinjau'}
+                            </Lencana>
+                        )
                     }
                     info={(p) => (
                         <>

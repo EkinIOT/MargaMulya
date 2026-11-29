@@ -12,8 +12,7 @@ import { RobLengkap } from '@/components/pesisir/rob-lengkap';
 import { TanyaLaut } from '@/components/pesisir/tanya-laut';
 import { useJson, type Pilihan } from '@/components/pesisir/umum';
 
-const deskripsi =
-    'Peta prakiraan kondisi laut, status banjir rob, penilaian layak melaut, dan tanya jawab untuk nelayan dan warga pesisir Desa Marga Mulya.';
+const deskripsi = 'Status rob, kondisi laut, dan layak melaut.';
 
 type Pilihan3 = { perahu: string; zona: string; panjang: number | null };
 

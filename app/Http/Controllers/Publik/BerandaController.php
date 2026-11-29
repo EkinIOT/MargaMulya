@@ -32,7 +32,6 @@ class BerandaController extends Controller
 
         return Inertia::render('home', [
             'produk' => (clone $produk)
-                ->orderByDesc('unggulan')
                 ->orderBy('urutan')
                 ->orderBy('id')
                 ->limit(3)

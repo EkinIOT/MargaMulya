@@ -193,11 +193,6 @@ export function KartuProduk({
                     tagPosition="bottom-left"
                     className="aspect-[4/3]"
                 />
-                {produk.featured && (
-                    <span className="absolute top-2 left-2 rounded-none bg-navy px-2 py-1.5 text-[0.6875rem] leading-none font-semibold text-white sm:top-3 sm:left-3 sm:px-2.5 sm:text-[0.75rem]">
-                        Unggulan
-                    </span>
-                )}
             </div>
 
             <div
@@ -306,11 +301,6 @@ export function DetailProduk({
                             <span className="rounded-none bg-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-white">
                                 {produk.category}
                             </span>
-                            {produk.featured && (
-                                <span className="rounded-none border border-navy px-2.5 py-1.5 text-[0.75rem] leading-none font-semibold text-navy">
-                                    Unggulan
-                                </span>
-                            )}
                             {produk.isSample && <SampleBadge />}
                         </div>
 

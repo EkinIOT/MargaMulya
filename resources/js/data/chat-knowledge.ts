@@ -55,6 +55,12 @@ export const chatKnowledge: KnowledgeEntry[] = [
         kata: 'umkm produk jualan beli kerupuk batok anyaman usaha pesan whatsapp cari',
     },
     {
+        judul: 'Mengajukan produk UMKM',
+        isi: 'Warga bisa mengajukan produknya lewat formulir "Ajukan produk" di halaman UMKM Desa: isi nama pemilik, nama usaha, nama produk, kategori, harga, deskripsi, nomor WhatsApp, dan satu foto. Produk tampil di katalog setelah dicek pengelola desa. Gratis.',
+        tautan: `${pages.umkm}#ajukan-produk`,
+        kata: 'ajukan daftar produk jual titip katalog umkm usaha saya mendaftarkan dagangan',
+    },
+    {
         judul: 'Peta Desa dan zona rawan rob',
         isi: 'Halaman Peta Desa menampilkan lokasi UMKM, wisata, fasilitas umum, ATM, tambatan perahu, dan titik evakuasi. Layer Rawan Rob mewarnai zona menjadi Aman, Hati-hati, atau Bahaya dari prakiraan muka air laut dan ambang genangan tiap zona. Zona abu-abu berarti belum dinilai, bukan aman. Ini perkiraan model, bukan peringatan resmi BMKG.',
         tautan: pages.petaDesa,

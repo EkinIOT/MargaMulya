@@ -468,12 +468,12 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 className="relative scroll-mt-24 overflow-hidden py-10 sm:py-14"
             >
                 <CoastOrnament shape={4} corner="top-left" />
-                <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-x-14">
-                    <Reveal className="flex flex-col gap-5 lg:col-span-5">
+                <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-14">
+                    <Reveal className="flex flex-col gap-5 lg:col-span-7">
                         <h2 id="sejarah-title" className={heading}>
                             Sejarah terbentuknya desa
                         </h2>
-                        <div className="mm-muted flex flex-col gap-4 text-[1.0625rem] leading-[1.7] text-ink-muted">
+                        <div className="flex max-w-[40rem] flex-col gap-4 text-[1.0625rem] leading-[1.7] text-ink">
                             {(profil.sejarahNaskah ?? history.pendingNote)
                                 .split(/\n{2,}/)
                                 .map((paragraf) => (
@@ -481,36 +481,25 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                                 ))}
                         </div>
                     </Reveal>
-                    <Reveal delay={100} className="lg:col-span-7">
-                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
-                            Garis waktu
-                        </p>
-                        <ol className="relative mt-6 flex flex-col border-l-2 border-sand">
-                            {profil.sejarahTimeline.map((entry) => (
-                                <li
-                                    key={`${entry.date}-${entry.title}`}
-                                    className="relative grid gap-1 pb-9 pl-8 last:pb-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                    <Reveal delay={100} className="lg:col-span-5">
+                        <dl className="grid gap-px border border-stone bg-stone sm:grid-cols-2 lg:grid-cols-1">
+                            {history.fakta.map((f) => (
+                                <div
+                                    key={f.label}
+                                    className="flex flex-col gap-1 bg-white p-5"
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute top-2 -left-[0.5625rem] size-4 rounded-full border-[3px] border-cream bg-navy"
-                                    />
-                                    <p className="font-display text-[1.25rem] leading-tight font-bold text-navy">
-                                        {entry.date}
-                                    </p>
-                                    <div>
-                                        <p className="text-[1.0625rem] font-medium text-ink">
-                                            {entry.title}
-                                        </p>
-                                        {entry.source && (
-                                            <p className="mm-muted mt-1 text-[0.8125rem] text-ink-muted">
-                                                Sumber: {entry.source}
-                                            </p>
-                                        )}
-                                    </div>
-                                </li>
+                                    <dt className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                                        {f.label}
+                                    </dt>
+                                    <dd className="font-display text-[1.375rem] leading-tight font-bold text-navy">
+                                        {f.nilai}
+                                    </dd>
+                                </div>
                             ))}
-                        </ol>
+                        </dl>
+                        <p className="mm-muted mt-3 text-[0.8125rem] leading-relaxed text-ink-muted">
+                            {history.sumber}
+                        </p>
                     </Reveal>
                 </Container>
             </section>

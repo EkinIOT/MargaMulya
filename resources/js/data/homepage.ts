@@ -377,11 +377,6 @@ export const navItems: NavItem[] = [
                 description: 'Asal-usul dan catatan desa',
             },
             {
-                label: 'Peta Desa',
-                href: pages.petaDesa,
-                description: 'Lokasi, fasilitas, dan zona rob',
-            },
-            {
                 label: 'Perangkat Desa',
                 href: `${pages.profil}#perangkat`,
                 description: 'Susunan pemerintahan desa',
@@ -402,17 +397,6 @@ export const navItems: NavItem[] = [
                 href: informasiHref(tab.id),
                 description: tab.description,
             })),
-            {
-                label: 'Transparansi',
-                href: pages.transparansi,
-                description: 'APBDes dan bukti foto kegiatan desa',
-            },
-            {
-                label: 'Peta Desa',
-                href: pages.petaDesa,
-                description:
-                    'Lokasi UMKM, fasilitas, titik evakuasi, dan zona rob',
-            },
             {
                 label: 'Info Pesisir',
                 href: pages.pesisir,
@@ -436,6 +420,8 @@ export const navItems: NavItem[] = [
             },
         ],
     },
+    { label: 'Transparansi', href: pages.transparansi },
+    { label: 'Peta Desa', href: pages.petaDesa },
 ];
 
 /** Tombol di kanan header. Tidak dimasukkan ke deretan menu supaya navbar tetap lega. */
@@ -675,8 +661,7 @@ export const newsIntro = {
 export const informasiIntro = {
     eyebrow: 'Informasi Desa',
     title: 'Berita, pengumuman, agenda, dan data desa',
-    description:
-        'Semua informasi untuk warga dalam satu halaman. Pilih bagian yang ingin dibaca.',
+    description: 'Kabar dan data terbaru untuk warga.',
     sampleNote:
         'Pengumuman dan agenda di bawah ini adalah Data Contoh untuk memperlihatkan cara kerja CMS. Isi resmi diterbitkan Pemerintah Desa.',
 };
@@ -703,8 +688,7 @@ export const closing = {
 export const profile = {
     eyebrow: 'Profil Desa',
     title: 'Mengenal Desa Marga Mulya',
-    description:
-        'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang, Banten. Halaman ini memuat angka resmi yang sudah terverifikasi dan susunan pemerintahan desa.',
+    description: 'Desa pesisir di Kecamatan Mauk, Kabupaten Tangerang.',
     image: 'kantorDesa' as ImageKey,
     /** Kepadatan dihitung dari dua angka BPS di atas: 8.449 jiwa / 6,14 km². */
     density: Math.round(8449 / 6.14),
@@ -729,8 +713,7 @@ export type GalleryItem = {
 export const galleryIntro = {
     eyebrow: 'Galeri',
     title: 'Foto dari dan tentang pesisir.',
-    description:
-        'Pilih kategori, lalu ketuk foto untuk memperbesar. Pemerintah Desa dapat menambah dokumentasi asli lewat CMS.',
+    description: 'Ketuk foto untuk memperbesar.',
     note: 'Hanya foto Kantor Desa yang merupakan foto Desa Marga Mulya. Foto lain adalah foto ilustrasi dari Wikimedia Commons dan bukan dokumentasi kegiatan desa.',
 };
 
@@ -749,7 +732,7 @@ export const contactIntro = {
     eyebrow: 'Kontak',
     title: 'Hubungi desa, sampaikan usulan.',
     description:
-        'Gunakan formulir aspirasi untuk usulan, laporan lingkungan, atau pertanyaan. Kontak resmi akan tampil setelah dikonfirmasi Pemerintah Desa.',
+        'Alamat, jam pelayanan, dan formulir aspirasi Desa Marga Mulya, Kecamatan Mauk, Kabupaten Tangerang.',
 };
 
 export const aspirationCategories = [
@@ -786,8 +769,7 @@ export type BudgetGroup = {
 export const transparency = {
     eyebrow: 'Transparansi',
     title: 'Anggaran Pendapatan dan Belanja Desa',
-    description:
-        'Ringkasan APBDes: berapa yang direncanakan dan berapa yang sudah terlaksana. Angka diperbarui Pemerintah Desa lewat CMS.',
+    description: 'Rencana dan realisasi anggaran desa.',
     year: 2026,
     asOf: '31 Oktober 2026',
     isSample: true,
@@ -911,7 +893,13 @@ export const office = {
 
 export const history = {
     pendingNote:
-        'Naskah sejarah desa akan dimuat setelah diterima dari Pemerintah Desa. Sementara itu, berikut catatan kegiatan desa yang sudah terverifikasi dari sumber publik.',
+        'Desa Marga Mulya terbentuk pada 28 September 1983 sebagai pemekaran dari Desa Ketapang, Kecamatan Mauk.',
+    fakta: [
+        { label: 'Terbentuk', nilai: '28 September 1983' },
+        { label: 'Desa induk', nilai: 'Desa Ketapang, Kecamatan Mauk' },
+        { label: 'Hari jadi', nilai: 'Setiap 28 September' },
+    ],
+    sumber: 'Sumber: pemberitaan HUT Desa Marga Mulya (Comunitynews, September 2026; Banten Ekspres, September 2025) dan profil Kampung KB Bebulak (BKKBN).',
 };
 
 /** Bagian halaman Profil Desa, dipakai untuk navigasi di halaman dan menu. */

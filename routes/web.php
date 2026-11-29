@@ -23,6 +23,7 @@ use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\GaleriController;
 use App\Http\Controllers\Publik\InformasiDesaController;
 use App\Http\Controllers\Publik\MediaController;
+use App\Http\Controllers\Publik\PengajuanProdukController;
 use App\Http\Controllers\Publik\PetaDesaController;
 use App\Http\Controllers\Publik\ProfilDesaController;
 use App\Http\Controllers\Publik\TransparansiController;
@@ -40,6 +41,9 @@ Route::get('informasi-desa', InformasiDesaController::class)->name('desa.informa
 Route::get('umkm', UmkmController::class)->name('desa.umkm');
 Route::get('wisata', WisataController::class)->name('desa.wisata');
 Route::redirect('potensi', '/umkm', 301);
+Route::post('umkm/ajukan', [PengajuanProdukController::class, 'store'])
+    ->middleware('throttle:3,10')
+    ->name('umkm.ajukan');
 // Berita, pengumuman, dan agenda sekarang menjadi bagian Informasi Desa.
 Route::redirect('kegiatan', '/informasi-desa', 301);
 Route::get('transparansi', TransparansiController::class)->name('desa.transparansi');

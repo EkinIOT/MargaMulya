@@ -8,6 +8,7 @@ use App\Models\ProdukUmkm;
 use App\Models\User;
 use Database\Seeders\KontenDesaSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class UmkmWisataTest extends TestCase
@@ -170,19 +171,72 @@ class UmkmWisataTest extends TestCase
         $this->assertSame(0, DestinasiWisata::count());
     }
 
-    public function test_halaman_umkm_hanya_memuat_produk_terbit_dan_unggulan_lebih_dulu(): void
+    public function test_halaman_umkm_hanya_memuat_produk_terbit_sesuai_urutan(): void
     {
-        ProdukUmkm::create(['nama' => 'Biasa', 'kategori' => 'Pangan', 'deskripsi' => 'a', 'gambar' => 'produkKerupuk', 'urutan' => 1, 'diterbitkan' => true]);
-        ProdukUmkm::create(['nama' => 'Unggulan', 'kategori' => 'Kerajinan', 'deskripsi' => 'b', 'gambar' => 'produkBatok', 'urutan' => 5, 'unggulan' => true, 'diterbitkan' => true]);
+        ProdukUmkm::create(['nama' => 'Kedua', 'kategori' => 'Pangan', 'deskripsi' => 'a', 'gambar' => 'produkKerupuk', 'urutan' => 5, 'unggulan' => true, 'diterbitkan' => true]);
+        ProdukUmkm::create(['nama' => 'Pertama', 'kategori' => 'Kerajinan', 'deskripsi' => 'b', 'gambar' => 'produkBatok', 'urutan' => 1, 'diterbitkan' => true]);
         ProdukUmkm::create(['nama' => 'Draf', 'kategori' => 'Pangan', 'deskripsi' => 'c', 'gambar' => 'produkAnyaman', 'urutan' => 0, 'diterbitkan' => false]);
 
         $this->get(route('desa.umkm'))->assertInertia(fn ($page) => $page
             ->component('desa/umkm')
             ->has('produk', 2)
-            ->where('produk.0.name', 'Unggulan')
-            ->where('produk.0.featured', true)
-            ->where('produk.1.name', 'Biasa')
+            ->where('produk.0.name', 'Pertama')
+            ->where('produk.1.name', 'Kedua')
             ->has('kategoriProduk'));
+    }
+
+    /** @return array<string, mixed> */
+    private function pengajuan(array $ubah = []): array
+    {
+        return array_merge([
+            'pengaju_nama' => 'Bu Sari',
+            'usaha' => 'Dapur Bu Sari',
+            'nama' => 'Kerupuk Kerang',
+            'kategori' => 'Pangan',
+            'harga' => 'Rp15.000',
+            'satuan_harga' => 'per bungkus',
+            'deskripsi' => 'Kerupuk kerang hijau buatan sendiri.',
+            'whatsapp' => '0812-3456-7890',
+            'foto' => UploadedFile::fake()->image('kerupuk.jpg', 800, 600),
+            'setuju' => '1',
+            'website' => '',
+        ], $ubah);
+    }
+
+    public function test_warga_bisa_mengajukan_produk_yang_masuk_tersembunyi(): void
+    {
+        $this->post(route('umkm.ajukan'), $this->pengajuan())->assertRedirect();
+
+        $p = ProdukUmkm::sole();
+        $this->assertFalse($p->diterbitkan);
+        $this->assertTrue($p->diajukan_warga);
+        $this->assertFalse($p->data_contoh);
+        $this->assertSame('Bu Sari', $p->pengaju_nama);
+        $this->assertSame(15000, $p->harga);
+        $this->assertSame('6281234567890', $p->whatsapp);
+        $this->assertNotNull($p->media_id);
+
+        // Belum tampil di katalog sebelum ditinjau admin.
+        $this->get(route('desa.umkm'))->assertInertia(fn ($page) => $page->has('produk', 0));
+    }
+
+    public function test_pengajuan_produk_divalidasi(): void
+    {
+        $this->post(route('umkm.ajukan'), $this->pengajuan(['whatsapp' => '', 'setuju' => '0', 'foto' => null]))
+            ->assertSessionHasErrors(['whatsapp', 'setuju', 'foto']);
+
+        $this->post(route('umkm.ajukan'), $this->pengajuan(['foto' => UploadedFile::fake()->create('x.pdf', 10, 'application/pdf')]))
+            ->assertSessionHasErrors(['foto']);
+
+        $this->assertSame(0, ProdukUmkm::count());
+    }
+
+    public function test_pengajuan_dari_bot_tidak_disimpan(): void
+    {
+        $this->post(route('umkm.ajukan'), $this->pengajuan(['website' => 'http://spam.test']))->assertRedirect();
+
+        $this->assertSame(0, ProdukUmkm::count());
+        $this->assertSame(0, Media::count());
     }
 
     public function test_halaman_wisata_hanya_memuat_destinasi_terbit_sesuai_urutan(): void

@@ -131,8 +131,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                                 Wisata pesisir Marga Mulya
                             </h1>
                             <p className="mm-muted-dark text-[1.0625rem] leading-[1.65] text-mist-soft sm:text-[1.1875rem]">
-                                Pantai, mangrove, dan kehidupan nelayan di
-                                pesisir Kecamatan Mauk, Kabupaten Tangerang.
+                                Pantai, mangrove, dan kehidupan nelayan.
                             </p>
                             <div className="flex flex-wrap gap-3 pt-2">
                                 <a

@@ -26,7 +26,6 @@ type Produk = {
     media_id: number | null;
     gambar: string | null;
     whatsapp: string | null;
-    unggulan: boolean;
     urutan: number;
     diterbitkan: boolean;
     data_contoh: boolean;
@@ -40,16 +39,17 @@ type Isian = {
     satuan_harga: string;
     deskripsi: string;
     whatsapp: string;
-    unggulan: boolean;
     data_contoh: boolean;
 };
 
 export default function ProdukUmkmForm({
     produk,
     kategori,
+    pengajuan = null,
 }: {
     produk: Produk | null;
     kategori: string[];
+    pengajuan?: { nama: string | null; tanggal: string | null } | null;
 }) {
     const judul = produk ? 'Ubah produk' : 'Produk baru';
     const formProps = produk
@@ -64,7 +64,6 @@ export default function ProdukUmkmForm({
         satuan_harga: produk?.satuan_harga ?? '',
         deskripsi: produk?.deskripsi ?? '',
         whatsapp: produk?.whatsapp ?? '',
-        unggulan: produk?.unggulan ?? false,
         data_contoh: produk?.data_contoh ?? true,
     });
     const [foto, setFoto] = useState<FotoSumber>({ src: null, imageKey: null });
@@ -94,7 +93,7 @@ export default function ProdukUmkmForm({
         priceUnit: isian.satuan_harga.trim() || null,
         description: isian.deskripsi.trim() || 'Deskripsi produk.',
         whatsapp: digitWa.length >= 9 ? digitWa : null,
-        featured: isian.unggulan,
+        featured: false,
         isSample: isian.data_contoh,
         ...foto,
     };
@@ -107,6 +106,23 @@ export default function ProdukUmkmForm({
                     title={judul}
                     description="Isi empat bagian di bawah. Tanda Wajib harus diisi. Pembeli memesan lewat WhatsApp penjual, tanpa keranjang dan tanpa pembayaran di situs."
                 />
+                {pengajuan && (
+                    <div
+                        role="note"
+                        className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"
+                    >
+                        <p className="font-semibold">
+                            Diajukan warga
+                            {pengajuan.nama ? ` oleh ${pengajuan.nama}` : ''}
+                            {pengajuan.tanggal ? `, ${pengajuan.tanggal}` : ''}
+                        </p>
+                        <p className="mt-1">
+                            Periksa nama, harga, foto, dan nomor WhatsApp. Bila
+                            sudah sesuai, centang Tampilkan di situs lalu
+                            simpan. Bila tidak layak, hapus produk ini.
+                        </p>
+                    </div>
+                )}
                 <Form
                     {...formProps}
                     onInput={ikuti}
@@ -279,14 +295,6 @@ export default function ProdukUmkmForm({
                                             hint="Hilangkan centang untuk menyembunyikan produk tanpa menghapusnya."
                                             defaultChecked={
                                                 produk?.diterbitkan ?? true
-                                            }
-                                        />
-                                        <Pilihan
-                                            name="unggulan"
-                                            label="Produk unggulan"
-                                            hint="Tampil paling awal di katalog dan di Beranda, dengan label Unggulan."
-                                            defaultChecked={
-                                                produk?.unggulan ?? false
                                             }
                                         />
                                         <Pilihan
