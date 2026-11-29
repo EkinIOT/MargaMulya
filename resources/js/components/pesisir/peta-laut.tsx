@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { SandRule } from '../home/ornaments';
 import {
     angka,
     keInputWaktu,
@@ -55,25 +56,32 @@ type Muat = {
 
 /** Ambil data peta sekali per profil. Data lama tetap tampil selama dihitung ulang. */
 /** Jam di Marga Mulya (WIB), diperbarui tiap 30 detik. Memakai zona waktu Asia/Jakarta, bukan jam perangkat. */
-function useJamSetempat(): string {
-    const baca = () =>
-        new Intl.DateTimeFormat('id-ID', {
+function useJamSetempat(): { jam: string; tanggal: string } {
+    const baca = () => ({
+        jam: new Intl.DateTimeFormat('id-ID', {
             timeZone: 'Asia/Jakarta',
             hour: '2-digit',
             minute: '2-digit',
             hour12: false,
         })
             .format(new Date())
-            .replace(':', '.');
-    const [jam, setJam] = useState(baca);
+            .replace(':', '.'),
+        tanggal: new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+        }).format(new Date()),
+    });
+    const [waktuSetempat, setWaktuSetempat] = useState(baca);
 
     useEffect(() => {
-        const id = window.setInterval(() => setJam(baca()), 30_000);
+        const id = window.setInterval(() => setWaktuSetempat(baca()), 30_000);
 
         return () => window.clearInterval(id);
     }, []);
 
-    return jam;
+    return waktuSetempat;
 }
 
 function usePeta(profil: Profil) {
@@ -448,9 +456,8 @@ function Legenda({ lapis }: { lapis: LapisId }) {
                 Di luar area bertanda: laut tidak dinilai (bukan berarti aman)
             </p>
             <p className="mm-muted text-[0.8125rem] leading-[1.5] text-ink-muted">
-                {info?.keterangan} Warna hanya berlaku di dalam area bertanda.
-                Batas area adalah perkiraan tampilan di sekitar titik sampel,
-                bukan batas resmi dan bukan jaminan aman.
+                {info?.keterangan} Batas area adalah perkiraan tampilan di
+                sekitar titik sampel, bukan batas resmi dan bukan jaminan aman.
             </p>
         </div>
     );
@@ -674,411 +681,467 @@ export function PetaLaut({
     return (
         <article
             aria-labelledby="peta-laut-title"
-            className="flex flex-col gap-5 border border-stone bg-white p-4 sm:p-6"
+            className="flex flex-col gap-6"
         >
-            <header className="flex flex-col gap-2">
-                <h2
-                    id="peta-laut-title"
-                    className="font-display text-[1.375rem] leading-tight font-semibold text-navy"
-                >
-                    Peta prakiraan kondisi laut
-                </h2>
-                <p className="mm-muted max-w-[52rem] text-[1rem] leading-[1.65] text-ink-muted">
-                    Geser waktu untuk melihat perubahan prakiraan di tiap daerah
-                    tangkap. Warna menunjukkan kelayakan melaut menurut profil
-                    perahu Anda, dihitung dengan cara yang sama seperti Cek
-                    Layak Melaut.
-                </p>
+            <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                <div className="flex max-w-[44rem] flex-col gap-3">
+                    <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-terra-deep uppercase">
+                        Peta prakiraan · sampai 48 jam
+                    </p>
+                    <h2
+                        id="peta-laut-title"
+                        className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.12] font-bold tracking-[-0.01em] text-balance text-navy"
+                    >
+                        Kondisi laut di daerah tangkap
+                    </h2>
+                    <SandRule />
+                    <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                        Pilih daerah tangkap di peta, lalu geser waktu untuk
+                        melihat kelayakan melaut sampai 48 jam ke depan.
+                        Dihitung dengan cara yang sama seperti Cek Layak Melaut.
+                    </p>
+                </div>
+                <div className="flex flex-col border border-stone bg-white px-4 py-2.5">
+                    <p className="mm-muted text-[0.75rem] font-semibold tracking-[0.08em] text-ink-muted uppercase">
+                        Waktu setempat (WIB)
+                    </p>
+                    <p className="font-display text-[1.75rem] leading-tight font-bold text-navy tabular-nums">
+                        {jamSetempat.jam}
+                    </p>
+                    <p className="mm-muted text-[0.8125rem] text-ink-muted">
+                        {jamSetempat.tanggal}
+                    </p>
+                </div>
             </header>
 
-            <div className="grid gap-3 sm:grid-cols-3">
-                <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
-                    <span className="mm-muted">Jenis perahu</span>
-                    <select
-                        value={perahuDipilih}
-                        disabled={!pilihan.data}
-                        onChange={(e) =>
-                            onProfil({ perahu: e.target.value, panjang: '' })
-                        }
-                        className={pilihClass}
-                    >
-                        {pilihan.data ? (
-                            pilihan.data.perahu.map((p) => (
-                                <option key={p.kunci} value={p.kunci}>
-                                    {p.nama}
-                                </option>
-                            ))
-                        ) : (
-                            <option>Memuat…</option>
-                        )}
-                    </select>
-                </label>
-                <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
-                    <span className="mm-muted">Panjang perahu (m)</span>
-                    <input
-                        type="number"
-                        inputMode="decimal"
-                        min={3}
-                        max={40}
-                        step="0.5"
-                        value={profil.panjang}
-                        placeholder={panjangBawaan ? String(panjangBawaan) : ''}
-                        onChange={(e) => onProfil({ panjang: e.target.value })}
-                        className={pilihClass}
-                    />
-                </label>
-                <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
-                    <span className="mm-muted">Lama di laut (jam)</span>
-                    <input
-                        type="number"
-                        inputMode="numeric"
-                        min={1}
-                        max={48}
-                        step={1}
-                        value={profil.durasi}
-                        placeholder="sesuai daerah"
-                        onChange={(e) => onProfil({ durasi: e.target.value })}
-                        className={pilihClass}
-                    />
-                </label>
-            </div>
-            {data?.perahu && (
-                <p className="mm-muted -mt-2 text-[0.8125rem] leading-[1.55] text-ink-muted">
-                    {data.perahu.nama}, panjang {angka(data.perahu.panjang_m)}{' '}
-                    m. Batas BMKG perahu ini: angin{' '}
-                    {angka(data.perahu.batas_angin_kn)} kn, gelombang bahaya{' '}
-                    {angka(data.perahu.batas_gelombang_m, 2)} m, gelombang
-                    waspada {angka(data.perahu.waspada_gelombang_m, 2)} m.
-                    Mengubah profil menghitung ulang semua titik.
-                </p>
-            )}
-
-            {/* Kanvas peta */}
-            <div className="relative h-[40rem] overflow-hidden border border-stone bg-wash lg:h-[42rem]">
-                {data && waktu && (
-                    <div className="pointer-events-none absolute top-[5.25rem] left-3 z-[500] flex max-w-[16rem] flex-col gap-1.5">
-                        <p className="border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink">
-                            <span className="block">
-                                Waktu setempat sekarang:{' '}
-                                <b>{jamSetempat} WIB</b>
-                            </span>
-                            <span className="block">
-                                Prakiraan untuk: <b>{waktu.label}</b>
-                            </span>
-                        </p>
-                        <p className="hidden border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
-                            Warna hanya berlaku di dalam area bertanda. Di luar
-                            itu laut tidak dinilai, bukan berarti aman.
-                        </p>
-                    </div>
-                )}
-                {data ? (
-                    <Suspense
-                        fallback={
-                            <div className="absolute inset-0 grid place-items-center text-ink-muted">
-                                Memuat peta…
-                            </div>
-                        }
-                    >
-                        <PetaLeafletLaut
-                            data={data}
-                            idx={idx}
-                            lapis={lapis}
-                            terpilih={terpilih}
-                            onPilih={pilih}
-                            onGagalMuat={setUbinGagal}
-                        />
-                    </Suspense>
-                ) : (
-                    <div
-                        className="absolute inset-0 grid place-items-center p-6 text-center"
-                        aria-busy={status === 'memuat'}
-                    >
-                        {status === 'gagal' ? (
-                            <div className="flex max-w-[24rem] flex-col items-center gap-3">
-                                <p
-                                    role="alert"
-                                    className="text-[1rem] leading-[1.6] text-ink"
-                                >
-                                    Peta kondisi laut belum bisa dimuat. Data
-                                    tidak tersedia bukan berarti laut aman. Cek
-                                    Info BMKG atau tanya perangkat desa.
-                                </p>
-                                <button
-                                    type="button"
-                                    onClick={coba}
-                                    className="inline-flex min-h-11 items-center gap-2 bg-navy px-5 text-[0.9375rem] font-semibold text-white hover:bg-steel"
-                                >
-                                    <RefreshCw
-                                        className="size-4"
-                                        aria-hidden="true"
-                                    />
-                                    Coba lagi
-                                </button>
-                            </div>
-                        ) : (
-                            <p className="flex items-center gap-2 text-ink-muted">
-                                <LoaderCircle
-                                    className="size-5 animate-spin"
-                                    aria-hidden="true"
-                                />
-                                Memuat prakiraan kondisi laut…
-                            </p>
-                        )}
-                    </div>
-                )}
-
-                {data && (
-                    <>
-                        {/* Pemilih lapis */}
-                        <div
-                            role="group"
-                            aria-label="Lapisan peta"
-                            className="absolute top-3 right-3 left-14 z-[500] flex gap-1 overflow-x-auto lg:right-[24rem]"
+            <section
+                aria-label="Profil perahu"
+                className="flex flex-col gap-4 border border-stone bg-white p-4 sm:p-5"
+            >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-display text-[1.0625rem] font-bold text-navy">
+                        Profil perahu
+                    </h3>
+                    <p className="mm-muted text-[0.8125rem] text-ink-muted">
+                        Mengubah profil menghitung ulang semua daerah.
+                    </p>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                    <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
+                        <span className="mm-muted">Jenis perahu</span>
+                        <select
+                            value={perahuDipilih}
+                            disabled={!pilihan.data}
+                            onChange={(e) =>
+                                onProfil({
+                                    perahu: e.target.value,
+                                    panjang: '',
+                                })
+                            }
+                            className={pilihClass}
                         >
-                            {LAPIS.map((l) => (
-                                <button
-                                    key={l.id}
-                                    type="button"
-                                    aria-pressed={lapis === l.id}
-                                    onClick={() => setLapis(l.id)}
-                                    className={cn(
-                                        'min-h-10 shrink-0 border px-3 text-[0.875rem] font-semibold shadow-sm transition-colors',
-                                        lapis === l.id
-                                            ? 'border-navy bg-navy text-white'
-                                            : 'border-stone bg-white text-ink hover:border-navy',
-                                    )}
-                                >
-                                    {l.label}
-                                </button>
-                            ))}
-                        </div>
-
-                        {status === 'memuat' && (
-                            <p
-                                role="status"
-                                className="absolute top-16 left-14 z-[500] inline-flex items-center gap-2 border border-stone bg-white px-3 py-1.5 text-[0.8125rem] text-ink shadow-sm"
-                            >
-                                <LoaderCircle
-                                    className="size-4 animate-spin"
-                                    aria-hidden="true"
-                                />
-                                Menghitung ulang…
-                            </p>
-                        )}
-
-                        {status === 'gagal' && (
-                            <p
-                                role="alert"
-                                className="absolute top-16 left-14 z-[500] flex max-w-[22rem] items-center gap-3 border border-[#9b1c1c] bg-[#f4d4d4] px-3 py-2 text-[0.8125rem] text-[#6b1212] shadow-sm"
-                            >
-                                <span>
-                                    Pembaruan gagal. Yang tampil mungkin sudah
-                                    lama.
-                                </span>
-                                <button
-                                    type="button"
-                                    onClick={coba}
-                                    className="shrink-0 font-bold underline"
-                                >
-                                    Coba lagi
-                                </button>
-                            </p>
-                        )}
-
-                        {ubinGagal && (
-                            <p className="absolute right-3 bottom-8 z-[500] hidden max-w-[16rem] border border-stone bg-white px-3 py-2 text-[0.75rem] text-ink-muted shadow-sm lg:block">
-                                Peta dasar tidak termuat. Titik dan data tetap
-                                akurat, lihat tabel di bawah.
-                            </p>
-                        )}
-
-                        {/* Panel melayang (desktop) dan bottom sheet (HP) */}
-                        <section
-                            aria-label="Detail daerah tangkap"
-                            className={cn(
-                                'absolute inset-x-0 bottom-5 z-[600] flex flex-col border-t border-stone bg-white shadow-[0_-4px_16px_rgb(17_44_36/0.18)]',
-                                'lg:inset-x-auto lg:top-3 lg:right-3 lg:bottom-8 lg:w-[22rem] lg:border lg:shadow-md',
-                                panelTerbuka
-                                    ? 'max-h-[46%] lg:max-h-none'
-                                    : 'max-h-14 lg:max-h-none',
+                            {pilihan.data ? (
+                                pilihan.data.perahu.map((p) => (
+                                    <option key={p.kunci} value={p.kunci}>
+                                        {p.nama}
+                                    </option>
+                                ))
+                            ) : (
+                                <option>Memuat…</option>
                             )}
-                        >
-                            <button
-                                type="button"
-                                onClick={() => setPanelTerbuka((b) => !b)}
-                                aria-expanded={panelTerbuka}
-                                className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-stone px-4 text-left text-[0.9375rem] font-semibold text-navy lg:hidden"
-                            >
-                                {titik ? titik.nama : 'Detail daerah tangkap'}
-                                {panelTerbuka ? (
-                                    <ChevronDown
-                                        className="size-5"
-                                        aria-hidden="true"
-                                    />
-                                ) : (
-                                    <ChevronUp
-                                        className="size-5"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                            </button>
-                            <div
-                                className={cn(
-                                    'min-h-0 flex-1 overflow-y-auto p-4',
-                                    !panelTerbuka && 'hidden lg:block',
-                                )}
-                            >
-                                {titik ? (
-                                    <PanelTitik
-                                        data={data}
-                                        titik={titik}
-                                        idx={idx}
-                                        onTutup={() => pilih(null)}
-                                    />
-                                ) : (
-                                    <DaftarTitik
-                                        data={data}
-                                        idx={idx}
-                                        onPilih={pilih}
-                                    />
-                                )}
+                        </select>
+                    </label>
+                    <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
+                        <span className="mm-muted">Panjang perahu (m)</span>
+                        <input
+                            type="number"
+                            inputMode="decimal"
+                            min={3}
+                            max={40}
+                            step="0.5"
+                            value={profil.panjang}
+                            placeholder={
+                                panjangBawaan ? String(panjangBawaan) : ''
+                            }
+                            onChange={(e) =>
+                                onProfil({ panjang: e.target.value })
+                            }
+                            className={pilihClass}
+                        />
+                    </label>
+                    <label className="flex flex-col gap-1.5 text-[0.8125rem] font-semibold text-ink-muted">
+                        <span className="mm-muted">Lama di laut (jam)</span>
+                        <input
+                            type="number"
+                            inputMode="numeric"
+                            min={1}
+                            max={48}
+                            step={1}
+                            value={profil.durasi}
+                            placeholder="sesuai daerah"
+                            onChange={(e) =>
+                                onProfil({ durasi: e.target.value })
+                            }
+                            className={pilihClass}
+                        />
+                    </label>
+                </div>
+                {data?.perahu && (
+                    <dl className="grid grid-cols-3 gap-px border border-stone bg-stone text-[0.8125rem]">
+                        {[
+                            [
+                                'Batas angin BMKG',
+                                `${angka(data.perahu.batas_angin_kn)} kn`,
+                            ],
+                            [
+                                'Gelombang bahaya',
+                                `${angka(data.perahu.batas_gelombang_m, 2)} m`,
+                            ],
+                            [
+                                'Gelombang waspada',
+                                `${angka(data.perahu.waspada_gelombang_m, 2)} m`,
+                            ],
+                        ].map(([judul, isi]) => (
+                            <div key={judul} className="bg-wash px-3 py-2">
+                                <dt className="mm-muted text-ink-muted">
+                                    {judul}
+                                </dt>
+                                <dd className="text-[0.9375rem] font-semibold text-ink tabular-nums">
+                                    {isi}
+                                </dd>
                             </div>
-                            {titik && panelTerbuka && (
-                                <div className="shrink-0 border-t border-stone bg-white p-3">
+                        ))}
+                    </dl>
+                )}
+            </section>
+
+            <div className="border border-stone bg-white">
+                {/* Pemilih lapis */}
+                {data && (
+                    <div
+                        role="group"
+                        aria-label="Lapisan peta"
+                        className="flex items-center gap-1 overflow-x-auto border-b border-stone bg-white p-2"
+                    >
+                        <span className="mm-muted mr-2 hidden shrink-0 pl-2 text-[0.75rem] font-semibold tracking-[0.08em] text-ink-muted uppercase sm:block">
+                            Tampilkan
+                        </span>
+                        {LAPIS.map((l) => (
+                            <button
+                                key={l.id}
+                                type="button"
+                                aria-pressed={lapis === l.id}
+                                onClick={() => setLapis(l.id)}
+                                className={cn(
+                                    'min-h-10 shrink-0 border px-3.5 text-[0.875rem] font-semibold transition-colors',
+                                    lapis === l.id
+                                        ? 'border-navy bg-navy text-white'
+                                        : 'border-stone bg-white text-ink hover:border-navy',
+                                )}
+                            >
+                                {l.label}
+                            </button>
+                        ))}
+                    </div>
+                )}
+
+                {/* Kanvas peta */}
+                <div className="relative h-[36rem] overflow-hidden bg-wash lg:h-[40rem]">
+                    {data ? (
+                        <Suspense
+                            fallback={
+                                <div className="absolute inset-0 grid place-items-center text-ink-muted">
+                                    Memuat peta…
+                                </div>
+                            }
+                        >
+                            <PetaLeafletLaut
+                                data={data}
+                                idx={idx}
+                                lapis={lapis}
+                                terpilih={terpilih}
+                                onPilih={pilih}
+                                onGagalMuat={setUbinGagal}
+                            />
+                        </Suspense>
+                    ) : (
+                        <div
+                            className="absolute inset-0 grid place-items-center p-6 text-center"
+                            aria-busy={status === 'memuat'}
+                        >
+                            {status === 'gagal' ? (
+                                <div className="flex max-w-[24rem] flex-col items-center gap-3">
+                                    <p
+                                        role="alert"
+                                        className="text-[1rem] leading-[1.6] text-ink"
+                                    >
+                                        Peta kondisi laut belum bisa dimuat.
+                                        Data tidak tersedia bukan berarti laut
+                                        aman. Cek Info BMKG atau tanya perangkat
+                                        desa.
+                                    </p>
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            onCek(
-                                                titik.kunci,
-                                                keInputWaktu(
-                                                    data.langkah[idx].waktu,
-                                                ),
-                                                titik.durasi_jam,
-                                            )
-                                        }
-                                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-navy px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-steel"
+                                        onClick={coba}
+                                        className="inline-flex min-h-11 items-center gap-2 bg-navy px-5 text-[0.9375rem] font-semibold text-white hover:bg-steel"
                                     >
-                                        <Ship
+                                        <RefreshCw
                                             className="size-4"
                                             aria-hidden="true"
                                         />
-                                        Cek perjalanan ke lokasi ini
+                                        Coba lagi
                                     </button>
                                 </div>
+                            ) : (
+                                <p className="flex items-center gap-2 text-ink-muted">
+                                    <LoaderCircle
+                                        className="size-5 animate-spin"
+                                        aria-hidden="true"
+                                    />
+                                    Memuat prakiraan kondisi laut…
+                                </p>
                             )}
-                        </section>
+                        </div>
+                    )}
+
+                    {data && (
+                        <>
+                            {status === 'memuat' && (
+                                <p
+                                    role="status"
+                                    className="absolute top-3 left-14 z-[500] inline-flex items-center gap-2 border border-stone bg-white px-3 py-1.5 text-[0.8125rem] text-ink shadow-sm"
+                                >
+                                    <LoaderCircle
+                                        className="size-4 animate-spin"
+                                        aria-hidden="true"
+                                    />
+                                    Menghitung ulang…
+                                </p>
+                            )}
+
+                            {status === 'gagal' && (
+                                <p
+                                    role="alert"
+                                    className="absolute top-3 left-14 z-[500] flex max-w-[22rem] items-center gap-3 border border-[#9b1c1c] bg-[#f4d4d4] px-3 py-2 text-[0.8125rem] text-[#6b1212] shadow-sm"
+                                >
+                                    <span>
+                                        Pembaruan gagal. Yang tampil mungkin
+                                        sudah lama.
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={coba}
+                                        className="shrink-0 font-bold underline"
+                                    >
+                                        Coba lagi
+                                    </button>
+                                </p>
+                            )}
+
+                            {ubinGagal && (
+                                <p className="absolute right-3 bottom-8 z-[500] hidden max-w-[16rem] border border-stone bg-white px-3 py-2 text-[0.75rem] text-ink-muted shadow-sm lg:block">
+                                    Peta dasar tidak termuat. Titik dan data
+                                    tetap akurat, lihat tabel di bawah.
+                                </p>
+                            )}
+
+                            {/* Panel melayang (desktop) dan bottom sheet (HP) */}
+                            <section
+                                aria-label="Detail daerah tangkap"
+                                className={cn(
+                                    'absolute inset-x-0 bottom-5 z-[600] flex flex-col border-t border-stone bg-white shadow-[0_-4px_16px_rgb(17_44_36/0.18)]',
+                                    'lg:inset-x-auto lg:top-3 lg:right-3 lg:bottom-8 lg:w-[22rem] lg:border lg:shadow-md',
+                                    panelTerbuka
+                                        ? 'max-h-[46%] lg:max-h-none'
+                                        : 'max-h-14 lg:max-h-none',
+                                )}
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => setPanelTerbuka((b) => !b)}
+                                    aria-expanded={panelTerbuka}
+                                    className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-stone px-4 text-left text-[0.9375rem] font-semibold text-navy lg:hidden"
+                                >
+                                    {titik
+                                        ? titik.nama
+                                        : 'Detail daerah tangkap'}
+                                    {panelTerbuka ? (
+                                        <ChevronDown
+                                            className="size-5"
+                                            aria-hidden="true"
+                                        />
+                                    ) : (
+                                        <ChevronUp
+                                            className="size-5"
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                </button>
+                                <div
+                                    className={cn(
+                                        'min-h-0 flex-1 overflow-y-auto p-4',
+                                        !panelTerbuka && 'hidden lg:block',
+                                    )}
+                                >
+                                    {titik ? (
+                                        <PanelTitik
+                                            data={data}
+                                            titik={titik}
+                                            idx={idx}
+                                            onTutup={() => pilih(null)}
+                                        />
+                                    ) : (
+                                        <DaftarTitik
+                                            data={data}
+                                            idx={idx}
+                                            onPilih={pilih}
+                                        />
+                                    )}
+                                </div>
+                                {titik && panelTerbuka && (
+                                    <div className="shrink-0 border-t border-stone bg-white p-3">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                onCek(
+                                                    titik.kunci,
+                                                    keInputWaktu(
+                                                        data.langkah[idx].waktu,
+                                                    ),
+                                                    titik.durasi_jam,
+                                                )
+                                            }
+                                            className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-navy px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-steel"
+                                        >
+                                            <Ship
+                                                className="size-4"
+                                                aria-hidden="true"
+                                            />
+                                            Cek perjalanan ke lokasi ini
+                                        </button>
+                                    </div>
+                                )}
+                            </section>
+                        </>
+                    )}
+                </div>
+
+                {data && waktu && (
+                    <>
+                        {/* Timeline */}
+                        <div className="flex flex-col gap-3 border-t border-stone bg-wash p-4">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setMain((m) => !m)}
+                                    aria-pressed={main}
+                                    className="inline-flex min-h-11 items-center gap-2 bg-navy px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-steel"
+                                >
+                                    {main ? (
+                                        <Pause
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
+                                    ) : (
+                                        <Play
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                    {main ? 'Jeda' : 'Putar'}
+                                </button>
+                                <p className="flex flex-col" aria-live="polite">
+                                    <span className="font-display text-[1.125rem] leading-tight font-semibold text-navy">
+                                        Berangkat {waktu.label}
+                                    </span>
+                                    <span className="mm-muted text-[0.8125rem] text-ink-muted">
+                                        {jarakWaktu(waktu.jam)}, waktu setempat
+                                        (WIB)
+                                    </span>
+                                </p>
+                            </div>
+                            <input
+                                type="range"
+                                min={0}
+                                max={jumlah - 1}
+                                step={1}
+                                value={idx}
+                                onChange={(e) => {
+                                    setMain(false);
+                                    setIdx(Number(e.target.value));
+                                }}
+                                aria-label="Waktu keberangkatan yang diprakirakan"
+                                aria-valuetext={`${labelLangkah(waktu.jam)}, ${waktu.label}`}
+                                className="h-8 w-full cursor-pointer accent-navy"
+                            />
+                            <ol className="grid grid-cols-8 gap-1">
+                                {data.langkah.map((w, i) => {
+                                    const l = titik?.langkah[i];
+                                    const s = l
+                                        ? KEPUTUSAN[keputusanAman(l.keputusan)]
+                                        : null;
+
+                                    return (
+                                        <li key={w.jam}>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setMain(false);
+                                                    setIdx(i);
+                                                }}
+                                                aria-current={
+                                                    i === idx
+                                                        ? 'step'
+                                                        : undefined
+                                                }
+                                                aria-label={`${labelLangkah(w.jam)}, ${w.label}${s ? `, ${s.label}` : ''}`}
+                                                className={cn(
+                                                    'flex min-h-14 w-full flex-col items-center justify-center gap-1 border px-0.5 text-[0.75rem] font-semibold transition-colors sm:text-[0.8125rem]',
+                                                    i === idx
+                                                        ? 'border-navy bg-white text-navy'
+                                                        : 'border-transparent text-ink-muted hover:border-stone hover:bg-white',
+                                                )}
+                                            >
+                                                {labelPendek(w.jam)}
+                                                {s ? (
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className="grid size-5 place-items-center text-[0.75rem] leading-none font-bold"
+                                                        style={{
+                                                            backgroundColor:
+                                                                s.warna,
+                                                            color: s.teks,
+                                                        }}
+                                                    >
+                                                        {s.simbol}
+                                                    </span>
+                                                ) : (
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className="size-5"
+                                                    />
+                                                )}
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                            <p className="mm-muted text-[0.8125rem] text-ink-muted">
+                                {titik
+                                    ? `Kotak berwarna menunjukkan kelayakan ${titik.nama} bila berangkat pada waktu itu.`
+                                    : 'Pilih satu titik di peta untuk melihat kelayakannya di setiap waktu.'}
+                            </p>
+                        </div>
+
+                        <div className="border-t border-stone p-4">
+                            <Legenda lapis={lapis} />
+                        </div>
                     </>
                 )}
             </div>
 
             {data && waktu && (
                 <>
-                    {/* Timeline */}
-                    <div className="flex flex-col gap-3 border border-stone bg-wash p-4">
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                            <button
-                                type="button"
-                                onClick={() => setMain((m) => !m)}
-                                aria-pressed={main}
-                                className="inline-flex min-h-11 items-center gap-2 bg-navy px-4 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-steel"
-                            >
-                                {main ? (
-                                    <Pause
-                                        className="size-4"
-                                        aria-hidden="true"
-                                    />
-                                ) : (
-                                    <Play
-                                        className="size-4"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                {main ? 'Jeda' : 'Putar'}
-                            </button>
-                            <p className="flex flex-col" aria-live="polite">
-                                <span className="font-display text-[1.125rem] leading-tight font-semibold text-navy">
-                                    Berangkat {waktu.label}
-                                </span>
-                                <span className="mm-muted text-[0.8125rem] text-ink-muted">
-                                    {jarakWaktu(waktu.jam)}, waktu setempat
-                                    (WIB)
-                                </span>
-                            </p>
-                        </div>
-                        <input
-                            type="range"
-                            min={0}
-                            max={jumlah - 1}
-                            step={1}
-                            value={idx}
-                            onChange={(e) => {
-                                setMain(false);
-                                setIdx(Number(e.target.value));
-                            }}
-                            aria-label="Waktu keberangkatan yang diprakirakan"
-                            aria-valuetext={`${labelLangkah(waktu.jam)}, ${waktu.label}`}
-                            className="h-8 w-full cursor-pointer accent-navy"
-                        />
-                        <ol className="grid grid-cols-8 gap-1">
-                            {data.langkah.map((w, i) => {
-                                const l = titik?.langkah[i];
-                                const s = l
-                                    ? KEPUTUSAN[keputusanAman(l.keputusan)]
-                                    : null;
-
-                                return (
-                                    <li key={w.jam}>
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setMain(false);
-                                                setIdx(i);
-                                            }}
-                                            aria-current={
-                                                i === idx ? 'step' : undefined
-                                            }
-                                            aria-label={`${labelLangkah(w.jam)}, ${w.label}${s ? `, ${s.label}` : ''}`}
-                                            className={cn(
-                                                'flex min-h-14 w-full flex-col items-center justify-center gap-1 border px-0.5 text-[0.75rem] font-semibold transition-colors sm:text-[0.8125rem]',
-                                                i === idx
-                                                    ? 'border-navy bg-white text-navy'
-                                                    : 'border-transparent text-ink-muted hover:border-stone hover:bg-white',
-                                            )}
-                                        >
-                                            {labelPendek(w.jam)}
-                                            {s ? (
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="grid size-5 place-items-center text-[0.75rem] leading-none font-bold"
-                                                    style={{
-                                                        backgroundColor:
-                                                            s.warna,
-                                                        color: s.teks,
-                                                    }}
-                                                >
-                                                    {s.simbol}
-                                                </span>
-                                            ) : (
-                                                <span
-                                                    aria-hidden="true"
-                                                    className="size-5"
-                                                />
-                                            )}
-                                        </button>
-                                    </li>
-                                );
-                            })}
-                        </ol>
-                        <p className="mm-muted text-[0.8125rem] text-ink-muted">
-                            {titik
-                                ? `Kotak berwarna menunjukkan kelayakan ${titik.nama} bila berangkat pada waktu itu.`
-                                : 'Pilih satu titik di peta untuk melihat kelayakannya di setiap waktu.'}
-                        </p>
-                    </div>
-
-                    <Legenda lapis={lapis} />
-
                     {titik ? (
                         <WaktuTerbaik data={data} titik={titik} idx={idx} />
                     ) : null}
@@ -1087,7 +1150,7 @@ export function PetaLaut({
                         {DISCLAIMER}
                     </p>
 
-                    <details className="group border border-stone">
+                    <details className="group border border-stone bg-white">
                         <summary className="flex min-h-12 cursor-pointer items-center px-4 text-[0.9375rem] font-semibold text-navy">
                             Lihat data semua daerah sebagai tabel
                         </summary>
@@ -1096,7 +1159,7 @@ export function PetaLaut({
                         </div>
                     </details>
 
-                    <details className="group border border-stone">
+                    <details className="group border border-stone bg-white">
                         <summary className="flex min-h-12 cursor-pointer items-center px-4 text-[0.9375rem] font-semibold text-navy">
                             Sumber data dan batas prakiraan
                         </summary>
