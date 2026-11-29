@@ -427,7 +427,7 @@ export default function PetaLeafletLaut({
                 color: tampil.warna,
                 fillColor: tampil.warna,
                 weight: aktif ? 5 : 2.5,
-                fillOpacity: aktif ? 0.46 : 0.32,
+                fillOpacity: aktif ? 0.41 : 0.27,
             });
 
             if (aktif) {
