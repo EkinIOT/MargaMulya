@@ -50,6 +50,13 @@ export const searchIndex: SearchEntry[] = [
             'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan liburan mangrove nelayan pesisir potensi',
     },
     {
+        title: 'Info Pesisir: banjir rob, layak melaut, dan Tanya Laut',
+        type: 'Halaman',
+        href: pages.pesisir,
+        keywords:
+            'pesisir rob banjir pasang air laut nelayan melaut layak berangkat gelombang angin cuaca perahu tanya laut bmkg',
+    },
+    {
         title: 'Jejak Hijau: penanaman mangrove',
         type: 'Bagian Beranda',
         href: '/#jejak-hijau',

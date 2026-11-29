@@ -1,195 +1,20 @@
-import {
-    Anchor,
-    CircleHelp,
-    ShieldCheck,
-    Ship,
-    TriangleAlert,
-    Waves,
-} from 'lucide-react';
+import { Anchor, Ship, TriangleAlert, Waves } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { CoastOrnament, SandRule } from './ornaments';
-import { Container, Reveal } from './primitives';
+import { ArrowRight } from 'lucide-react';
+import { AppLink, buttonClass, Container, Reveal } from './primitives';
 
-/* ------------------------------------------------------------------ */
-/* Bentuk data dari endpoint /pesisir/* (lihat docs/PESISIR.md)        */
-/* ------------------------------------------------------------------ */
-
-type PuncakRob = {
-    label_waktu: string;
-    level: string;
-    label: string;
-    muka_air_total_m: number;
-    perkiraan_genangan_m: number | null;
-};
-
-type Rob = {
-    status: string;
-    label: string;
-    ringkasan: string;
-    mode: string;
-    keyakinan: string;
-    puncak: PuncakRob[];
-    puncak_berikut: PuncakRob | null;
-    tindakan: string[];
-};
-
-type Indikator = {
-    nama: string;
-    status: string;
-    pesan?: string;
-    nilai?: number;
-    satuan?: string;
-};
-
-type Melaut = {
-    keputusan: string;
-    label: string;
-    ringkasan: string;
-    jendela: { label: string; durasi_jam: number };
-    perahu: { kunci?: string | null; nama?: string };
-    zona: { kunci: string | null; nama: string };
-    indikator: Indikator[];
-    jam: {
-        jam: string;
-        status: string;
-        angin_kn: number | null;
-        gelombang_m: number | null;
-    }[];
-    saran: { pulang_sebelum_label?: string } | null;
-};
-
-type Pilihan = {
-    zona: { kunci: string; nama: string }[];
-    perahu: { kunci: string; nama: string }[];
-    bawaan: { zona: string; perahu: string };
-};
-
-/* ------------------------------------------------------------------ */
-/* Pengambil data                                                      */
-/* ------------------------------------------------------------------ */
-
-type Keadaan<T> = { status: 'memuat' | 'gagal' | 'siap'; data: T | null };
-
-function useJson<T>(url: string | null): Keadaan<T> {
-    const [keadaan, setKeadaan] = useState<Keadaan<T> & { url: string | null }>(
-        {
-            status: 'memuat',
-            data: null,
-            url,
-        },
-    );
-
-    useEffect(() => {
-        if (!url) {
-            return;
-        }
-
-        const batal = new AbortController();
-
-        fetch(url, {
-            headers: { Accept: 'application/json' },
-            signal: batal.signal,
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    throw new Error(String(res.status));
-                }
-
-                return res.json() as Promise<T>;
-            })
-            .then((data) => setKeadaan({ status: 'siap', data, url }))
-            .catch((galat: unknown) => {
-                if ((galat as { name?: string })?.name !== 'AbortError') {
-                    setKeadaan({ status: 'gagal', data: null, url });
-                }
-            });
-
-        return () => batal.abort();
-    }, [url]);
-
-    // Selama alamat baru belum selesai dimuat, tampilkan keadaan memuat.
-    return keadaan.url === url ? keadaan : { status: 'memuat', data: null };
-}
-
-/* ------------------------------------------------------------------ */
-/* Warna status: selalu disertai ikon dan teks, tidak hanya warna      */
-/* ------------------------------------------------------------------ */
-
-const WARNA = {
-    baik: 'border-navy bg-navy text-white',
-    waspada: 'border-[#8a6a12] bg-[#f3e9c6] text-[#5c4709]',
-    siaga: 'border-[#a14a12] bg-[#f6dfcc] text-[#6e300a]',
-    bahaya: 'border-[#9b1c1c] bg-[#f4d4d4] text-[#6b1212]',
-    netral: 'border-stone bg-white text-ink',
-} as const;
-
-const TINGKAT: Record<string, keyof typeof WARNA> = {
-    aman: 'baik',
-    waspada: 'waspada',
-    siaga: 'siaga',
-    awas: 'bahaya',
-    layak: 'baik',
-    hati_hati: 'waspada',
-    tidak_layak: 'bahaya',
-};
-
-function ikonTingkat(kunci: keyof typeof WARNA) {
-    if (kunci === 'baik') return ShieldCheck;
-    if (kunci === 'netral') return CircleHelp;
-
-    return TriangleAlert;
-}
-
-function Lencana({ nilai, label }: { nilai: string; label: string }) {
-    const kunci = TINGKAT[nilai] ?? 'netral';
-    const Ikon = ikonTingkat(kunci);
-
-    return (
-        <p
-            className={cn(
-                'inline-flex items-center gap-2.5 border-[1.5px] px-4 py-2.5 font-display text-[1.375rem] leading-none font-bold',
-                WARNA[kunci],
-            )}
-        >
-            <Ikon className="size-5" aria-hidden="true" />
-            {label}
-        </p>
-    );
-}
-
-const SEL_JAM: Record<string, string> = {
-    ok: 'bg-navy/80',
-    info: 'bg-navy/80',
-    waspada: 'bg-[#c9a227]',
-    bahaya: 'bg-[#b42323]',
-};
-
-/* ------------------------------------------------------------------ */
-/* Kartu                                                               */
-/* ------------------------------------------------------------------ */
-
-function KartuKosong({
-    keadaan,
-    judulGagal,
-}: {
-    keadaan: 'memuat' | 'gagal';
-    judulGagal: string;
-}) {
-    return keadaan === 'memuat' ? (
-        <div className="flex flex-col gap-3" aria-busy="true">
-            <div className="h-11 w-44 animate-pulse bg-tint" />
-            <div className="h-4 w-full animate-pulse bg-tint" />
-            <div className="h-4 w-4/5 animate-pulse bg-tint" />
-            <p className="sr-only">Memuat data pesisir</p>
-        </div>
-    ) : (
-        <p className="mm-muted text-[1rem] leading-[1.6] text-ink-muted">
-            {judulGagal} Cek Info BMKG atau tanya perangkat desa sebelum
-            memutuskan.
-        </p>
-    );
-}
+import {
+    KartuKosong,
+    Lencana,
+    pilihClass,
+    SEL_JAM,
+    useJson,
+    type Melaut,
+    type Pilihan,
+    type Rob,
+} from '@/components/pesisir/umum';
 
 function KartuRob() {
     const { status, data } = useJson<Rob>('/pesisir/rob');
@@ -278,9 +103,6 @@ function KartuRob() {
         </article>
     );
 }
-
-const pilihClass =
-    'min-h-11 w-full rounded-none border-[1.5px] border-stone bg-white px-3 text-[0.9375rem] text-ink focus-visible:border-navy';
 
 function KartuMelaut() {
     const pilihan = useJson<Pilihan>('/pesisir/pilihan');
@@ -534,11 +356,20 @@ export function InfoPesisir() {
                     )}
                 </Reveal>
 
-                <p className="mm-muted max-w-[50rem] text-[0.8125rem] leading-[1.6] text-ink-muted">
-                    Sumber: BMKG dan Open-Meteo (CC BY 4.0). Ini perkiraan
-                    model, tidak menggantikan peringatan resmi BMKG, BPBD, atau
-                    syahbandar.
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+                    <p className="mm-muted max-w-[50rem] text-[0.8125rem] leading-[1.6] text-ink-muted">
+                        Sumber: BMKG dan Open-Meteo (CC BY 4.0). Ini perkiraan
+                        model, tidak menggantikan peringatan resmi BMKG, BPBD,
+                        atau syahbandar.
+                    </p>
+                    <AppLink
+                        href="/info-pesisir"
+                        className={buttonClass('primary')}
+                    >
+                        Buka halaman Info Pesisir
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                    </AppLink>
+                </div>
             </Container>
         </section>
     );

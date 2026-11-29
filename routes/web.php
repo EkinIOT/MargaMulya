@@ -43,6 +43,7 @@ Route::get('transparansi', TransparansiController::class)->name('desa.transparan
 // Foto unggahan admin (bukti dokumentasi kegiatan).
 Route::get('media/{media}', [MediaController::class, 'show'])->name('media.show');
 Route::get('galeri', GaleriController::class)->name('desa.galeri');
+Route::inertia('info-pesisir', 'desa/info-pesisir')->name('desa.pesisir');
 Route::inertia('kontak', 'desa/kontak')->name('desa.kontak');
 Route::post('kontak', [AspirasiController::class, 'store'])
     ->middleware('throttle:5,1')

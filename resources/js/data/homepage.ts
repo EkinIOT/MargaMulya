@@ -321,6 +321,7 @@ export const pages = {
     wisata: '/wisata',
     transparansi: '/transparansi',
     galeri: '/galeri',
+    pesisir: '/info-pesisir',
     kontak: '/kontak',
 } as const;
 
@@ -405,6 +406,11 @@ export const navItems: NavItem[] = [
                 href: pages.transparansi,
                 description: 'APBDes dan bukti foto kegiatan desa',
             },
+            {
+                label: 'Info Pesisir',
+                href: pages.pesisir,
+                description: 'Status rob, layak melaut, dan Tanya Laut',
+            },
         ],
     },
     {
@@ -438,6 +444,7 @@ export const footerLinks: NavLink[] = [
     { label: 'Profil Desa', href: pages.profil },
     { label: 'Informasi Desa', href: pages.informasi },
     { label: 'Transparansi', href: pages.transparansi },
+    { label: 'Info Pesisir', href: pages.pesisir },
     { label: 'UMKM Desa', href: pages.umkm },
     { label: 'Wisata Desa', href: pages.wisata },
     { label: 'Galeri', href: pages.galeri },
@@ -481,6 +488,12 @@ export const serviceGrid = [
         label: 'Peta Desa',
         description: 'Wilayah dan lokasi kantor',
         href: `${pages.profil}#peta`,
+    },
+    {
+        id: 'pesisir',
+        label: 'Info Pesisir',
+        description: 'Rob dan layak melaut',
+        href: pages.pesisir,
     },
     {
         id: 'umkm',

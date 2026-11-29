@@ -55,6 +55,12 @@ export const chatKnowledge: KnowledgeEntry[] = [
         kata: 'umkm produk jualan beli kerupuk batok anyaman usaha pesan whatsapp cari',
     },
     {
+        judul: 'Info pesisir',
+        isi: 'Halaman Info Pesisir menampilkan status banjir rob 7 hari ke depan, penilaian layak melaut menurut jenis perahu, daerah tangkap, dan jam berangkat, serta Tanya Laut untuk bertanya kondisi laut. Ini perkiraan model, bukan peringatan resmi BMKG.',
+        tautan: pages.pesisir,
+        kata: 'pesisir rob banjir pasang surut air laut nelayan melaut layak berangkat gelombang angin cuaca perahu tanya laut',
+    },
+    {
         judul: 'Wisata desa',
         isi: 'Destinasi wisata desa tampil di halaman Wisata Desa, dengan fasilitas dan panduan kunjungan bila sudah diisi, peta bila titik lokasinya sudah ditandai, dan tombol buka di Google Maps.',
         tautan: pages.wisata,
