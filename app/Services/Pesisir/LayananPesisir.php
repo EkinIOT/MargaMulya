@@ -3,7 +3,6 @@
 namespace App\Services\Pesisir;
 
 use App\Models\Pengaturan;
-use App\Models\ZonaRob;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Http\Client\ConnectionException;
@@ -121,71 +120,6 @@ class LayananPesisir
             'ambang_tanggal' => $atur['ambang_tanggal'] ? strtotime((string) $atur['ambang_tanggal']) : null,
             'sekarang' => $sekarang,
         ]);
-    }
-
-    /**
-     * Status rob tiap zona peta pada setiap puncak pasang 7 hari ke depan. Memakai hasil rob()
-     * yang sama (cache yang sama), jadi tidak bisa bertentangan dengan status desa.
-     *
-     * @return array<string, mixed>
-     */
-    public function zonaRob(?int $sekarang = null): array
-    {
-        $rob = $this->rob($sekarang);
-        $k = config('pesisir.rob');
-        $puncak = (array) ($rob['puncak'] ?? []);
-        $sigma = (float) ($rob['ambang']['ketidakpastian_sigma_m'] ?? $k['sigma_muka_air_m']);
-        $tersedia = $puncak !== [] && ($rob['mode'] ?? '') !== 'astronomis';
-        $zona = [];
-
-        foreach ($this->zonaTerbit() as $z) {
-            $baris = [];
-
-            foreach ($puncak as $p) {
-                $baris[] = $tersedia
-                    ? PenilaiZonaRob::nilai($z->ambang(), (float) $p['muka_air_total_m'], $sigma, (float) $k['pita_waspada_m'], (float) $k['peluang_waspada'], (string) $p['level'])
-                    : ['status' => PenilaiZonaRob::BELUM, 'selisih_cm' => null, 'peluang' => null,
-                        'alasan' => 'Data muka air laut tidak terbaca, jadi zona tidak dinilai.'];
-            }
-
-            $zona[] = ['id' => $z->id, 'status' => array_column($baris, 'status'), 'selisih_cm' => array_column($baris, 'selisih_cm'),
-                'peluang' => array_column($baris, 'peluang'), 'alasan' => array_column($baris, 'alasan')];
-        }
-
-        return [
-            'tersedia' => $tersedia,
-            'diperbarui' => $rob['diperbarui'] ?? null,
-            'desa' => ['status' => $rob['status'], 'label' => $rob['label'], 'ringkasan' => $rob['ringkasan'],
-                'mode' => $rob['mode'], 'keyakinan' => $rob['keyakinan']],
-            'sigma_m' => round($sigma, 3),
-            'puncak' => array_map(fn (array $p) => [
-                'waktu' => $p['waktu'], 'label_waktu' => $p['label_waktu'], 'muka_air_total_m' => $p['muka_air_total_m'],
-                'level_desa' => $p['level'], 'label_desa' => $p['label'],
-            ], $puncak),
-            'zona' => $zona,
-            'sumber' => $rob['sumber'] ?? [],
-            'catatan' => array_merge(
-                ($rob['mode'] ?? '') === 'model_tanpa_ambang' ? ['Desa belum punya ambang terkalibrasi; status desa hanya dari peringatan BMKG dan astronomi.'] : [],
-                [
-                    'Status zona membandingkan muka air total laut dengan ambang genangan zona. Hujan setempat dan saluran air yang tersumbat belum dihitung per zona.',
-                    'Tidak menggantikan peringatan dini resmi BMKG dan BPBD Kabupaten Tangerang.',
-                ],
-            ),
-        ];
-    }
-
-    /** @return list<ZonaRob> */
-    private function zonaTerbit(): array
-    {
-        try {
-            if (! Schema::hasTable('zona_rob')) {
-                return [];
-            }
-
-            return ZonaRob::query()->where('diterbitkan', true)->orderBy('urutan')->orderBy('id')->get()->all();
-        } catch (Throwable) {
-            return [];
-        }
     }
 
     /**

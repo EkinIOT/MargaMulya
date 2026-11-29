@@ -30,8 +30,7 @@ const MODUL = [
     { nama: 'Ringkasan APBDes', siap: false },
     { nama: 'Produk UMKM', href: '/admin/produk-umkm', siap: true },
     { nama: 'Destinasi wisata', href: '/admin/destinasi-wisata', siap: true },
-    { nama: 'Titik di Peta Desa', href: '/admin/titik-peta', siap: true },
-    { nama: 'Zona rawan rob', href: '/admin/zona-rob', siap: true },
+    { nama: 'Titik di peta wisata', href: '/admin/titik-peta', siap: true },
 ] as const;
 
 function Kartu({

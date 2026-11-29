@@ -18,13 +18,13 @@ export function VillageMap({ className }: { className?: string }) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 text-[0.875rem]">
                 <p className="mm-muted text-ink-muted">
-                    Peta dari Google Maps. Lokasi UMKM, fasilitas, titik
-                    evakuasi, dan zona rawan rob ada di{' '}
+                    Peta dari Google Maps. Lokasi wisata, ATM, dan fasilitas ada
+                    di{' '}
                     <Link
-                        href="/peta-desa"
+                        href="/wisata#peta"
                         className="font-semibold text-navy underline decoration-[1.5px] underline-offset-4 hover:text-steel"
                     >
-                        Peta Desa
+                        peta wisata
                     </Link>
                     .
                 </p>

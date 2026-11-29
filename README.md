@@ -15,7 +15,7 @@ composer run dev        # atau: php artisan serve + npm run dev
 
 Buka http://localhost:8000.
 
-## Halaman publik (10 dari batas 10)
+## Halaman publik (9 dari batas 10)
 
 | URL               | Halaman                                                             | Berkas                        |
 | ----------------- | ------------------------------------------------------------------- | ----------------------------- |
@@ -23,14 +23,13 @@ Buka http://localhost:8000.
 | `/profil-desa`    | Profil Desa                                                         | `pages/desa/profil.tsx`       |
 | `/informasi-desa` | Informasi Desa: tab Berita, Pengumuman, Agenda, Data Desa (`?tab=`) | `pages/desa/informasi.tsx`    |
 | `/umkm`           | UMKM Desa                                                           | `pages/desa/umkm.tsx`         |
-| `/wisata`         | Wisata Desa                                                         | `pages/desa/wisata.tsx`       |
+| `/wisata`         | Wisata Desa, dengan peta wisata dan fasilitas (`#peta`)             | `pages/desa/wisata.tsx`       |
 | `/transparansi`   | Transparansi APBDes (Data Contoh)                                   | `pages/desa/transparansi.tsx` |
 | `/galeri`         | Galeri                                                              | `pages/desa/galeri.tsx`       |
 | `/info-pesisir`   | Info Pesisir: rob dan layak melaut                                  | `pages/desa/info-pesisir.tsx` |
-| `/peta-desa`      | Peta Desa: titik desa dan zona rawan rob                            | `pages/desa/peta-desa.tsx`    |
 | `/kontak`         | Kontak dan formulir aspirasi                                        | `pages/desa/kontak.tsx`       |
 
-Alamat lama `/potensi` dialihkan ke `/umkm`, dan `/kegiatan` ke `/informasi-desa` (redirect, bukan halaman).
+Alamat lama `/potensi` dialihkan ke `/umkm`, `/kegiatan` ke `/informasi-desa`, dan `/peta-desa` ke `/wisata#peta` (redirect, bukan halaman).
 
 Navbar dibuat ringkas dengan menu tarik-turun (Profil Desa, Informasi Desa, Potensi Desa).
 

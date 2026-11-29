@@ -14,7 +14,6 @@ import {
     Newspaper,
     Phone,
     Store,
-    Waves,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -59,17 +58,12 @@ const kelompokNav: KelompokNav[] = [
         ],
     },
     {
-        label: 'Peta Desa',
+        label: 'Peta Wisata',
         items: [
             {
                 title: 'Titik di peta',
                 href: '/admin/titik-peta',
                 icon: MapPinned,
-            },
-            {
-                title: 'Zona rawan rob',
-                href: '/admin/zona-rob',
-                icon: Waves,
             },
         ],
     },

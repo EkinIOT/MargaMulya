@@ -71,7 +71,6 @@ export default function TitikPetaForm({
                                         id="kategori"
                                         label="Kategori"
                                         wajib
-                                        hint="Titik evakuasi dipakai peta untuk menunjukkan tujuan saat zona rob berbahaya."
                                         error={errors.kategori}
                                     >
                                         <PilihanKunci
@@ -200,7 +199,7 @@ export default function TitikPetaForm({
 TitikPetaForm.layout = {
     breadcrumbs: [
         { title: 'Dashboard', href: '/admin' },
-        { title: 'Titik di Peta Desa', href: '/admin/titik-peta' },
+        { title: 'Titik di peta wisata', href: '/admin/titik-peta' },
         { title: 'Formulir titik', href: '#' },
     ],
 };

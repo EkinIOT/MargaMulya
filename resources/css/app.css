@@ -557,38 +557,8 @@ html.mm-admin.mm-admin-terbesar {
         color 150ms;
 }
 
-.mm-titik-evakuasi {
-    background: #1f6b43;
-}
-
 .mm-titik-aktif {
     background: var(--color-sand);
     color: var(--color-navy-deep);
     border-color: var(--color-navy-deep);
-}
-
-.leaflet-tooltip.mm-zona-label {
-    border: 0;
-    border-radius: 0;
-    background: rgb(255 255 255 / 0.9);
-    box-shadow: 0 1px 3px rgb(17 44 60 / 0.3);
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    line-height: 1.25;
-    text-align: center;
-    white-space: normal;
-    width: max-content;
-    max-width: 9rem;
-    padding: 2px 6px;
-}
-
-.leaflet-tooltip.mm-zona-label::before {
-    display: none;
-}
-
-/* Peta kecil: label permanen zona saling bertumpuk, jadi disembunyikan. Status tetap terbaca dari legenda, tabel, dan kartu pilihan. */
-@media (max-width: 639px) {
-    .leaflet-tooltip.mm-zona-label {
-        display: none;
-    }
 }

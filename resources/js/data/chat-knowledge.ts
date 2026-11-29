@@ -61,10 +61,10 @@ export const chatKnowledge: KnowledgeEntry[] = [
         kata: 'ajukan daftar produk jual titip katalog umkm usaha saya mendaftarkan dagangan',
     },
     {
-        judul: 'Peta Desa dan zona rawan rob',
-        isi: 'Halaman Peta Desa menampilkan lokasi UMKM, wisata, fasilitas umum, ATM, tambatan perahu, dan titik evakuasi. Layer Rawan Rob mewarnai zona menjadi Aman, Hati-hati, atau Bahaya dari prakiraan muka air laut dan ambang genangan tiap zona. Zona abu-abu berarti belum dinilai, bukan aman. Ini perkiraan model, bukan peringatan resmi BMKG.',
+        judul: 'Peta wisata dan fasilitas',
+        isi: 'Peta di halaman Wisata Desa menampilkan destinasi wisata bersama ATM, bank, masjid, sekolah, klinik, pasar, UMKM, dan tambatan perahu. Pilih titik untuk melihat keterangan dan tombol rute di Google Maps.',
         tautan: pages.petaDesa,
-        kata: 'peta desa lokasi zona rawan rob banjir aman hati-hati bahaya titik evakuasi atm bank fasilitas umkm',
+        kata: 'peta desa wisata lokasi atm bank masjid sekolah klinik pasar fasilitas umkm rute arah jalan',
     },
     {
         judul: 'Info pesisir',

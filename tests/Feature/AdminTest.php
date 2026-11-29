@@ -27,13 +27,13 @@ class AdminTest extends TestCase
 
     public function test_tamu_dan_pengguna_biasa_ditolak_dari_semua_halaman_admin(): void
     {
-        foreach (['admin.pengumuman.index', 'admin.pengumuman.create', 'admin.aspirasi.index', 'admin.titik-peta.index', 'admin.zona-rob.index'] as $nama) {
+        foreach (['admin.pengumuman.index', 'admin.pengumuman.create', 'admin.aspirasi.index', 'admin.titik-peta.index'] as $nama) {
             $this->get(route($nama))->assertRedirect(route('login'));
         }
 
         $this->actingAs(User::factory()->create());
 
-        foreach (['admin.pengumuman.index', 'admin.pengumuman.create', 'admin.aspirasi.index', 'admin.titik-peta.index', 'admin.zona-rob.index'] as $nama) {
+        foreach (['admin.pengumuman.index', 'admin.pengumuman.create', 'admin.aspirasi.index', 'admin.titik-peta.index'] as $nama) {
             $this->get(route($nama))->assertForbidden();
         }
 

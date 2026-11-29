@@ -18,13 +18,13 @@ type Baris = {
 export default function TitikPetaIndex({ daftar }: { daftar: Baris[] }) {
     return (
         <>
-            <Head title="Titik di Peta Desa" />
+            <Head title="Titik di peta wisata" />
             <div className="p-4 md:p-6">
                 <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0 flex-1 basis-80">
                         <Heading
-                            title="Titik di Peta Desa"
-                            description="UMKM, fasilitas umum, ATM, tambatan perahu, dan titik evakuasi. Destinasi wisata tidak perlu diisi di sini: peta mengambilnya dari menu Destinasi wisata."
+                            title="Titik di peta wisata"
+                            description="ATM, masjid, sekolah, UMKM, fasilitas umum, dan tambatan perahu di peta halaman Wisata. Destinasi wisata tidak perlu diisi di sini: peta mengambilnya dari menu Destinasi wisata."
                         />
                     </div>
                     <Button asChild>
@@ -39,7 +39,7 @@ export default function TitikPetaIndex({ daftar }: { daftar: Baris[] }) {
                     dasarUrl="/admin/titik-peta"
                     jenis="titik"
                     kosong="Belum ada titik. Pilih Titik baru untuk menambah yang pertama."
-                    urlPublik="/peta-desa"
+                    urlPublik="/wisata#peta"
                     judul={(d) => d.nama}
                     kategori={(d) => d.kategori}
                     teksCari={(d) =>
@@ -63,6 +63,6 @@ export default function TitikPetaIndex({ daftar }: { daftar: Baris[] }) {
 TitikPetaIndex.layout = {
     breadcrumbs: [
         { title: 'Dashboard', href: '/admin' },
-        { title: 'Titik di Peta Desa', href: '/admin/titik-peta' },
+        { title: 'Titik di peta wisata', href: '/admin/titik-peta' },
     ],
 };

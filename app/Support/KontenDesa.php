@@ -61,7 +61,6 @@ class KontenDesa
         'keuangan' => 'ATM dan bank',
         'pasar' => 'Pasar dan toko',
         'tambatan' => 'Tambatan perahu',
-        'evakuasi' => 'Titik kumpul dan evakuasi',
     ];
 
     /**

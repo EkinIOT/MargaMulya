@@ -50,11 +50,11 @@ export const searchIndex: SearchEntry[] = [
             'wisata pantai peta destinasi rute google maps fasilitas jalan-jalan liburan mangrove nelayan pesisir potensi',
     },
     {
-        title: 'Peta Desa: lokasi, titik evakuasi, dan zona rawan rob',
-        type: 'Halaman',
+        title: 'Peta wisata: destinasi, ATM, dan fasilitas',
+        type: 'Bagian',
         href: pages.petaDesa,
         keywords:
-            'peta desa lokasi umkm wisata fasilitas umum atm bank pasar tambatan perahu titik kumpul evakuasi zona rawan rob banjir aman hati-hati bahaya',
+            'peta desa wisata lokasi umkm fasilitas umum atm bank masjid sekolah klinik pasar tambatan perahu rute google maps',
     },
     {
         title: 'Info Pesisir: banjir rob, layak melaut, dan Tanya Laut',

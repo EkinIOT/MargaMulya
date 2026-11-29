@@ -10,7 +10,8 @@ import {
     buttonClass,
     textLinkClass,
 } from '@/components/home/primitives';
-import { PetaWisata } from '@/components/potensi/peta-wisata';
+import { PetaDesa } from '@/components/peta/peta-desa';
+import type { KategoriDesa, TitikDesa } from '@/components/peta/peta-desa-tipe';
 import {
     BlokDestinasi,
     DetailDestinasi,
@@ -24,8 +25,18 @@ import type { Destinasi } from '@/types/potensi';
 const deskripsi =
     'Wisata pesisir Desa Marga Mulya: destinasi, panduan kunjungan, dan lokasinya di peta, lengkap dengan alam mangrove dan kehidupan nelayan.';
 
-export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
-    const [terpilih, setTerpilih] = useState<number | null>(null);
+export default function Wisata({
+    destinasi,
+    titikPeta = [],
+    kategoriPeta = [],
+    pusat,
+}: {
+    destinasi: Destinasi[];
+    titikPeta?: TitikDesa[];
+    kategoriPeta?: KategoriDesa[];
+    pusat: [number, number];
+}) {
+    const [fokus, setFokus] = useState<{ id: string; n: number } | null>(null);
     const [kategori, setKategori] = useState('');
     const [dibuka, setDibuka] = useState<Destinasi | null>(null);
 
@@ -34,45 +45,35 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
         [destinasi],
     );
 
-    // Nomor penanda mengikuti urutan di daftar penuh, supaya tidak berubah saat disaring.
-    const nomor = useMemo(() => {
-        const hasil: Record<number, number> = {};
-        let n = 0;
-
-        for (const d of destinasi) {
-            if (adaTitik(d)) {
-                hasil[d.id] = ++n;
-            }
-        }
-
-        return hasil;
-    }, [destinasi]);
-
     const adaSampel = destinasi.some((d) => d.isSample);
     const bisaMenyaring = destinasi.length > 2 && kategoriAda.length > 1;
     const tampil = destinasi.filter(
         (d) => kategori === '' || d.category === kategori,
     );
 
-    // Peta mengikuti hasil penyaringan, supaya kartu dan penanda selalu sama.
-    const titik = useMemo(
-        () =>
-            tampil.filter(adaTitik) as (Destinasi & {
-                lat: number;
-                lng: number;
-            })[],
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [destinasi, kategori],
+    // Semua destinasi bertitik ikut di peta, bersama ATM, masjid, sekolah, dan tempat lain.
+    const titik: TitikDesa[] = useMemo(
+        () => [
+            ...destinasi.filter(adaTitik).map((d) => ({
+                id: `wisata-${d.id}`,
+                name: d.name,
+                category: 'wisata',
+                categoryLabel: 'Wisata',
+                note: d.summary,
+                address: d.address,
+                hours: d.hours,
+                lat: d.lat as number,
+                lng: d.lng as number,
+                isSample: d.isSample,
+            })),
+            ...titikPeta,
+        ],
+        [destinasi, titikPeta],
     );
-
-    // Satu titik saja: langsung terpilih supaya kartu info peta tidak kosong.
-    const dipilih =
-        titik.find((t) => t.id === terpilih)?.id ??
-        (titik.length === 1 ? titik[0].id : null);
 
     function lihatDiPeta(id: number) {
         setDibuka(null);
-        setTerpilih(id);
+        setFokus((f) => ({ id: `wisata-${id}`, n: (f?.n ?? 0) + 1 }));
         document
             .getElementById('peta')
             ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -232,7 +233,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                         <Reveal>
                             <BlokDestinasi
                                 destinasi={destinasi[0]}
-                                nomor={nomor[destinasi[0].id] ?? null}
+                                nomor={null}
                                 onLihatPeta={lihatDiPeta}
                             />
                         </Reveal>
@@ -254,7 +255,7 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                                 >
                                     <KartuDestinasi
                                         destinasi={d}
-                                        nomor={nomor[d.id] ?? null}
+                                        nomor={null}
                                         onBuka={setDibuka}
                                         onLihatPeta={lihatDiPeta}
                                     />
@@ -265,21 +266,51 @@ export default function Wisata({ destinasi }: { destinasi: Destinasi[] }) {
                 </Container>
             </section>
 
-            {titik.length > 0 && (
-                <PetaWisata
-                    titik={titik}
-                    nomor={nomor}
-                    terpilih={dipilih}
-                    onPilih={setTerpilih}
-                    onDetail={(id) =>
-                        setDibuka(destinasi.find((d) => d.id === id) ?? null)
-                    }
+            <section
+                id="peta"
+                aria-labelledby="peta-title"
+                className="relative scroll-mt-20 overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
+            >
+                <CoastOrnament
+                    shape={4}
+                    corner="bottom-left"
+                    tone="wash"
+                    anchor="middle"
                 />
-            )}
+                <Container className="relative">
+                    <div className="mb-6 flex max-w-[40rem] flex-col gap-3">
+                        <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-steel uppercase">
+                            Peta wisata
+                        </p>
+                        <h2
+                            id="peta-title"
+                            className="font-display text-[clamp(1.5rem,2.6vw,1.875rem)] leading-[1.1] font-bold tracking-[-0.01em] text-balance text-navy"
+                        >
+                            Destinasi dan fasilitas di sekitarnya
+                        </h2>
+                        <p className="mm-muted text-[1.0625rem] leading-[1.65] text-ink-muted">
+                            Pilih titik untuk melihat keterangan dan rute.
+                        </p>
+                    </div>
+                    <PetaDesa
+                        titik={titik}
+                        kategori={kategoriPeta}
+                        pusat={pusat}
+                        fokus={fokus}
+                        onDetail={(id) =>
+                            setDibuka(
+                                destinasi.find(
+                                    (d) => `wisata-${d.id}` === id,
+                                ) ?? null,
+                            )
+                        }
+                    />
+                </Container>
+            </section>
 
             <DetailDestinasi
                 destinasi={dibuka}
-                nomor={dibuka ? (nomor[dibuka.id] ?? null) : null}
+                nomor={null}
                 onTutup={() => setDibuka(null)}
                 onLihatPeta={lihatDiPeta}
             />

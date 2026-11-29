@@ -322,7 +322,7 @@ export const pages = {
     transparansi: '/transparansi',
     galeri: '/galeri',
     pesisir: '/info-pesisir',
-    petaDesa: '/peta-desa',
+    petaDesa: '/wisata#peta',
     kontak: '/kontak',
 } as const;
 
@@ -416,12 +416,11 @@ export const navItems: NavItem[] = [
             {
                 label: 'Wisata Desa',
                 href: pages.wisata,
-                description: 'Destinasi pesisir, peta, dan panduan kunjungan',
+                description: 'Destinasi, peta wisata, ATM, dan fasilitas',
             },
         ],
     },
     { label: 'Transparansi', href: pages.transparansi },
-    { label: 'Peta Desa', href: pages.petaDesa },
 ];
 
 /** Tombol di kanan header. Tidak dimasukkan ke deretan menu supaya navbar tetap lega. */
@@ -437,7 +436,6 @@ export const footerLinks: NavLink[] = [
     { label: 'Profil Desa', href: pages.profil },
     { label: 'Informasi Desa', href: pages.informasi },
     { label: 'Transparansi', href: pages.transparansi },
-    { label: 'Peta Desa', href: pages.petaDesa },
     { label: 'Info Pesisir', href: pages.pesisir },
     { label: 'UMKM Desa', href: pages.umkm },
     { label: 'Wisata Desa', href: pages.wisata },
@@ -479,8 +477,8 @@ export const serviceGrid = [
     },
     {
         id: 'peta',
-        label: 'Peta Desa',
-        description: 'Lokasi, fasilitas, dan zona rob',
+        label: 'Peta Wisata',
+        description: 'Destinasi, ATM, dan fasilitas',
         href: pages.petaDesa,
     },
     {
