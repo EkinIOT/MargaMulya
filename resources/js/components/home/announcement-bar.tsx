@@ -55,7 +55,9 @@ export function AnnouncementBar() {
         <div
             className={cn(
                 'border-b',
-                penting ? 'border-navy-deep bg-navy' : 'border-stone bg-tint',
+                penting
+                    ? 'border-status-amber bg-status-amber'
+                    : 'border-stone bg-tint',
             )}
         >
             <Container className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
@@ -69,7 +71,7 @@ export function AnnouncementBar() {
                 <p
                     className={cn(
                         'order-2 min-w-0 flex-1 basis-full text-[0.9375rem] font-medium sm:order-none sm:basis-auto',
-                        penting ? 'text-white' : 'text-navy',
+                        penting ? 'text-ink' : 'text-navy',
                     )}
                 >
                     {item.title}
@@ -78,7 +80,7 @@ export function AnnouncementBar() {
                             className={cn(
                                 'ml-2 text-[0.8125rem] font-normal',
                                 penting
-                                    ? 'text-mist'
+                                    ? 'text-ink'
                                     : 'mm-muted text-ink-muted',
                             )}
                         >
@@ -91,7 +93,7 @@ export function AnnouncementBar() {
                     className={cn(
                         'order-3 inline-flex min-h-10 items-center gap-1.5 text-[0.875rem] font-semibold underline decoration-[1.5px] underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 sm:order-none',
                         penting
-                            ? 'text-white outline-white hover:text-mist'
+                            ? 'text-ink outline-ink hover:text-status-amber-ink'
                             : 'text-navy outline-navy hover:text-steel',
                     )}
                 >
@@ -105,7 +107,7 @@ export function AnnouncementBar() {
                     className={cn(
                         'order-1 -my-1 -mr-2 ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 sm:order-none sm:ml-0',
                         penting
-                            ? 'text-white outline-white hover:bg-white/15'
+                            ? 'text-ink outline-ink hover:bg-black/10'
                             : 'text-navy outline-navy hover:bg-white/70',
                     )}
                 >

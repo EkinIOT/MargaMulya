@@ -68,7 +68,7 @@ export function Hero() {
                 ))}
                 <div
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 rounded-none bg-navy-deep/80 sm:rounded-none"
+                    className="absolute inset-0 -z-10 rounded-none bg-navy-deep/68 sm:rounded-none"
                 />
 
                 <Container className="flex min-h-[24rem] flex-col justify-center gap-5 py-10 sm:min-h-[26rem] lg:min-h-[28rem]">

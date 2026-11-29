@@ -2,12 +2,12 @@ import { usePage } from '@inertiajs/react';
 import type { Announcement } from '@/data/homepage';
 import { Container, ImportantBadge, Reveal, SampleBadge } from './primitives';
 
-/** Pengumuman penting: panel dengan garis navy di kiri, isi lengkap terbaca langsung. */
+/** Pengumuman penting: panel kuning dengan garis di kiri, isi lengkap terbaca langsung. */
 function Penting({ item }: { item: Announcement }) {
     return (
         <Reveal
             as="li"
-            className="rounded-r-lg border-l-[5px] border-navy bg-wash px-5 py-6 sm:px-8 sm:py-7"
+            className="rounded-r-lg border-l-[5px] border-status-amber bg-status-amber-soft px-5 py-6 sm:px-8 sm:py-7"
         >
             <article>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2">

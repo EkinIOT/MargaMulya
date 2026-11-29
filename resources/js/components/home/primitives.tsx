@@ -437,7 +437,9 @@ export function ImportantBadge({
         <span
             className={cn(
                 'inline-flex items-center gap-1 rounded-none px-2 py-1 text-[0.75rem] font-semibold',
-                inverse ? 'bg-cream text-navy' : 'bg-navy text-white',
+                inverse
+                    ? 'bg-white text-status-amber-ink'
+                    : 'bg-status-amber text-ink',
                 className,
             )}
         >

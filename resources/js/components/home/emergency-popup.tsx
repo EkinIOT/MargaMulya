@@ -73,18 +73,18 @@ export function EmergencyPopup() {
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogContent
                 showCloseButton={false}
-                className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-xl border-[1.5px] border-navy bg-cream p-0 text-ink shadow-xl sm:max-w-[34rem]"
+                className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-xl border-[1.5px] border-status-amber bg-cream p-0 text-ink shadow-xl sm:max-w-[34rem]"
             >
-                <div className="flex items-center justify-between gap-3 bg-navy px-6 py-4">
+                <div className="flex items-center justify-between gap-3 bg-status-amber px-6 py-4">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <ImportantBadge inverse />
-                        <time className="text-[0.875rem] font-semibold text-white">
+                        <time className="text-[0.875rem] font-semibold text-ink">
                             {item.date}
                         </time>
                     </div>
                     <DialogClose
                         aria-label="Tutup pengumuman"
-                        className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-black/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink"
                     >
                         <X className="size-5" aria-hidden="true" />
                     </DialogClose>
