@@ -48,3 +48,7 @@ Saat build, `php artisan admin:dari-env` membuat admin dari `ADMIN_NAMA`, `ADMIN
 ## Peta wisata
 
 `php artisan migrate` membuat tabel `titik_peta` (dan membuang tabel `zona_rob` lama). Isi titik lewat `/admin/titik-peta`, atau isi awal dari OpenStreetMap dengan `php artisan peta:impor-osm` (butuh internet), lalu salin `PESISIR_DESA_LAT` dan `PESISIR_DESA_LON` yang dicetaknya ke Environment Variables Vercel.
+
+### Peta dasar Google Maps (opsional)
+
+Peta wisata memakai Google Maps bila `VITE_GOOGLE_MAPS_KEY` terisi, dan OpenStreetMap bila kosong atau bila Google gagal dimuat (kunci ditolak, billing mati, jaringan). Cara membuat kunci: Google Cloud Console, aktifkan billing, aktifkan **Maps JavaScript API**, buat API key, lalu batasi ke HTTP referrers (`http://localhost:8000/*` dan domain Vercel) dan hanya ke Maps JavaScript API. Isi kunci di `.env` dan di Environment Variables Vercel, lalu bangun ulang frontend (`npm run build` atau deploy ulang), karena nilai `VITE_` ikut tertanam saat build.

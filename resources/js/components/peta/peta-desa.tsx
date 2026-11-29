@@ -11,6 +11,10 @@ import {
 } from './peta-desa-tipe';
 
 const PetaDesaLeaflet = lazy(() => import('./peta-desa-leaflet'));
+const PetaDesaGoogle = lazy(() => import('./peta-desa-google'));
+
+/** Kunci Google Maps JavaScript API. Bila kosong, peta memakai OpenStreetMap. */
+const KUNCI_GOOGLE: string = import.meta.env.VITE_GOOGLE_MAPS_KEY ?? '';
 
 function IkonKategori({
     kunci,
@@ -55,6 +59,9 @@ export function PetaDesa({
     const [pilihan, setPilihan] = useState<Pilihan | null>(null);
     const [pusatkan, setPusatkan] = useState(0);
     const [gagalUbin, setGagalUbin] = useState(false);
+    const [mesin, setMesin] = useState<'google' | 'osm'>(
+        KUNCI_GOOGLE ? 'google' : 'osm',
+    );
 
     // Pilihan dari luar komponen: pastikan kategorinya terlihat, lalu pilih titiknya.
     useEffect(() => {
@@ -175,15 +182,43 @@ export function PetaDesa({
                             </div>
                         }
                     >
-                        <PetaDesaLeaflet
-                            titik={titikTampil}
-                            pilihan={pilihan}
-                            onPilih={setPilihan}
-                            pusat={pusat}
-                            pusatkan={pusatkan}
-                            onGagalMuat={setGagalUbin}
-                        />
+                        {mesin === 'google' ? (
+                            <PetaDesaGoogle
+                                kunci={KUNCI_GOOGLE}
+                                titik={titikTampil}
+                                pilihan={pilihan}
+                                onPilih={setPilihan}
+                                pusat={pusat}
+                                pusatkan={pusatkan}
+                                onGagal={() => setMesin('osm')}
+                            />
+                        ) : (
+                            <PetaDesaLeaflet
+                                titik={titikTampil}
+                                pilihan={pilihan}
+                                onPilih={setPilihan}
+                                pusat={pusat}
+                                pusatkan={pusatkan}
+                                onGagalMuat={setGagalUbin}
+                            />
+                        )}
                     </Suspense>
+
+                    {KUNCI_GOOGLE && (
+                        <button
+                            type="button"
+                            onClick={() =>
+                                setMesin((m) =>
+                                    m === 'google' ? 'osm' : 'google',
+                                )
+                            }
+                            className="absolute top-[3.75rem] right-3 z-[500] inline-flex min-h-11 items-center border border-stone bg-white px-3 text-[0.875rem] font-medium text-navy shadow-sm hover:border-steel"
+                        >
+                            {mesin === 'google'
+                                ? 'Pakai peta OSM'
+                                : 'Pakai peta Google'}
+                        </button>
+                    )}
 
                     <button
                         type="button"
