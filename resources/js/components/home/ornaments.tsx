@@ -62,7 +62,7 @@ function TidalLines({
                 fill="none"
                 stroke={dark ? '#bdd4c2' : '#50766d'}
                 strokeWidth="1.2"
-                opacity={OPASITAS_MAKS}
+                opacity={dark ? 0.36 : tone === 'wash' ? 0.34 : 0.32}
             >
                 {Array.from({ length: 15 }, (_, i) => {
                     const t = i * spacing;
@@ -134,10 +134,6 @@ const SIZE: Record<Size, string> = {
     lg: 'max-h-[36rem] w-[min(100%,56rem)]',
 };
 
-/** Batas opasitas semua ornamen latar: garis terkuat hanya 5%. */
-const OPASITAS_MAKS = 0.05;
-const SKALA_OPASITAS = OPASITAS_MAKS / 0.62;
-
 /** Ink colours per surface, all taken from the site palette. */
 const INK: Record<OrnamentTone, { main: string; deep: string; k: number }> = {
     light: { main: '#50766d', deep: '#244638', k: 1.55 },
@@ -171,8 +167,7 @@ export function CoastOrnament({
 }) {
     const uid = useId().replace(/:/g, '');
     const { main: c, deep: d, k } = INK[tone];
-    const o = (n: number) =>
-        +(Math.min(0.62, n * k) * SKALA_OPASITAS).toFixed(3);
+    const o = (n: number) => +Math.min(0.62, n * k).toFixed(3);
     const stroke = {
         fill: 'none',
         strokeLinecap: 'round' as const,
@@ -544,12 +539,7 @@ export function ArusTengah({
                                 strokeWidth={i % 4 === 0 ? 1.6 : 1.1}
                                 strokeLinecap="round"
                                 vectorEffect="non-scaling-stroke"
-                                opacity={
-                                    +(
-                                        Math.min(0.62, (0.26 - i * 0.012) * k) *
-                                        SKALA_OPASITAS
-                                    ).toFixed(3)
-                                }
+                                opacity={Math.min(0.5, (0.26 - i * 0.012) * k)}
                             />
                         );
                     })}
