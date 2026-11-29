@@ -12,22 +12,86 @@ import {
     type TitikLaut,
 } from './peta-tipe';
 
-/**
- * Petak persegi tiap daerah: sisi sisi_m, berpusat di titik sampel. Petak bertetangga saling menempel
- * (titik sampel berjarak sama dengan sisi petak). Ini batas gambar, bukan batas resmi.
- */
-export function petakDaerah(
-    t: Pick<TitikLaut, 'lat' | 'lon' | 'sisi_m'>,
-): L.LatLngTuple[] {
-    const dLat = t.sisi_m / 2 / 110574;
-    const dLon = t.sisi_m / 2 / (111320 * Math.cos((t.lat * Math.PI) / 180));
+const NAMA_PENDEK: Record<string, string> = {
+    pesisir: 'Dekat pantai',
+    pulau_laki: 'P. Laki',
+    pulau_lancang: 'P. Lancang',
+    pulau_pari: 'P. Pari',
+};
 
-    return [
-        [t.lat + dLat, t.lon - dLon],
-        [t.lat + dLat, t.lon + dLon],
-        [t.lat - dLat, t.lon + dLon],
-        [t.lat - dLat, t.lon - dLon],
+type XY = [number, number];
+
+/**
+ * Area tampilan tiap daerah tangkap: lingkaran berjari-jari radius_m di sekitar titik sampel,
+ * dipotong garis tengah antar-titik supaya area tetangga tidak saling menimpa.
+ * Ini batas gambar, bukan batas resmi; penilaiannya tetap di titik sampel.
+ */
+export function areaDaerah(
+    titik: Pick<TitikLaut, 'kunci' | 'lat' | 'lon' | 'radius_m'>[],
+): Record<string, L.LatLngTuple[]> {
+    const lat0 = titik.reduce((a, t) => a + t.lat, 0) / titik.length;
+    const lon0 = titik.reduce((a, t) => a + t.lon, 0) / titik.length;
+    const kx = 111320 * Math.cos((lat0 * Math.PI) / 180);
+    const ky = 110574;
+    const keXY = (t: { lat: number; lon: number }): XY => [
+        (t.lon - lon0) * kx,
+        (t.lat - lat0) * ky,
     ];
+    const hasil: Record<string, L.LatLngTuple[]> = {};
+
+    for (const t of titik) {
+        const [cx, cy] = keXY(t);
+        let poli: XY[] = Array.from({ length: 72 }, (_, i) => {
+            const a = (i / 72) * Math.PI * 2;
+
+            return [
+                cx + t.radius_m * Math.cos(a),
+                cy + t.radius_m * Math.sin(a),
+            ];
+        });
+
+        for (const u of titik) {
+            if (u.kunci === t.kunci || poli.length === 0) {
+                continue;
+            }
+
+            const [ux, uy] = keXY(u);
+            const nx = ux - cx;
+            const ny = uy - cy;
+            const mx = (cx + ux) / 2;
+            const my = (cy + uy) / 2;
+            // Simpan sisi yang lebih dekat ke titik ini (Sutherland-Hodgman terhadap satu garis).
+            const dalam = (p: XY) => (p[0] - mx) * nx + (p[1] - my) * ny <= 0;
+            const baru: XY[] = [];
+
+            for (let i = 0; i < poli.length; i++) {
+                const a = poli[i];
+                const b = poli[(i + 1) % poli.length];
+                const da = dalam(a);
+                const db = dalam(b);
+
+                if (da) {
+                    baru.push(a);
+                }
+
+                if (da !== db) {
+                    const fa = (a[0] - mx) * nx + (a[1] - my) * ny;
+                    const fb = (b[0] - mx) * nx + (b[1] - my) * ny;
+                    const r = fa / (fa - fb);
+                    baru.push([
+                        a[0] + (b[0] - a[0]) * r,
+                        a[1] + (b[1] - a[1]) * r,
+                    ]);
+                }
+            }
+
+            poli = baru;
+        }
+
+        hasil[t.kunci] = poli.map(([x, y]) => [y / ky + lat0, x / kx + lon0]);
+    }
+
+    return hasil;
 }
 
 type Tampil = {
@@ -50,7 +114,7 @@ const KOSONG: Pick<Tampil, 'warna' | 'teksWarna' | 'nilai' | 'panah'> = {
 export function tampilDari(t: TitikLaut, idx: number, lapis: LapisId): Tampil {
     const l = t.langkah[idx];
     const k = l?.kondisi ?? null;
-    const nama = t.singkat ?? t.nama;
+    const nama = NAMA_PENDEK[t.kunci] ?? t.nama;
 
     if (!l) {
         return {
@@ -305,16 +369,18 @@ export default function PetaLeafletLaut({
             }
         });
 
+        const areaSemua = areaDaerah(data.titik);
+
         for (const t of data.titik) {
             const tampil = tampilDari(t, idx, lapis);
-            const nama = t.singkat ?? t.nama;
+            const nama = NAMA_PENDEK[t.kunci] ?? t.nama;
             let p = penanda.current.get(t.kunci);
 
             if (!p) {
-                const area = L.polygon(petakDaerah(t), {
+                const area = L.polygon(areaSemua[t.kunci], {
                     color: tampil.warna,
                     weight: 2.5,
-                    lineJoin: 'miter',
+                    lineJoin: 'round',
                     fillColor: tampil.warna,
                     fillOpacity: 0.32,
                     interactive: true,
@@ -325,11 +391,8 @@ export default function PetaLeafletLaut({
                     L.DomEvent.stopPropagation(e);
                     onPilihRef.current(t.kunci);
                 });
-                // Titik di sisi barat memasang label di kiri, sisi timur di kanan, supaya label tidak saling menutup.
-                const tengahLon =
-                    data.titik.reduce((a, x) => a + x.lon, 0) /
-                    data.titik.length;
-                const kiri = t.lon < tengahLon;
+                // Titik paling barat memasang label di kiri, lainnya di kanan, supaya label tidak saling menutup.
+                const kiri = t.lon <= Math.min(...data.titik.map((x) => x.lon));
                 const marker = L.marker([t.lat, t.lon], {
                     icon: L.divIcon({
                         className: 'mm-pl-wrap',
@@ -408,8 +471,8 @@ export default function PetaLeafletLaut({
                     ),
                 ]),
                 {
-                    paddingTopLeft: [lebar ? 48 : 104, 84],
-                    paddingBottomRight: [lebar ? 392 : 104, lebar ? 64 : 96],
+                    paddingTopLeft: [48, 56],
+                    paddingBottomRight: [lebar ? 392 : 48, lebar ? 64 : 96],
                     maxZoom: 13,
                     animate: false,
                 },

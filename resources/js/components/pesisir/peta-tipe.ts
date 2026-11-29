@@ -42,10 +42,9 @@ export type LangkahTitik = {
 export type TitikLaut = {
     kunci: string;
     nama: string;
-    singkat: string;
     lat: number;
     lon: number;
-    sisi_m: number;
+    radius_m: number;
     durasi_jam: number;
     langkah: LangkahTitik[];
 };
