@@ -14,6 +14,7 @@ export type KondisiJam = {
     arah_derajat: number | null;
     gelombang_m: number | null;
     hujan_mm: number | null;
+    suhu_c: number | null;
 };
 
 export type Faktor = {
@@ -74,7 +75,13 @@ export type PetaData = {
     sumber: { nama: string; status: string }[];
 };
 
-export type LapisId = 'kelayakan' | 'gelombang' | 'angin' | 'arah' | 'hujan';
+export type LapisId =
+    | 'kelayakan'
+    | 'gelombang'
+    | 'angin'
+    | 'arah'
+    | 'hujan'
+    | 'suhu';
 
 /** Semantik kelayakan. Selalu dipasangkan dengan simbol dan teks, tidak hanya warna. */
 export const KEPUTUSAN: Record<
@@ -109,29 +116,45 @@ export function keputusanAman(k: string | undefined | null): Keputusan {
 export type Kelas = { batas: number; warna: string; label: string };
 
 /** Skala berurutan satu warna per lapis. `batas` adalah batas atas (eksklusif) kelas. */
-export const SKALA: Record<'gelombang' | 'angin' | 'hujan', Kelas[]> = {
-    gelombang: [
-        { batas: 0.5, warna: '#cfe9e5', label: '< 0,5 m' },
-        { batas: 1.0, warna: '#8fcdc5', label: '0,5 sampai 1,0 m' },
-        { batas: 1.5, warna: '#3f9a92', label: '1,0 sampai 1,5 m' },
-        { batas: Infinity, warna: '#17625d', label: '≥ 1,5 m' },
-    ],
-    angin: [
-        { batas: 6, warna: '#e8e0f2', label: '< 6 kn' },
-        { batas: 11, warna: '#c0aedb', label: '6 sampai 11 kn' },
-        { batas: 15, warna: '#8765b5', label: '11 sampai 15 kn' },
-        { batas: Infinity, warna: '#53318a', label: '≥ 15 kn (batas BMKG)' },
-    ],
-    hujan: [
-        { batas: 0.1, warna: '#e9eef2', label: 'Tidak hujan' },
-        { batas: 2, warna: '#b3cde0', label: 'Ringan, < 2 mm/jam' },
-        { batas: 10, warna: '#5f93b8', label: 'Sedang, 2 sampai 10 mm/jam' },
-        { batas: Infinity, warna: '#26527a', label: 'Lebat, ≥ 10 mm/jam' },
-    ],
-};
+export const SKALA: Record<'gelombang' | 'angin' | 'hujan' | 'suhu', Kelas[]> =
+    {
+        gelombang: [
+            { batas: 0.5, warna: '#cfe9e5', label: '< 0,5 m' },
+            { batas: 1.0, warna: '#8fcdc5', label: '0,5 sampai 1,0 m' },
+            { batas: 1.5, warna: '#3f9a92', label: '1,0 sampai 1,5 m' },
+            { batas: Infinity, warna: '#17625d', label: '≥ 1,5 m' },
+        ],
+        angin: [
+            { batas: 6, warna: '#e8e0f2', label: '< 6 kn' },
+            { batas: 11, warna: '#c0aedb', label: '6 sampai 11 kn' },
+            { batas: 15, warna: '#8765b5', label: '11 sampai 15 kn' },
+            {
+                batas: Infinity,
+                warna: '#53318a',
+                label: '≥ 15 kn (batas BMKG)',
+            },
+        ],
+        hujan: [
+            { batas: 0.1, warna: '#e9eef2', label: 'Tidak hujan' },
+            { batas: 2, warna: '#b3cde0', label: 'Ringan, < 2 mm/jam' },
+            {
+                batas: 10,
+                warna: '#5f93b8',
+                label: 'Sedang, 2 sampai 10 mm/jam',
+            },
+            { batas: Infinity, warna: '#26527a', label: 'Lebat, ≥ 10 mm/jam' },
+        ],
+        // Skala warna hanya untuk tampilan, bukan batas keselamatan.
+        suhu: [
+            { batas: 28, warna: '#fdecc8', label: '< 28 °C' },
+            { batas: 30, warna: '#f6c177', label: '28 sampai 30 °C' },
+            { batas: 32, warna: '#e8894a', label: '30 sampai 32 °C' },
+            { batas: Infinity, warna: '#b8431f', label: '≥ 32 °C' },
+        ],
+    };
 
 export function kelasDari(
-    jenis: 'gelombang' | 'angin' | 'hujan',
+    jenis: 'gelombang' | 'angin' | 'hujan' | 'suhu',
     nilai: number | null,
 ): Kelas | null {
     if (nilai === null || Number.isNaN(nilai)) {
@@ -191,6 +214,13 @@ export const LAPIS: {
         label: 'Hujan',
         satuan: 'mm/jam',
         keterangan: 'Curah hujan pada jam berangkat.',
+    },
+    {
+        id: 'suhu',
+        label: 'Suhu',
+        satuan: '°C',
+        keterangan:
+            'Suhu udara 2 m pada jam berangkat. Skala warna hanya untuk tampilan, bukan batas keselamatan.',
     },
 ];
 

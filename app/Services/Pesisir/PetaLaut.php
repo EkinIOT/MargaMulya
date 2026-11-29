@@ -98,6 +98,7 @@ final class PetaLaut
             'arah_derajat' => $jam['arah_angin_derajat'] ?? null,
             'gelombang_m' => $jam['gelombang_m'],
             'hujan_mm' => $jam['hujan_mm'],
+            'suhu_c' => $jam['suhu_c'] ?? null,
         ] : null;
 
         $faktor = array_values(array_filter($hasil['indikator'] ?? [], fn ($i) => in_array($i['status'], [Level::BAHAYA, Level::WASPADA], true)));

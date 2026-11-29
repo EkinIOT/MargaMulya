@@ -54,6 +54,28 @@ type Muat = {
 };
 
 /** Ambil data peta sekali per profil. Data lama tetap tampil selama dihitung ulang. */
+/** Jam di Marga Mulya (WIB), diperbarui tiap 30 detik. Memakai zona waktu Asia/Jakarta, bukan jam perangkat. */
+function useJamSetempat(): string {
+    const baca = () =>
+        new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+        })
+            .format(new Date())
+            .replace(':', '.');
+    const [jam, setJam] = useState(baca);
+
+    useEffect(() => {
+        const id = window.setInterval(() => setJam(baca()), 30_000);
+
+        return () => window.clearInterval(id);
+    }, []);
+
+    return jam;
+}
+
 function usePeta(profil: Profil) {
     const tunda = useTunda(profil, 450);
     const [muat, setMuat] = useState<Muat>({ status: 'memuat', data: null });
@@ -219,6 +241,11 @@ function PanelTitik({
                                 <Nilai
                                     judul="Arah angin"
                                     isi={k.arah ? `dari ${k.arah}` : '-'}
+                                />
+                                <Nilai
+                                    judul="Suhu udara"
+                                    isi={angka(k.suhu_c)}
+                                    satuan="°C"
                                 />
                                 <Nilai
                                     judul="Hujan"
@@ -533,6 +560,7 @@ function TabelData({ data, idx }: { data: PetaData; idx: number }) {
                             'Angin (kn)',
                             'Hembusan (kn)',
                             'Arah angin',
+                            'Suhu (°C)',
                             'Hujan (mm/jam)',
                         ].map((h) => (
                             <th
@@ -574,6 +602,9 @@ function TabelData({ data, idx }: { data: PetaData; idx: number }) {
                                     {angka(k?.hembusan_kn)}
                                 </td>
                                 <td className="px-3 py-2">{k?.arah ?? '-'}</td>
+                                <td className="px-3 py-2">
+                                    {angka(k?.suhu_c)}
+                                </td>
                                 <td className="px-3 py-2">
                                     {angka(k?.hujan_mm)}
                                 </td>
@@ -626,6 +657,7 @@ export function PetaLaut({
 
     const titik = data?.titik.find((t) => t.kunci === terpilih) ?? null;
     const waktu = data?.langkah[idx];
+    const jamSetempat = useJamSetempat();
     const perahuDipilih = profil.perahu || pilihan.data?.bawaan.perahu || '';
     const panjangBawaan = pilihan.data?.perahu.find(
         (p) => p.kunci === perahuDipilih,
@@ -723,11 +755,22 @@ export function PetaLaut({
 
             {/* Kanvas peta */}
             <div className="relative h-[40rem] overflow-hidden border border-stone bg-wash lg:h-[42rem]">
-                {data && (
-                    <p className="pointer-events-none absolute top-[5.25rem] left-3 z-[500] hidden max-w-[16rem] border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
-                        Warna hanya berlaku di dalam area bertanda. Di luar itu
-                        laut tidak dinilai, bukan berarti aman.
-                    </p>
+                {data && waktu && (
+                    <div className="pointer-events-none absolute top-[5.25rem] left-3 z-[500] flex max-w-[16rem] flex-col gap-1.5">
+                        <p className="border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink">
+                            <span className="block">
+                                Waktu setempat sekarang:{' '}
+                                <b>{jamSetempat} WIB</b>
+                            </span>
+                            <span className="block">
+                                Prakiraan untuk: <b>{waktu.label}</b>
+                            </span>
+                        </p>
+                        <p className="hidden border border-stone bg-white/95 px-2.5 py-1.5 text-[0.75rem] leading-[1.4] text-ink lg:block">
+                            Warna hanya berlaku di dalam area bertanda. Di luar
+                            itu laut tidak dinilai, bukan berarti aman.
+                        </p>
+                    </div>
                 )}
                 {data ? (
                     <Suspense
@@ -958,7 +1001,8 @@ export function PetaLaut({
                                     Berangkat {waktu.label}
                                 </span>
                                 <span className="mm-muted text-[0.8125rem] text-ink-muted">
-                                    {jarakWaktu(waktu.jam)}, waktu WIB
+                                    {jarakWaktu(waktu.jam)}, waktu setempat
+                                    (WIB)
                                 </span>
                             </p>
                         </div>

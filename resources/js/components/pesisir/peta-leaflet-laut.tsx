@@ -161,7 +161,9 @@ export function tampilDari(t: TitikLaut, idx: number, lapis: LapisId): Tampil {
             ? (k?.gelombang_m ?? null)
             : lapis === 'angin'
               ? (k?.angin_kn ?? null)
-              : (k?.hujan_mm ?? null);
+              : lapis === 'suhu'
+                ? (k?.suhu_c ?? null)
+                : (k?.hujan_mm ?? null);
     const kelas = kelasDari(lapis, nilai);
 
     if (!kelas || nilai === null) {
@@ -173,7 +175,13 @@ export function tampilDari(t: TitikLaut, idx: number, lapis: LapisId): Tampil {
     }
 
     const satuan =
-        lapis === 'gelombang' ? 'm' : lapis === 'angin' ? 'kn' : 'mm/jam';
+        lapis === 'gelombang'
+            ? 'm'
+            : lapis === 'angin'
+              ? 'kn'
+              : lapis === 'suhu'
+                ? '°C'
+                : 'mm/jam';
 
     return {
         warna: kelas.warna,

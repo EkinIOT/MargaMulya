@@ -202,6 +202,7 @@ final class AnalisisMelaut
                 'arah_angin_derajat' => self::bulat($perJam[$ts]['nilai']['arah_angin'] ?? null, 0),
                 'gelombang_m' => self::bulat($perJam[$ts]['nilai']['gelombang'] ?? null, 2),
                 'hujan_mm' => self::bulat($perJam[$ts]['nilai']['hujan'] ?? null, 1),
+                'suhu_c' => self::bulat($perJam[$ts]['nilai']['suhu'] ?? null, 1),
             ], array_keys($perJam)),
             'saran' => $saran,
             'sumber' => self::sumber($adaCuaca, $adaLaut, $data),
@@ -240,6 +241,7 @@ final class AnalisisMelaut
             'hembusan' => $cuaca?->nilai($ts, 'wind_gusts_10m'),
             'arah_angin' => $cuaca?->nilai($ts, 'wind_direction_10m'),
             'hujan' => $cuaca?->nilai($ts, 'precipitation'),
+            'suhu' => $cuaca?->nilai($ts, 'temperature_2m'),
             'kode_cuaca' => $cuaca?->nilai($ts, 'weather_code'),
             'jarak_pandang' => $cuaca?->nilai($ts, 'visibility'),
             'cape' => $cuaca?->nilai($ts, 'cape'),
@@ -878,7 +880,7 @@ final class AnalisisMelaut
     private static function sumber(bool $cuaca, bool $laut, array $data): array
     {
         return [
-            ['nama' => 'Open-Meteo Forecast (angin, hembusan, hujan, petir, jarak pandang)', 'status' => $cuaca ? 'terbaca' : 'tidak terbaca'],
+            ['nama' => 'Open-Meteo Forecast (angin, hembusan, suhu, hujan, petir, jarak pandang)', 'status' => $cuaca ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'Open-Meteo Marine (gelombang, alun, arus)', 'status' => $laut ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'Model gelombang pembanding (ECMWF WAM, NOAA GFS-Wave)', 'status' => ! empty($data['laut_model_lain']) && ! $data['laut_model_lain']->kosong() ? 'terbaca' : 'tidak terbaca'],
             ['nama' => 'Open-Meteo Ensemble (ECMWF IFS 51, Google WeatherNext 2 64, NOAA GEFS 31 anggota)', 'status' => self::adaEnsembel($data['ensembel'] ?? null) ? 'terbaca' : 'tidak terbaca'],

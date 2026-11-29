@@ -18,7 +18,7 @@ class LayananPesisir
     private const VAR_LAUT_MELAUT = 'wave_height,wave_period,wave_direction,wind_wave_height,wind_wave_direction,'
         .'swell_wave_height,swell_wave_direction,swell_wave_period,ocean_current_velocity,ocean_current_direction,sea_level_height_msl';
 
-    private const VAR_CUACA_MELAUT = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,weather_code,visibility,cape,is_day';
+    private const VAR_CUACA_MELAUT = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,weather_code,visibility,cape,is_day,temperature_2m';
 
     public function __construct(private readonly SumberData $sumber) {}
 
