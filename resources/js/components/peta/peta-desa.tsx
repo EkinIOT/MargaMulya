@@ -12,6 +12,7 @@ import {
 
 const PetaDesaLeaflet = lazy(() => import('./peta-desa-leaflet'));
 const PetaDesaGoogle = lazy(() => import('./peta-desa-google'));
+const PetaGoogleTelusur = lazy(() => import('./peta-google-telusur'));
 
 /** Kunci Google Maps JavaScript API. Bila kosong, peta memakai OpenStreetMap. */
 const KUNCI_GOOGLE: string = import.meta.env.VITE_GOOGLE_MAPS_KEY ?? '';
@@ -59,6 +60,7 @@ export function PetaDesa({
     const [pilihan, setPilihan] = useState<Pilihan | null>(null);
     const [pusatkan, setPusatkan] = useState(0);
     const [gagalUbin, setGagalUbin] = useState(false);
+    const [tampilan, setTampilan] = useState<'desa' | 'google'>('desa');
     const [mesin, setMesin] = useState<'google' | 'osm'>(
         KUNCI_GOOGLE ? 'google' : 'osm',
     );
@@ -129,7 +131,52 @@ export function PetaDesa({
                 </div>
             )}
 
-            <div className="border border-stone bg-white">
+            <div
+                role="group"
+                aria-label="Jenis peta"
+                className="mb-4 flex flex-wrap gap-2"
+            >
+                {(
+                    [
+                        ['desa', 'Titik desa'],
+                        ['google', 'Telusuri di Google Maps'],
+                    ] as const
+                ).map(([kunci, label]) => (
+                    <button
+                        key={kunci}
+                        type="button"
+                        aria-pressed={tampilan === kunci}
+                        onClick={() => setTampilan(kunci)}
+                        className={cn(
+                            'inline-flex min-h-11 items-center border px-4 text-[0.9375rem] font-semibold transition-colors',
+                            tampilan === kunci
+                                ? 'border-navy bg-navy text-white'
+                                : 'border-stone bg-white text-navy hover:border-steel',
+                        )}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+
+            {tampilan === 'google' && (
+                <Suspense
+                    fallback={
+                        <div className="flex h-40 items-center justify-center text-[0.9375rem] text-ink-muted">
+                            Memuat peta...
+                        </div>
+                    }
+                >
+                    <PetaGoogleTelusur pusat={pusat} />
+                </Suspense>
+            )}
+
+            <div
+                className={cn(
+                    'border border-stone bg-white',
+                    tampilan === 'google' && 'hidden',
+                )}
+            >
                 <div
                     role="group"
                     aria-label="Pilih isi peta"
