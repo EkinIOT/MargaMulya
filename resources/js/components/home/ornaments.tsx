@@ -474,9 +474,9 @@ export function ArusTengah({
 
 /** Warna gumpalan, semuanya dari keluarga hijau situs. */
 const WARNA_LATAR = {
-    pekat: '92,168,132',
-    terang: '160,212,184',
-    dalam: '60,130,100',
+    pekat: '150,205,176',
+    terang: '172,215,194',
+    dalam: '150,205,176',
 } as const;
 
 /**
@@ -535,7 +535,7 @@ export function LatarWarna() {
                             left: `${g.kiri}%`,
                             width: `${g.ukuran}rem`,
                             height: `${g.ukuran / g.rasio}rem`,
-                            background: `radial-gradient(closest-side, rgba(${rgb},${g.alfa}) 0%, rgba(${rgb},${g.alfa * 0.55}) 45%, rgba(${rgb},0) 100%)`,
+                            background: `radial-gradient(closest-side, rgba(${rgb},${g.alfa * 0.62}) 0%, rgba(${rgb},${g.alfa * 0.34}) 45%, rgba(${rgb},0) 100%)`,
                         }}
                     />
                 );
