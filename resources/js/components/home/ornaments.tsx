@@ -479,102 +479,43 @@ const WARNA_LATAR = {
     dalam: '60,130,100',
 } as const;
 
-/** Letak gumpalan: posisi tegak (persen tinggi halaman), sisi, geseran keluar layar, ukuran, warna. */
+/**
+ * Letak gumpalan: titik tengah (kiri dalam persen lebar, atas dalam persen tinggi halaman),
+ * ukuran, bentuk (rasio lebar:tinggi), warna, dan kepekatan. Sebarannya sengaja tidak
+ * simetris dan tidak berselang-seling; gumpalan di area teks dibuat terang supaya
+ * kontras bacaan tetap aman.
+ */
 const GUMPALAN: ReadonlyArray<{
     atas: number;
-    sisi: 'kiri' | 'kanan';
-    geser: number;
+    kiri: number;
     ukuran: number;
+    rasio: number;
     warna: keyof typeof WARNA_LATAR;
     alfa: number;
 }> = [
-    {
-        atas: 1,
-        sisi: 'kiri',
-        geser: -14,
-        ukuran: 42,
-        warna: 'pekat',
-        alfa: 0.75,
-    },
-    {
-        atas: 4,
-        sisi: 'kanan',
-        geser: -16,
-        ukuran: 46,
-        warna: 'terang',
-        alfa: 0.9,
-    },
-    {
-        atas: 17,
-        sisi: 'kiri',
-        geser: -15,
-        ukuran: 38,
-        warna: 'terang',
-        alfa: 0.9,
-    },
-    {
-        atas: 26,
-        sisi: 'kanan',
-        geser: -12,
-        ukuran: 36,
-        warna: 'pekat',
-        alfa: 0.65,
-    },
-    {
-        atas: 37,
-        sisi: 'kiri',
-        geser: -14,
-        ukuran: 44,
-        warna: 'pekat',
-        alfa: 0.7,
-    },
-    {
-        atas: 46,
-        sisi: 'kanan',
-        geser: -16,
-        ukuran: 40,
-        warna: 'terang',
-        alfa: 0.9,
-    },
-    {
-        atas: 56,
-        sisi: 'kiri',
-        geser: -13,
-        ukuran: 36,
-        warna: 'dalam',
-        alfa: 0.45,
-    },
-    {
-        atas: 65,
-        sisi: 'kanan',
-        geser: -14,
-        ukuran: 44,
-        warna: 'pekat',
-        alfa: 0.7,
-    },
-    {
-        atas: 75,
-        sisi: 'kiri',
-        geser: -16,
-        ukuran: 40,
-        warna: 'terang',
-        alfa: 0.9,
-    },
-    {
-        atas: 85,
-        sisi: 'kanan',
-        geser: -12,
-        ukuran: 38,
-        warna: 'pekat',
-        alfa: 0.65,
-    },
+    { atas: 2, kiri: 8, ukuran: 42, rasio: 1, warna: 'pekat', alfa: 0.7 },
+    { atas: 5, kiri: 82, ukuran: 48, rasio: 1.3, warna: 'terang', alfa: 0.9 },
+    { atas: 12, kiri: 55, ukuran: 30, rasio: 1.6, warna: 'terang', alfa: 0.55 },
+    { atas: 19, kiri: 18, ukuran: 38, rasio: 0.8, warna: 'terang', alfa: 0.8 },
+    { atas: 24, kiri: 93, ukuran: 34, rasio: 1, warna: 'pekat', alfa: 0.6 },
+    { atas: 31, kiri: 62, ukuran: 40, rasio: 1.5, warna: 'terang', alfa: 0.6 },
+    { atas: 38, kiri: 4, ukuran: 44, rasio: 0.85, warna: 'pekat', alfa: 0.65 },
+    { atas: 44, kiri: 36, ukuran: 30, rasio: 1.7, warna: 'terang', alfa: 0.5 },
+    { atas: 50, kiri: 88, ukuran: 46, rasio: 1.1, warna: 'terang', alfa: 0.85 },
+    { atas: 58, kiri: 14, ukuran: 34, rasio: 1.4, warna: 'dalam', alfa: 0.4 },
+    { atas: 63, kiri: 72, ukuran: 38, rasio: 0.9, warna: 'pekat', alfa: 0.55 },
+    { atas: 70, kiri: 42, ukuran: 32, rasio: 1.6, warna: 'terang', alfa: 0.55 },
+    { atas: 76, kiri: 96, ukuran: 40, rasio: 1, warna: 'pekat', alfa: 0.6 },
+    { atas: 82, kiri: 9, ukuran: 46, rasio: 1.2, warna: 'terang', alfa: 0.85 },
+    { atas: 88, kiri: 62, ukuran: 34, rasio: 1.5, warna: 'pekat', alfa: 0.5 },
+    { atas: 94, kiri: 84, ukuran: 36, rasio: 1, warna: 'terang', alfa: 0.7 },
 ];
 
 /**
  * Latar halaman publik: gumpalan warna hijau yang memudar lembut (mesh gradient),
- * dipasang di tepi kiri dan kanan di belakang konten. Tanpa garis tepi dan tanpa
- * blur berat, jadi ringan dirender. Induknya harus `relative isolate` supaya lapisan
- * ini berada di atas warna latar tetapi di bawah konten.
+ * tersebar organik di belakang konten. Tanpa garis tepi dan tanpa blur berat, jadi
+ * ringan dirender. Induknya harus `relative isolate` supaya lapisan ini berada di atas
+ * warna latar tetapi di bawah konten.
  */
 export function LatarWarna() {
     return (
@@ -588,14 +529,13 @@ export function LatarWarna() {
                 return (
                     <span
                         key={i}
-                        className="absolute block rounded-full max-sm:scale-60"
+                        className="absolute block -translate-x-1/2 -translate-y-1/2 rounded-full max-sm:scale-60"
                         style={{
                             top: `${g.atas}%`,
-                            [g.sisi === 'kiri' ? 'left' : 'right']:
-                                `${g.geser}rem`,
+                            left: `${g.kiri}%`,
                             width: `${g.ukuran}rem`,
-                            height: `${g.ukuran}rem`,
-                            background: `radial-gradient(circle, rgba(${rgb},${g.alfa}) 0%, rgba(${rgb},${g.alfa * 0.55}) 38%, rgba(${rgb},0) 70%)`,
+                            height: `${g.ukuran / g.rasio}rem`,
+                            background: `radial-gradient(closest-side, rgba(${rgb},${g.alfa}) 0%, rgba(${rgb},${g.alfa * 0.55}) 45%, rgba(${rgb},0) 100%)`,
                         }}
                     />
                 );
