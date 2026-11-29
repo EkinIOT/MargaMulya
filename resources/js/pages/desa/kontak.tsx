@@ -1,7 +1,7 @@
 import { Head, usePage } from '@inertiajs/react';
 import { Clock, ExternalLink, MapPin, MessageCircle } from 'lucide-react';
 import { AspirationForm } from '@/components/home/aspiration-form';
-import { CoastOrnament } from '@/components/home/ornaments';
+import { ArusTengah, CoastOrnament } from '@/components/home/ornaments';
 import {
     buttonClass,
     Container,
@@ -117,7 +117,13 @@ export default function Kontak() {
                 aria-label="Kantor, jam pelayanan, dan saluran komunikasi"
                 className="relative overflow-hidden border-y border-sky bg-wash py-10 sm:py-14"
             >
-                <CoastOrnament shape={2} tone="wash" corner="bottom-right" />
+                <CoastOrnament
+                    shape={2}
+                    tone="wash"
+                    corner="bottom-right"
+                    size="lg"
+                />
+                <ArusTengah variant={2} tone="wash" />
                 <Container className="relative">
                     <Reveal className="grid divide-y divide-sand/70 md:grid-cols-3 md:divide-x md:divide-y-0">
                         <Kolom icon={MapPin} judul="Kantor desa">

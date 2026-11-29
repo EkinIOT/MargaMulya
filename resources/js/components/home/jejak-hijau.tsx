@@ -2,7 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { jejakHijau } from '@/data/homepage';
 import { pisahAgenda } from '@/lib/agenda';
-import { CoastOrnament } from './ornaments';
+import { ArusTengah, CoastOrnament } from './ornaments';
 import { AppLink, Container, CountUp, Reveal } from './primitives';
 
 const tanggal = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
@@ -36,7 +36,8 @@ export function JejakHijau() {
             aria-labelledby="jejak-title"
             className="mm-dark relative overflow-hidden bg-navy py-10 text-white sm:py-12"
         >
-            <CoastOrnament shape={4} tone="dark" />
+            <CoastOrnament shape={4} tone="dark" size="lg" />
+            <ArusTengah variant={2} tone="dark" />
             <Container className="relative">
                 {kegiatan.length === 0 ? (
                     <p className="mm-muted-dark text-[1.0625rem] text-mist">

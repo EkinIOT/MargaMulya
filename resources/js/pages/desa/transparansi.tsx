@@ -7,7 +7,7 @@ import {
 } from '@/components/home/budget';
 import { KegiatanSection } from '@/components/home/kegiatan';
 import type { KegiatanDesa } from '@/components/home/kegiatan';
-import { CoastOrnament } from '@/components/home/ornaments';
+import { ArusTengah, CoastOrnament } from '@/components/home/ornaments';
 import {
     Container,
     PageHeader,
@@ -38,7 +38,8 @@ export default function Transparansi({
                 aria-label="Ringkasan APBDes"
                 className="relative overflow-hidden pb-10"
             >
-                <CoastOrnament shape={1} corner="bottom-left" />
+                <CoastOrnament shape={1} corner="bottom-left" size="lg" />
+                <ArusTengah variant={3} />
                 <Container className="relative flex flex-col gap-6">
                     <p className="text-[0.9375rem] text-ink">
                         Tahun anggaran {transparency.year} · posisi per{' '}

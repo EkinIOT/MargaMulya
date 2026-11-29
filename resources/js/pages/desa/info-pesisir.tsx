@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
 import { useCallback, useRef, useState } from 'react';
-import { CoastOrnament } from '@/components/home/ornaments';
+import { ArusTengah, CoastOrnament } from '@/components/home/ornaments';
 import { Container, PageHeader, Reveal } from '@/components/home/primitives';
 import {
     MelautLengkap,
@@ -90,7 +90,13 @@ export default function InfoPesisir() {
                 aria-label="Status rob dan layak melaut"
                 className="relative overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
             >
-                <CoastOrnament shape={2} tone="wash" corner="bottom-right" />
+                <CoastOrnament
+                    shape={2}
+                    tone="wash"
+                    corner="bottom-left"
+                    anchor="middle"
+                />
+                <ArusTengah variant={1} tone="wash" />
                 <Container className="relative flex flex-col gap-6">
                     <Reveal>
                         <RobLengkap />

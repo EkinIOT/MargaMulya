@@ -7,7 +7,7 @@ import type { GalleryCategory, GalleryItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
 import { Photo, PhotoCredit, src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
-import { CoastOrnament } from './ornaments';
+import { ArusTengah, CoastOrnament } from './ornaments';
 
 type Filter = 'Semua' | GalleryCategory;
 
@@ -41,7 +41,8 @@ export function GalleryGrid() {
             aria-label="Foto galeri"
             className="relative overflow-hidden pb-10 sm:pb-14"
         >
-            <CoastOrnament shape={5} />
+            <CoastOrnament shape={5} corner="top-left" anchor="middle" />
+            <ArusTengah variant={1} posisi="bawah" />
             <Container className="relative">
                 <div
                     role="group"

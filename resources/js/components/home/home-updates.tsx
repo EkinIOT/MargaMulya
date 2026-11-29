@@ -11,7 +11,7 @@ import type { NewsItem } from '@/data/homepage';
 import { pisahAgenda } from '@/lib/agenda';
 import { cn } from '@/lib/utils';
 import { NewsDialog } from './latest-news';
-import { CoastOrnament } from './ornaments';
+import { ArusTengah, CoastOrnament } from './ornaments';
 import { Photo } from './photo';
 import { AppLink, Container, Reveal, SampleBadge } from './primitives';
 
@@ -127,7 +127,8 @@ export function HomeUpdates() {
             aria-label="Informasi terkini"
             className="relative overflow-hidden pt-4 pb-10 sm:pb-14"
         >
-            <CoastOrnament shape={6} corner="bottom-left" />
+            <CoastOrnament shape={6} corner="bottom-left" anchor="middle" />
+            <ArusTengah variant={1} />
             <Container className="relative grid gap-14 lg:grid-cols-12 lg:gap-x-10">
                 <Reveal as="div" className="flex flex-col gap-5 lg:col-span-8">
                     <Judul

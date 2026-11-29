@@ -2,7 +2,7 @@ import { Head } from '@inertiajs/react';
 import { ExternalLink, UserRound } from 'lucide-react';
 import { useEffect } from 'react';
 import { Photo, PhotoCredit } from '@/components/home/photo';
-import { CoastOrnament } from '@/components/home/ornaments';
+import { ArusTengah, CoastOrnament } from '@/components/home/ornaments';
 import { VillageMap } from '@/components/home/village-map';
 import {
     AppLink,
@@ -284,7 +284,12 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sekilas-title"
                 className="relative scroll-mt-24 overflow-hidden pb-10 sm:pb-14"
             >
-                <CoastOrnament shape={5} corner="bottom-left" />
+                <CoastOrnament
+                    shape={5}
+                    corner="bottom-right"
+                    anchor="middle"
+                />
+                <ArusTengah variant={1} />
                 <Container className="relative">
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-14">
                         <Reveal as="figure" className="group lg:col-span-7">
@@ -338,6 +343,7 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 className="relative scroll-mt-24 overflow-hidden border-y border-sky bg-wash py-10 sm:py-14"
             >
                 <CoastOrnament shape={2} tone="wash" corner="top-right" />
+                <ArusTengah variant={2} tone="wash" posisi="bawah" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-14">
                     <Reveal className="lg:col-span-4">
                         <figure className="mx-auto max-w-[22rem] lg:mx-0">
@@ -467,7 +473,8 @@ export default function Profil({ profil }: { profil: ProfilDesa }) {
                 aria-labelledby="sejarah-title"
                 className="relative scroll-mt-24 overflow-hidden py-10 sm:py-14"
             >
-                <CoastOrnament shape={4} corner="top-left" />
+                <CoastOrnament shape={4} corner="top-left" anchor="middle" />
+                <ArusTengah variant={3} posisi="bawah" />
                 <Container className="relative grid gap-10 lg:grid-cols-12 lg:gap-x-14">
                     <Reveal className="flex flex-col gap-5 lg:col-span-7">
                         <h2 id="sejarah-title" className={heading}>

@@ -61,8 +61,8 @@ function TidalLines({
                 mask={'url(#' + id + '-fade)'}
                 fill="none"
                 stroke={dark ? '#bdd4c2' : '#50766d'}
-                strokeWidth=".9"
-                opacity={dark ? 0.29 : tone === 'wash' ? 0.25 : 0.23}
+                strokeWidth="1.2"
+                opacity={dark ? 0.36 : tone === 'wash' ? 0.34 : 0.32}
             >
                 {Array.from({ length: 15 }, (_, i) => {
                     const t = i * spacing;
@@ -129,16 +129,16 @@ export function SandRule({
 type Size = 'sm' | 'md' | 'lg';
 
 const SIZE: Record<Size, string> = {
-    sm: 'max-h-[14rem] w-[min(58%,22rem)]',
-    md: 'max-h-[22rem] w-[min(72%,34rem)]',
-    lg: 'max-h-[30rem] w-[min(94%,46rem)]',
+    sm: 'max-h-[18rem] w-[min(66%,28rem)]',
+    md: 'max-h-[28rem] w-[min(82%,42rem)]',
+    lg: 'max-h-[36rem] w-[min(100%,56rem)]',
 };
 
 /** Ink colours per surface, all taken from the site palette. */
 const INK: Record<OrnamentTone, { main: string; deep: string; k: number }> = {
-    light: { main: '#50766d', deep: '#244638', k: 1 },
-    wash: { main: '#50766d', deep: '#244638', k: 0.9 },
-    dark: { main: '#bdd4c2', deep: '#a7c1b4', k: 1 },
+    light: { main: '#50766d', deep: '#244638', k: 1.55 },
+    wash: { main: '#50766d', deep: '#244638', k: 1.45 },
+    dark: { main: '#bdd4c2', deep: '#a7c1b4', k: 1.35 },
 };
 
 /**
@@ -167,7 +167,7 @@ export function CoastOrnament({
 }) {
     const uid = useId().replace(/:/g, '');
     const { main: c, deep: d, k } = INK[tone];
-    const o = (n: number) => +(n * k).toFixed(3);
+    const o = (n: number) => +Math.min(0.62, n * k).toFixed(3);
     const stroke = {
         fill: 'none',
         strokeLinecap: 'round' as const,
@@ -232,7 +232,7 @@ export function CoastOrnament({
                                 cy="146"
                                 r="64"
                                 stroke={c}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.34)}
                                 {...stroke}
                             />
@@ -251,7 +251,7 @@ export function CoastOrnament({
                                 fill={c}
                                 opacity={o(0.26)}
                             />
-                            <g stroke={d} strokeWidth="1" opacity={o(0.34)}>
+                            <g stroke={d} strokeWidth="1.5" opacity={o(0.34)}>
                                 <path
                                     d="M250 293 q13 -5 26 0 t26 0 t26 0 t26 0 t26 0"
                                     {...stroke}
@@ -279,7 +279,7 @@ export function CoastOrnament({
                                 cy="269"
                                 r="112"
                                 stroke={c}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.42)}
                                 {...stroke}
                             />
@@ -288,7 +288,7 @@ export function CoastOrnament({
                                 cy="285"
                                 r="204"
                                 stroke={c}
-                                strokeWidth=".8"
+                                strokeWidth="1.2"
                                 opacity={o(0.2)}
                                 {...stroke}
                             />
@@ -304,7 +304,7 @@ export function CoastOrnament({
                                 cy="154"
                                 r="10"
                                 stroke={d}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.28)}
                                 {...stroke}
                             />
@@ -339,7 +339,7 @@ export function CoastOrnament({
                                 cy="325"
                                 r="182"
                                 stroke={c}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.22)}
                                 {...stroke}
                             />
@@ -348,7 +348,7 @@ export function CoastOrnament({
                                 cy="322"
                                 r="116"
                                 stroke={d}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.2)}
                                 {...stroke}
                             />
@@ -363,7 +363,7 @@ export function CoastOrnament({
                                 cy="70"
                                 r="130"
                                 stroke={c}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.34)}
                                 {...stroke}
                             />
@@ -372,7 +372,7 @@ export function CoastOrnament({
                                 cy="70"
                                 r="176"
                                 stroke={c}
-                                strokeWidth=".8"
+                                strokeWidth="1.2"
                                 strokeDasharray="1 7"
                                 opacity={o(0.4)}
                                 {...stroke}
@@ -382,7 +382,7 @@ export function CoastOrnament({
                                     key={i}
                                     d={`M0 ${190 + i * 14} C100 ${142 + i * 14}, 145 ${238 + i * 14}, 228 ${196 + i * 14} S315 ${70 + i * 14}, 420 ${98 + i * 14}`}
                                     stroke={i % 3 === 0 ? d : c}
-                                    strokeWidth="1"
+                                    strokeWidth="1.5"
                                     opacity={o(0.3 - i * 0.026)}
                                     {...stroke}
                                 />
@@ -408,7 +408,7 @@ export function CoastOrnament({
                                     d="M-30 306 C20 304 45 302 65 300 C180 286 197 165 305 132 Q380 112 420 0"
                                     transform={`translate(${x} ${y})`}
                                     stroke={d}
-                                    strokeWidth="1"
+                                    strokeWidth="1.5"
                                     opacity={o(a)}
                                     {...stroke}
                                 />
@@ -431,7 +431,7 @@ export function CoastOrnament({
                                 cy="300"
                                 r="125"
                                 stroke={c}
-                                strokeWidth="1"
+                                strokeWidth="1.5"
                                 opacity={o(0.27)}
                                 {...stroke}
                             />
@@ -440,7 +440,7 @@ export function CoastOrnament({
                                 cy="300"
                                 r="196"
                                 stroke={c}
-                                strokeWidth=".8"
+                                strokeWidth="1.2"
                                 strokeDasharray="1 8"
                                 opacity={o(0.38)}
                                 {...stroke}
@@ -448,12 +448,101 @@ export function CoastOrnament({
                             <path
                                 d="M246.4 272.2 A160 160 0 0 1 376.2 142.4"
                                 stroke={d}
-                                strokeWidth="1.8"
+                                strokeWidth="2.6"
                                 opacity={o(0.34)}
                                 {...stroke}
                             />
                         </g>
                     )}
+                </g>
+            </svg>
+        </div>
+    );
+}
+
+/**
+ * Pita garis arus yang melintang di tengah section, dari tepi kiri ke kanan. Melengkapi
+ * ornamen sudut supaya latar tidak selalu menumpuk di pojok. Garisnya tipis dan memudar
+ * di kedua ujung, jadi teks di atasnya tetap terbaca.
+ */
+export function ArusTengah({
+    variant = 1,
+    tone = 'light',
+    posisi = 'tengah',
+    className,
+}: {
+    variant?: 1 | 2 | 3;
+    tone?: OrnamentTone;
+    /** Letak pita secara tegak di dalam section. */
+    posisi?: 'atas' | 'tengah' | 'bawah';
+    className?: string;
+}) {
+    const uid = useId().replace(/:/g, '');
+    const { main: c, deep: d, k } = INK[tone];
+    const [amp, fase, jarak] = (
+        [
+            [70, 0, 13],
+            [95, 120, 16],
+            [60, 240, 11],
+        ] as const
+    )[variant - 1];
+
+    return (
+        <div
+            aria-hidden="true"
+            className={cn(
+                'pointer-events-none absolute inset-x-0 h-[min(26rem,85%)] overflow-hidden select-none',
+                posisi === 'atas' && 'top-0',
+                posisi === 'tengah' && 'top-1/2 -translate-y-1/2',
+                posisi === 'bawah' && 'bottom-0',
+                className,
+            )}
+        >
+            <svg
+                focusable="false"
+                viewBox="0 0 1440 400"
+                preserveAspectRatio="none"
+                className="absolute inset-0 size-full"
+            >
+                <defs>
+                    <linearGradient id={uid + 'g'} x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0" stopColor="white" stopOpacity="0" />
+                        <stop offset=".22" stopColor="white" stopOpacity="1" />
+                        <stop offset=".78" stopColor="white" stopOpacity="1" />
+                        <stop offset="1" stopColor="white" stopOpacity="0" />
+                    </linearGradient>
+                    <mask
+                        id={uid + 'm'}
+                        maskUnits="userSpaceOnUse"
+                        x="0"
+                        y="0"
+                        width="1440"
+                        height="400"
+                    >
+                        <rect
+                            width="1440"
+                            height="400"
+                            fill={'url(#' + uid + 'g)'}
+                        />
+                    </mask>
+                </defs>
+                <g mask={'url(#' + uid + 'm)'} fill="none">
+                    {Array.from({ length: 9 }, (_, i) => {
+                        const y = 140 + i * jarak;
+                        const a = amp - i * 3;
+
+                        return (
+                            <path
+                                key={i}
+                                d={`M-40 ${y} C${220 + fase / 2} ${y - a}, ${560 + fase / 4} ${y + a}, 760 ${y} S${1180 - fase / 4} ${y - a}, 1480 ${y + a / 3}`}
+                                stroke={i % 4 === 0 ? d : c}
+                                strokeWidth={i % 4 === 0 ? 1.6 : 1.1}
+                                strokeLinecap="round"
+                                vectorEffect="non-scaling-stroke"
+                                opacity={Math.min(0.5, (0.26 - i * 0.012) * k)}
+                            />
+                        );
+                    })}
                 </g>
             </svg>
         </div>

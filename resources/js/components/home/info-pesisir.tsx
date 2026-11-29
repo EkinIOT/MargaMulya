@@ -1,7 +1,7 @@
 import { Anchor, Ship, TriangleAlert, Waves } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { CoastOrnament, SandRule } from './ornaments';
+import { ArusTengah, CoastOrnament, SandRule } from './ornaments';
 import { ArrowRight } from 'lucide-react';
 import { AppLink, buttonClass, Container, Reveal } from './primitives';
 
@@ -315,6 +315,7 @@ export function InfoPesisir() {
             className="relative overflow-hidden border-y border-stone bg-wash py-10 sm:py-14"
         >
             <CoastOrnament shape={6} corner="top-right" tone="wash" />
+            <ArusTengah variant={3} tone="wash" />
             <Container className="relative flex flex-col gap-8">
                 <Reveal className="flex max-w-[44rem] flex-col gap-3">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

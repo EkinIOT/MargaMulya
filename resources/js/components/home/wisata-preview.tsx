@@ -3,7 +3,7 @@ import { FotoCms, KreditFoto } from '@/components/potensi/foto';
 import { tautanGoogleMaps } from '@/lib/peta';
 import { pages } from '@/data/homepage';
 import type { Destinasi } from '@/types/potensi';
-import { CoastOrnament } from './ornaments';
+import { ArusTengah, CoastOrnament } from './ornaments';
 import {
     AppLink,
     buttonClass,
@@ -173,7 +173,8 @@ export function WisataPreview({
             aria-labelledby="wisata-preview-title"
             className="relative overflow-hidden pb-10 sm:pb-14"
         >
-            <CoastOrnament shape={1} />
+            <CoastOrnament shape={1} size="lg" />
+            <ArusTengah variant={3} posisi="atas" />
             <Container className="relative">
                 <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
                     <div className="flex flex-col gap-4 lg:col-span-8">
