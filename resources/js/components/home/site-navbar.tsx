@@ -214,6 +214,7 @@ function NavDropdown({
                             <li key={child.href}>
                                 <Link
                                     href={child.href}
+                                    prefetch
                                     onClick={() => setOpen(false)}
                                     aria-current={current ? 'page' : undefined}
                                     className={cn(
@@ -338,6 +339,7 @@ export function SiteNavbar() {
                         <HeaderSearch />
                         <Link
                             href={navCta.href}
+                            prefetch
                             aria-current={
                                 active === navCta.href ? 'page' : undefined
                             }
@@ -381,6 +383,7 @@ export function SiteNavbar() {
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
+                                        prefetch
                                         aria-current={
                                             isActive ? 'page' : undefined
                                         }
@@ -463,6 +466,7 @@ export function SiteNavbar() {
                                                                 href={
                                                                     child.href
                                                                 }
+                                                                prefetch
                                                                 onClick={() =>
                                                                     setOpen(
                                                                         false,
@@ -495,6 +499,7 @@ export function SiteNavbar() {
                                     >
                                         <Link
                                             href={item.href}
+                                            prefetch
                                             onClick={() => setOpen(false)}
                                             aria-current={
                                                 isActive ? 'page' : undefined
@@ -513,6 +518,7 @@ export function SiteNavbar() {
                         </ul>
                         <Link
                             href={navCta.href}
+                            prefetch
                             onClick={() => setOpen(false)}
                             className="mt-5 flex min-h-12 items-center justify-center rounded-lg bg-terra px-5 text-[1rem] font-semibold text-white no-underline"
                         >

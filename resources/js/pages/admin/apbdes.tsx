@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { FormAksi } from '@/components/admin/form-aksi';
 import { Kolom, Pilihan } from '@/components/admin/form-fields';
+import { InputRupiah } from '@/components/admin/input-rupiah';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -136,13 +137,9 @@ function DaftarBaris({
                                     label="Anggaran (Rp)"
                                     error={galat('anggaran')}
                                 >
-                                    <Input
+                                    <InputRupiah
                                         id={`${kelompok.id}-${b.kunci}-anggaran`}
                                         name={`${nama}[anggaran]`}
-                                        type="number"
-                                        inputMode="numeric"
-                                        min={0}
-                                        step={1}
                                         defaultValue={b.anggaran}
                                         required
                                     />
@@ -154,13 +151,9 @@ function DaftarBaris({
                                     label="Realisasi (Rp)"
                                     error={galat('realisasi')}
                                 >
-                                    <Input
+                                    <InputRupiah
                                         id={`${kelompok.id}-${b.kunci}-realisasi`}
                                         name={`${nama}[realisasi]`}
-                                        type="number"
-                                        inputMode="numeric"
-                                        min={0}
-                                        step={1}
                                         defaultValue={b.realisasi}
                                         required
                                     />

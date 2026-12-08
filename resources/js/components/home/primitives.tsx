@@ -342,7 +342,7 @@ type AppLinkProps = {
 export function AppLink({ href, children, ...props }: AppLinkProps) {
     if (href.startsWith('/')) {
         return (
-            <Link href={href} className={props.className}>
+            <Link href={href} prefetch className={props.className}>
                 {children}
             </Link>
         );

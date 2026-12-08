@@ -3,6 +3,7 @@ import { DaftarFoto } from '@/components/admin/daftar-foto';
 import type { FotoKegiatan } from '@/components/admin/daftar-foto';
 import { FormAksi } from '@/components/admin/form-aksi';
 import { Kolom, Pilihan, PilihanDaftar } from '@/components/admin/form-fields';
+import { InputRupiah } from '@/components/admin/input-rupiah';
 import Heading from '@/components/heading';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -117,15 +118,12 @@ export default function KegiatanForm({
                                 <Kolom
                                     id="anggaran"
                                     label="Anggaran (Rp)"
-                                    hint="Angka bulat tanpa titik atau koma."
+                                    hint="Ketik angkanya saja, titik ribuan muncul otomatis."
                                     error={errors.anggaran}
                                 >
-                                    <Input
+                                    <InputRupiah
                                         id="anggaran"
                                         name="anggaran"
-                                        type="number"
-                                        min={0}
-                                        step={1}
                                         defaultValue={kegiatan?.anggaran ?? 0}
                                         required
                                     />
@@ -136,12 +134,9 @@ export default function KegiatanForm({
                                     hint="Yang sudah dibelanjakan. Tidak boleh melebihi anggaran."
                                     error={errors.realisasi}
                                 >
-                                    <Input
+                                    <InputRupiah
                                         id="realisasi"
                                         name="realisasi"
-                                        type="number"
-                                        min={0}
-                                        step={1}
                                         defaultValue={kegiatan?.realisasi ?? 0}
                                         required
                                     />

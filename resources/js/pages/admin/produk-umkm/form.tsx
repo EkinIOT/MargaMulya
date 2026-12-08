@@ -8,6 +8,7 @@ import {
     Pilihan,
     PilihanDaftar,
 } from '@/components/admin/form-fields';
+import { InputRupiah } from '@/components/admin/input-rupiah';
 import { PilihFoto } from '@/components/admin/pilih-foto';
 import Heading from '@/components/heading';
 import { Input } from '@/components/ui/input';
@@ -232,17 +233,18 @@ export default function ProdukUmkmForm({
                                             id="harga"
                                             label="Harga (Rp)"
                                             wajib={false}
-                                            hint="Angka saja, tanpa titik. Contoh: 15000"
+                                            hint="Ketik angkanya saja, titik ribuan muncul otomatis. Contoh: 15.000"
                                             error={errors.harga}
                                         >
-                                            <Input
+                                            <InputRupiah
                                                 id="harga"
                                                 name="harga"
-                                                type="number"
-                                                min={0}
-                                                inputMode="numeric"
-                                                defaultValue={
-                                                    produk?.harga ?? ''
+                                                defaultValue={produk?.harga}
+                                                onNilai={(angka) =>
+                                                    setIsian((lama) => ({
+                                                        ...lama,
+                                                        harga: angka,
+                                                    }))
                                                 }
                                             />
                                         </Kolom>
