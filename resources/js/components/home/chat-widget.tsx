@@ -285,6 +285,7 @@ export function ChatWidget() {
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
                 aria-controls="tanya-desa"
+                data-petunjuk-tombol="tanya-desa"
                 className={cn(
                     'fixed right-3 bottom-3 z-50 items-center justify-center gap-2 rounded-full bg-navy px-3 text-white shadow-[0_10px_28px_-10px_rgba(25,59,80,0.6)] ring-2 ring-white transition-colors hover:bg-navy-deep sm:right-5 sm:bottom-5 sm:px-4',
                     open
