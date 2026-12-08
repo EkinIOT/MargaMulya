@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 const SHOW_DELAY = 250;
 /** Setelah muncul, loader tampil minimal sekian ms supaya tidak berkedip. */
 const MIN_VISIBLE = 450;
+/** Loader ditutup paksa bila perpindahan tak kunjung selesai (ms). */
+const BATAS_TUNGGU = 30000;
 
 /**
  * Animasi memuat saat pindah halaman. Navigasi yang cepat tidak
@@ -17,10 +19,33 @@ export function PageLoader() {
     useEffect(() => {
         let showTimer: number | undefined;
         let hideTimer: number | undefined;
+        let failsafe: number | undefined;
         let shownAt = 0;
         let shown = false;
 
-        const offStart = router.on('start', (event) => {
+        // Dipakai saat perpindahan selesai. Loader yang sudah tampil
+        // bertahan sebentar supaya tidak berkedip.
+        function selesai() {
+            window.clearTimeout(showTimer);
+            window.clearTimeout(failsafe);
+
+            if (!shown) {
+                return;
+            }
+
+            const wait = Math.max(0, MIN_VISIBLE - (Date.now() - shownAt));
+
+            window.clearTimeout(hideTimer);
+            hideTimer = window.setTimeout(() => {
+                shown = false;
+                setVisible(false);
+            }, wait);
+        }
+
+        // 'before' dipakai, bukan 'start': klik pada link yang sudah
+        // di-prefetch memakai permintaan prefetch, dan Inertia tidak
+        // mengirim 'start' untuk klik itu.
+        const offBefore = router.on('before', (event) => {
             const { visit } = event.detail;
 
             if (visit.method !== 'get' || visit.prefetch) {
@@ -29,33 +54,35 @@ export function PageLoader() {
 
             window.clearTimeout(hideTimer);
             window.clearTimeout(showTimer);
+            window.clearTimeout(failsafe);
             showTimer = window.setTimeout(() => {
                 shown = true;
                 shownAt = Date.now();
                 setVisible(true);
             }, SHOW_DELAY);
+            // Jaga-jaga bila perpindahan gagal tanpa event penutup.
+            failsafe = window.setTimeout(selesai, BATAS_TUNGGU);
         });
 
-        const offFinish = router.on('finish', () => {
-            window.clearTimeout(showTimer);
+        const offNavigate = router.on('navigate', selesai);
 
-            if (!shown) {
+        const offFinish = router.on('finish', (event) => {
+            // Selesainya prefetch di latar belakang tidak boleh menutup
+            // loader milik perpindahan yang sedang berjalan.
+            if (event.detail.visit.prefetch) {
                 return;
             }
 
-            const wait = Math.max(0, MIN_VISIBLE - (Date.now() - shownAt));
-
-            hideTimer = window.setTimeout(() => {
-                shown = false;
-                setVisible(false);
-            }, wait);
+            selesai();
         });
 
         return () => {
-            offStart();
+            offBefore();
+            offNavigate();
             offFinish();
             window.clearTimeout(showTimer);
             window.clearTimeout(hideTimer);
+            window.clearTimeout(failsafe);
         };
     }, []);
 
