@@ -1,14 +1,14 @@
 import { Head, Link } from '@inertiajs/react';
 import { Plus } from 'lucide-react';
-import { src } from '@/components/home/photo';
+import { FotoMini } from '@/components/admin/foto-mini';
 import { StatusLencana, TabelAdmin } from '@/components/admin/tabel-admin';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
-import type { ImageKey } from '@/data/homepage';
 
 type Baris = {
     id: number;
-    gambar: ImageKey;
+    media_id: number | null;
+    gambar: string | null;
     kategori: string;
     keterangan: string;
     urutan: number;
@@ -41,11 +41,9 @@ export default function GaleriIndex({ daftar }: { daftar: Baris[] }) {
                         {
                             judul: 'Foto',
                             sel: (g) => (
-                                <img
-                                    src={src(g.gambar)}
-                                    alt=""
-                                    loading="lazy"
-                                    className="aspect-[4/3] w-20 rounded-md border object-cover"
+                                <FotoMini
+                                    foto={g.media_id ? `/media/${g.media_id}` : null}
+                                    gambar={g.gambar}
                                 />
                             ),
                         },

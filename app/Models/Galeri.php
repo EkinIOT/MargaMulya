@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property int $id
- * @property string $gambar
+ * @property int|null $media_id
+ * @property string|null $gambar
  * @property string $kategori
  * @property string $keterangan
  * @property int $urutan
  * @property bool $diterbitkan
  */
-#[Fillable(['gambar', 'kategori', 'keterangan', 'urutan', 'diterbitkan'])]
+#[Fillable(['media_id', 'gambar', 'kategori', 'keterangan', 'urutan', 'diterbitkan'])]
 class Galeri extends Model
 {
     protected $table = 'galeri';
@@ -32,13 +33,14 @@ class Galeri extends Model
     /**
      * Bentuk yang dikirim ke halaman publik.
      *
-     * @return array{id: string, image: string, category: string, caption: string}
+     * @return array{id: string, src: string|null, image: string|null, category: string, caption: string}
      */
     public function toPublik(): array
     {
         return [
             'id' => (string) $this->id,
-            'image' => $this->gambar,
+            'src' => $this->media_id ? Media::url($this->media_id) : null,
+            'image' => $this->media_id ? null : $this->gambar,
             'category' => $this->kategori,
             'caption' => $this->keterangan,
         ];

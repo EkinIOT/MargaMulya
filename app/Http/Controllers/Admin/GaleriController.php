@@ -20,6 +20,7 @@ class GaleriController extends Controller
             ->get()
             ->map(fn (Galeri $g) => [
                 'id' => $g->id,
+                'media_id' => $g->media_id,
                 'gambar' => $g->gambar,
                 'kategori' => $g->kategori,
                 'keterangan' => $g->keterangan,
@@ -50,6 +51,7 @@ class GaleriController extends Controller
         return Inertia::render('admin/galeri/form', [
             'foto' => [
                 'id' => $galeri->id,
+                'media_id' => $galeri->media_id,
                 'gambar' => $galeri->gambar,
                 'kategori' => $galeri->kategori,
                 'keterangan' => $galeri->keterangan,

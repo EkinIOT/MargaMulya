@@ -2,16 +2,17 @@ import { Form, Head } from '@inertiajs/react';
 import { FormAksi } from '@/components/admin/form-aksi';
 import {
     Kolom,
-    PilihGambar,
     Pilihan,
     PilihanDaftar,
 } from '@/components/admin/form-fields';
+import { PilihFoto } from '@/components/admin/pilih-foto';
 import Heading from '@/components/heading';
 import { Input } from '@/components/ui/input';
 
 type Foto = {
     id: number;
-    gambar: string;
+    media_id: number | null;
+    gambar: string | null;
     kategori: string;
     keterangan: string;
     urutan: number;
@@ -44,12 +45,11 @@ export default function GaleriForm({
                             <Kolom
                                 id="gambar"
                                 label="Foto"
-                                error={errors.gambar}
+                                error={errors.media_id ?? errors.gambar}
                             >
-                                <PilihGambar
-                                    id="gambar"
-                                    name="gambar"
-                                    defaultValue={foto?.gambar}
+                                <PilihFoto
+                                    mediaIdAwal={foto?.media_id ?? null}
+                                    gambarAwal={foto?.gambar ?? null}
                                 />
                             </Kolom>
 

@@ -29,6 +29,12 @@ class AdminDariEnv extends Command
 
         $pengguna = User::where('email', $email)->first();
 
+        if ($pengguna && ! $pengguna->is_active) {
+            $this->warn("Akun {$email} sengaja dinonaktifkan dari Kelola admin. Dilewati.");
+
+            return self::SUCCESS;
+        }
+
         if ($pengguna) {
             $pengguna->forceFill(['is_admin' => true])->save();
             $this->info("Akun {$email} sudah ada dan dipastikan menjadi admin.");
