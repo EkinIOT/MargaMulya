@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\DicatatAktivitas;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
@@ -17,6 +18,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['media_id', 'gambar', 'kategori', 'keterangan', 'urutan', 'diterbitkan'])]
 class Galeri extends Model
 {
+    use DicatatAktivitas;
+
     protected $table = 'galeri';
 
     /**
@@ -44,5 +47,10 @@ class Galeri extends Model
             'category' => $this->kategori,
             'caption' => $this->keterangan,
         ];
+    }
+
+    public function labelLog(): string
+    {
+        return 'Galeri: '.$this->keterangan;
     }
 }

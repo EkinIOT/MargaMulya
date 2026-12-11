@@ -8,6 +8,7 @@ type Admin = {
     email: string;
     aktif: boolean;
     saya: boolean;
+    terakhir_login: string | null;
     bergabung: string | null;
 };
 
@@ -68,6 +69,11 @@ export default function KelolaAdminIndex({ daftar }: { daftar: Admin[] }) {
                                     {admin.email}
                                     {admin.bergabung &&
                                         ` · Bergabung ${admin.bergabung}`}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {admin.terakhir_login
+                                        ? `Login terakhir ${admin.terakhir_login}`
+                                        : 'Belum pernah login'}
                                 </p>
                             </div>
                             <div className="flex items-center gap-3">

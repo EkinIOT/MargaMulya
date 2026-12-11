@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\DestinasiWisataController;
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KelolaAdminController;
+use App\Http\Controllers\Admin\RiwayatAktivitasController;
 use App\Http\Controllers\Admin\KontakController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\PengumumanController;
@@ -105,6 +106,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::put('pesisir', [AdminPesisirController::class, 'update'])->name('pesisir.update');
         Route::get('kelola-admin', [KelolaAdminController::class, 'index'])->name('kelola-admin.index');
         Route::patch('kelola-admin/{pengguna}', [KelolaAdminController::class, 'update'])->middleware('throttle:20,1')->name('kelola-admin.update');
+        Route::get('riwayat', [RiwayatAktivitasController::class, 'index'])->name('riwayat.index');
         Route::post('pesisir/kalibrasi', [AdminPesisirController::class, 'kalibrasi'])->middleware('throttle:10,1')->name('pesisir.kalibrasi');
     });
 });

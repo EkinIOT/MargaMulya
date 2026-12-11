@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\LogAktivitas;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,6 +30,7 @@ class KelolaAdminController extends Controller
                 'email' => $admin->email,
                 'aktif' => $admin->is_active,
                 'saya' => $admin->is($request->user()),
+                'terakhir_login' => $admin->last_login_at?->settings(['locale' => 'id'])->translatedFormat('j M Y H:i'),
                 'bergabung' => $admin->created_at?->settings(['locale' => 'id'])->translatedFormat('j F Y'),
             ])
             ->values();
@@ -75,6 +77,8 @@ class KelolaAdminController extends Controller
         }
 
         $pengguna->save();
+
+        LogAktivitas::catat($aktif ? 'admin_aktif' : 'admin_nonaktif', $pengguna->email);
 
         return back()->with('pesan', $aktif ? "{$pengguna->name} diaktifkan." : "{$pengguna->name} dinonaktifkan.");
     }
