@@ -4,6 +4,7 @@ import {
     ChartColumn,
     ClipboardCheck,
     ExternalLink,
+    History,
     Image,
     Inbox,
     LayoutGrid,
@@ -12,6 +13,7 @@ import {
     Megaphone,
     Newspaper,
     Phone,
+    ShieldCheck,
     Store,
     Wallet,
 } from 'lucide-react';
@@ -74,6 +76,16 @@ const kelompokNav: KelompokNav[] = [
         items: [
             { title: 'Profil desa', href: '/admin/profil', icon: Landmark },
             { title: 'Kontak desa', href: '/admin/kontak', icon: Phone },
+            {
+                title: 'Kelola admin',
+                href: '/admin/kelola-admin',
+                icon: ShieldCheck,
+            },
+            {
+                title: 'Riwayat aktivitas',
+                href: '/admin/riwayat',
+                icon: History,
+            },
         ],
     },
 ];

@@ -696,7 +696,10 @@ export type GalleryCategory = 'Lingkungan' | 'Pesisir' | 'UMKM' | 'Kantor Desa';
 
 export type GalleryItem = {
     id: string;
-    image: ImageKey;
+    /** Foto unggahan admin (alamat /media/...). Kosong bila memakai foto bawaan. */
+    src: string | null;
+    /** Kunci foto bawaan situs. Kosong bila foto unggahan. */
+    image: ImageKey | null;
     category: GalleryCategory;
     caption: string;
 };

@@ -5,13 +5,22 @@ import { useRef, useState } from 'react';
 import { galleryCategories, images } from '@/data/homepage';
 import type { GalleryCategory, GalleryItem } from '@/data/homepage';
 import { cn } from '@/lib/utils';
-import { Photo, PhotoCredit, src, srcSet } from './photo';
+import { FotoCms, KreditFoto } from '@/components/potensi/foto';
+import { src, srcSet } from './photo';
 import { Container, Reveal } from './primitives';
 import { ArusTengah, CoastOrnament } from './ornaments';
 
 type Filter = 'Semua' | GalleryCategory;
 
 const filters: Filter[] = ['Semua', ...galleryCategories];
+
+function fotoDari(item: GalleryItem) {
+    return { src: item.src, imageKey: item.image };
+}
+
+function altFoto(item: GalleryItem): string {
+    return item.image ? images[item.image].alt : item.caption;
+}
 
 /** Galeri foto dengan penyaring kategori dan pembesar foto (lightbox). */
 export function GalleryGrid() {
@@ -27,7 +36,7 @@ export function GalleryGrid() {
     const unggulan = items.length >= 3 ? items[0] : null;
     const lainnya = unggulan ? items.slice(1) : items;
     const current = index === null ? null : items[index];
-    const asset = current ? images[current.image] : null;
+    const asset = current?.image ? images[current.image] : null;
 
     const step = (direction: 1 | -1) =>
         setIndex((value) =>
@@ -105,8 +114,9 @@ export function GalleryGrid() {
                                     aria-label={`Perbesar foto: ${unggulan.caption}`}
                                     className="block w-full text-left lg:col-span-8"
                                 >
-                                    <Photo
-                                        image={unggulan.image}
+                                    <FotoCms
+                                        foto={fotoDari(unggulan)}
+                                        alt={altFoto(unggulan)}
                                         sizes="(min-width: 1024px) 66vw, 100vw"
                                         zoom
                                         showTag
@@ -120,7 +130,7 @@ export function GalleryGrid() {
                                     <p className="font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-snug font-bold text-navy">
                                         {unggulan.caption}
                                     </p>
-                                    <PhotoCredit image={unggulan.image} />
+                                    <KreditFoto foto={fotoDari(unggulan)} />
                                 </div>
                             </Reveal>
                         )}
@@ -136,10 +146,14 @@ export function GalleryGrid() {
                                 )}
                             >
                                 {lainnya.map((item, i) => {
-                                    const meta = images[item.image];
                                     const rasio = Math.min(
                                         1.8,
-                                        Math.max(0.8, meta.ratio),
+                                        Math.max(
+                                            0.8,
+                                            item.image
+                                                ? images[item.image].ratio
+                                                : 4 / 3,
+                                        ),
                                     );
 
                                     return (
@@ -165,8 +179,9 @@ export function GalleryGrid() {
                                                         aspectRatio: rasio,
                                                     }}
                                                 >
-                                                    <Photo
-                                                        image={item.image}
+                                                    <FotoCms
+                                                        foto={fotoDari(item)}
+                                                        alt={altFoto(item)}
                                                         sizes="(min-width: 1024px) 30vw, 50vw"
                                                         zoom
                                                         showTag
@@ -180,8 +195,8 @@ export function GalleryGrid() {
                                                     {item.category}
                                                 </span>
                                             </button>
-                                            <PhotoCredit
-                                                image={item.image}
+                                            <KreditFoto
+                                                foto={fotoDari(item)}
                                                 className="mt-0.5"
                                             />
                                         </Reveal>
@@ -214,18 +229,26 @@ export function GalleryGrid() {
                         }}
                         className="mm-root mm-dialog fixed inset-x-0 bottom-0 z-50 max-h-[94dvh] overflow-y-auto rounded-t-2xl bg-cream data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:w-[min(62rem,calc(100%-3rem))] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl"
                     >
-                        {current && asset && (
+                        {current && (
                             <figure>
-                                <img
-                                    src={src(
-                                        current.image,
-                                        asset.widths.length - 1,
-                                    )}
-                                    srcSet={srcSet(current.image)}
-                                    sizes="(min-width: 640px) 62rem, 100vw"
-                                    alt={asset.alt}
-                                    className="max-h-[68dvh] w-full bg-stone object-contain"
-                                />
+                                {asset && current.image ? (
+                                    <img
+                                        src={src(
+                                            current.image,
+                                            asset.widths.length - 1,
+                                        )}
+                                        srcSet={srcSet(current.image)}
+                                        sizes="(min-width: 640px) 62rem, 100vw"
+                                        alt={asset.alt}
+                                        className="max-h-[68dvh] w-full bg-stone object-contain"
+                                    />
+                                ) : (
+                                    <img
+                                        src={current.src ?? ''}
+                                        alt={current.caption}
+                                        className="max-h-[68dvh] w-full bg-stone object-contain"
+                                    />
+                                )}
                                 <figcaption className="px-6 pt-5 pb-7 sm:px-8">
                                     <DialogPrimitive.Title className="font-display text-[1.375rem] font-bold text-navy">
                                         {current.caption}
@@ -234,28 +257,34 @@ export function GalleryGrid() {
                                         Foto {index! + 1} dari {items.length}
                                     </DialogPrimitive.Description>
                                     <p className="mm-muted mt-2 text-[0.875rem] text-ink-muted">
-                                        {asset.illustrative
-                                            ? 'Foto ilustrasi, bukan dokumentasi Desa Marga Mulya. '
-                                            : 'Foto Desa Marga Mulya. '}
-                                        <a
-                                            href={asset.credit.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="underline underline-offset-2 hover:text-navy"
-                                        >
-                                            {asset.credit.title}
-                                            <span className="sr-only">
-                                                (membuka tab baru)
-                                            </span>
-                                        </a>
-                                        {', '}
-                                        {asset.credit.author.startsWith(
-                                            'Penulis',
-                                        )
-                                            ? null
-                                            : `${asset.credit.author}, `}
-                                        {asset.credit.license},{' '}
-                                        {asset.credit.source}
+                                        {asset ? (
+                                            <>
+                                                {asset.illustrative
+                                                    ? 'Foto ilustrasi, bukan dokumentasi Desa Marga Mulya. '
+                                                    : 'Foto Desa Marga Mulya. '}
+                                                <a
+                                                    href={asset.credit.url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="underline underline-offset-2 hover:text-navy"
+                                                >
+                                                    {asset.credit.title}
+                                                    <span className="sr-only">
+                                                        (membuka tab baru)
+                                                    </span>
+                                                </a>
+                                                {', '}
+                                                {asset.credit.author.startsWith(
+                                                    'Penulis',
+                                                )
+                                                    ? null
+                                                    : `${asset.credit.author}, `}
+                                                {asset.credit.license},{' '}
+                                                {asset.credit.source}
+                                            </>
+                                        ) : (
+                                            'Foto Desa Marga Mulya.'
+                                        )}
                                     </p>
                                 </figcaption>
                             </figure>

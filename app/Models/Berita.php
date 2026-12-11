@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\DicatatAktivitas;
 use App\Support\KontenDesa;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,8 @@ use Illuminate\Support\Str;
 #[Fillable(['judul', 'kategori', 'tanggal', 'ringkasan', 'isi', 'sumber', 'gambar', 'diterbitkan', 'data_contoh'])]
 class Berita extends Model
 {
+    use DicatatAktivitas;
+
     protected $table = 'berita';
 
     protected static function booted(): void
@@ -73,5 +76,10 @@ class Berita extends Model
             'image' => $this->gambar,
             'isSample' => $this->data_contoh,
         ];
+    }
+
+    public function labelLog(): string
+    {
+        return 'Berita: '.$this->judul;
     }
 }

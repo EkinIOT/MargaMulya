@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Agenda;
 use App\Models\Berita;
 use App\Models\Galeri;
+use App\Models\Media;
 use App\Models\Pengaturan;
 use App\Models\User;
 use App\Support\KontenDesa;
@@ -119,6 +120,42 @@ class KontenDesaTest extends TestCase
         ])->assertRedirect('/admin/galeri');
         $this->assertSame(1, Galeri::count());
         $this->get('/admin/galeri')->assertOk();
+    }
+
+    public function test_admin_menambah_foto_galeri_dari_unggahan(): void
+    {
+        $this->actingAs($this->admin());
+        $media = Media::create(['nama' => 'kegiatan.jpg', 'mime' => 'image/jpeg', 'ukuran' => 10, 'isi' => base64_encode('x')]);
+
+        $this->post('/admin/galeri', [
+            'media_id' => $media->id,
+            'gambar' => '',
+            'kategori' => 'Kantor Desa',
+            'keterangan' => 'Kerja bakti di dusun',
+            'urutan' => 1,
+            'diterbitkan' => true,
+        ])->assertRedirect('/admin/galeri');
+
+        $foto = Galeri::firstOrFail();
+        $this->assertSame($media->id, $foto->media_id);
+        $this->assertNull($foto->gambar);
+
+        $this->get(route('desa.galeri'))->assertInertia(fn ($page) => $page
+            ->where('galeri.0.src', '/media/'.$media->id)
+            ->where('galeri.0.image', null));
+    }
+
+    public function test_foto_galeri_wajib_punya_foto_unggahan_atau_bawaan(): void
+    {
+        $this->actingAs($this->admin());
+
+        $this->post('/admin/galeri', [
+            'kategori' => 'Kantor Desa',
+            'keterangan' => 'Tanpa foto',
+            'urutan' => 1,
+        ])->assertSessionHasErrors(['media_id', 'gambar']);
+
+        $this->assertSame(0, Galeri::count());
     }
 
     public function test_publik_hanya_menerima_berita_dan_agenda_terbit_termasuk_arsip(): void

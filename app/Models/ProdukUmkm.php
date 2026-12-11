@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\DicatatAktivitas;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,6 +27,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['nama', 'kategori', 'usaha', 'harga', 'satuan_harga', 'deskripsi', 'media_id', 'gambar', 'whatsapp', 'unggulan', 'urutan', 'diterbitkan', 'data_contoh', 'diajukan_warga', 'pengaju_nama'])]
 class ProdukUmkm extends Model
 {
+    use DicatatAktivitas;
+
     protected $table = 'produk_umkm';
 
     /**
@@ -64,5 +67,10 @@ class ProdukUmkm extends Model
             'featured' => $this->unggulan,
             'isSample' => $this->data_contoh,
         ];
+    }
+
+    public function labelLog(): string
+    {
+        return 'Produk UMKM: '.$this->nama;
     }
 }
